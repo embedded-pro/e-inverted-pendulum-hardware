@@ -1184,6 +1184,14 @@
       {
         "netclass": "SIGNAL",
         "pattern": "SPI1_SCK_BUS"
+      },
+      {
+        "netclass": "PWR_0.2A",
+        "pattern": "QWIIC_3V3"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "IMU_SCK_BUS"
       }
     ]
   },

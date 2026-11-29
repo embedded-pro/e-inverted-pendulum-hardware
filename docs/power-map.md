@@ -33,11 +33,13 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 | SMPS_LX, SMPS_MID (VFBSMPS: `SIGNAL`) | MCU SMPS switch node (4 MHz) | 50 mA | 3.6 V | L301 + L302 at pins 41–44, small copper area, orthogonal to the RF line (`docs/rf.md`) | `PWR_0.2A` |
 | +5V | supply | 0.3 A / 0.6 A | 5.0 V | Pour on L3 or 0.5 mm | `PWR_0.6A` |
 | +3V3, VDDA, ENC_VCC, DRV_V5, DRV_VINT, DRV_VCP | supply | ≤ 0.2 A | 3.3–24 V | 0.5 mm or a pour on L3; decoupling at each pin with its own via | `PWR_0.2A` |
+| QWIIC_3V3 (r2, D-068) | off-board supply behind F801 (100 mA PTC) | ≤ 0.1 A | 3.3 V | F801 and C824 at J801 pin 2 | `PWR_0.2A` |
 | DRV_CP1, DRV_CP2 | charge-pump switch node | mA | 24 V | Flying cap at the pins, short | `SIGNAL` |
 | RF1, RF_50, RF_MATCH, RF_ANT | RF (MB1355 copy) | — | — | MB1355's 0.6 mm L1 line, 0.2 mm gaps, referenced to L3 (L2 cut out); RF1 fan-out 0.265 mm (`docs/rf.md`, D-037) | `RF_50` |
 | HSE_IN/OUT, OSC32_IN/OUT | crystal | µA | 3.3 V | At the pins, short and symmetric, GND guard, no vias | `CLK` |
 | ENC_* (raw, filtered, buffered) | off-board digital input | mA | 5 V | Away from MOT_* on every layer; ESD part at the connector, pass-through | `SIGNAL` |
 | GND | plane | — | — | L2 solid and never cut; L3 GND outside the VBAT corridor (D-056); GND fill on L1/L4; stitching about every 5 mm | `GND` |
+| IMU_SCK_BUS (r2, D-068) | SPI2 clock after R705 | mA | 3.3 V | R705 at PB13 (source termination), then to U701 pin 23 | `SIGNAL` |
 | Everything else | digital | mA | 3.3 V | 0.15 mm, 0.15 mm clearance | `SIGNAL` |
 
 | Class | Track outer / inner (mm) | Clearance (mm) | Via (mm, drill / pad) | Note |

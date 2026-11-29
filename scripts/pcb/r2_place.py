@@ -18,11 +18,13 @@ make_board.py place):
     steps; side is kept (top). The order follows the circuits: the power entry along its current path from J101 (fuse,
     switch, TVS, gate network); the VBAT divider at the MCU's ADC pin (power map); the buck to TI's layout order (input
     caps, boot, soft start, enable and feedback dividers at their pins, inductor at SW, output caps at the inductor),
-    the LDO after it; BOOT0 and the SPI1 clock resistor at their MCU pins (the decoupling is ST's corner, an anchor);
-    the DRV8711's sense caps and pull-ups at its pins, the bridges' bulk caps at their FETs' VBAT pads (drv_block
-    EXTRAS); each encoder chain from its connector (ESD at the pins, pull-ups, series R, buffer, filter caps), the
-    encoder supply's fuse and caps; the IMU's, flash's and EEPROM's caps and pull-ups at their pins, the EEPROM on the
-    Qwiic bus by its ESD part; each RGB LED's cap at its supply pin, the level shifter at the chain's first LED.
+    the LDO after it; BOOT0 and the SPI1 / SPI2 clock resistors at their MCU pins (source termination; the decoupling
+    is ST's corner, an anchor); the DRV8711's sense caps and pull-ups at its pins, the bridges' bulk caps at their FETs'
+    VBAT pads (drv_block EXTRAS) and the phase-to-VBAT clamps D505-D508 at their FETs' phase pads (D-068); each encoder
+    chain from its connector (ESD at the pins, pull-ups, series R, buffer, filter caps), the encoder supply's fuse and
+    caps; the IMU's, flash's and EEPROM's caps and pull-ups at their pins, the Qwiic supply's PTC and cap at J801 pin 2
+    (D-068), the EEPROM on the Qwiic bus by its ESD part; each RGB LED's cap at its supply pin, the level shifter at the
+    chain's first LED.
 Parts not listed (the test pads) keep the optimizer's spots and are then placed by it (place.py optimize --only). Nothing
 is locked (D-045). Each run re-places the listed parts from where they stand, so it is repeatable.
 """
@@ -67,13 +69,14 @@ ATTACH = [
     ("C103", "U301", "10"), ("R105", "U301", "10"), ("R104", "U301", "10"),
     ("U201", "D102", "VBAT"), ("C201", "U201", "VBAT"), ("C203", "U201", "VBAT"), ("L201", "U201", "5"),
     ("C204", "U201", "6"), ("C202", "U201", "VBAT"),
-    ("C206", "L201", "+5V"), ("C207", "L201", "+5V"), ("C208", "L201", "+5V"),
+    ("C206", "L201", "+5V"), ("C207", "L201", "+5V"), ("C211", "L201", "+5V"), ("C208", "L201", "+5V"),
     ("R203", "U201", "8"), ("R204", "U201", "8"), ("R201", "U201", "2"), ("R202", "U201", "2"), ("C205", "U201", "7"),
     ("U202", "L201", "+5V"), ("C209", "U202", "1"), ("C210", "U202", "5"),
-    ("R302", "U301", "5"), ("R301", "U301", "63"),
+    ("R302", "U301", "5"), ("R301", "U301", "63"), ("R705", "U301", "IMU_SCK"),
     ("U702", "U301", "64"), ("C704", "U702", "8"), ("R702", "U702", "1"), ("R703", "U702", "3"), ("R704", "U702", "7"),
     ("C501", "U501", "33"), ("C504", "U501", "24"), ("R515", "U501", "18"), ("R516", "U501", "19"),
     ("R517", "U501", "17"), ("R518", "U501", "8"),
+    ("D505", "Q501", "MOT_R_P"), ("D506", "Q502", "MOT_R_N"), ("D507", "Q503", "MOT_L_P"), ("D508", "Q504", "MOT_L_N"),
     ("C503", "Q501", "VBAT"), ("C506", "Q503", "VBAT"), ("C505", "Q504", "VBAT"),
     ("C603", "J601", "6"), ("C607", "J602", "6"),
     ("U601", "J601", "3"), ("R603", "U601", "1"), ("R605", "U601", "2"), ("R604", "U601", "1"), ("R606", "U601", "2"),
@@ -83,7 +86,7 @@ ATTACH = [
     ("U603", "J602", "3"), ("R607", "U603", "1"), ("R609", "U603", "2"), ("R608", "U603", "1"), ("R610", "U603", "2"),
     ("U604", "R608", "ENC_R_A_F"), ("C608", "U604", "1"), ("C609", "U604", "6"), ("C610", "U604", "+3V3"),
     ("C701", "U701", "13"), ("C702", "U701", "8"), ("C703", "U701", "10"), ("R701", "U701", "22"),
-    ("U801", "J801", "3"), ("R808", "U801", "1"), ("R809", "U801", "2"),
+    ("U801", "J801", "3"), ("F801", "J801", "2"), ("C824", "J801", "2"), ("R808", "U801", "1"), ("R809", "U801", "2"),
     ("U802", "U801", "QWIIC_SDA"), ("C802", "U802", "8"),
 ] + [(f"C{806 + k}", f"D{802 + k}", "4") for k in range(12)] + [
     ("R802", "D802", "3"), ("U804", "R802", "LED_BUF"), ("C801", "U804", "5"), ("R803", "U804", "2"),
