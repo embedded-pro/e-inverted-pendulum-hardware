@@ -25,8 +25,11 @@ make_board.py place):
     caps; the IMU's, flash's and EEPROM's caps and pull-ups at their pins, the Qwiic supply's PTC and cap at J801 pin 2
     (D-068), the EEPROM on the Qwiic bus by its ESD part; each RGB LED's cap at its supply pin, the level shifter at the
     chain's first LED.
-Parts not listed (the test pads) keep the optimizer's spots and are then placed by it (place.py optimize --only). Nothing
-is locked (D-045). Each run re-places the listed parts from where they stand, so it is repeatable.
+Copper already on the board is an obstacle (D-069): the copies' copper that r2_copper.py copied (F.Cu tracks and every
+via, by half their width plus 0.15 mm, and the F.Cu pours other than GND fills) keeps our parts off it, so the copies
+stay literal. Parts not listed (the test pads) keep the optimizer's spots (place.py optimize --only) unless a spot now
+touches copper, a placed part or the edge: then they move to the nearest free spot (legalize). Every part that moved is
+listed. Nothing is locked (D-045). Each run re-places the listed parts from where they stand, so it is repeatable.
 """
 
 import argparse
@@ -37,7 +40,7 @@ import sys
 
 import numpy as np
 import pcbnew
-from shapely.geometry import Polygon, box as rect
+from shapely.geometry import LineString, Point, Polygon, box as rect
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
@@ -57,6 +60,7 @@ REACH = (15.0, 30.0)
 STEP = 0.25
 GRID = 0.05
 FAR = 6.0
+COPPER_GAP = 0.15
 FACING = 0.5
 # Room (mm) a part keeps clear around it when placed, for the parts attached to it after.
 ROOM = {"U201": 4.0, "L201": 1.0, "U202": 1.5, "Q101": 1.0, "U601": 1.0, "U603": 1.0, "U602": 1.5, "U604": 1.5,
@@ -121,6 +125,23 @@ def target(fps, ref, key):
     return pads[0]
 
 
+def copper(board):
+    """The copper already on the board as areas our parts keep off: F.Cu tracks and every via (half the width plus
+    COPPER_GAP), and the F.Cu pours other than GND fills (parts may sit in a GND fill; it flows round their pads)."""
+    shapes = []
+    for item in board.GetTracks():
+        if item.GetClass() == "PCB_VIA":
+            shapes.append(Point(mm_of(item.GetPosition())).buffer(pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2 + COPPER_GAP))
+        elif item.GetClass() == "PCB_TRACK" and item.GetLayer() == pcbnew.F_Cu:
+            shapes.append(LineString([mm_of(item.GetStart()), mm_of(item.GetEnd())]).buffer(
+                pcbnew.ToMM(item.GetWidth()) / 2 + COPPER_GAP))
+    for zone in board.Zones():
+        if (not zone.GetIsRuleArea() and zone.GetLayer() == pcbnew.F_Cu
+                and zone.GetNetname().rsplit("/", 1)[-1] != "GND"):
+            shapes.append(polygon(zone.Outline(), 0).buffer(COPPER_GAP))
+    return shapes
+
+
 def offsets(reach):
     n = int(reach / STEP)
     g = np.arange(-n, n + 1) * STEP
@@ -139,9 +160,18 @@ class Place:
         board_poly = unary_union([polygon(outline, i) for i in range(outline.OutlineCount())])
         self.inside = prep(board_poly.buffer(-EDGE))
         blocked = [polygon(z.Outline(), 0) for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowFootprints()]
+        blocked += copper(board)
         self.blocked = prep(unary_union(blocked)) if blocked else None
         self.taken = np.zeros((0, 4))
         self.grids = [offsets(reach) for reach in REACH]
+
+    def fits(self, box, gap):
+        t = self.taken
+        if len(t) and np.any((box[0] < t[:, 2] + gap) & (t[:, 0] < box[2] + gap) &
+                             (box[1] < t[:, 3] + gap) & (t[:, 1] < box[3] + gap)):
+            return False
+        shape = rect(*box)
+        return self.inside.contains(shape) and not (self.blocked and self.blocked.intersects(shape))
 
     def take(self, box):
         self.taken = np.vstack([self.taken, np.array(box)[None, :]])
@@ -208,6 +238,7 @@ class Place:
 def stage():
     board = pcbnew.LoadBoard(str(TARGET))
     fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    start = {ref: fp.GetPosition() for ref, fp in fps.items()}
     place = Place(board)
     listed = {ref for ref, _, _ in ATTACH} | {ref for ref, _ in RP.CLAMPS} | {ref for ref, *_ in RP.PARTS}
     for fp in board.GetFootprints():
@@ -232,17 +263,33 @@ def stage():
             far.append(f"{ref} {result[0]:.1f} mm from {host} {key}")
         if result[1] == MIN_GAP:
             tight.append(ref)
-    pcbnew.SaveBoard(str(TARGET), board)
     rest = sorted(fp.GetReference() for fp in board.GetFootprints()
                   if not fp.IsLocked() and fp.GetReference() not in listed)
+    stuck = []
+    for ref in rest:
+        fp = fps[ref]
+        box = court(fp)
+        if place.fits(box, MIN_GAP):
+            place.take(box)
+        elif place.attach(fp, next(iter(fp.Pads())), 0.0) is None:
+            stuck.append(ref)
+    fills = [z for z in board.Zones() if not z.GetIsRuleArea()]
+    if fills:
+        pcbnew.ZONE_FILLER(board).Fill(fills)
+    pcbnew.SaveBoard(str(TARGET), board)
+    moved = sorted((ref, math.hypot(*(pcbnew.ToMM(a - b) for a, b in
+                                       ((fps[ref].GetPosition().x, start[ref].x), (fps[ref].GetPosition().y, start[ref].y)))))
+                   for ref in fps if fps[ref].GetPosition() != start[ref])
     print(f"placed {len(ATTACH) - len(failed)} of {len(ATTACH)} support parts at their pins, "
           f"{len(RP.CLAMPS) + len(RP.PARTS)} at D-060's spots; {len(tight)} at {MIN_GAP} mm")
     for line in far:
         print("  far:", line)
     for line in failed:
         print("  no spot:", line)
-    print("left to the optimizer:", ",".join(rest))
-    if failed:
+    print(f"moved this run: {len(moved)} parts" + (": " + ", ".join(f"{r} {d:.2f}" for r, d in moved) if moved else ""))
+    for ref in stuck:
+        print("  no free spot (left where it was):", ref)
+    if failed or stuck:
         sys.exit(1)
 
 
