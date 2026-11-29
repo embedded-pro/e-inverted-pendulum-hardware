@@ -42,6 +42,7 @@ SKIP_NETS = ("BUCK_SW", "SMPS_LX", "SMPS_MID", "NFC_AC0", "NFC_AC1")
 BACK = ("NT501", "NT502", "NT503", "NT504")
 KEEPOUT_MARGIN = 0.2
 ST_STRIP_BACK = "MB1355 B.Cu GND"
+INNER = ("In1.Cu", "In2.Cu")
 
 
 def plugin_dir():
@@ -130,7 +131,6 @@ def scratch_copy(path):
     """The board the router sees: r2 with
       - the outline as one polygon (closed_outline);
       - no back-side net ties; each one's pads a B.Cu keepout, no tracks, no vias;
-      - no tracks on In1.Cu and In2.Cu: L2 is the solid GND plane and L3 the VBAT corridor and GND (D-056); vias pass;
       - the pours on F.Cu / B.Cu as the first board's maze router took them (D-058, maze.py): every pour that carries
         current (the copies' VBAT, phase and sense pours, the power path's L1 pours) and ST's RF-strip F.Cu ground are
         solid, no tracks and no vias over them (the router would run other nets through them, the refill would cut
@@ -143,10 +143,6 @@ def scratch_copy(path):
     import maze as M
     board = pcbnew.LoadBoard(str(TARGET))
     keep = closed_outline(board, pcbnew)
-    outlines = pcbnew.SHAPE_POLY_SET()
-    board.GetBoardPolygonOutlines(outlines, True)
-    keep.append(rule_area(board, pcbnew, "inner layers", outlines, layer_set(pcbnew, pcbnew.In1_Cu, pcbnew.In2_Cu),
-                          vias=True))
     for zone in list(board.Zones()):
         name = zone.GetZoneName()
         if zone.GetIsRuleArea():
@@ -184,6 +180,14 @@ def scratch_copy(path):
         board.Remove(fp)
         keep.append(fp)
     pcbnew.SaveBoard(str(path), board)
+
+
+def power_layers(text):
+    """L2 is the solid GND plane and L3 the VBAT corridor and GND (D-056): power layers in the DSN, so Freerouting
+    lays no tracks on them and its vias pass through (a keepout would stop the vias too)."""
+    for layer in INNER:
+        text = text.replace(f"(layer {layer} (type signal)", f"(layer {layer} (type power)")
+    return text
 
 
 def add_via_padstacks(text):
@@ -239,7 +243,7 @@ def main():
         print("skipped nets:", regex)
         subprocess.run([sys.executable, route, "dsn", str(scratch), "--out", str(dsn), "--skip-nets", regex],
                        check=True)
-        text, added = add_via_padstacks(dsn.read_text())
+        text, added = add_via_padstacks(power_layers(dsn.read_text()))
         dsn.write_text(text)
         print("via padstacks added:", ", ".join(added) or "none")
         command = [JAVA, "-Djava.awt.headless=true", "-jar", freerouting_jar(), "-de", str(dsn), "-do", str(ses),
