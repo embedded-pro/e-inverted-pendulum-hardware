@@ -19,7 +19,7 @@ PERIOD = 40e-6
 
 
 def netlist(ocv, r_int, duty, i_motor, step_at=None):
-    c10 = A["mlcc_10u_25v_at_12v"]["value"]
+    c10 = A["mlcc_10u_bus_at_12v"]["value"]
     on = duty * PERIOD
     if step_at is None:
         load = f"PULSE(0 {2 * i_motor} {PERIOD / 2 - on / 2} 100n 100n {on} {PERIOD})"

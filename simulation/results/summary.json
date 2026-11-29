@@ -16,7 +16,8 @@
       "switch_node_overshoot_below_20pct_recommended": true,
       "vds_below_80pct_rating": true,
       "fet_tj_below_100C": true,
-      "ripple_below_150mA_pp": true
+      "ripple_below_150mA_pp": true,
+      "phase_node_peak_below_VM_plus_0V6_regen_reversal": true
     },
     "s3_bus": {
       "c507_ripple_within_rating_at_continuous_current": true,
@@ -37,8 +38,8 @@
     "s5_analog": {
       "adc_sampling_error_below_half_lsb_at_100Hz": true,
       "vbat_3sigma_below_50mV_per_cell_with_calibration": true,
-      "encoder_push_pull_1000_lines_phase_error_below_25pct": true,
-      "encoder_open_collector_500_lines_phase_error_below_25pct": true
+      "encoder_push_pull_s0_rate_x2_phase_error_below_25pct": true,
+      "encoder_open_collector_s0_rate_x2_phase_error_below_25pct": true
     }
   }
 }
