@@ -61,6 +61,9 @@ STEP = 0.25
 GRID = 0.05
 FAR = 6.0
 COPPER_GAP = 0.15
+# A pad placed by --only clears other nets' copper by the largest clearance r2's rules give our parts: the RF class's
+# 0.2 mm (TI's DRV8711 nets take 0.178 mm, the .kicad_dru).
+PAD_GAP = 0.2
 FACING = 0.5
 # Room (mm) a part keeps clear around it when placed, for the parts attached to it after.
 ROOM = {"U201": 4.0, "L201": 1.0, "U202": 1.5, "Q101": 1.0, "U601": 1.0, "U603": 1.0, "U602": 1.5, "U604": 1.5,
@@ -235,6 +238,107 @@ class Place:
         return float(d[pick]), MIN_GAP if pick is closer else GAP
 
 
+def f_copper(board):
+    """The F.Cu copper a part's pads must clear, as (net, shape, bbox): every track, arc and via on F.Cu, and every
+    F.Cu pour but the GND fills (they flow round the pads)."""
+    items = []
+    for item in board.GetTracks():
+        if item.GetClass() != "PCB_VIA" and item.GetLayer() != pcbnew.F_Cu:
+            continue
+        items.append((item.GetNetCode(), item.GetEffectiveShape(pcbnew.F_Cu), item.GetBoundingBox()))
+    for zone in board.Zones():
+        if zone.GetIsRuleArea() or not zone.IsOnLayer(pcbnew.F_Cu):
+            continue
+        if zone.GetNetname().rsplit("/", 1)[-1] == "GND":
+            continue
+        items.append((zone.GetNetCode(), zone.Outline(), zone.GetBoundingBox()))
+    return items
+
+
+def pads_clear(fp, copper_items):
+    """Every pad of fp clears all copper but its own net's by PAD_GAP."""
+    gap = pcbnew.FromMM(PAD_GAP)
+    for pad in fp.Pads():
+        if not pad.IsOnLayer(pcbnew.F_Cu):
+            continue
+        shape = pad.GetEffectiveShape(pcbnew.F_Cu)
+        box = pad.GetBoundingBox()
+        box.Inflate(gap)
+        net = pad.GetNetCode()
+        for other_net, other, obox in copper_items:
+            if (other_net != net or net <= 0) and box.Intersects(obox) and other.Collide(shape, gap):
+                return False
+    return True
+
+
+def only_stage(only):
+    """Re-place the named parts alone (ATTACH parts at their pins, the others at the nearest free spot), every other part
+    held where it is: for parts the copied copper now covers, once the board has copper of its own that a full run would
+    treat as an obstacle to the parts on it. Here a spot is legal when the part's courtyard clears the other parts' (the
+    0.5 mm assembly gap, then MIN_GAP), the edge and the footprint keep-outs, and its pads clear other nets' copper and
+    F.Cu pours by PAD_GAP (its body may cross a track; its own nets' copper is a connection)."""
+    board = pcbnew.LoadBoard(str(TARGET))
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    unknown = sorted(set(only) - set(fps))
+    if unknown:
+        sys.exit(f"not on r2: {', '.join(unknown)}")
+    start = {ref: (fps[ref].GetPosition(), fps[ref].GetOrientation()) for ref in only}
+    place = Place(board)
+    keepouts = [polygon(z.Outline(), 0) for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowFootprints()]
+    place.blocked = prep(unary_union(keepouts)) if keepouts else None
+    for ref, fp in fps.items():
+        if ref not in only:
+            place.take(court(fp))
+    hosts = {ref: (host, key) for ref, host, key in ATTACH}
+    stuck = []
+    for ref in only:
+        fp = fps[ref]
+        if fp.IsLocked():
+            sys.exit(f"{ref} is locked (an anchor): never moved")
+        pad = target(fps, *hosts[ref]) if ref in hosts else next(iter(fp.Pads()))
+        tx, ty = mm_of(pad.GetPosition())
+        copper_items = f_copper(board)
+        chosen = None
+        for grid in place.grids:
+            d, rot, x, y, boxes = place.candidates(fp, pad, tx, ty, grid)
+            for gap in (GAP, MIN_GAP):
+                t = place.taken
+                free = ~np.any((boxes[:, None, 0] < t[None, :, 2] + gap) & (t[None, :, 0] < boxes[:, None, 2] + gap) &
+                               (boxes[:, None, 1] < t[None, :, 3] + gap) & (t[None, :, 1] < boxes[:, None, 3] + gap),
+                               axis=1)
+                for i in np.nonzero(free)[0]:
+                    shape = rect(*boxes[i])
+                    if not place.inside.contains(shape) or (place.blocked and place.blocked.intersects(shape)):
+                        continue
+                    fp.SetOrientationDegrees(float(rot[i]))
+                    fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(float(x[i])), pcbnew.FromMM(float(y[i]))))
+                    if pads_clear(fp, copper_items):
+                        chosen = (float(d[i]), gap)
+                        break
+                if chosen:
+                    break
+            if chosen:
+                break
+        if chosen is None:
+            fp.SetPosition(start[ref][0])
+            fp.SetOrientation(start[ref][1])
+            stuck.append(ref)
+            continue
+        place.take(court(fp))
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
+    for ref in only:
+        now = fps[ref].GetPosition()
+        moved = math.hypot(pcbnew.ToMM(now.x - start[ref][0].x), pcbnew.ToMM(now.y - start[ref][0].y))
+        pin = (target(fps, *hosts[ref]) if ref in hosts else next(iter(fps[ref].Pads()))).GetPosition()
+        near = min(math.hypot(pcbnew.ToMM(p.GetPosition().x - pin.x), pcbnew.ToMM(p.GetPosition().y - pin.y))
+                   for p in fps[ref].Pads())
+        print(f"  {ref}: moved {moved:.2f} mm; its nearest pad {near:.2f} mm from {hosts.get(ref, ('', ''))[0]} "
+              f"{hosts.get(ref, ('', ''))[1]}" + (" (no free spot: left where it was)" if ref in stuck else ""))
+    if stuck:
+        sys.exit(1)
+
+
 def stage():
     board = pcbnew.LoadBoard(str(TARGET))
     fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
@@ -308,15 +412,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--apply", action="store_true", help="re-place the support parts at their pins")
     parser.add_argument("--silk", action="store_true", help="lay out the silkscreen labels (silk.py, D-052)")
+    parser.add_argument("--only", nargs="+", metavar="REF", help="with --apply: re-place these parts alone")
     parser.add_argument("--pcbnew-stage", choices=("place", "silk"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.pcbnew_stage:
-        (stage if args.pcbnew_stage == "place" else silk_stage)()
+        if args.pcbnew_stage == "silk":
+            silk_stage()
+        elif args.only:
+            only_stage(args.only)
+        else:
+            stage()
         return
     if args.apply == args.silk:
         parser.error("give one of --apply, --silk")
+    if args.only and not args.apply:
+        parser.error("--only goes with --apply")
     project = PROJECT.read_bytes()
-    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage", "place" if args.apply else "silk"])
+    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage", "place" if args.apply else "silk"]
+                            + (["--only", *args.only] if args.only else []))
     PROJECT.write_bytes(project)
     if result.returncode:
         sys.exit(result.returncode)

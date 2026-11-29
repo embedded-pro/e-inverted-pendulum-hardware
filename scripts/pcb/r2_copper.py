@@ -58,12 +58,18 @@ CLEARANCE = 0.15
 KEEP = []
 
 
+COPPER = ("PCB_TRACK", "PCB_ARC", "PCB_VIA")
+
+
 def key(item, board):
     net = item.GetNetname()
     if item.GetClass() == "PCB_VIA":
         p = item.GetPosition()
         return ("via", net, p.x, p.y, item.GetWidth(pcbnew.F_Cu), item.GetDrillValue())
     ends = sorted([(item.GetStart().x, item.GetStart().y), (item.GetEnd().x, item.GetEnd().y)])
+    if item.GetClass() == "PCB_ARC":
+        mid = item.GetMid()
+        return ("arc", net, board.GetLayerName(item.GetLayer()), *ends[0], *ends[1], mid.x, mid.y, item.GetWidth())
     return ("track", net, board.GetLayerName(item.GetLayer()), *ends[0], *ends[1], item.GetWidth())
 
 
@@ -78,7 +84,7 @@ def board_at(revision, folder):
 
 
 def copper(board):
-    return {key(t, board): t for t in board.GetTracks() if t.GetClass() in ("PCB_TRACK", "PCB_VIA")}
+    return {key(t, board): t for t in board.GetTracks() if t.GetClass() in COPPER}
 
 
 def short(name):
@@ -120,6 +126,14 @@ def inside(item, area):
     return area.contains(Point(mm_xy(item.GetStart()))) and area.contains(Point(mm_xy(item.GetEnd())))
 
 
+def ti_nets(first, r2):
+    """The nets of TI's copy: those with a pad on one of its parts (the copied parts inside TI's drive box). Our own
+    tracks in TI's wide GND fills (the first board's encoder lines) are on nets that touch only ST's MCU and our parts."""
+    box = next(z for z in first.Zones() if z.GetZoneName() == WIDE_FILLS[0]).Outline()
+    return {pad.GetNetname() for fp in r2.GetFootprints() if fp.GetReference() in VENDOR and box.Contains(fp.GetPosition())
+            for pad in fp.Pads() if pad.GetNetname()}
+
+
 def clash(r2, item, nets):
     """An r2 part of ours (not a copy's) with a pad of another net that the copied item would touch or come within the
     clearance of."""
@@ -142,9 +156,8 @@ def clash(r2, item, nets):
 
 def stage():
     r2 = pcbnew.LoadBoard(str(TARGET))
-    if any(t.GetClass() == "PCB_TRACK" for t in r2.GetTracks()):
-        print("r2 has tracks: nothing to do")
-        sys.exit(3)
+    present = set(copper(r2))
+    zone_names = {z.GetZoneName() for z in r2.Zones()}
     nets = {short(str(name)): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()}
     nets.update({str(name): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()})
     first = pcbnew.LoadBoard(str(FIRST))
@@ -152,6 +165,7 @@ def stage():
     gnd_fill = fills(first)
     frozen = set(copper(first))
     vendor_nets = {pad.GetNetname() for fp in r2.GetFootprints() if fp.GetReference() in VENDOR for pad in fp.Pads()}
+    drive_nets = ti_nets(first, r2)
     with tempfile.TemporaryDirectory() as folder:
         source = board_at(KEEP_AT, folder)
         wanted = {k: v for k, v in copper(source).items() if k in frozen}
@@ -169,9 +183,12 @@ def stage():
                 missing.add(short(name))
                 continue
             stitching = item.GetClass() == "PCB_VIA" and short(name) == "GND" and inside(item, gnd_fill)
-            if not (is_phase and short(name) in PHASE_NETS) and not stitching and (
+            drive = net.GetNetname() in drive_nets and short(name) != "GND" and inside(item, gnd_fill)
+            if not (is_phase and short(name) in PHASE_NETS) and not stitching and not drive and (
                     net.GetNetname() not in vendor_nets or not inside(item, area)):
                 outside += 1
+                continue
+            if key(item, source) in present:
                 continue
             if item.GetClass() == "PCB_VIA":
                 copy = pcbnew.PCB_VIA(r2)
@@ -181,8 +198,10 @@ def stage():
                 copy.SetDrill(item.GetDrillValue())
                 copy.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
             else:
-                copy = pcbnew.PCB_TRACK(r2)
+                copy = pcbnew.PCB_ARC(r2) if item.GetClass() == "PCB_ARC" else pcbnew.PCB_TRACK(r2)
                 copy.SetStart(item.GetStart())
+                if item.GetClass() == "PCB_ARC":
+                    copy.SetMid(item.GetMid())
                 copy.SetEnd(item.GetEnd())
                 copy.SetWidth(item.GetWidth())
                 copy.SetLayer(item.GetLayer())
@@ -196,7 +215,7 @@ def stage():
     zones = 0
     for zone in first.Zones():
         name = zone.GetZoneName()
-        if zone.GetIsRuleArea() or not (name.startswith(ZONE_PREFIXES) or name in PLANES):
+        if zone.GetIsRuleArea() or not (name.startswith(ZONE_PREFIXES) or name in PLANES) or name in zone_names:
             continue
         copy = pcbnew.ZONE(zone)
         net = nets.get(zone.GetNetname()) or nets.get(short(zone.GetNetname()))
@@ -207,10 +226,19 @@ def stage():
         copy.SetNet(net)
         KEEP.append(copy)
         zones += 1
+    if not added and not zones:
+        print("r2 has all the copies' copper: nothing to do")
+        sys.exit(3)
     pcbnew.ZONE_FILLER(r2).Fill(r2.Zones())
     tracks = sum(1 for c in added if c.GetClass() == "PCB_TRACK")
-    print(f"copied {tracks} tracks, {len(added) - tracks} vias, {zones} zones; {outside} items outside the copies and "
-          f"the phases left behind; {len(blocking)} of r2's own parts sit on the copied copper (r2_place.py moves them)")
+    arcs = sum(1 for c in added if c.GetClass() == "PCB_ARC")
+    print(f"copied {tracks} tracks, {arcs} arcs, {len(added) - tracks - arcs} vias, {zones} zones; {outside} items "
+          f"outside the copies and the phases left behind; {len(blocking)} of r2's own parts sit on the copied copper "
+          f"(r2_place.py moves them)")
+    for item in added:
+        if len(added) <= 40:
+            at = mm_xy(item.GetPosition() if item.GetClass() == "PCB_VIA" else item.GetStart())
+            print(f"  + {item.GetClass()[4:].lower():5} {short(item.GetNetname()):12} ({at[0]:.2f}, {at[1]:.2f})")
     for ref, on in sorted(blocking.items()):
         print(f"  {ref}: on {', '.join(sorted(on))}")
     if missing:

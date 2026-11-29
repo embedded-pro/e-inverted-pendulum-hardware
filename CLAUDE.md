@@ -170,6 +170,25 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   board's metrics). After a schematic change: `sync.py`, net-class patterns for new nets in r2's `.kicad_pro` (as
   `docs/power-map.md`), `netclasses.py apply` and `pcb_rules.py apply`, new parts into `ATTACH`, then from
   `r2_place.py --apply` on.
+- r2's copper (D-069), in order:
+  - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
+    plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.
+    Repeatable: it adds only what r2 lacks.
+  - `python3 scripts/pcb/r2_place.py --apply --only <refs>`: moves our parts that sit on copied copper, with the rest
+    held. A spot is legal where the pads clear other nets by 0.2 mm (a full `--apply` keeps whole courtyards off
+    copper, so it belongs before any copper of r2's own).
+  - `python3 scripts/pcb/r2_power.py --apply` (one shot): the L1 power-entry pours, the L3 VBAT corridor and GND, the
+    via arrays, the buck switch node, the thin VBAT branches and the clamps.
+  - `python3 scripts/pcb/r2_power.py --joins` (repeatable): ties every loose pad of the deliberate nets (VBAT, the
+    phases, the sense nodes and inputs) to its net's main copper.
+  - `python3 scripts/pcb/r2_route.py --apply [--passes 20] [--keep DIR]`: Freerouting 2.5.0 (Java 25) through the
+    plugin's `route.py` for the rest. The skip list covers the classes PWR_4.2A / PWR_2A / SENSE / RF_50 / CLK, the
+    switch nodes and the NFC coil. The scratch copy keeps tracks off L2 / L3 (power layers) and off the pours (D-058's
+    give-way rules). Each class's via list is 0.6/0.3, 0.45/0.2, 0.25/0.15. It works round three `route.py` bugs
+    (outline arcs, glob net classes, via padstacks).
+  - `python3 scripts/pcb/r2_tidy.py --check | --apply` (repeatable): 90° corners become two 45° bends (0.5 down to
+    0.05 mm), tees become vias, the router's 0.075 mm necks are widened.
+  - `python3 scripts/pcb/r2_fill.py --apply` (one shot): `gnd_fills.py`'s L1 / L4 GND fills and 5 mm stitching, on r2.
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).

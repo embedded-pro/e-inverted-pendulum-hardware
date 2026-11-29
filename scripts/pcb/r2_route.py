@@ -43,6 +43,12 @@ BACK = ("NT501", "NT502", "NT503", "NT504")
 KEEPOUT_MARGIN = 0.2
 ST_STRIP_BACK = "MB1355 B.Cu GND"
 INNER = ("In1.Cu", "In2.Cu")
+TI_CLEARANCE_NETS = "*/DRV_*"
+TI_CLEARANCE = 0.178
+# The router's vias, largest first: the classes' 0.6 / 0.3 mm; 0.45 / 0.2 mm (the first board's maze router's second
+# size, ST's hole tier, D-037); 0.25 / 0.15 mm, the board's smallest (D-048, the owner: the smallest via from the MCU's
+# pins; r2 already carries 0.15 mm holes in U301's pad and ST's strip, D-049).
+VIAS = ((0.6, 0.3), (0.45, 0.2), (0.25, 0.15))
 
 
 def plugin_dir():
@@ -69,7 +75,9 @@ def skip_regex():
 
 def scratch_project():
     """r2's project with every net's class written out as an assignment and no patterns: route.py reads a null
-    netclass_assignments as a dict and tries its glob patterns ('*/BAT_P') as regular expressions too, which fail."""
+    netclass_assignments as a dict and tries its glob patterns ('*/BAT_P') as regular expressions too, which fail.
+    The DRV8711's own nets get a copy of their class with TI's 0.178 mm clearance (r2's .kicad_dru rule, D-040): the
+    DSN carries the classes' clearances, not the custom rules."""
     pro = json.loads(PROJECT.read_text())
     settings = pro["net_settings"]
     patterns = [(p["pattern"], p["netclass"]) for p in settings.get("netclass_patterns") or []]
@@ -78,6 +86,14 @@ def scratch_project():
         cls = next((c for pattern, c in patterns if fnmatch.fnmatchcase(net, pattern)), None)
         if cls:
             assign[net] = cls
+    classes = {c["name"]: c for c in settings["classes"]}
+    for net, cls in list(assign.items()):
+        if fnmatch.fnmatchcase(net, TI_CLEARANCE_NETS):
+            name = f"{cls}_TI"
+            if name not in classes:
+                classes[name] = dict(classes[cls], name=name, clearance=TI_CLEARANCE)
+                settings["classes"].append(classes[name])
+            assign[net] = name
     settings["netclass_assignments"] = assign
     settings["netclass_patterns"] = []
     return pro
@@ -190,13 +206,27 @@ def power_layers(text):
     return text
 
 
+def via_name(diameter, drill):
+    return f"Via[0-3]_{diameter * 1000:g}:{drill * 1000:g}_um"
+
+
+def via_choices(text):
+    """Each class's via list: its own (0.6 / 0.3 mm) first, then the smaller ones where it does not fit (VIAS)."""
+    def widen(match):
+        names = [match.group(1)] + [via_name(*v) for v in VIAS if via_name(*v) != match.group(1)]
+        return "(use_via " + " ".join(names) + ")"
+    return re.sub(r'\(use_via "?([^\s")]+)"?\)', widen, text)
+
+
 def add_via_padstacks(text):
     """route.py's DSN defines a padstack for each net class's via only; the copied copper has vias of other sizes (TI's
-    0.635 / 0.381 mm and more), named in the wiring but never defined, and Freerouting rejects the file. Define them."""
+    0.635 / 0.381 mm and more), named in the wiring but never defined, and Freerouting rejects the file. Define them,
+    and the smaller vias of the classes' lists."""
     layers = re.search(r"\(structure(.*?)\(boundary", text, re.S).group(1)
     copper = re.findall(r"\(layer (\S+) \(type", layers)
     defined = set(re.findall(r'\(padstack "?([^\s")]+)', text))
-    used = sorted(set(re.findall(r'\(via "?(Via\[[^\s")]+)', text)) - defined)
+    used = set(re.findall(r'\(via "?(Via\[[^\s")]+)', text)) | {via_name(*v) for v in VIAS}
+    used = sorted(used - defined)
     blocks = []
     for name in used:
         diameter = re.search(r"_([\d.]+):", name).group(1)
@@ -243,7 +273,7 @@ def main():
         print("skipped nets:", regex)
         subprocess.run([sys.executable, route, "dsn", str(scratch), "--out", str(dsn), "--skip-nets", regex],
                        check=True)
-        text, added = add_via_padstacks(power_layers(dsn.read_text()))
+        text, added = add_via_padstacks(via_choices(power_layers(dsn.read_text())))
         dsn.write_text(text)
         print("via padstacks added:", ", ".join(added) or "none")
         command = [JAVA, "-Djava.awt.headless=true", "-jar", freerouting_jar(), "-de", str(dsn), "-do", str(ses),

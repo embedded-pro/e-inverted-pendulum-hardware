@@ -22,6 +22,12 @@ power_pours.py (D-056) did this for the first board from hand-drawn polygons; r2
     D505-D508 to their phase copper and to VBAT at 0.8 mm (PWR_2A).
 Checks: each L1 pour deflated by 1.1 mm stays one piece; the corridor deflated by 5.6 mm joins the entry to the drive;
 each power-path net is one island. The zones are filled. One shot: a no-op once L3_VBAT is on the board.
+
+    python3 scripts/pcb/r2_power.py --joins
+
+joins every pad of the deliberate nets (JOIN_NETS: VBAT, the phases, the sense nodes and the DRV8711's sense inputs)
+that is off its net's main copper, by maze.Router, to the main copper: the clamps at 0.8 mm, VBAT's caps at 0.6 mm,
+the sense inputs at their class's 0.15 mm, test pads and motor caps at 0.3 mm. Repeatable: a no-op once none is loose.
 """
 
 import argparse
@@ -63,6 +69,14 @@ CLAMPS = ("D505", "D506", "D507", "D508")
 CLAMP_WIDTH = 0.8
 SW_WIDTH = 0.3
 LOOP_WIDTH = 0.6
+# The deliberate nets the router leaves out (r2_route.py) whose pads --joins ties to the net's main copper: VBAT's
+# branches, the phases and the sense nodes with the parts beside the copies (clamps, test pads, motor caps, sense
+# filters; r2_place.py may move them off the copies' copper).
+JOIN_NETS = ("VBAT", "MOT_L_P", "MOT_L_N", "MOT_R_P", "MOT_R_N", "SENSE_A", "SENSE_B", "DRV_AISENP", "DRV_AISENN",
+             "DRV_BISENP", "DRV_BISENN")
+SENSE_WIDTH = 0.15
+VBAT_BRANCH = 0.6
+BRANCH = 0.3
 KEEP = []
 
 
@@ -195,6 +209,48 @@ def checks(board, ends):
     return problems
 
 
+def join_width(ref, net):
+    """The clamps carry the phase current (PWR_2A); VBAT's caps a branch; the DRV8711's sense inputs their SENSE class
+    width; test pads and the motor caps a branch."""
+    if ref in CLAMPS:
+        return CLAMP_WIDTH
+    if net.startswith("DRV_") and "ISEN" in net:
+        return SENSE_WIDTH
+    if net == "VBAT":
+        return VBAT_BRANCH
+    return BRANCH
+
+
+def joins_stage():
+    """Join every pad of JOIN_NETS that is off its net's main copper; repeatable (a no-op once none is)."""
+    board = pcbnew.LoadBoard(str(TARGET))
+    world, islands, router = rebuild(board)
+    report, done = [], 0
+    for net in JOIN_NETS:
+        code = PP.net_of(board, net).GetNetCode()
+        main = main_island(board, islands, net)
+        loose = [p for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()) for p in fp.Pads()
+                 if p.GetNetCode() == code and islands.find(RS.uid(p)) != main]
+        for p in loose:
+            if islands.find(RS.uid(p)) == main:
+                continue
+            ref = p.GetParentFootprint().GetReference()
+            width = join_width(ref, net)
+            result = join(board, router, islands, p, width, main=main)
+            report.append(f"{ref}.{p.GetNumber()} ({net}): {result}")
+            if result.startswith("joined"):
+                done += 1
+                world, islands, router = rebuild(board)
+                main = main_island(board, islands, net)
+    for line in report:
+        print(line)
+    if not done:
+        print("no pad of the deliberate nets left to join" if not report else "nothing joined")
+        sys.exit(3)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(str(TARGET), board)
+
+
 def stage():
     board = pcbnew.LoadBoard(str(TARGET))
     if any(z.GetZoneName() == PP.L3_VBAT for z in board.Zones()):
@@ -272,15 +328,16 @@ def stage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--apply", action="store_true", help="add r2's power copper (one shot)")
-    parser.add_argument("--pcbnew-stage", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--joins", action="store_true", help="join the deliberate nets' loose pads (repeatable)")
+    parser.add_argument("--pcbnew-stage", choices=("apply", "joins"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.pcbnew_stage:
-        stage()
+        (stage if args.pcbnew_stage == "apply" else joins_stage)()
         return
-    if not args.apply:
-        parser.error("nothing to do without --apply")
+    if args.apply == args.joins:
+        parser.error("give one of --apply, --joins")
     project = PROJECT.read_bytes()
-    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage"])
+    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage", "apply" if args.apply else "joins"])
     PROJECT.write_bytes(project)
     if result.returncode == 3:
         return
