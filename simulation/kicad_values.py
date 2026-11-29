@@ -27,7 +27,7 @@ def parse_value(text):
     return float(number) * SI[prefix]
 
 
-def values(directory=ROOT / "hardware" / "e-inverted-pendulum"):
+def values(directory=ROOT / "hardware" / "e-inverted-pendulum-r2"):  # the board schgen builds (D-067)
     out = {}
     for path in sorted(directory.glob("*.kicad_sch")):
         tree = parse(path.read_text(encoding="utf-8"))

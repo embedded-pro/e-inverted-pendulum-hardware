@@ -2,18 +2,19 @@
 
 Reproduce everything: `python3 simulation/fetch_models.py` (TI models, not committed) then
 `python3 simulation/run_all.py`. Per-step results are in `results/*.json` and plots in `plots/`.
-Values are read from `hardware/e-inverted-pendulum/*.kicad_sch` (`kicad_values.py`); the Phase 1 values are kept as explicit
-comparison variants so the before/after numbers stay reproducible.
+Values are read from `hardware/e-inverted-pendulum-r2/*.kicad_sch` (`kicad_values.py`; r2, rev B, carries the design since
+D-067); the Phase 1 values are kept as explicit comparison variants so the before/after numbers stay reproducible.
+Last full run: 2026-11-29 (D-068), every script passing.
 
 ## Phase 2 summary
 
 | Step | Question | Result | Change made |
 |---|---|---|---|
 | S1 | Power entry: inrush, hot plug, reverse battery, regeneration | **2 failures found and fixed** | R102 10k→100k, C101 220n→47n, new C102 1 µF gate-source |
-| S2 | H-bridge switching, phase-node limits, FET losses | **1 abs-max violation found and fixed** | SS34 clamps D501–D504; firmware IDRIVE 00 |
+| S2 | H-bridge switching, phase-node limits, FET losses | **2 abs-max violations found and fixed** | SS34 clamps to GND D501–D504; SS34 to VBAT D505–D508 (2026-11-29, D-068); firmware IDRIVE 00 |
 | S3 | Motor bus ripple, battery sag, UVLO margins | pass | firmware undervoltage disarm |
 | S4 | 5V0 / 3V3 rails | pass (buck by equations: TI model won't run in ngspice) | — (bench item: buck load step) |
-| S5 | VBAT ADC accuracy, encoder edges | pass with conditions | firmware per-board calibration; OC encoders ≤ 500 lines |
+| S5 | VBAT ADC accuracy, encoder edges | pass with conditions | firmware per-board calibration; 10k pull-ups fitted (D-068): OC encoders ≤ ~68 lines |
 
 Device models: `models/devices.lib` (ours, from datasheets; cross-checked: CSD88537ND R_DS(on) 12.5 mΩ at
 10 V vs 12.5 typ; AO4805 15.0 mΩ at −10 V vs ~15 typ, 25.6 mΩ at −4.5 V vs ≤ 26 max). TI models for S4 are
@@ -151,6 +152,13 @@ Hand cross-checks: ripple at D 0.5 = V·T/(4L) = 126 mA (sim 124 mA); stall curr
    (200/400 mA) rings to +2.7…+5.5 V and puts 21.8 V on the low-side FET. **Firmware: keep IDRIVE at 00.**
 4. **Losses are negligible:** Tj ≈ 44 °C at 40 °C ambient at the 2 A MG310 stall; no shoot-through in any
    case. The 60 V FETs are heavily oversized, which is fine. The SS34 clamps hold the plateau at −0.39 V at 1.8 A.
+5. **Regeneration (2026-11-29, review #1, D-068): the phase-pin maximum (VM + 0.6 V, SLVSC40H §6.1) was exceeded.**
+   With duty 0.2 against the full-speed back-EMF (6.96 V = 7.4 V − I_nl·R, S0), the current flows into the phase
+   (−1.04 A) and the high-side body diode holds it **0.73 V above VM for ~3 µs every period**, at both loop corners.
+   **Fix (now in the schematic):** SS34 D505–D508 from each phase node to VBAT: **0.36 V above VM**, never above
+   VM + 0.6 V. A full-speed reversal (duty 0.59 against −6.96 V; no chopping here, so 3.64 A, above the 2.0 A trip
+   that limits it on the board) keeps the phase below VM and shows ns spikes to −1.06 V (5 nH) / −2.12 V (15 nH) on the
+   low side: a bench check with the trip active.
 
 ## S3: motor bus (`bus.py`)
 
@@ -183,7 +191,7 @@ to full white (+432 mA; the earlier 150 mV buzzer-step assumption scaled linearl
 |---|---|---|
 | 5V0 set point (R203/R204) | 4.984 V (4.88–5.08 V over V_FB tolerance) | ±2 % |
 | Inductor ripple at 12.6 / 9.3 V | 0.53 / 0.41 A p-p (CCM above 0.27 A) | ≥ 10 % of 3 A (slope compensation) |
-| 5V0 switching ripple (2 × 22 µF derated to 13 µF) | 2.9 mV p-p | < 10 mV |
+| 5V0 switching ripple (3 × 22 µF derated to 13 µF each, C211 since D-068) | 2.2 mV p-p | < 10 mV |
 | Soft start (C205 47 nF) | 6.8 ms | ≥ 1 ms |
 | UVLO start / stop (R201/R202) | 9.11 / 8.47 V | hysteresis ≥ 0.5 V |
 | 3V3 regulation at 60 mA | 3.312 V | ±1.5 % |
@@ -202,14 +210,16 @@ under the assumed 675 mV); 5V0 ripple with the real inductor and layout; radio s
 | VBAT error, 3σ per cell, raw (1 % resistors, VDDA ±1.5 %, TUE 5 LSB) | 109 mV | 50 mV |
 | … ratiometric with VREFINT | 75 mV | 50 mV |
 | … with per-board calibration (one point at room temperature) | **38 mV** | 50 mV |
-| Encoder push-pull, 1000 lines at max speed: worst edge skew | 212 ns = 8.9 % of a quarter period | < 25 % |
-| Encoder open collector (2.2k fitted), 500 / 1000 lines | 21 % / **43 %** | < 25 % |
+| Encoder push-pull at S0's rate × 2 (4.7 kHz, HW-SNS-004): worst edge skew | 216 ns = 0.4 % of a quarter period | < 25 % |
+| Encoder open collector with the 10k pull-ups (fitted, D-068) at 4.7 kHz | 5.05 µs = 9.6 % | < 25 % |
+| … at 500 / 1000 lines (the superseded JGA25-370 encoders, information only) | 107 % / no crossing | — |
 
 Hand cross-checks: charge sharing 2.68 V × 9.7 pF / 100 nF = 0.26 mV ≈ 0.32 LSB per isolated sample; open-collector
-rise τ = 2.2k × 1.1 nF ≈ 2.4 µs → 1.5–1.87 V crossing at 0.86–1.12 µs (sim 0.91–1.19 µs).
+rise τ = 10k × 1.1 nF ≈ 11 µs → 1.5–1.87 V crossing at 3.9–5.1 µs (sim 3.98–5.23 µs).
 
 **Constraints:** sample VBAT at ≤ 100 Hz; calibrate the VBAT channel per board at bring-up (store in flash);
-open-collector encoders above 500 lines need the 1k pull-up / 220 pF option (D-016 default is push-pull).
+with the 10k pull-ups an open-collector encoder works up to ~68 lines at full speed (the MG310 has 13); a finer
+open-collector encoder needs a 2.2k or 1k pull-up (D-016 default is push-pull).
 
 ## Changes made to the schematic in Phase 2
 
@@ -219,6 +229,10 @@ open-collector encoders above 500 lines need the 1k pull-up / 220 pF option (D-0
 | C101 | 220 nF | 47 nF | same; smaller coupling on hot plug (S1) |
 | C102 (new) | — | 1 µF X5R 50 V, gate–source | holds V_GS at −0.55 V on hot plug: FET stays off, no 44 A spike (S1) |
 | D501–D504 (new) | — | SS34 (C8678), GND → each phase node | freewheel at −0.36 V instead of −0.73 V; DRV8711 phase pins ≥ −0.6 V (S2) |
+| D505–D508 (new, 2026-11-29) | — | SS34 (C8678), each phase node → VBAT | regenerating: 0.36 V above VM instead of 0.73 V; phase pins ≤ VM + 0.6 V (S2, D-068) |
+| C201, C202, C502, C505 (2026-11-29) | 10 µF 25 V 0805 | 10 µF 50 V 1206 X5R | 50 V above the 24.4 V clamp; the −50 % DC-bias ASSUMPTION is now at 25 % of the rating (D-068) |
+| C211 (new, 2026-11-29) | — | 22 µF 25 V 0805 on +5V | third buck output cap for the RGB off-step (S4 ripple 2.9 → 2.2 mV; D-068) |
+| R603 / R605 / R607 / R609 (2026-11-29) | 2.2k DNP | 10k fitted | defined encoder inputs with the cable unplugged (S5, D-068) |
 
 References shifted on sheet 1: the ADC charge bucket is now C103. All checks (ERC, netlist, library, stock)
 were rerun after the change.

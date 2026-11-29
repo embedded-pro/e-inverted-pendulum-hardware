@@ -21,7 +21,7 @@ A = common.ASSUMPTIONS
 
 
 def bus_caps():
-    c10 = A["mlcc_10u_25v_at_12v"]["value"]
+    c10 = A["mlcc_10u_bus_at_12v"]["value"]
     return f"""
 XC507 VBAT 0 ELCAP220U
 C508 VBAT 0 {get('C508')}
@@ -156,7 +156,7 @@ def main():
     common.save("s1_power_entry", {"phase1_values": {"values": PHASE1, "note": "no C102 gate-source cap",
                                                      "results": drawn, "checks": drawn_checks},
                                     "current": {"results": proposed, "checks": proposed_checks},
-                                    "assumptions": {k: A[k] for k in ("battery_r_int", "battery_loop_l", "fuse_r", "mlcc_10u_25v_at_12v", "logic_power", "motor_r", "motor_l")}})
+                                    "assumptions": {k: A[k] for k in ("battery_r_int", "battery_loop_l", "fuse_r", "mlcc_10u_bus_at_12v", "logic_power", "motor_r", "motor_l")}})
     plot(drawn_traces, proposed_traces)
     print(f"{'case':28} {'metric':24} {'phase 1':>10} {'current':>10}")
     for case in drawn:

@@ -83,6 +83,13 @@
     "mpn": "CL21A106KAYNNNE",
     "stock": 8860429
   },
+  "C_10u_1206_50V_X5R": {
+    "description": "10uF 50V X5R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+    "lcsc": "C13585",
+    "library": "basic",
+    "mpn": "CL31A106KBHNNNE",
+    "stock": 3571906
+  },
   "C_1n_0402_50V_C0G": {
     "description": "1nF 50V C0G \u00b15% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
     "lcsc": "C307441",
@@ -146,12 +153,12 @@
     "mpn": "293D105X9016A2TE3",
     "stock": 12934
   },
-  "C_2.2u_0603_25V_X5R": {
+  "C_2.2u_0603_16V_X5R": {
     "description": "16V 2.2uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
     "lcsc": "C23630",
     "library": "basic",
     "mpn": "CL10A225KO8NNNC",
-    "stock": 3061419
+    "stock": 3038610
   },
   "C_2.7p_0402_50V_C0G": {
     "description": "2.7pF 50V C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",

@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Refine the r2 placement to the domain rules: each support part at the pin it serves (D-066).
+
+    python3 scripts/pcb/r2_place.py --apply     the support parts at their pins
+    python3 scripts/pcb/r2_place.py --silk      the silkscreen (D-052), after the optimizer has placed the test pads:
+                                                each part's fields as board.py sets them (label_fields), then silk.py
+
+The plugin's optimizer (pcb-placement place.py optimize) places every unlocked part by ratsnest and decoupling distance;
+it does not see intent (pcb-placement §1, §3). On r2 it scattered the power entry, the clamps and an encoder buffer. This
+applies the rules the optimizer can't see, the way the plugin's worked example does (examples/stepper-ble
+make_board.py place):
+  - FIXED: the SS34 clamps on the outer side of their own phase strips and C502 beside C507, at D-060's spots
+    (route_phases.CLAMPS / PARTS: computed against the same TI anchors);
+  - ATTACH, in order: each part at the pin (or the part) it serves. Its pad on the shared net is the part's pad nearest
+    the pin (on a part with more than three pads: nearer the pin than the part's centre); the spot is the nearest one, in any direction, whose courtyard clears every placed courtyard by GAP (a lane
+    for a track or a via; MIN_GAP when that is at least 1 mm nearer), stays EDGE inside the outline (D-052: bodies
+    2.5 mm from the edge; this holds the courtyard to it) and out of the footprint keep-outs. Rotation is free in 90°
+    steps; side is kept (top). The order follows the circuits: the power entry along its current path from J101 (fuse,
+    switch, TVS, gate network); the VBAT divider at the MCU's ADC pin (power map); the buck to TI's layout order (input
+    caps, boot, soft start, enable and feedback dividers at their pins, inductor at SW, output caps at the inductor),
+    the LDO after it; BOOT0 and the SPI1 / SPI2 clock resistors at their MCU pins (source termination; the decoupling
+    is ST's corner, an anchor); the DRV8711's sense caps and pull-ups at its pins, the bridges' bulk caps at their FETs'
+    VBAT pads (drv_block EXTRAS) and the phase-to-VBAT clamps D505-D508 at their FETs' phase pads (D-068); each encoder
+    chain from its connector (ESD at the pins, pull-ups, series R, buffer, filter caps), the encoder supply's fuse and
+    caps; the IMU's, flash's and EEPROM's caps and pull-ups at their pins, the Qwiic supply's PTC and cap at J801 pin 2
+    (D-068), the EEPROM on the Qwiic bus by its ESD part; each RGB LED's cap at its supply pin, the level shifter at the
+    chain's first LED.
+Parts not listed (the test pads) keep the optimizer's spots and are then placed by it (place.py optimize --only). Nothing
+is locked (D-045). Each run re-places the listed parts from where they stand, so it is repeatable.
+"""
+
+import argparse
+import math
+import pathlib
+import subprocess
+import sys
+
+import numpy as np
+import pcbnew
+from shapely.geometry import Polygon, box as rect
+from shapely.ops import unary_union
+from shapely.prepared import prep
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import board as B  # noqa: E402
+import route_phases as RP  # noqa: E402
+import silk  # noqa: E402
+
+B.pcbnew = pcbnew
+TARGET = B.ROOT / "hardware" / "e-inverted-pendulum-r2" / "e-inverted-pendulum-r2.kicad_pcb"
+PROJECT = TARGET.with_suffix(".kicad_pro")
+GAP = 0.6
+MIN_GAP = 0.3
+NEARER = 1.0
+EDGE = 2.5
+REACH = (15.0, 30.0)
+STEP = 0.25
+GRID = 0.05
+FAR = 6.0
+FACING = 0.5
+# Room (mm) a part keeps clear around it when placed, for the parts attached to it after.
+ROOM = {"U201": 4.0, "L201": 1.0, "U202": 1.5, "Q101": 1.0, "U601": 1.0, "U603": 1.0, "U602": 1.5, "U604": 1.5,
+        "U702": 1.0, "U802": 1.0, "U804": 1.5}
+# (part, the part it serves, its pad there: a number or a net name), placed in this order.
+ATTACH = [
+    ("F101", "J101", "1"), ("Q101", "F101", "BAT_F"), ("D102", "Q101", "5"),
+    ("R101", "Q101", "2"), ("C102", "Q101", "4"), ("D101", "Q101", "2"), ("R103", "Q101", "4"),
+    ("C101", "R103", "PP_SS"), ("R102", "Q101", "2"),
+    ("C103", "U301", "10"), ("R105", "U301", "10"), ("R104", "U301", "10"),
+    ("U201", "D102", "VBAT"), ("C201", "U201", "VBAT"), ("C203", "U201", "VBAT"), ("L201", "U201", "5"),
+    ("C204", "U201", "6"), ("C202", "U201", "VBAT"),
+    ("C206", "L201", "+5V"), ("C207", "L201", "+5V"), ("C211", "L201", "+5V"), ("C208", "L201", "+5V"),
+    ("R203", "U201", "8"), ("R204", "U201", "8"), ("R201", "U201", "2"), ("R202", "U201", "2"), ("C205", "U201", "7"),
+    ("U202", "L201", "+5V"), ("C209", "U202", "1"), ("C210", "U202", "5"),
+    ("R302", "U301", "5"), ("R301", "U301", "63"), ("R705", "U301", "IMU_SCK"),
+    ("U702", "U301", "64"), ("C704", "U702", "8"), ("R702", "U702", "1"), ("R703", "U702", "3"), ("R704", "U702", "7"),
+    ("C501", "U501", "33"), ("C504", "U501", "24"), ("R515", "U501", "18"), ("R516", "U501", "19"),
+    ("R517", "U501", "17"), ("R518", "U501", "8"),
+    ("D505", "Q501", "MOT_R_P"), ("D506", "Q502", "MOT_R_N"), ("D507", "Q503", "MOT_L_P"), ("D508", "Q504", "MOT_L_N"),
+    ("C503", "Q501", "VBAT"), ("C506", "Q503", "VBAT"), ("C505", "Q504", "VBAT"),
+    ("C603", "J601", "6"), ("C607", "J602", "6"),
+    ("U601", "J601", "3"), ("R603", "U601", "1"), ("R605", "U601", "2"), ("R604", "U601", "1"), ("R606", "U601", "2"),
+    ("U602", "R604", "ENC_L_A_F"), ("C604", "U602", "1"), ("C605", "U602", "6"), ("C606", "U602", "+3V3"),
+    ("F601", "J601", "2"), ("C601", "F601", "ENC_VCC"), ("C602", "F601", "ENC_VCC"),
+    ("R601", "F601", "ENC_SRC"), ("R602", "F601", "ENC_SRC"),
+    ("U603", "J602", "3"), ("R607", "U603", "1"), ("R609", "U603", "2"), ("R608", "U603", "1"), ("R610", "U603", "2"),
+    ("U604", "R608", "ENC_R_A_F"), ("C608", "U604", "1"), ("C609", "U604", "6"), ("C610", "U604", "+3V3"),
+    ("C701", "U701", "13"), ("C702", "U701", "8"), ("C703", "U701", "10"), ("R701", "U701", "22"),
+    ("U801", "J801", "3"), ("F801", "J801", "2"), ("C824", "J801", "2"), ("R808", "U801", "1"), ("R809", "U801", "2"),
+    ("U802", "U801", "QWIIC_SDA"), ("C802", "U802", "8"),
+] + [(f"C{806 + k}", f"D{802 + k}", "4") for k in range(12)] + [
+    ("R802", "D802", "3"), ("U804", "R802", "LED_BUF"), ("C801", "U804", "5"), ("R803", "U804", "2"),
+    ("C805", "D807", "4"), ("R801", "U301", "38"), ("D801", "R801", "LED_G_A"),
+]
+
+
+def mm_of(v):
+    return pcbnew.ToMM(v.x), pcbnew.ToMM(v.y)
+
+
+def court(fp):
+    """Courtyard box (left, top, right, bottom) in mm."""
+    fp.BuildCourtyardCaches()
+    c = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
+    b = c.BBox() if c.OutlineCount() else fp.GetBoundingBox(False, False)
+    return (pcbnew.ToMM(b.GetLeft()), pcbnew.ToMM(b.GetTop()), pcbnew.ToMM(b.GetRight()), pcbnew.ToMM(b.GetBottom()))
+
+
+def polygon(poly_set, i):
+    shell = [mm_of(poly_set.Outline(i).CPoint(k)) for k in range(poly_set.Outline(i).PointCount())]
+    holes = [[mm_of(poly_set.Hole(i, j).CPoint(k)) for k in range(poly_set.Hole(i, j).PointCount())]
+             for j in range(poly_set.HoleCount(i))]
+    return Polygon(shell, holes)
+
+
+def target(fps, ref, key):
+    pads = [p for p in fps[ref].Pads() if p.GetNumber() == key] or \
+        [p for p in fps[ref].Pads() if p.GetNetname().rsplit("/", 1)[-1] == key]
+    if not pads:
+        sys.exit(f"{ref} has no pad {key}")
+    return pads[0]
+
+
+def offsets(reach):
+    n = int(reach / STEP)
+    g = np.arange(-n, n + 1) * STEP
+    dx, dy = np.meshgrid(g, g)
+    dx, dy = dx.ravel(), dy.ravel()
+    d = np.hypot(dx, dy)
+    keep = d <= reach
+    order = np.argsort(d[keep], kind="stable")
+    return dx[keep][order], dy[keep][order]
+
+
+class Place:
+    def __init__(self, board):
+        outline = pcbnew.SHAPE_POLY_SET()
+        board.GetBoardPolygonOutlines(outline, False)
+        board_poly = unary_union([polygon(outline, i) for i in range(outline.OutlineCount())])
+        self.inside = prep(board_poly.buffer(-EDGE))
+        blocked = [polygon(z.Outline(), 0) for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowFootprints()]
+        self.blocked = prep(unary_union(blocked)) if blocked else None
+        self.taken = np.zeros((0, 4))
+        self.grids = [offsets(reach) for reach in REACH]
+
+    def take(self, box):
+        self.taken = np.vstack([self.taken, np.array(box)[None, :]])
+
+    def candidates(self, fp, pad, tx, ty, grid):
+        """Every (distance, rotation, x, y, box) with the shared pad nearest the pin, nearest first."""
+        net = pad.GetNetCode()
+        rows = []
+        for rot in (0.0, 90.0, 180.0, 270.0):
+            fp.SetOrientationDegrees(rot)
+            fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+            pads = [p for p in fp.Pads() if p.GetNumber()]
+            own = [p for p in pads if p.GetNetCode() == net] or pads
+            ax, ay = mm_of(own[0].GetPosition())
+            others = np.array([mm_of(p.GetPosition()) for p in pads if p is not own[0]] or [(1e9, 1e9)])
+            l, t, r, b = court(fp)
+            x = np.round((tx + grid[0] - ax) / GRID) * GRID
+            y = np.round((ty + grid[1] - ay) / GRID) * GRID
+            d = np.hypot(x + ax - tx, y + ay - ty)
+            if len(pads) <= 3:
+                nearest = np.min(np.hypot(x[:, None] + others[None, :, 0] - tx,
+                                          y[:, None] + others[None, :, 1] - ty), axis=1) >= d - 1e-6
+            else:
+                cx, cy = np.mean([mm_of(p.GetPosition()) for p in pads], axis=0)
+                nearest = np.hypot(x + cx - tx, y + cy - ty) >= d + FACING
+            boxes = np.stack([x + l, y + t, x + r, y + b], axis=1)
+            rows.append((d[nearest], np.full(nearest.sum(), rot), x[nearest], y[nearest], boxes[nearest]))
+        d, rot, x, y, boxes = (np.concatenate(c) for c in zip(*rows))
+        order = np.argsort(d, kind="stable")
+        return d[order], rot[order], x[order], y[order], boxes[order]
+
+    def first_legal(self, d, boxes, gap, limit, room):
+        t = self.taken
+        gap = gap + room
+        free = ~np.any((boxes[:, None, 0] < t[None, :, 2] + gap) & (t[None, :, 0] < boxes[:, None, 2] + gap) &
+                       (boxes[:, None, 1] < t[None, :, 3] + gap) & (t[None, :, 1] < boxes[:, None, 3] + gap), axis=1) \
+            if len(t) else np.ones(len(boxes), bool)
+        for i in np.nonzero(free & (d < limit))[0]:
+            shape = rect(*boxes[i])
+            if self.inside.contains(shape) and not (self.blocked and self.blocked.intersects(shape)):
+                return i
+        return None
+
+    def attach(self, fp, pad, room):
+        tx, ty = mm_of(pad.GetPosition())
+        was = fp.GetOrientation(), fp.GetPosition()
+        for grid in self.grids:
+            d, rot, x, y, boxes = self.candidates(fp, pad, tx, ty, grid)
+            best = self.first_legal(d, boxes, GAP, np.inf, room)
+            closer = self.first_legal(d, boxes, MIN_GAP, (d[best] - NEARER) if best is not None else np.inf, room)
+            pick = closer if closer is not None else best
+            if pick is not None:
+                break
+        if pick is None:
+            fp.SetOrientation(was[0])
+            fp.SetPosition(was[1])
+            return None
+        fp.SetOrientationDegrees(float(rot[pick]))
+        fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(float(x[pick])), pcbnew.FromMM(float(y[pick]))))
+        self.take(court(fp))
+        return float(d[pick]), MIN_GAP if pick is closer else GAP
+
+
+def stage():
+    board = pcbnew.LoadBoard(str(TARGET))
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    place = Place(board)
+    listed = {ref for ref, _, _ in ATTACH} | {ref for ref, _ in RP.CLAMPS} | {ref for ref, *_ in RP.PARTS}
+    for fp in board.GetFootprints():
+        if fp.IsLocked() and fp.GetReference() not in listed:
+            place.take(court(fp))
+    for ref, x in RP.CLAMPS:
+        fps[ref].SetLocked(False)
+        RP.place(fps[ref], x, RP.CLAMP_Z, RP.CLAMP_ROTATION)
+        place.take(court(fps[ref]))
+    for ref, x, z, rot in RP.PARTS:
+        RP.place(fps[ref], x, z, rot)
+        place.take(court(fps[ref]))
+    failed, far, tight = [], [], []
+    for ref, host, key in ATTACH:
+        fp = fps[ref]
+        fp.SetLocked(False)
+        result = place.attach(fp, target(fps, host, key), ROOM.get(ref, 0.0))
+        if result is None:
+            failed.append(f"{ref} (at {host} {key})")
+            continue
+        if result[0] > FAR:
+            far.append(f"{ref} {result[0]:.1f} mm from {host} {key}")
+        if result[1] == MIN_GAP:
+            tight.append(ref)
+    pcbnew.SaveBoard(str(TARGET), board)
+    rest = sorted(fp.GetReference() for fp in board.GetFootprints()
+                  if not fp.IsLocked() and fp.GetReference() not in listed)
+    print(f"placed {len(ATTACH) - len(failed)} of {len(ATTACH)} support parts at their pins, "
+          f"{len(RP.CLAMPS) + len(RP.PARTS)} at D-060's spots; {len(tight)} at {MIN_GAP} mm")
+    for line in far:
+        print("  far:", line)
+    for line in failed:
+        print("  no spot:", line)
+    print("left to the optimizer:", ",".join(rest))
+    if failed:
+        sys.exit(1)
+
+
+def silk_stage():
+    board = pcbnew.LoadBoard(str(TARGET))
+    for fp in board.GetFootprints():
+        B.label_fields(fp)
+    fab_changed = []
+    silk.report(*silk.layout(board, False, fab_changed=fab_changed), check=False)
+    if fab_changed:
+        print(f"references moved to the fab layer: {len(fab_changed)}")
+    pcbnew.SaveBoard(str(TARGET), board)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--apply", action="store_true", help="re-place the support parts at their pins")
+    parser.add_argument("--silk", action="store_true", help="lay out the silkscreen labels (silk.py, D-052)")
+    parser.add_argument("--pcbnew-stage", choices=("place", "silk"), help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.pcbnew_stage:
+        (stage if args.pcbnew_stage == "place" else silk_stage)()
+        return
+    if args.apply == args.silk:
+        parser.error("give one of --apply, --silk")
+    project = PROJECT.read_bytes()
+    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage", "place" if args.apply else "silk"])
+    PROJECT.write_bytes(project)
+    if result.returncode:
+        sys.exit(result.returncode)
+    subprocess.run(["kicad-cli", "pcb", "upgrade", "--force", str(TARGET)], check=True, capture_output=True)
+    PROJECT.write_bytes(project)
+
+
+if __name__ == "__main__":
+    main()

@@ -63,13 +63,21 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/gcpw.py`: 50 Ω GCPW width/gap for the stack-up (`docs/rf.md`).
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
 - `python3 scripts/design_calcs.py`: values -> `scripts/schgen/values.json`, `docs/design-calcs.md`.
-- `python3 scripts/schgen/build.py`: regenerate the schematic into `hardware/e-inverted-pendulum/` from
-  `scripts/schgen/design/*.py` (D-020, D-033). Sheets follow e-psu-hardware: one titled box per functional block, circuits
-  wired with `rail` / `link` / `path`, a design note in each box, `sh.desc` for the root page. Fails on layout lint.
+- **Two boards (D-066, D-067):** `hardware/e-inverted-pendulum-r2/` (rev B) is the design; `hardware/e-inverted-pendulum/`
+  (rev A) is frozen as committed: no script writes its schematic or PCB any more. The libraries stay in the rev A folder,
+  shared (new footprints are added there; existing ones never change).
+- `python3 scripts/schgen/build.py`: regenerate r2's schematic (rev B) from `scripts/schgen/design/*.py` (D-020, D-033,
+  D-067). Sheets follow e-psu-hardware: one titled box per functional block, circuits wired with `rail` / `link` / `path`,
+  a design note in each box, `sh.desc` for the root page. Fails on layout lint.
+- `python3 scripts/schgen/make_footprints.py`: the project footprints drawn from datasheet land patterns (XT30, switch,
+  holes, Samtec FTSH-107 DV-K for J301, D-068), each with its source in its description.
 - `python3 scripts/schgen/check.py`: the exported netlist matches `scripts/schgen/expected.json` (names included).
-- `python3 scripts/schgen/check_equivalence.py <rev | file.net>`: same parts, fields and connectivity as a git revision;
-  run it after any drawing-only change. `scripts/schgen/render.sh`: build, check, `docs/schematic.pdf`, sheet PNGs.
-- `python3 scripts/check_netlist.py` / `check_library.py`: netlist and symbol/footprint checks.
+- `python3 scripts/schgen/check_equivalence.py <rev | file.net> [--project e-inverted-pendulum]`: same parts, fields and
+  connectivity as a git revision (r2 by default); run it after any drawing-only change. `scripts/schgen/render.sh`:
+  build, check, `docs/schematic.pdf` (r2), sheet PNGs.
+- `python3 scripts/check_netlist.py` / `check_library.py` `[schematic]`: netlist and symbol/footprint checks (r2 by default).
+- **The first board's layout scripts below** (`board.py` … `render.py` without `--board`) work on the frozen rev A
+  board (D-067); r2's chain is listed after them.
 - `python3 scripts/pcb/board.py --rules <pcb_rules.py>`: update the PCB from the schematic (footprints, nets, net classes
   from `docs/power-map.md`, JLCPCB rules, D-036). Placement is the owner's (D-032): it never
   moves or reshapes what is on the board; it adds missing items (new parts go to the first free spot in the staging
@@ -150,13 +158,27 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/pcb/gnd_vias.py --apply`: GND vias on a regular lattice, 0.15 / 0.25 mm: 33 in U301's exposed pad
   (0.8 mm, in the paste gaps) and a 1.2 mm stitching grid over ST's RF ground strip, skipping points that don't fit
   (D-049). One shot; no-op when done.
-- `python3 scripts/pcb/render.py`: per-layer, side, overview and 3D renders into `docs/images/`.
+- `python3 scripts/pcb/render.py`: per-layer, side, overview and 3D renders into `docs/images/` (`--board`, `--views`:
+  the r2 board's into `docs/images/r2/`).
+- The r2 board (`hardware/e-inverted-pendulum-r2/`, D-066), started afresh with the plugin; the first board is untouched:
+  plugin `pcb-placement/sync.py` (footprints from the schematic) → `python3 scripts/pcb/r2_seed.py --apply` (one shot:
+  outline, drawings, rule areas, holes and the owner's 83 anchors from the first board, locked; placement keep-outs over
+  the bracket strip and ST's RF strip) → plugin `netclasses.py apply` and `pcb_rules.py apply --fab jlcpcb
+  --netclasses` → plugin `place.py optimize --seed 1 --effort 3` → `python3 scripts/pcb/r2_place.py --apply` (98 support
+  parts at the pins they serve, `ATTACH`; the clamps and C502 at D-060's spots; repeatable) → plugin `place.py optimize
+  --only <test pads>` → `python3 scripts/pcb/r2_place.py --silk` (D-052) → plugin `place.py gate --baseline` (the first
+  board's metrics). After a schematic change: `sync.py`, net-class patterns for new nets in r2's `.kicad_pro` (as
+  `docs/power-map.md`), `netclasses.py apply` and `pcb_rules.py apply`, new parts into `ATTACH`, then from
+  `r2_place.py --apply` on.
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).
 - `python3 scripts/plugin_gates.py`: the plugin's gates as CI runs them (net classes, routing geometry, ground, the
   scripted design review), with ratchet limits at today's counts; reports in `plugin-gates/` (D-064).
-- `python3 scripts/export_bom.py` then `python3 scripts/jlc_stock.py bom/bom.csv --boards 5`: BOM and stock.
+- `python3 scripts/export_bom.py hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_sch` then
+  `python3 scripts/jlc_stock.py bom/bom.csv --boards 5 --json bom/stock_check.json`: BOM and stock (r2, D-067).
+- `python3 scripts/passive_catalog.py`: resistors and capacitors resolved to JLCPCB parts in `bom/passives.json`;
+  `bom/parts.csv` lists the other parts by MPN (read by `scripts/schgen/parts.py`).
 - `python3 scripts/fetch_datasheet.py <LCSC>`: datasheets into the gitignored `datasheets/`.
 - `python3 scripts/export_review.py`: review package in `review_exports/e-inverted-pendulum/`.
   `export_jlcpcb.py` (fab + assembly), `export_release.py` (release zip), `visual_diff.py` (PR diff); all outputs are

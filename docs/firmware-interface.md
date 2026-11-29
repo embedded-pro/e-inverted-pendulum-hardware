@@ -5,9 +5,9 @@ apply these settings. Every existing pin is unchanged (`docs/pinmap.md`).
 
 | Area | Requirement | Source |
 |---|---|---|
-| Clocks | LSE drive LSEDRV = 10 (medium-high) | DS11929 Table 54; `docs/design-calcs.md` |
+| Clocks | **LSE drive LSEDRV = 11 (high)**: gain margin 3.6 with Y302 (2.2 at LSEDRV = 10, below the guide's 3) | DS11929 Table 54 (Gmcritmax 2.70 µA/V at LSEDRV = 11); review 2026-11-29 #10, D-068 |
 | Clocks | HSE trim (HSETUNE): median of a sample of boards, stored in OTP | AN5042; rf-layout s6 |
-| Power | SMPS may be enabled (10 µH + 10 nH fitted); bypass for precision ADC reads if needed | DS11929 s3.7 |
+| Power | SMPS may be enabled (10 µH + 10 nH fitted); **SMPS clock 4 MHz** (the 10 µH value is for 4 MHz; 2.2 µH would be needed at 8 MHz); bypass for precision ADC reads if needed | DS11929 s3.7, Table 6; review #11, D-068 |
 | Debug | SWD only; PA15 (JTDI) is FLASH_CS, so JTAG must stay off | `docs/pinmap.md` |
 | Unused pins | Every unconnected GPIO in analog mode | mcu-circuit-design s6 |
 | IMU | MPU-6500: accept WHO_AM_I 0x70; set I2C_IF_DIS right after start-up; SPI ≤ 1 MHz for config, ≤ 20 MHz for sensor reads; INT active-high push-pull pulse | PS-MPU-6500A-01 s6.1, Table 5 |
@@ -19,7 +19,8 @@ apply these settings. Every existing pin is unchanged (`docs/pinmap.md`).
 | Power switch | Switching off takes ~100 ms (soft gate); stop the motors before the switch is turned off | S1 (D-021) |
 | Encoders | MG310 Hall A/B only: **no index**, so REQ-ODOM-005 can't be met with this motor (PC5/PC3 read low). Gear 20; CPR = 4 × 13 × 20 = **1040** counts per wheel revolution (13 PPR ASSUMED, count at bring-up); LPTIM1 clocked from PCLK/HSI16 | S0; D-027, D-028 |
 | UI | Green status LED PB0 (active high, unchanged). **12 × WS2812B-2020-V6 RGB LEDs on PA7 (`LED_DATA`, TIM17_CH1 PWM + DMA)**: WS2812 protocol, GRB order, MSB first, 1.25 µs bit, reset ≥ 280 µs; PA7 idles low (10k pull-down). The hardware is sized for all 12 at full white (432 mA on +5V); brightness is a firmware choice. No buttons, no buzzer (D-035); PD0 and PB1 unused. BOOT0: no button, use the boot option bytes over SWD or bridge TP302 to +3V3 at reset | `docs/pinmap.md`; WS2812B-2020-V6 datasheet p.4–5; D-035 |
-| Expansion | Qwiic on I2C3 (PB10 SCL, PB11 SDA), 3V3 | `docs/pinmap.md` |
+| Expansion | Qwiic on I2C3 (PB10 SCL, PB11 SDA), 3V3 through F801 (100 mA PTC, r2) | `docs/pinmap.md`; D-068 |
+| EXTI | **PA2 (NFC GPO) and PB2 (DRV nSTALL) share EXTI line 2**: PA2 owns it; nSTALL stays a polled input (it is unused in PWM mode) | DS11929 (EXTI line = pin number); review #19, D-068 |
 | Model | m 0.386 kg, ℓ 28.5 mm, J 4.32e-04 kg·m² about the CoM, τ 83 ms; **pitch setpoint about 18° toward the front**; fall limit measured from the setpoint; wheel r **0.0325 m**; track width about 0.15 m; include the reflected rotor inertia (≈ 8e-4 kg·m²) | `docs/mechanical.md`; S0 |
 | Motor voltage | Cap the **average motor voltage at 7.4 V** (duty ≤ 7.4 / VBAT): the MG310 is a 7.4 V motor on a 3S bus | S0 (D-027) |
 | IMU position and axes | **U701 on the centre line, 78 mm above the axle** (x 0, z 78; D-043): subtract the tangential acceleration r·θ̈ (r = 78 mm) from the accelerometer (θ̈ from the gyro) or keep the complementary-filter crossover low. **Axis map:** the MPU-6500 sits at rotation 0, pin 1 top-left as seen from the component side, so chip +X points across the plate to the right (+x), +Y up the plate (+z) and +Z out of the component side. With forward = the component side, **body (x, y, z) = chip (+Z, +X, +Y)** (a right-handed cyclic permutation); with forward = the back, body x and y both change sign. Set it in the board implementation's signed permutation and verify by tilting (`imu-sensing.md` Part C) | D-043; PS-MPU-6500A-01 §9.1; `docs/mechanical.md` |

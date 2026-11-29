@@ -9,7 +9,7 @@ rf,RF IPD match + filter,MLPF-WB55-01E3,C2651048,1,D-007; QFN-package variant; M
 rf,Antenna match series 3.6 nH,LQG15HS3N6S02D,C19216,1,MB1355 L3 (D-037)
 drive,Motor pre-driver,DRV8711DCPR,C60013,1,BOOST-DRV8711 U1 (D-040); stock is thin, reserve before ordering
 drive,Dual N-MOSFET 60 V (one half-bridge),CSD88537ND,C117439,4,BOOST-DRV8711 Q1-Q4 (D-040)
-drive,Low-side Schottky clamp 40 V 3 A,SS34,C8678,4,S2: phase node above -0.6 V
+drive,Phase Schottky clamps 40 V 3 A (to GND D501-D504; to VBAT D505-D508),SS34,C8678,8,S2: phase nodes within -0.6 V ... VM + 0.6 V (SLVSC40H s6.1; D-040; D-068)
 drive,Sense resistor 50 mOhm 2512 3 W 50 ppm,CRA2512-FZ-R050ELF,C840617,2,BOOST-DRV8711 R1 / R2 (D-040); I_trip 2.0 A -> 0.2 W
 drive,Bulk capacitor 220 uF 35 V,EEEFK1V221P,C178562,1,size confirmed in S1/S2
 sensing,IMU,MPU-6500,C50278,1,D-004
@@ -22,7 +22,7 @@ rf,NFC tag VCC ferrite,742792042,C5374796,1,MB1163 L1 (D-039)
 power,Buck 5 V (forced PWM),TPS62933FDRLR,C5219272,1,F = FCCM: fixed frequency near the radio
 power,Buck inductor 4.7 uH,SWPA4030S4R7MT,C57269,1,design-calcs TPS62933F L
 mcu,VDDA ferrite,BLM18PG221SN1D,C80165,1,mcu-circuit-design s2
-sensing,Encoder supply PTC 100 mA,SMD0805P010TF,C20975,1,shorted encoder cable cannot drop +5V
+sensing,PTC 100 mA (encoder supply F601; Qwiic 3V3 F801),SMD0805P010TF,C20975,2,a shorted encoder cable cannot drop +5V; a shorted Qwiic module cannot drop +3V3 (D-068)
 power,LDO 3.3 V,TLV75533PDBVR,C404027,1,
 power,Dual P-MOSFET power path,AO4805,C3040596,1,D-011
 power,TVS 15 V,SMBJ15A,C83846,1,HW-PWR-004
@@ -30,7 +30,7 @@ power,Zener 15 V gate clamp,BZT52C15,C2104,1,
 power,Fuse 4 A 1206 (300 A @ 24 V breaking),1206FA-4A,C2937379,1,
 connector,Battery XT30 female PCB,XT30UPB-F,C108769,1,
 connector,Motor + encoder 6-pin PH side entry,S6B-PH-K-S(LF)(SN),C157920,2,MG310 pinout 1 M- 2 VCC 3 A 4 B 5 GND 6 M+ (D-028); confirm against the cable
-connector,Debug STDC14,FTSH-107-01-L-DV-K,C5307809,1,D-009
+connector,Debug STDC14,FTSH-107-01-L-DV-K,C5307809,1,D-009; Samtec SMT land pattern FTSH-1XX-XX-XXX-DV-XXX rev G (D-068)
 connector,Qwiic I2C,SM04B-SRSS-TB(LF)(SN),C160404,1,
 ui,Power slide switch (gate control only),SS-12D10L5,C319012,1,
 ui,LED green 0603,KT-0603G,C12624,1,status LED (PB0)
@@ -40,6 +40,9 @@ passive,10 k 0603 1 %,0603WAF1002T5E,C25804,20,pull-ups/pull-downs
 passive,100 k 0603 1 %,0603WAF1003T5E,C25803,4,
 passive,27 k 0603 1 %,0603WAF2702T5E,C22967,1,VBAT divider
 passive,100 nF 0603 50 V X7R,CC0603KRX7R9BB104,C14663,30,
-passive,1 uF 0603 50 V X5R,CL10A105KB8NNNC,C15849,6,
-passive,10 uF 0603 X5R,CL10A106KP8NNNC,C19702,6,check DC-bias derating on VM
-passive,22 uF 0805 25 V,CL21A226MAQNNNE,C45783,4,buck input/output
+passive,1 uF 0603 50 V X5R,CL10A105KB8NNNC,C15849,5,
+passive,10 uF 0603 10 V X5R,CL10A106KP8NNNC,C19702,1,encoder supply C601 (5 V); 10 V part: never on VBAT
+passive,22 uF 0805 25 V,CL21A226MAQNNNE,C45783,3,buck output C206 / C207 / C211 (third for the RGB off-step; D-068)
+passive,10 uF 1206 50 V X5R,CL31A106KBHNNNE,C13585,4,VBAT: buck input C201 / C202 and bridge bulk C502 / C505; 50 V above the 24.4 V clamp (D-068)
+passive,10 uF 0805 25 V X5R,CL21A106KAYNNNE,C15850,1,LED chain bulk C805 on +5V
+passive,2.2 uF 0603 16 V X5R,CL10A225KO8NNNC,C23630,1,LDO output C210 on +3V3 (16 V part)

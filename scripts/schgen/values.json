@@ -12,5 +12,5 @@
   "vdda_ferrite": {
     "lcsc": "C80165"
   },
-  "stdc14_footprint": "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD"
+  "stdc14_footprint": "e-inverted-pendulum:Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD"
 }

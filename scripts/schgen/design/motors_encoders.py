@@ -20,10 +20,10 @@ def buffer(sh, ref, x, y, unit):
 
 
 def channel(sh, side, ch, x0, y, unit, pins, refs, buf_ref):
-    """One encoder channel row: RAW label -> DNP pull-up -> 100 Ohm -> 1 nF -> Schmitt buffer -> MCU label."""
+    """One encoder channel row: RAW label -> pull-up -> 100 Ohm -> 1 nF -> Schmitt buffer -> MCU label."""
     raw, filtered, out = f"ENC_{side}_{ch}_RAW", f"ENC_{side}_{ch}_F", f"ENC_{side}_{ch}"
-    pull = R(sh, refs[0], "2.2k", x0 + 86.36, y - 7.62, raw, "ENC_VCC", rot=180, dnp=True,
-             purpose="open-collector pull-up option")
+    pull = R(sh, refs[0], "10k", x0 + 86.36, y - 7.62, raw, "ENC_VCC", rot=180,
+             purpose="pull-up: defined input with the cable unplugged, open-collector encoders (D-068)")
     series = R(sh, refs[1], "100", x0 + 101.6, y, raw, filtered, rot=90, purpose="series R, f_c 1.59 MHz with 1 nF")
     cap = C(sh, refs[2], "1n_0603_50V_X7R", x0 + 114.3, y + 3.81, filtered, "GND", purpose="input RC")
     buf = buffer(sh, buf_ref, x0 + 142.24, y, unit)
@@ -87,8 +87,8 @@ def build(project, values):
 
     sh.box(210.82, 20.32, 405.13, 76.2, "Encoder input chain (D-012, docs/design-calcs.md)")
     sh.note(215.9, 27.94, [
-        "Per channel: ESD at the connector -> 2.2k open-collector pull-up (DNP, for open-collector encoders)",
-        "-> 100 Ohm + 1 nF: f_c 1.59 MHz > 2 x 105 kHz max channel rate, rise 220 ns",
+        "Per channel: ESD at the connector -> 10k pull-up to ENC_VCC (cable unplugged, open collector: tau 11 us)",
+        "-> 100 Ohm + 1 nF: f_c 1.59 MHz >> 2.4 kHz channel rate (S0: 13 PPR x 182 rev/s), rise 220 ns",
         "-> SN74LVC3G17 Schmitt buffer at 3V3: V_T+ <= 1.87 V, 5.5 V tolerant inputs with I_off (SCES470D)",
         "-> LPTIM1 (left) / TIM2 (right) encoder inputs.",
         "The MG310 has no index: the third input is grounded, PC5 / PC3 read low (D-028).",

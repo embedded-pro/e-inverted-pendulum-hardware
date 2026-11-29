@@ -77,7 +77,7 @@ def build(project, values):
         "VDDA and VREF+ through FB301: 10 nF + 1 uF on VDDA, 100 nF + 1 uF on VREF+ (mcu-circuit-design s2).",
         "VDDUSB to VDD: USB unused (DS11929 s3.7).  VBAT to VDD: no backup domain battery."])
 
-    sh.box(157.48, 81.28, 284.48, 200.66, "STM32WB55RGV6 (UFQFPN-68)")
+    sh.box(157.48, 81.28, 284.48, 200.66, "STM32WB55RGV6 (VFQFPN68)")
     u = active(sh, "U301", "STM32WB55RGV6", "MCU_ST_STM32WB:STM32WB55RGVx", QFN68, 220.98, 139.7, purpose="D-001")
     u.fpos = (-22.86, -53.34, "left")
     sh.nets(u, pin_nets())

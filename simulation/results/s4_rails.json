@@ -4,7 +4,7 @@
       "vin_V": 12.6,
       "vout_V": 4.984000000000001,
       "inductor_ripple_pp_A": 0.5341402679275021,
-      "output_ripple_pp_mV": 2.94119544967772,
+      "output_ripple_pp_mV": 2.2278671004155646,
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
@@ -14,7 +14,7 @@
       "vin_V": 9.3,
       "vout_V": 4.984000000000001,
       "inductor_ripple_pp_A": 0.4101072218409213,
-      "output_ripple_pp_mV": 2.2582186125727652,
+      "output_ripple_pp_mV": 1.710532685968971,
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
@@ -23,13 +23,13 @@
   },
   "ldo_simulation": {
     "v3_mean_V": 3.3124288500000003,
-    "v3_ripple_pp_mV": 0.0013000000000928935,
-    "v3_startup_overshoot_mV": 0.28094999999961345,
-    "v3_in_regulation_ms": 4.5754075,
-    "v3_dip_on_5v0_dip_mV": 6.996150000000423,
+    "v3_ripple_pp_mV": 0.00109999999997612,
+    "v3_startup_overshoot_mV": 0.2807499999994967,
+    "v3_in_regulation_ms": 4.575411,
+    "v3_dip_on_5v0_dip_mV": 6.996250000000259,
     "v3_step_dip_mV": 6.070850000000405,
-    "v3_ripple_with_25kHz_line_pp_mV": 0.595499999999749,
-    "v5_line_ripple_pp_mV": 52.880599999999944
+    "v3_ripple_with_25kHz_line_pp_mV": 0.5950999999999596,
+    "v5_line_ripple_pp_mV": 52.16900000000013
   },
   "checks": {
     "v5_setpoint_within_2pct": true,

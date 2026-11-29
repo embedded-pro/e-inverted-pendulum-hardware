@@ -19,6 +19,7 @@ import numpy as np
 
 import common
 import spice
+import kicad_values
 from kicad_values import get
 
 A = common.ASSUMPTIONS
@@ -27,10 +28,16 @@ FSW = 1.2e6
 LED_STEP_DIP_V = 0.150 * 0.432 / 0.096
 
 
+def buck_out_caps():
+    """The 22 uF output caps on the buck sheet (C2xx), fitted: 3 since D-068."""
+    return sum(1 for ref, v in kicad_values.values().items()
+               if ref.startswith("C2") and v["raw"].startswith("22uF") and not v["dnp"])
+
+
 def buck_equations(vin):
     vout = 0.8 * (1 + get("R203") / get("R204"))
     inductance = get("L201")
-    c_out = 2 * A["mlcc_22u_25v_at_5v"]["value"]
+    c_out = buck_out_caps() * A["mlcc_22u_25v_at_5v"]["value"]
     ripple_i = (vin - vout) / (FSW * inductance) * vout / vin
     ripple_v = ripple_i / (8 * FSW * c_out) + ripple_i * 0.0015
     r1, r2 = get("R201"), get("R202")

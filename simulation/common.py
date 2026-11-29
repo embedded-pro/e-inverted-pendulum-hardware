@@ -16,7 +16,9 @@ ASSUMPTIONS = {
     "battery_r_int": {"nominal": 0.060, "worst": 0.150, "source": "ASSUMPTION 3S 1000 mAh LiPo pack: 60 mOhm new, 150 mOhm cold/aged"},
     "battery_loop_l": {"value": 150e-9, "source": "ASSUMPTION ~15 cm XT30 lead pair"},
     "fuse_r": {"value": 0.035, "source": "1206FA-4A cold resistance 0.035 Ohm typ"},
-    "mlcc_10u_25v_at_12v": {"value": 5e-6, "source": "ASSUMPTION Samsung CL21A106KAYNNNE DC-bias ~-50 % at 12 V"},
+    "mlcc_10u_bus_at_12v": {"value": 5e-6, "source": "ASSUMPTION 10 uF VBAT MLCCs (C201 / C202 / C502 / C505, Samsung "
+                             "CL31A106KBHNNNE 50 V 1206 since D-068) at -50 % at 12.6 V: conservative at 25 % of the "
+                             "rating; Samsung's per-part DC-bias curve not reachable (2026-11-29)"},
     "mlcc_22u_25v_at_5v": {"value": 13e-6, "source": "ASSUMPTION CL21A226MAQNNNE DC-bias ~-40 % at 5 V"},
     "motor_r": {"value": 3.7, "source": "S0: 7.4 V / 2.0 A stall (MG310, D-027; stall current ASSUMPTION)"},
     "motor_l": {"value": 1.0e-3, "source": "ASSUMPTION 1 mH (S0); measure at bring-up"},
