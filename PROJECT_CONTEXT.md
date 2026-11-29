@@ -88,14 +88,19 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   parts go to a free spot in the staging area, and parts removed from the schematic are removed.
 - Brief for the owner: `docs/layout.md`.
 
-## PCB r2 (`hardware/e-inverted-pendulum-r2/`, D-066)
+## PCB r2 (`hardware/e-inverted-pendulum-r2/`, rev B: the design since D-067)
 
-- A second board started afresh with the hardware-design plugin; the first board stays. Same schematic (schgen builds
-  both), same outline, rule areas, holes and the owner's 83 anchors (locked); the plugin's net classes and JLCPCB rules.
-- Placement: the plugin's optimizer, then `scripts/pcb/r2_place.py` puts 98 support parts at the pins they serve and the
-  clamps at D-060's spots; the optimizer places the test pads. Gate: valid, ratsnest 1.056× and crossings 0.990× the
-  first board's. No copper yet. Renders: `docs/images/r2/`.
-- Schematic review before it: `docs/review/schematic-review-2026-11-29.md` (3 MAJOR, 12 MINOR; nothing changed yet).
+- A second board started afresh with the hardware-design plugin (D-066). The first board (rev A) is frozen as committed
+  (D-067); schgen builds only r2, and the checks, simulations, BOM and `docs/schematic.pdf` follow it.
+- The 2026-11-29 review's fixes are in r2 (D-068, `docs/review/schematic-review-2026-11-29.md`): SS34 D505–D508 from
+  each phase to VBAT (S2: 0.36 V above VM while regenerating, 0.73 V without), J301 on Samtec's SMT land pattern, a
+  100 mA PTC on the Qwiic 3V3, fitted 10 kΩ encoder pull-ups, a third 22 µF on +5V, a 33 Ω on the IMU clock, 10 µF
+  50 V 1206 bus caps; HW-PWR-001 / HW-DRV-002 / HW-IF-003 and the firmware constraints updated. Open: the PWM frequency
+  against the gyro's 25–29 kHz band (#2), and the flash's stock (2 at JLCPCB for 6 needed).
+- Placement: the owner's 83 anchors (locked), the plugin's optimizer, then `scripts/pcb/r2_place.py` puts 106 support
+  parts at the pins they serve and the clamps at D-060's spots; the optimizer places the test pads. Gate: valid,
+  ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. No copper yet. Renders:
+  `docs/images/r2/`.
 
 ## Still to check or do
 

@@ -13,7 +13,7 @@ Verification methods:
 
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
-| HW-PWR-001 | The board shall run from a 3S LiPo over 9.0–12.6 V and survive 13.5 V (a pack charged with a mis-set charger) without damage. | D-003 | R, S1 |
+| HW-PWR-001 | The board shall start from a 3S LiPo at 9.11 V typical (9.8 V worst case: the TPS62933F EN rising threshold through R201 / R202, ZHCSO99D §8.5), keep running down to 8.47 V, and survive 13.5 V (a pack charged with a mis-set charger) without damage. | D-003, D-019, D-068 | R, S1 |
 | HW-PWR-002 | The motor bus (VM) shall stay ≥ 8.0 V, the DRV8711 VM minimum (TI SLVSC40), at the lowest battery voltage under peak motor current. | D-003 | S1, S3 |
 | HW-PWR-003 | Reverse battery connection shall neither damage the board nor apply more than 1 mA to any load. | `mcu-circuit-design` §11 | S1, B |
 | HW-PWR-004 | When the board is switched off while the wheels turn, regenerated energy shall not raise VM above 24 V. The TVS clamp must stay under the lowest absolute maximum on the bus: 30 V (AO4805 V_DS); the TPS62933 VIN is 32 V abs max, 30 V recommended (SLUSEA4 s8.1, s8.3). | D-011 | S1 |
@@ -26,7 +26,7 @@ Verification methods:
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
 | HW-DRV-001 | One DRV8711 shall drive two brushed DC motors, bridge B = left and bridge A = right (D-042), through its xIN inputs with the indexer bypassed. | REQ-DRIVE-002, `motion-actuation.md` Part A | R |
-| HW-DRV-002 | The four bridge inputs AIN1/AIN2/BIN1/BIN2 shall connect to PA8/PA9/PA10/PA11 (TIM1 CH1–CH4). | `MotorDriverStm.cpp:19-28` | R (`check_pinmap.py`) |
+| HW-DRV-002 | The four bridge inputs shall connect to TIM1: BIN1/BIN2 (bridge B, left motor) to PA8/PA9 (CH1/CH2) and AIN1/AIN2 (bridge A, right motor) to PA10/PA11 (CH3/CH4). | `MotorDriverStm.cpp:19-28`, D-042 | R (`check_pinmap.py`) |
 | HW-DRV-003 | DRV8711 nFAULT shall connect to both PA6 (TIM1_BKIN) and PC4 (EXTI4), so a fault tri-states all four inputs in hardware. | REQ-DRIVE-004, REQ-SAFE-006, `MotorDriverStm.hpp:34-35` | R, B |
 | HW-DRV-004 | The DRV8711 shall be configurable and readable over SPI1 (PB3/PB4/PB5, CS PA4 active-high). SLEEPn = PB8, RESET = PB9. | REQ-DRIVE-001, REQ-SYS-003 | R, B |
 | HW-DRV-005 | With the MCU in reset or unpowered, the bridges shall be tri-stated: every xIN low and SLEEPn asserted, using pull-downs. | REQ-SYS-002, REQ-SAFE-009 | R, B |
@@ -55,7 +55,7 @@ Verification methods:
 | HW-MEM-002 | An I2C EEPROM (M24C64, 64 Kbit) on I2C3 at address 0x50 for calibration and configuration. | D-031 | R, B |
 | HW-IF-001 | USART1 (PB6 TX / PB7 RX) console, SWD and NRST on an STDC14 connector. | `PlatformImpl.hpp:61-65`, D-009 | R, B |
 | HW-IF-002 | Local status for a robot that doubles as a toy: a chain of 12 addressable RGB LEDs on PA7 (TIM17_CH1 + DMA, 5 V through a level shifter), the green status LED on PB0, and test pads on the rails and key signals. No buttons, no buzzer, no power LED. | firmware statusLed (PB0); D-035 (supersedes the D-009 review addition) | R |
-| HW-IF-003 | Every off-board signal shall have ESD protection at its connector. | `mcu-circuit-design` §6, `interface-layout` §2 | R |
+| HW-IF-003 | Every off-board signal shall have ESD protection at its connector, except the STDC14 service port J301 (internal, used with the robot open) and the motor outputs (the bridge FETs' body diodes, the SS34 clamps and the SMBJ15A), waived by D-068. | `mcu-circuit-design` §6, `interface-layout` §2, D-068 | R |
 | HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2), RF disable from PA3, and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
 
 ## Mechanical
