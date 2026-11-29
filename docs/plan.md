@@ -246,6 +246,9 @@ Gate:
   holes, the small-via option is part of this board's price. Get the quote with 0.15 mm and with 0.2 mm as the
   smallest hole before ordering.
 
+**r2 (D-066).** A second board, `hardware/e-inverted-pendulum-r2/`, started afresh with the hardware-design plugin from
+the same schematic and the owner's anchors; at its placement gate (2026-11-29). The first board continues as above.
+
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
 - `docs/bringup.md`, in order:

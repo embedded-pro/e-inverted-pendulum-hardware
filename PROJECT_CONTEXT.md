@@ -88,6 +88,15 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   parts go to a free spot in the staging area, and parts removed from the schematic are removed.
 - Brief for the owner: `docs/layout.md`.
 
+## PCB r2 (`hardware/e-inverted-pendulum-r2/`, D-066)
+
+- A second board started afresh with the hardware-design plugin; the first board stays. Same schematic (schgen builds
+  both), same outline, rule areas, holes and the owner's 83 anchors (locked); the plugin's net classes and JLCPCB rules.
+- Placement: the plugin's optimizer, then `scripts/pcb/r2_place.py` puts 98 support parts at the pins they serve and the
+  clamps at D-060's spots; the optimizer places the test pads. Gate: valid, ratsnest 1.056× and crossings 0.990× the
+  first board's. No copper yet. Renders: `docs/images/r2/`.
+- Schematic review before it: `docs/review/schematic-review-2026-11-29.md` (3 MAJOR, 12 MINOR; nothing changed yet).
+
 ## Still to check or do
 
 - The 60 connections routing left (`docs/layout.md`), GND fill on L1 / L4 with stitching, then DRC with schematic parity, and the `power-pcb-layout` §7 / `rf-layout` §12
