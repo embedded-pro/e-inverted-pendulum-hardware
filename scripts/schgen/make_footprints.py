@@ -41,6 +41,17 @@ def rect(x0, y0, x1, y1, layer, width, name, tag):
             [Sym("layer"), Str(layer)], [Sym("uuid"), uid(name, tag)]]
 
 
+def line(x0, y0, x1, y1, layer, width, name, tag):
+    return [Sym("fp_line"), [Sym("start"), x0, y0], [Sym("end"), x1, y1],
+            [Sym("stroke"), [Sym("width"), width], [Sym("type"), Sym("solid")]], [Sym("layer"), Str(layer)],
+            [Sym("uuid"), uid(name, tag)]]
+
+
+def model(path):
+    return [Sym("model"), Str(path), [Sym("offset"), [Sym("xyz"), 0, 0, 0]], [Sym("scale"), [Sym("xyz"), 1, 1, 1]],
+            [Sym("rotate"), [Sym("xyz"), 0, 0, 0]]]
+
+
 def label(value, x, y, layer, name, tag):
     return [Sym("fp_text"), Sym("user"), Str(value), [Sym("at"), x, y, 0], [Sym("layer"), Str(layer)],
             [Sym("uuid"), uid(name, tag)], [Sym("effects"), SILK_TEXT]]
@@ -109,6 +120,37 @@ def keepout(points, name):
             [Sym("polygon"), [Sym("pts")] + [[Sym("xy"), x, y] for x, y in points]]]
 
 
+def samtec_ftsh_dv(name, positions):
+    """Samtec FTSH-1xx-01-L-DV-K, 2 rows, 1.27 mm, vertical SMT, keying shroud. Samtec 'Recommended PCB layout for
+    FTSH-1XX-XX-XXX-DV-XXX', revision G, 2014-06-17, ECN-230320, FIG 1: pads 0.74 x 2.79 mm at 1.27 mm, 6.86 mm over
+    both rows (rows 4.07 mm apart), connector outline 3.43 x (n x 1.27) mm, symmetric about the centreline; Table 1:
+    no alignment holes for -K. FIG 2: stencil 1:1, 0.152 mm. Drawn in KiCad's PinHeader_2x07_P1.27mm_Vertical_SMD
+    orientation (odd pins at -x, pin 1 at the top), so a part placed with that footprint keeps its position."""
+    pitch, pad_w, pad_l, span, body_w = 1.27, 0.74, 2.79, 6.86, 3.43
+    row_x = (span - pad_l) / 2
+    first_y = -(positions - 1) * pitch / 2
+    pads = []
+    for i in range(positions):
+        y = round(first_y + i * pitch, 3)
+        pads.append(smd(str(2 * i + 1), -row_x, y, pad_l, pad_w, name))
+        pads.append(smd(str(2 * i + 2), row_x, y, pad_l, pad_w, name))
+    half_l = positions * pitch / 2
+    silk_y = round(half_l + 0.11, 3)
+    extra = [line(-body_w / 2, -silk_y, body_w / 2, -silk_y, "F.SilkS", 0.15, name, "silk_top"),
+             line(-body_w / 2, silk_y, body_w / 2, silk_y, "F.SilkS", 0.15, name, "silk_bottom"),
+             line(-span / 2, -silk_y, -body_w / 2, -silk_y, "F.SilkS", 0.15, name, "pin1"),
+             model("${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/"
+                   f"PinHeader_2x{positions:02d}_P1.27mm_Vertical_SMD.step")]
+    courtyard_x, courtyard_y = round(span / 2 + 0.25, 2), round(half_l + 0.3, 2)
+    return footprint(
+        name, f"Samtec FTSH-1{positions:02d}-01-L-DV-K, 2 x {positions}, 1.27 mm, vertical SMT, keying shroud (STDC14): "
+              "Samtec 'Recommended PCB layout for FTSH-1XX-XX-XXX-DV-XXX' rev G (2014-06-17, ECN-230320), FIG 1: pads "
+              "0.74 x 2.79 mm, 6.86 mm over both rows, outline 3.43 mm x n x 1.27 mm; -K: no alignment holes (Table 1); "
+              "FIG 2: stencil 1:1, 0.152 mm thick. Pin 1 at the top of the -x row (KiCad PinHeader orientation)",
+        "smd", (-body_w / 2, -half_l, body_w / 2, half_l), (-courtyard_x, -courtyard_y, courtyard_x, courtyard_y),
+        pads, extra, silk=False)
+
+
 def mechanical(name, description, length, width, keepout_width):
     half_l, half_w = max(length, keepout_width) / 2.0, keepout_width / 2.0
     k_len = length - width + keepout_width
@@ -121,6 +163,7 @@ def mechanical(name, description, length, width, keepout_width):
 
 
 FOOTPRINTS = {
+    "Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD": lambda n: samtec_ftsh_dv(n, 7),
     "AMASS_XT30UPB-F_1x02_P5.00mm_Vertical": lambda n: footprint(
         n, "AMASS XT30UPB-F PCB socket, 2 x Ø1.6 pins at 5.00 mm, recommended holes Ø1.9 (AMASS drawing p.2-3); "
            "pad 1 = +; check against the molded marking at assembly",

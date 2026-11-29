@@ -7,7 +7,9 @@ BOM / board flags, symbol library IDs, and the partition of pins into nets, net 
 net classes key on them).
 
 Usage:
-  python3 scripts/schgen/check_equivalence.py <reference.net | git-rev> [--allow-renames]
+  python3 scripts/schgen/check_equivalence.py <reference.net | git-rev> [--allow-renames] [--project NAME]
+--project: the KiCad project under hardware/ (default e-inverted-pendulum-r2, the board schgen builds since D-067;
+e-inverted-pendulum is the frozen rev A board).
 Exit 0 when equivalent, 1 otherwise.
 """
 
@@ -25,7 +27,7 @@ sys.path.insert(0, str(HERE))
 
 from sexpr import find, find_all, parse  # noqa: E402
 
-PROJECT = "e-inverted-pendulum"
+PROJECT = "e-inverted-pendulum-r2"
 SCHEMATIC = ROOT / "hardware" / PROJECT / f"{PROJECT}.kicad_sch"
 IGNORED_FIELDS = {"Footprint", "Datasheet", "Description"}
 FLAGS = {"dnp", "exclude_from_bom", "exclude_from_board"}
@@ -37,13 +39,13 @@ def export_netlist(schematic, out):
     return out
 
 
-def netlist_from_rev(rev, workdir):
-    for folder in (f"hardware/{PROJECT}", "kicad"):
+def netlist_from_rev(rev, workdir, project=PROJECT):
+    for folder in (f"hardware/{project}", "kicad"):
         result = subprocess.run(["git", "-C", str(ROOT), "archive", rev, folder], capture_output=True)
         if result.returncode == 0:
             with tarfile.open(fileobj=io.BytesIO(result.stdout)) as archive:
                 archive.extractall(workdir, filter="data")
-            return export_netlist(workdir / folder / f"{PROJECT}.kicad_sch", workdir / "reference.net")
+            return export_netlist(workdir / folder / f"{project}.kicad_sch", workdir / "reference.net")
     raise SystemExit(f"no schematic found at {rev}")
 
 
@@ -113,12 +115,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("reference", help="reference netlist (.net) or git revision")
     parser.add_argument("--allow-renames", action="store_true", help="report net renames without failing")
+    parser.add_argument("--project", default=PROJECT, help="KiCad project under hardware/ (default %(default)s)")
     args = parser.parse_args()
+    schematic = ROOT / "hardware" / args.project / f"{args.project}.kicad_sch"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         reference = pathlib.Path(args.reference)
-        ref_net = reference if reference.suffix == ".net" and reference.exists() else netlist_from_rev(args.reference, tmp)
-        cur_net = export_netlist(SCHEMATIC, tmp / "current.net")
+        ref_net = reference if reference.suffix == ".net" and reference.exists() else netlist_from_rev(args.reference, tmp, args.project)
+        cur_net = export_netlist(schematic, tmp / "current.net")
         ref_data, cur_data = read(ref_net), read(cur_net)
     problems, renames = compare(ref_data, cur_data, args.allow_renames)
     for line in renames if args.allow_renames else []:

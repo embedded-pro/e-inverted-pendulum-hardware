@@ -28,11 +28,13 @@ def build(project, values):
                 Purpose="D-004; rigid, on the centre line ~78 mm above the axle, axis map published (HW-SNS-002, D-043)")
     u.fpos = (-17.78, -24.13, "left")
     sh.vrail("+3V3", 106.68, [u["13"], u["8"]], tap=(81.28, (0, -1)))
-    sh.nets(u, {"10": "IMU_REGOUT", "22": "IMU_NCS", "23": "IMU_SCK", "24": "IMU_MOSI", "9": "IMU_MISO", "11": "GND",
+    R(sh, "R705", "33", 60.96, 116.84, "IMU_SCK", "IMU_SCK_BUS", rot=90,
+      purpose="IMU_SCK source termination at the MCU pin (PB13), as R301 on SPI1 (D-068)")
+    sh.nets(u, {"10": "IMU_REGOUT", "22": "IMU_NCS", "23": "IMU_SCK_BUS", "24": "IMU_MOSI", "9": "IMU_MISO", "11": "GND",
                 "12": "IMU_INT", "7": None, "21": None})
     sh.vrail("GND", 106.68, [u["18"], u["20"]], tap=(119.38, (0, 1)))
     sh.note(20.32, 132.08, [
-        "SPI2: PB13 SCK, PB15 MOSI, PB14 MISO, PB12 nCS (GPIO); INT to PC6 (EXTI6, data ready).",
+        "SPI2: PB13 SCK (through R705 33 Ohm at the MCU pin), PB15 MOSI, PB14 MISO, PB12 nCS (GPIO); INT to PC6 (EXTI6).",
         "Decoupling per PS-MPU-6500A-01 Table 11: C1 100 nF REGOUT, C2 100 nF VDD, C3 10 nF VDDIO.",
         "R701 holds nCS high until the MCU drives it: SDO stays high-Z and the part stays in SPI mode.",
         "FSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.",

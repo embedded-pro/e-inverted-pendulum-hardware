@@ -102,7 +102,12 @@ def qwiic_eeprom(sh):
                 mirror="y", fp="Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", lcsc="C160404",
                 mpn="SM04B-SRSS-TB(LF)(SN)", Purpose="I2C3 expansion (Qwiic pinout)")
     j.fpos = (-5.08, -7.62, "left")
-    sh.nets(j, {"1": "GND", "2": "+3V3", "MP": "GND"})
+    sh.nets(j, {"1": "GND", "2": "QWIIC_3V3", "MP": "GND"})
+    ptc = active(sh, "F801", "SMD0805P010TF", "Device:Polyfuse_Small", "Fuse:Fuse_0805_2012Metric", 96.52,
+                 162.56 + DY, 90, value="PTC 100mA", purpose="Qwiic 3V3 current limit: a shorted module can't pull +3V3 down (D-068)")
+    c824 = C(sh, "C824", "1u_0603_50V_X5R", 114.3, 166.37 + DY, "QWIIC_3V3", "GND", purpose="Qwiic supply at the connector (D-068)")
+    sh.net(ptc["1"], "+3V3")
+    sh.rail("QWIIC_3V3", 162.56 + DY, [ptc["2"], c824["1"]], label="right", ext=7.62)
     r808 = R(sh, "R808", "2.2k", 55.88, 123.19 + DY, "QWIIC_SDA", "+3V3", rot=180,
              purpose="I2C pull-up (SLVA689A window 967-3541 ohm)")
     r809 = R(sh, "R809", "2.2k", 68.58, 123.19 + DY, "QWIIC_SCL", "+3V3", rot=180, purpose="I2C pull-up")
@@ -112,7 +117,7 @@ def qwiic_eeprom(sh):
     esd = active(sh, "U801", "TPD4E05U06QDQARQ1", "Power_Protection:TPD4E05U06DQA", "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
                  53.34, 157.48 + DY, purpose="Qwiic ESD")
     esd.fpos = (-12.7, -13.97, "left")
-    sh.nets(esd, {"1": "QWIIC_SDA", "2": "QWIIC_SCL", "4": "+3V3", "5": None, "3": "GND", "8": "GND",
+    sh.nets(esd, {"1": "QWIIC_SDA", "2": "QWIIC_SCL", "4": "QWIIC_3V3", "5": None, "3": "GND", "8": "GND",
                   "6": None, "7": None, "9": None, "10": None})
 
     ee = active(sh, "U802", "M24C64-RMN6TP", "Memory_EEPROM:24LC64", SOIC8, 147.32, 137.16 + DY,
@@ -126,7 +131,8 @@ def qwiic_eeprom(sh):
     sh.rail("GND", 152.4 + DY, [(134.62, 152.4 + DY), ee["4"], (162.56, 152.4 + DY), c802["2"]], tap=(172.72, (0, 1)))
     sh.note(20.32, 182.88 + DY, [
         "Qwiic pinout: 1 GND, 2 3V3, 3 SDA, 4 SCL.  2.2k pull-ups: window 967-3541 Ohm, Fast mode, C_b 100 pF (SLVA689A).",
-        "U801 ESD at the connector.  U802 M24C64-R at 0x50: E2..E0 low, WC low = writes enabled (D-031)."])
+        "Pin 2 through F801 100 mA PTC + C824 1 uF: a shorted module can't brown out the MCU (D-068).",
+        "U801 ESD at the connector (SDA, SCL, 3V3).  U802 M24C64-R at 0x50: E2..E0 low, WC low = writes enabled (D-031)."])
 
 
 def nfc(sh):

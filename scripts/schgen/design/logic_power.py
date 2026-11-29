@@ -16,8 +16,8 @@ def build(project, values):
     u = active(sh, "U201", "TPS62933FDRLR", "Regulator_Switching:TPS62933", "Package_TO_SOT_SMD:SOT-583-8",
                114.3, 66.04, value="TPS62933F", purpose="RT to GND = 1.2 MHz, forced PWM")
     u.fpos = (-7.62, -13.97, "left")
-    cin = [C(sh, "C201", "10u_0805_25V_X5R", 30.48, 55.88, "VBAT", "GND", purpose="C_IN"),
-           C(sh, "C202", "10u_0805_25V_X5R", 45.72, 55.88, "VBAT", "GND", purpose="C_IN"),
+    cin = [C(sh, "C201", "10u_1206_50V_X5R", 30.48, 55.88, "VBAT", "GND", purpose="C_IN (50 V: above the 24.4 V clamp, D-068)"),
+           C(sh, "C202", "10u_1206_50V_X5R", 45.72, 55.88, "VBAT", "GND", purpose="C_IN (50 V: above the 24.4 V clamp, D-068)"),
            C(sh, "C203", "100n_0603_50V_X7R", 60.96, 55.88, "VBAT", "GND", purpose="C_IN HF at the VIN pin")]
     r201 = R(sh, "R201", b["en_r1"], 76.2, 53.34, "VBAT", "BUCK_EN", purpose="EN UVLO top: start ~9.1 V, stop ~8.5 V")
     r202 = R(sh, "R202", b["en_r2"], 76.2, 68.58, "BUCK_EN", "GND", purpose="EN UVLO bottom")
@@ -27,9 +27,10 @@ def build(project, values):
                   value="4.7uH", purpose="buck inductor")
     r203 = R(sh, "R203", b["rfbt"], 162.56, 72.39, "+5V", "BUCK_FB", purpose="R_FBT")
     r204 = R(sh, "R204", b["rfbb"], 162.56, 87.63, "BUCK_FB", "GND", purpose="R_FBB")
-    cout = [C(sh, "C206", "22u_0805_25V_X5R", 177.8, 72.39, "+5V", "GND", purpose="C_OUT"),
-            C(sh, "C207", "22u_0805_25V_X5R", 193.04, 72.39, "+5V", "GND", purpose="C_OUT"),
-            C(sh, "C208", "100n_0603_50V_X7R", 208.28, 72.39, "+5V", "GND", purpose="C_OUT HF")]
+    cout = [C(sh, "C206", "22u_0805_25V_X5R", 175.26, 72.39, "+5V", "GND", purpose="C_OUT"),
+            C(sh, "C207", "22u_0805_25V_X5R", 187.96, 72.39, "+5V", "GND", purpose="C_OUT"),
+            C(sh, "C211", "22u_0805_25V_X5R", 200.66, 72.39, "+5V", "GND", purpose="C_OUT (RGB off-step, D-068)"),
+            C(sh, "C208", "100n_0603_50V_X7R", 213.36, 72.39, "+5V", "GND", purpose="C_OUT HF")]
     f5 = sh.flag("+5V", (220.98, 66.04), label=False)
 
     sh.rail("VBAT", 48.26, [c["1"] for c in cin] + [r201["1"], (101.6, 48.26)], label="left")
@@ -47,7 +48,7 @@ def build(project, values):
             tap=(149.86, (0, 1)))
     sh.note(20.32, 104.14, [
         "VOUT = 0.8 V x (1 + 52.3k / 10k) = 4.98 V (4.88-5.08 V over the V_FB tolerance); RT to GND sets 1.2 MHz.",
-        "L201 4.7 uH (I_sat 3.2 A): ripple 0.39 A at 9 V, 0.53 A at 12.6 V.  C_OUT 2 x 22 uF + 100 nF (~22 uF at 5 V).",
+        "L201 4.7 uH (I_sat 3.2 A): ripple 0.39 A at 9 V, 0.53 A at 12.6 V.  C_OUT 3 x 22 uF + 100 nF (~39 uF at 5 V).",
         "EN UVLO R201 / R202: start 9.11 V, stop 8.47 V (~2.8 V per cell protects the pack).  C205 47 nF: t_SS 6.8 ms.",
         "Layout: C203 at the VIN pin; minimal BUCK_SW copper, nothing under it on L3/L4; FB divider at the IC,",
         "sensing at the output caps (docs/power-map.md)."])
@@ -57,7 +58,7 @@ def build(project, values):
                  279.4, 68.58, value="TLV75533P", purpose="3V3, 500 mA")
     sh.nc(ldo["4"])
     c209 = C(sh, "C209", "1u_0603_50V_X5R", 259.08, 72.39, "+5V", "GND", purpose="LDO C_IN")
-    c210 = C(sh, "C210", "2.2u_0603_25V_X5R", 302.26, 72.39, "+3V3", "GND", purpose="LDO C_OUT")
+    c210 = C(sh, "C210", "2.2u_0603_16V_X5R", 302.26, 72.39, "+3V3", "GND", purpose="LDO C_OUT")
     sh.rail("+5V", 66.04, [c209["1"], ldo["1"]], tap=(248.92, (0, -1)))
     sh.link(ldo["3"], ldo["1"], "+5V")
     sh.rail("+3V3", 66.04, [ldo["5"], c210["1"]], tap=(314.96, (0, -1)))

@@ -21,6 +21,7 @@ def ohms(text):
     return float(text[:-1]) * scale[text[-1]] if text[-1] in scale else float(text)
 
 
+EN_DIVIDER = ("240k", "36k")
 RESISTORS = sorted((ohms(k.split("_")[1]), k.split("_")[1]) for k in PASSIVES if k.startswith("R_") and k.endswith("0603"))
 
 
@@ -50,9 +51,11 @@ def buck():
     record("TPS62933F", "L", f"4.7 uH Sunlord SWPA4030S4R7MT (I_sat 3.2 A, I_rms 2 A); ripple {ripple[9.0]:.2f} A at 9 V, "
            f"{ripple[12.6]:.2f} A at 12.6 V", "Eq. 16 range 2.1-6.2 uH; ripple >= 10 % of 3 A for slope "
            "compensation (s10.2.2.7); peak at 0.3 A load ~0.6 A << I_sat; below I_HS_LIMIT 5.8 A only in a hard short")
-    record("TPS62933F", "C_OUT", "2 x 22 uF 25 V 0805 X5R (~22 uF effective at 5 V) + 100 nF",
-           "Table 10-2: 20 uF typ effective at 1.2 MHz / 5 V")
-    record("TPS62933F", "C_IN", "2 x 10 uF 25 V 0805 + 100 nF 50 V at the VIN pin", "s10.2.2.9, s11 layout")
+    record("TPS62933F", "C_OUT", "3 x 22 uF 25 V 0805 X5R (~39 uF effective at 5 V, 13 uF each, simulation/common.py "
+           "ASSUMPTION) + 100 nF; the third for the 432 mA RGB off-step (D-068)",
+           "Table 10-2: 20 uF typ effective at 1.2 MHz / 5 V; WS2812B-2020-V6 VDD max 5.3 V")
+    record("TPS62933F", "C_IN", "2 x 10 uF 50 V 1206 X5R (CL31A106KBHNNNE) + 100 nF 50 V at the VIN pin; 50 V above the "
+           "SMBJ15A's 24.4 V clamp (D-068)", "s10.2.2.9, s11 layout; SMBJ15A V_C (C83846)")
     record("TPS62933F", "C_BST", "100 nF 16 V X7R", "s10.2.2.5")
     tss = 47e-9 * 0.8 / 5.5e-6
     record("TPS62933F", "C_SS", f"47 nF -> t_SS = {tss * 1e3:.1f} ms (>= 6.8 nF minimum)", "Eq. 6, I_SS 5.5 uA")
@@ -71,6 +74,12 @@ def buck():
             if start - stop >= 0.5 and (best is None or score < best[0]):
                 best = (score, n1, n2, start, stop, r1, r2)
     _, n1, n2, start, stop, r1, r2 = best
+    # The Phase 1 pair stays (the board's thresholds): the catalogue later gained 200k / 30k, which the search above
+    # now ranks 0.01 V closer; not worth a change of the start and stop points (review 2026-11-29 #9, D-068).
+    n1, n2 = EN_DIVIDER
+    r1, r2 = ohms(n1), ohms(n2)
+    start = (ven_rise * (r1 + r2) - r1 * r2 * ip) / r2
+    stop = (ven_fall * (r1 + r2) - r1 * r2 * (ip + ih)) / r2
     ven_max = (vin_max * r2 + r1 * r2 * (ip + ih)) / (r1 + r2)
     record("TPS62933F", "EN UVLO divider", f"R1 {n1} / R2 {n2}: start {start:.2f} V, stop {stop:.2f} V, "
            f"V_EN at {vin_max} V = {ven_max:.2f} V (< 5.5 V)",
@@ -80,7 +89,7 @@ def buck():
 
 
 def ldo():
-    record("TLV75533P", "C_IN / C_OUT", "1 uF 50 V X5R / 2.2 uF 25 V X5R (>= 0.47 uF effective)",
+    record("TLV75533P", "C_IN / C_OUT", "1 uF 50 V X5R / 2.2 uF 16 V X5R (CL10A225KO8NNNC; >= 0.47 uF effective)",
            "SBVS320A s6.3, s8.1.1")
     drop = (5.0 - 3.3) * 0.115
     record("TLV75533P", "dissipation", f"{drop:.2f} W at 115 mA -> +{drop * 231.1:.0f} C (R_thJA 231 C/W)",
@@ -140,7 +149,7 @@ def power_path():
 
 def drive():
     record("DRV8711", "VM", "10 nF 100 V + 1 uF 100 V + 220 uF 35 V bulk (TI's C2 / C8 / C1 values, D-040); per bridge "
-           "10 uF 25 V 0805 + 100 nF 50 V at the half-bridges",
+           "10 uF 50 V 1206 X5R + 100 nF 50 V at the half-bridges (50 V above the 24.4 V clamp, D-068)",
            "SLVSC40 Critical Components p.4; BOOST-DRV8711 SLVC575B BOM (D-040); power-pcb-layout s3.1 hot loop")
     record("DRV8711", "VCP / CP1-CP2", "1 uF 50 V X7R VCP-to-VM / 100 nF 100 V X7R (TI's C4 / C3 values, D-040; "
            ">= VM + 12 V = 25.5 V)", "SLVSC40 p.3-4; BOOST-DRV8711 SLVC575B BOM (D-040)")
@@ -163,15 +172,19 @@ def drive():
 
 def interfaces():
     fc = 1 / (2 * math.pi * 100 * 1e-9)
-    record("Encoders", "input RC", f"100 Ohm + 1 nF -> f_c {fc / 1e6:.2f} MHz (> 2 x 105 kHz max channel rate), "
-           "rise 220 ns", "S0 encoder rate; analog-circuit-design s5")
-    record("Encoders", "OC pull-ups (DNP)", "2.2k to encoder VCC: OK to ~500 lines at full speed; for 1000-line OC "
-           "encoders fit 1k and reduce C to 220 pF", "tau = R x (1 nF + cable)")
+    record("Encoders", "input RC", f"100 Ohm + 1 nF -> f_c {fc / 1e6:.2f} MHz (>> 2.4 kHz channel rate: 13 PPR x 182 rev/s), "
+           "rise 220 ns", "S0 encoder rate (simulation/results/sizing_summary.json); analog-circuit-design s5")
+    record("Encoders", "pull-ups", "10k to encoder VCC, fitted: a defined input with the cable unplugged; open-collector "
+           "encoders: tau 11 us << 104 us quarter period at 2.4 kHz (D-068)", "tau = R x (1 nF + cable); SCBA004")
     record("Encoders", "buffer", "SN74LVC3G17 at 3V3: V_T+ <= 1.87 V, inputs 5.5 V tolerant with I_off",
            "SCES470D p.3-4")
     r_max = 300e-9 / (0.8473 * 100e-12)
     r_min = (3.3 - 0.4) / 3e-3
     record("Qwiic I2C", "pull-ups", f"2.2k (window {r_min:.0f}-{r_max:.0f} Ohm, Fast mode, C_b 100 pF)", "SLVA689A")
+    record("Qwiic I2C", "3V3 out", "F801 SMD0805P010TF 100 mA hold PTC + C824 1 uF at J801: a shorted module can't pull "
+           "+3V3 down (D-068)", "same part as F601 (D-016)")
+    record("IMU SPI2", "SCK", "R705 33 Ohm at PB13, source termination as R301 on SPI1 (D-068)",
+           "firmware-interface.md (reads up to 20 MHz)")
     record("Status LED", "series R", "green 470 Ohm on PB0 (V_F 2.45 V at 2 mA -> ~1.8 mA)", "KT-0603G IF-VF curve p.5")
     leds, i_channel = 12, 12e-3
     i_chain = leds * 3 * i_channel
@@ -201,7 +214,7 @@ def main():
     drive()
     interfaces()
     values["vdda_ferrite"] = {"lcsc": "C80165"}
-    values["stdc14_footprint"] = "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD"
+    values["stdc14_footprint"] = "e-inverted-pendulum:Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD"  # D-068
     (ROOT / "scripts" / "schgen" / "values.json").write_text(json.dumps(values, indent=2) + "\n", encoding="utf-8")
     lines = ["# Design calculations (Phase 1)", "",
              "Generated by `python3 scripts/design_calcs.py`. Values feed `scripts/schgen/values.json` and the schematic "

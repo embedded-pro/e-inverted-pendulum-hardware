@@ -19,6 +19,7 @@ FOOTPRINT = {
     "C0402": "Capacitor_SMD:C_0402_1005Metric",
     "C0603": "Capacitor_SMD:C_0603_1608Metric",
     "C0805": "Capacitor_SMD:C_0805_2012Metric",
+    "C1206": "Capacitor_SMD:C_1206_3216Metric",
 }
 
 
