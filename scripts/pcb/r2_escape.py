@@ -20,8 +20,9 @@ spot (r2_place's rules: courtyard gap, edge, footprint keep-outs, the copies' co
 Only SPREAD and the test pads move (with the parts attached to them); a part with no legal spot outside stays where it is,
 an obstacle to the rest.
 
---route: route_maze (D-057 / D-058), with VIA_FREE: no new via within that Chebyshev distance of U301's centre (the
-fan-out's vias are there), except for U301's supplies (D-059's hops). ZONE_COST can add a track cost near U301.
+--route: route_maze (D-057 / D-058). --via-free MM: no new via within that Chebyshev distance of U301's centre, except
+for U301's supplies (D-059's hops); off by default (the trial run: it cost the grounds and supplies near U301 their
+vias). --small-vias: the fan-out's 0.25 / 0.15 mm via is offered too. ZONE_COST can add a track cost near U301.
 'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
 signals by ORDER; the supplies' other connections wait for the later passes.
 """
@@ -47,7 +48,8 @@ SPREAD = {"R104", "R105", "R302", "R801", "D801", "R703", "U202"}
 # exhaust maze.MAX_EXPANSIONS and report "no path" where one exists (trial run, 2026-11-30); routing U301's nets first
 # is what gives them the room.
 ZONE_COST = ()
-VIA_FREE = 6.5
+VIA_FREE = 0.0
+SMALL_VIAS = ((0.6, 0.3), (0.45, 0.2), (0.25, 0.15))
 SUPPLIES = ("+3V3", "VDDA")
 ORDER = "longest"
 STATE = {"win": None, "net": ""}
@@ -200,7 +202,7 @@ def zone_patch(M, centre):
         for reach, factor in ZONE_COST:
             mult[cheb < reach] = factor
         cost = [np.minimum(255, c.astype(np.uint16) * mult).astype(np.uint8) for c in cost]
-        if STATE["net"] not in SUPPLIES:
+        if VIA_FREE and STATE["net"] not in SUPPLIES:
             via_ok = via_ok & (cheb >= VIA_FREE)
         return free, via_ok, cost
     M.Router.masks = zoned
@@ -226,7 +228,10 @@ def mcu_first(RM, mcu_nets):
     RM.candidates = chosen
 
 
-def stage(step):
+def stage(step, via_free=None, small_vias=False):
+    global VIA_FREE
+    if via_free is not None:
+        VIA_FREE = via_free
     import pcbnew
     import board as B
     B.pcbnew = pcbnew
@@ -244,6 +249,8 @@ def stage(step):
     board = pcbnew.LoadBoard(str(TARGET))
     mcu = board.FindFootprintByReference(MCU)
     zone_patch(M, mcu.GetPosition())
+    if small_vias:
+        M.VIA_SIZES = SMALL_VIAS
     if step == "mcu":
         nets = {short(p.GetNetname()) for p in mcu.Pads() if p.GetNetCode() > 0} - {"GND"}
         mcu_first(RM, nets)
@@ -268,11 +275,14 @@ def main():
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)
     parser.add_argument("--board", type=pathlib.Path, help="a scratch copy of r2's folder's board instead of r2's")
+    parser.add_argument("--via-free", type=float, help="with --route: no new via within this Chebyshev mm of U301")
+    parser.add_argument("--small-vias", action="store_true",
+                        help="with --route: the fan-out's 0.25 / 0.15 mm via too (D-048), after 0.6 / 0.3 and 0.45 / 0.2")
     args = parser.parse_args()
     if args.board:
         use(args.board)
     if args.stage:
-        stage(args.stage)
+        stage(args.stage, args.via_free, args.small_vias)
         return
     step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith("pins:") and not args.board:
@@ -281,6 +291,10 @@ def main():
     command = [sys.executable, __file__, "--pcbnew-stage", step]
     if args.board:
         command += ["--board", str(TARGET)]
+    if args.via_free is not None:
+        command += ["--via-free", str(args.via_free)]
+    if args.small_vias:
+        command += ["--small-vias"]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:
