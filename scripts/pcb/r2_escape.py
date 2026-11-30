@@ -17,13 +17,11 @@ x -11.8..+18.2, y -12.7..-4.2 mm from U301's centre), which leaves them no way o
 --spread: our parts with no reason to sit at U301 leave the square of half-size ZONE round its centre: the nearest legal
 spot (r2_place's rules: courtyard gap, edge, footprint keep-outs, the copies' copper) to the pin or part they serve
 (r2_place.ATTACH), or to where they stand (the test pads). They go in ATTACH order, a part's own support parts after it.
-Kept: r2_place's anchors, the copies, and STAY (the SPI clock resistors are source terminations at their pins; C103 is the
-ADC's charge reservoir at its pin, analog-circuit-design).
+Only SPREAD and the test pads move (with the parts attached to them); a part with no legal spot outside stays where it is,
+an obstacle to the rest.
 
---route: route_maze (D-057 / D-058), with two additions in the zone round U301 (Chebyshev distance from its centre):
-  - ZONE_COST: a track cell costs more the nearer it is to U301, so a route leaves the MCU straight out and travels round
-    it further away, leaving the inner ring to the routes that need it;
-  - VIA_FREE: no new via that close (the fan-out's vias are there), except for U301's supplies (D-059's hops).
+--route: route_maze (D-057 / D-058), with VIA_FREE: no new via within that Chebyshev distance of U301's centre (the
+fan-out's vias are there), except for U301's supplies (D-059's hops). ZONE_COST can add a track cost near U301.
 'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
 signals by ORDER; the supplies' other connections wait for the later passes.
 """
@@ -41,9 +39,14 @@ TARGET = r2_seed.TARGET
 PROJECT = TARGET.with_suffix(".kicad_pro")
 MCU = "U301"
 ZONE = 11.0
-STAY = {"R301", "R705", "C103"}
-# (Chebyshev mm from U301's centre, cost multiplier), outermost first.
-ZONE_COST = ((9.0, 2), (6.5, 4))
+# The parts the owner agreed to move (2026-11-30): the VBAT divider (C103, its charge reservoir, stays at the ADC pin),
+# BOOT0's pull-down, the status LED and its resistor, the flash's WP pull-up, the LDO; and the test pads. A part
+# attached to one of them (r2_place.ATTACH) goes with it. The SPI clock resistors stay: source terminations at their pins.
+SPREAD = {"R104", "R105", "R302", "R801", "D801", "R703", "U202"}
+# (Chebyshev mm from U301's centre, cost multiplier), outermost first. Empty: a 2-4x cost near U301 made the A* search
+# exhaust maze.MAX_EXPANSIONS and report "no path" where one exists (trial run, 2026-11-30); routing U301's nets first
+# is what gives them the room.
+ZONE_COST = ()
 VIA_FREE = 6.5
 SUPPLIES = ("+3V3", "VDDA")
 ORDER = "longest"
@@ -81,7 +84,8 @@ def spread():
 
     hosts = {ref: (host, key) for ref, host, key in RPL.ATTACH}
     order = [ref for ref, _, _ in RPL.ATTACH]
-    movers = {ref for ref, fp in fps.items() if not fp.IsLocked() and ref not in STAY and in_zone(fp)}
+    movers = {ref for ref, fp in fps.items() if not fp.IsLocked() and (ref in SPREAD or ref.startswith("TP"))
+              and in_zone(fp)}
     # a part that moves takes its own support parts along (ATTACH: parts attached to it)
     grew = True
     while grew:
@@ -107,6 +111,7 @@ def spread():
         if result is None:
             fp.SetPosition(start[ref][0])
             fp.SetOrientation(start[ref][1])
+            place.take(RPL.court(fp))
             stuck.append(ref)
     pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
     pcbnew.SaveBoard(str(TARGET), board)
