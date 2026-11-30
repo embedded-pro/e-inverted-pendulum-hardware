@@ -24,7 +24,8 @@ ADC's charge reservoir at its pin, analog-circuit-design).
   - ZONE_COST: a track cell costs more the nearer it is to U301, so a route leaves the MCU straight out and travels round
     it further away, leaving the inner ring to the routes that need it;
   - VIA_FREE: no new via that close (the fan-out's vias are there), except for U301's supplies (D-059's hops).
-'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's order), then the signals by ORDER.
+'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
+signals by ORDER; the supplies' other connections wait for the later passes.
 """
 
 import argparse
@@ -213,7 +214,7 @@ def mcu_first(RM, mcu_nets):
         pairs = [p for p in candidates(board, islands, found, plane, max_length) if p[1] in mcu_nets]
         centre = board.FindFootprintByReference(MCU).GetPosition()
         supply = [p for p in pairs if RM.mcu_supply(p[1], p[2], p[3], centre)]
-        rest = [p for p in pairs if p not in supply]
+        rest = [p for p in pairs if p[1] not in SUPPLIES]
         if ORDER == "longest":
             rest.sort(key=lambda p: (-p[0], p[1]))
         return supply + rest
