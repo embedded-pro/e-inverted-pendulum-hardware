@@ -99,8 +99,15 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   against the gyro's 25–29 kHz band (#2), and the flash's stock (2 at JLCPCB for 6 needed).
 - Placement: the owner's 83 anchors (locked), the plugin's optimizer, then `scripts/pcb/r2_place.py` puts 106 support
   parts at the pins they serve and the clamps at D-060's spots; the optimizer places the test pads. Gate: valid,
-  ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. No copper yet. Renders:
-  `docs/images/r2/`.
+  ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. Renders:
+  `docs/images/r2/`. The owner signed off the placement gate on 2026-11-29.
+- Routing (D-069), first pass:
+  - The copies' copper is copied from the first board: 326 tracks, 4 arcs, 421 vias, 17 pours and the L2 plane.
+  - The power path is scripted: L1 pours, the L3 VBAT corridor, via arrays and joins.
+  - Freerouting 2.5.0 routed the rest. Then a geometry pass: 19 corners, 24 tees to vias.
+  - L1 / L4 GND fills with 127 stitching vias.
+  - DRC: parity 0, no clearance or short errors, 86 unconnected, 70 `track_angle` errors. The plugin's gates fail.
+  - Open items for the owner are listed in D-069.
 
 ## Still to check or do
 

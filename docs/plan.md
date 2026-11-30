@@ -246,9 +246,18 @@ Gate:
   holes, the small-via option is part of this board's price. Get the quote with 0.15 mm and with 0.2 mm as the
   smallest hole before ordering.
 
-**r2 (D-066, D-067, D-068).** A second board, `hardware/e-inverted-pendulum-r2/` (rev B), started afresh with the
-hardware-design plugin from the owner's anchors, with the 2026-11-29 review's fixes; at its placement gate. The first
-board (rev A, above) is frozen as committed.
+**r2 (D-066, D-067, D-068, D-069).** A second board, `hardware/e-inverted-pendulum-r2/` (rev B), started afresh with
+the hardware-design plugin from the owner's anchors, with the 2026-11-29 review's fixes. The first board (rev A, above)
+is frozen as committed.
+
+**r2 placement gate: signed off by the owner (2026-11-29).** "Route as placed", D505–D508 where they are.
+
+**r2 routing (D-069): first pass, for the owner's review.**
+- The copies' copper is copied from the first board.
+- The power path and the deliberate joins are scripted.
+- Freerouting routed the rest; a geometry pass and the L1 / L4 ground fills followed.
+- Still open: 86 connections and 70 `track_angle` errors. The plugin's routing and net-class gates fail; findings in
+  D-069.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
