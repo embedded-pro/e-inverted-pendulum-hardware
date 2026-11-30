@@ -2,6 +2,7 @@
 """r2 routing from the MCU out (D-072): room round U301, its signals first, then the rest.
 
     python3 scripts/pcb/r2_escape.py --spread [--board PATH]          our parts out of the MCU zone (one shot)
+    python3 scripts/pcb/r2_escape.py --caps [--board PATH]            our decoupling caps further out (CAPS, CAP_ZONE)
     python3 scripts/pcb/r2_escape.py --route mcu [--board PATH]       U301's supplies, then its signals, first
     python3 scripts/pcb/r2_escape.py --route simple|short|long|left   then route_simple (pass 1), route_maze --max-length
                                                                       8 (pass 3), route_maze (pass 4), and pass 5's
@@ -52,6 +53,20 @@ ZONE_COST = ()
 VIA_FREE = 0.0
 SMALL_VIAS = ((0.6, 0.3), (0.45, 0.2), (0.25, 0.15))
 SUPPLIES = ("+3V3", "VDDA")
+# --caps (owner, 2026-11-30: "move the caps away from the MCU to free J301's lines"): our decoupling caps round U301 go
+# to the nearest legal spot (r2_place's rules) with their courtyard outside the square of half-size CAP_ZONE round
+# U301's centre, their supply pad towards the pin they serve; they stay locked anchors. Not moved: C301 (pin 30, under
+# ST's RF strip), the bulk C306 and C311 / FB301 (already further out), and ST's copied caps.
+# Each cap's pin is the one its schematic note names (schgen design/mcu.py: VDD 45 / 68, VBAT 1, VDDUSB 55, VDDA 14,
+# VREF+ 13, NRST 8). A cap ends at most CAP_MAX mm from that pin (supply pad to pad centre), else it stays where it is.
+CAPS = {"C302": "45", "C303": "68", "C304": "1", "C305": "55", "C310": "14", "C312": "13", "C313": "13", "C317": "8"}
+CAP_ZONE = 6.6
+CAP_MAX = 4.5
+# --band (owner, 2026-11-30: "pour gives way in a band"): ST's F.Cu RF-strip ground gives way to our tracks in a band
+# above U301's top pins, as ST's own pour does on MB1355 (its top-side pins route through it), and as its B.Cu ground
+# already does below RF_BAND_Z (D-058). mm from U301's centre (x right, y down): east of the RF1 stub (x -1.99, 0.265
+# mm) by 1.7 mm, below the RF_50 line (y -7.41, 0.6 mm) by 1.5 mm.
+BAND = (-0.3, -5.6, 18.2, -4.1)
 ORDER = "longest"
 STATE = {"win": None, "net": ""}
 KEEP = []
@@ -126,6 +141,81 @@ def spread():
               + (f" (at {hosts[ref][0]} {hosts[ref][1]})" if ref in hosts else "")
               + (" no spot outside the zone: kept where it was" if ref in stuck else ""))
     print(f"{len(movers) - len(stuck)} of {len(movers)} parts out of the {2 * ZONE:.0f} mm square round {MCU}")
+
+
+def caps():
+    import pcbnew
+    from shapely.geometry import box as rect
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+    import r2_place as RPL
+    RPL.TARGET = TARGET
+    board = pcbnew.LoadBoard(str(TARGET))
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    mcu = fps[MCU]
+    M_MM = pcbnew.FromMM
+    centre = mcu.GetPosition()
+    cx, cy = pcbnew.ToMM(centre.x), pcbnew.ToMM(centre.y)
+    zone = rect(cx - CAP_ZONE, cy - CAP_ZONE, cx + CAP_ZONE, cy + CAP_ZONE)
+    start = {ref: (fps[ref].GetPosition(), fps[ref].GetOrientation()) for ref in CAPS}
+    pins = {ref: next(p for p in mcu.Pads() if p.GetNumber() == pin) for ref, pin in CAPS.items()}
+    place = RPL.Place(board)
+    place.blocked = prep(unary_union([zone] + ([place.blocked.context] if place.blocked else [])))
+    stuck = []
+    for ref in CAPS:
+        fp = fps[ref]
+        place.taken = place.taken[:0]
+        for other, ofp in fps.items():
+            if other != ref:
+                place.take(RPL.court(ofp))
+        fp.SetLocked(False)
+        placed = place.attach(fp, pins[ref], 0.0)
+        far = placed is not None and min((q.GetPosition() - pins[ref].GetPosition()).EuclideanNorm() for q in fp.Pads()
+                                         if q.GetNetCode() == pins[ref].GetNetCode()) > M_MM(CAP_MAX)
+        if placed is None or far:
+            fp.SetPosition(start[ref][0])
+            fp.SetOrientation(start[ref][1])
+            stuck.append(ref)
+        fp.SetLocked(True)
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
+    for ref in CAPS:
+        fp = fps[ref]
+        p = fp.GetPosition()
+        moved = math.hypot(pcbnew.ToMM(p.x - start[ref][0].x), pcbnew.ToMM(p.y - start[ref][0].y))
+        near = min(pcbnew.ToMM((q.GetPosition() - pins[ref].GetPosition()).EuclideanNorm()) for q in fp.Pads()
+                   if q.GetNetCode() == pins[ref].GetNetCode())
+        print(f"  {ref:5s} moved {moved:4.2f} mm; its supply pad {near:4.2f} mm from {MCU} pin {pins[ref].GetNumber()}"
+              + (f" (no spot outside within {CAP_MAX} mm: kept)" if ref in stuck else ""))
+
+
+def band_patch(M, centre):
+    """ST's F.Cu RF-strip ground (MB1355 F.Cu GND) gives way in BAND: the router treats it as soft there."""
+    import pcbnew
+    cx, cy = centre.x, centre.y
+    soft_fill, bridges = M.soft_fill, M.bridges
+    current = {}
+
+    def soft(zone):
+        current["zone"] = zone.GetZoneName()
+        return soft_fill(zone) or current["zone"] == "MB1355 F.Cu GND"
+
+    def hard_part():
+        if current.get("zone") != "MB1355 F.Cu GND":
+            return bridges()
+        poly = pcbnew.SHAPE_POLY_SET()
+        poly.NewOutline()
+        big = M.mm(500)
+        for x, y in ((-big, -big), (big, -big), (big, big), (-big, big)):
+            poly.Append(int(cx + x), int(cy + y))
+        band = pcbnew.SHAPE_POLY_SET()
+        band.NewOutline()
+        x0, y0, x1, y1 = BAND
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            band.Append(int(cx + M.mm(x)), int(cy + M.mm(y)))
+        poly.BooleanSubtract(band)
+        return poly
+    M.soft_fill, M.bridges = soft, hard_part
 
 
 def place_free(place, fp, RPL):
@@ -246,7 +336,7 @@ def inner_layer(M, RS):
     RS.Terminal.layers = with_inner
 
 
-def stage(step, via_free=None, small_vias=False, inner=False):
+def stage(step, via_free=None, small_vias=False, inner=False, band=False):
     global VIA_FREE
     if via_free is not None:
         VIA_FREE = via_free
@@ -256,6 +346,9 @@ def stage(step, via_free=None, small_vias=False, inner=False):
     B.BOARD, B.PROJECT = TARGET, PROJECT
     if step == "spread":
         spread()
+        return
+    if step == "caps":
+        caps()
         return
     if step.startswith("pins:"):
         try_pins(step[5:])
@@ -267,6 +360,8 @@ def stage(step, via_free=None, small_vias=False, inner=False):
     board = pcbnew.LoadBoard(str(TARGET))
     mcu = board.FindFootprintByReference(MCU)
     zone_patch(M, mcu.GetPosition())
+    if band:
+        band_patch(M, mcu.GetPosition())
     if small_vias:
         M.VIA_SIZES = SMALL_VIAS
     if inner:
@@ -290,6 +385,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     steps = parser.add_mutually_exclusive_group(required=True)
     steps.add_argument("--spread", action="store_const", const="spread", dest="step", help="parts out of the zone")
+    steps.add_argument("--caps", action="store_const", const="caps", dest="step",
+                       help="our decoupling caps outside CAP_ZONE round U301")
     steps.add_argument("--route", choices=("mcu", "simple", "short", "long", "left"), dest="step",
                        help="a routing pass with the zone round U301")
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
@@ -297,13 +394,14 @@ def main():
     parser.add_argument("--board", type=pathlib.Path, help="a scratch copy of r2's folder's board instead of r2's")
     parser.add_argument("--via-free", type=float, help="with --route: no new via within this Chebyshev mm of U301")
     parser.add_argument("--inner", action="store_true", help="with --route: L3 (In2.Cu) as a third signal layer")
+    parser.add_argument("--band", action="store_true", help="with --route: ST's F.Cu strip ground gives way in BAND")
     parser.add_argument("--small-vias", action="store_true",
                         help="with --route: the fan-out's 0.25 / 0.15 mm via too (D-048), after 0.6 / 0.3 and 0.45 / 0.2")
     args = parser.parse_args()
     if args.board:
         use(args.board)
     if args.stage:
-        stage(args.stage, args.via_free, args.small_vias, args.inner)
+        stage(args.stage, args.via_free, args.small_vias, args.inner, args.band)
         return
     step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith("pins:") and not args.board:
@@ -318,6 +416,8 @@ def main():
         command += ["--small-vias"]
     if args.inner:
         command += ["--inner"]
+    if args.band:
+        command += ["--band"]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:
