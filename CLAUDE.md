@@ -181,8 +181,17 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     via arrays, the buck switch node, the thin VBAT branches and the clamps.
   - `python3 scripts/pcb/r2_power.py --joins` (repeatable): ties every loose pad of the deliberate nets (VBAT, the
     phases, the sense nodes and inputs) to its net's main copper.
-  - `python3 scripts/pcb/r2_route.py --apply [--passes 20] [--keep DIR]`: Freerouting 2.5.0 (Java 25) through the
-    plugin's `route.py` for the rest. The skip list covers the classes PWR_4.2A / PWR_2A / SENSE / RF_50 / CLK, the
+  - `python3 scripts/pcb/r2_maze.py --fanout | --simple | --maze [--max-length 8]` (D-070, r2's routing): runs the
+    first board's tools on r2 (`board.BOARD` set to r2 in its pcbnew stage), in this order:
+    - `--fanout`: `mcu_escape.py`'s MCU fan-out;
+    - `--simple`: `route_simple.py`, pass 1;
+    - `--maze --max-length 8`: `route_maze.py`, pass 3;
+    - `--maze`: `route_maze.py`, pass 4.
+
+    Each step is a no-op once done. `--pin30` tries ST's pin-30 stub and via; it fails JLCPCB's hole-to-copper beside
+    pin 29, so it isn't applied (`docs/rf.md` §11).
+  - `python3 scripts/pcb/r2_route.py --apply [--passes 20] [--keep DIR]` (D-069, superseded by D-070, kept as the
+    record): Freerouting 2.5.0 (Java 25) through the plugin's `route.py` for the rest. The skip list covers the classes PWR_4.2A / PWR_2A / SENSE / RF_50 / CLK, the
     switch nodes and the NFC coil. The scratch copy keeps tracks off L2 / L3 (power layers) and off the pours (D-058's
     give-way rules). Each class's via list is 0.6/0.3, 0.45/0.2, 0.25/0.15. It works round three `route.py` bugs
     (outline arcs, glob net classes, via padstacks).

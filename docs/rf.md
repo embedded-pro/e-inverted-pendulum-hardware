@@ -227,3 +227,10 @@ MCU fan-out:
     RF1 line, boxed in by the fan-out). ST escapes pin 30 with a 0.64 mm L1 stub to a 0.3 / 0.2 mm via at
     (−19.12, 101.76), 0.2 mm from RF1's copper, then L4 to its bottom-side cap: adding it changes the copy beside RF1,
     so it is the owner's call.
+    - The owner chose ST's via (2026-11-16).
+    - On r2 it was tried before the fan-out, as `r2_maze.py --pin30` (D-070): ST's three 0.25 mm stub segments and its
+      0.3 / 0.2 mm via, from MB1355.PcbDoc, net VDD_MCU.
+    - It does not meet our rules beside pin 29 (QWIIC_SDA): the via hole is 0.187 mm from the pad (JLCPCB's 0.2 mm),
+      and the stub is 0.098 mm from it (the class's 0.15 mm). ST built to its own 0.1 mm rules, which our
+      `.kicad_dru` grants only to the RF, SMPS and HSE nets.
+    - So pin 30, pin 33, C301 and C302 stay open on r2, for the owner.
