@@ -211,7 +211,7 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `--inner`: L3 as a third signal layer for the signal classes (`INNER_POWER`, `--inner-power MM` for PWR_* on L3).
   - `--small-vias`: the fan-out's 0.25 / 0.15 mm via too; `--nets REGEX`: only those nets; `--board PATH`: a scratch
     copy. `left` is pass 5's relaxed limits (D-071).
-  - On trial, not applied to r2: `--spread` (our free parts out of the 22 mm square round U301), `--caps` (U301's
+  - Tried, not applied to r2 (worse, D-072): `--spread` (our free parts out of the 22 mm square round U301), `--caps` (U301's
     decoupling caps further out), `--band` (ST's F.Cu strip ground gives way beside U301), `--via-free MM`,
     `--try-pins MAP` (scratch only).
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
