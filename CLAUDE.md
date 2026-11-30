@@ -41,7 +41,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   must match the LCSC part's package exactly.
 - Stack-up: JLC04161H-7628, 4-layer 1.6 mm, 1 oz outer / 0.5 oz inner. L2 is solid GND and is
   never cut, except the copied MB1355 cut-out under the RF line (D-037) and the NFC coil keep-out (all layers,
-  D-039). Design rules are JLCPCB's (`pcb-design-rules`, D-036).
+  D-039). On r2, L3 carries signal tracks outside its hard pours (the VBAT corridor, ST's and TI's pours); the PWR_*
+  classes stay off it (0.5 oz, D-072). Design rules are JLCPCB's (`pcb-design-rules`, D-036).
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
@@ -201,7 +202,18 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `python3 scripts/pcb/r2_tidy.py --check | --apply` (repeatable): 90° corners become two 45° bends (0.5 down to
     0.05 mm), tees become vias (each track ends inside the via, on its own side), and the router's 0.075 mm necks are
     widened. Clearances are r2's rules written out. Copied copper is never touched.
-  - `python3 scripts/pcb/r2_fill.py --apply` (one shot): `gnd_fills.py`'s L1 / L4 GND fills and 5 mm stitching, on r2.
+  - `python3 scripts/pcb/r2_fill.py --apply [--board PATH]` (one shot): `gnd_fills.py`'s L1 / L4 GND fills and 5 mm
+    stitching, on r2 (stitching vias keep clear of L3 tracks).
+- r2's routing from the MCU out (D-072, replaces `r2_maze.py`'s passes 1, 3, 4 and 5 on r2; the fan-out stays):
+  `python3 scripts/pcb/r2_escape.py --route mcu --inner --small-vias`, then `--route simple`, `--route short`,
+  `--route long`, `--route left`, each with `--inner`, then `r2_tidy.py`, `r2_fill.py`, `pcb_rules apply`.
+  - `--route mcu`: U301's supply hops first (D-059), then its signals, longest first; the other nets wait.
+  - `--inner`: L3 as a third signal layer for the signal classes (`INNER_POWER`, `--inner-power MM` for PWR_* on L3).
+  - `--small-vias`: the fan-out's 0.25 / 0.15 mm via too; `--nets REGEX`: only those nets; `--board PATH`: a scratch
+    copy. `left` is pass 5's relaxed limits (D-071).
+  - On trial, not applied to r2: `--spread` (our free parts out of the 22 mm square round U301), `--caps` (U301's
+    decoupling caps further out), `--band` (ST's F.Cu strip ground gives way beside U301), `--via-free MM`,
+    `--try-pins MAP` (scratch only).
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).
