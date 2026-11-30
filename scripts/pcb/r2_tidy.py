@@ -8,19 +8,23 @@ The routing gate (pcb-design-rules, r2's .kicad_dru "quality: 45-degree corners 
 that clears; the rest stay. Here a corner of two tracks of one net on one layer, meeting end to end with nothing else at
 the point (no pad, via or third track), is cut by the largest chamfer in CHAMFERS that fits: both tracks shortened by
 it and a diagonal track at the narrower width between the new ends. The diagonal must clear every other net's track,
-arc, via and pad, the copies' and the power path's pours (GND fills flow round it) and the edge by CLEARANCE (the
-largest clearance in r2's rules: the RF class's 0.2 mm). Only tracks are touched, never a pad or a part, and only the
-inside of the corner gains copper.
+arc, via and pad, the copies' and the power path's pours (GND fills flow round it) and the edge (pair_gap, below). Only tracks are touched, never a pad or a part, and only the
+inside of the corner gains copper. Copper copied from the first board (the copies' and the phases', r2_copper.py: any
+item whose net, layer, ends and width match one there) is never changed; a tee with one copied track keeps that
+track's end where it is.
 
 A tee (three tracks at a point, or a track ending on another's middle) cannot meet the rule: three angles of 134 degrees
 do not fit round a point. It becomes a via (0.45 / 0.2 mm, else 0.25 / 0.15 mm, where it clears as above), with each
 track ending inside it 0.1 mm from its centre on its own side, so no two tracks share an end (as D-053 turned a ground
 tee into a via; a GND via also ties the junction to L2). Two tracks doubling back on each other lose the shorter. A track
-the router necked below 0.1 mm at a small pin is widened to 0.1 mm where that clears. Repeatable: a no-op once nothing
+the router necked below 0.1 mm at a small pin is widened to 0.1 mm where that clears. Clearances are r2's rules written
+out (pair_gap: pcbnew's scripting gives the classes' only): 0.15 mm, TI's 0.178 mm on the DRV8711's nets, 0.2 mm to the
+RF class and to pours. Repeatable: a no-op once nothing
 is left that fits. --check counts the corners and tees.
 """
 
 import argparse
+import fnmatch
 import math
 import pathlib
 import subprocess
@@ -29,13 +33,17 @@ import sys
 import pcbnew
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import r2_copper  # noqa: E402
 import r2_seed  # noqa: E402
 
 TARGET = r2_seed.TARGET
 PROJECT = TARGET.with_suffix(".kicad_pro")
 MIN_ANGLE = 134.0
 CHAMFERS = (0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05)
-CLEARANCE = 0.2
+CLEARANCE = 0.15
+TI_CLEARANCE = 0.178
+RF_CLEARANCE = 0.2
+RF_NETS = ("RF1", "RF_50", "RF_MATCH", "RF_ANT")
 EDGE = 0.3
 LEFT = 0.01
 # A tee's via: the classes' second size, then the board's smallest (r2_route.VIAS); the tracks end TEE_INSET inside it.
@@ -43,6 +51,12 @@ TEE_VIAS = ((0.45, 0.2), (0.25, 0.15))
 TEE_INSET = 0.1
 MIN_WIDTH = 0.1
 KEEP = []
+COPIED = set()
+
+
+def copied(item, board):
+    """Copper copied from the first board (the vendor copies', the phases': r2_copper.py) stays as it is."""
+    return r2_copper.key(item, board) in COPIED
 
 
 def key(p):
@@ -84,7 +98,7 @@ def corners(board):
         if len(tracks) != 2 or point in vias:
             continue
         a, b = tracks
-        if a.GetNetCode() != b.GetNetCode():
+        if a.GetNetCode() != b.GetNetCode() or copied(a, board) or copied(b, board):
             continue
         o = pcbnew.VECTOR2I(*point)
         if corner_angle(far_end(a, o), o, far_end(b, o)) >= MIN_ANGLE:
@@ -95,46 +109,67 @@ def corners(board):
     return out
 
 
+def short(name):
+    return name.rsplit("/", 1)[-1]
+
+
+def pair_gap(name, other_name, other_is_area):
+    """r2's clearance between a net and another item (the .kicad_pro classes and the .kicad_dru rules, which pcbnew's
+    scripting does not evaluate): 0.15 mm; TI's 0.178 mm where either is a DRV8711 net; 0.2 mm to the RF class and to
+    pours and rule areas."""
+    if other_is_area or short(name) in RF_NETS or short(other_name) in RF_NETS:
+        return RF_CLEARANCE
+    if fnmatch.fnmatchcase(name, "*/DRV_*") or fnmatch.fnmatchcase(other_name, "*/DRV_*"):
+        return TI_CLEARANCE
+    return CLEARANCE
+
+
 class Obstacles:
     def __init__(self, board):
         self.items = []
         for t in board.GetTracks():
             layers = (pcbnew.F_Cu, pcbnew.B_Cu) if t.GetClass() == "PCB_VIA" else (t.GetLayer(),)
             for layer in layers:
-                self.items.append((t.GetNetCode(), layer, t.GetEffectiveShape(layer), t.GetBoundingBox(), t))
+                self.items.append((t.GetNetCode(), layer, t.GetEffectiveShape(layer), t.GetBoundingBox(), t,
+                                   t.GetNetname(), False))
         for fp in board.GetFootprints():
             for p in fp.Pads():
                 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
                     if p.IsOnLayer(layer):
-                        self.items.append((p.GetNetCode(), layer, p.GetEffectiveShape(layer), p.GetBoundingBox(), p))
+                        self.items.append((p.GetNetCode(), layer, p.GetEffectiveShape(layer), p.GetBoundingBox(), p,
+                                           p.GetNetname(), False))
         for z in board.Zones():
             if z.GetIsRuleArea():
                 if z.GetDoNotAllowTracks():
                     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
                         if z.IsOnLayer(layer):
-                            self.items.append((-1, layer, z.Outline(), z.GetBoundingBox(), z))
+                            self.items.append((-1, layer, z.Outline(), z.GetBoundingBox(), z, "", True))
                 continue
             if z.GetNetname().rsplit("/", 1)[-1] == "GND":
                 continue
             for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
                 if z.IsOnLayer(layer):
-                    self.items.append((z.GetNetCode(), layer, z.Outline(), z.GetBoundingBox(), z))
+                    self.items.append((z.GetNetCode(), layer, z.Outline(), z.GetBoundingBox(), z, z.GetNetname(), True))
         edge = pcbnew.SHAPE_POLY_SET()
         board.GetBoardPolygonOutlines(edge, True)
         edge.Deflate(pcbnew.FromMM(EDGE), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, pcbnew.FromMM(0.01))
         self.inside = edge
 
+    def add(self, item, layer):
+        self.items.append((item.GetNetCode(), layer, item.GetEffectiveShape(layer), item.GetBoundingBox(), item,
+                           item.GetNetname(), False))
+
     def clear(self, segment, net, layer, skip):
         shape = segment.GetEffectiveShape(layer)
         box = segment.GetBoundingBox()
-        gap = pcbnew.FromMM(CLEARANCE)
-        box.Inflate(gap)
+        box.Inflate(pcbnew.FromMM(RF_CLEARANCE))
+        name = segment.GetNetname()
         if not (self.inside.Contains(segment.GetStart()) and self.inside.Contains(segment.GetEnd())):
             return False
-        for other_net, other_layer, other, obox, item in self.items:
+        for other_net, other_layer, other, obox, item, other_name, area in self.items:
             if other_layer != layer or any(item is s for s in skip) or (other_net == net and net > 0):
                 continue
-            if box.Intersects(obox) and other.Collide(shape, gap):
+            if box.Intersects(obox) and other.Collide(shape, pcbnew.FromMM(pair_gap(name, other_name, area))):
                 return False
         return True
 
@@ -162,6 +197,8 @@ def reversals(board):
         a, b = tracks
         o = pcbnew.VECTOR2I(*point)
         if a.GetNetCode() != b.GetNetCode() or corner_angle(far_end(a, o), o, far_end(b, o)) > 1.0:
+            continue
+        if copied(a, board) or copied(b, board):
             continue
         if at_pad_or_via(board, layer, o, vias):
             continue
@@ -209,7 +246,8 @@ def via_fits(board, obstacles, at, size, net):
     via.SetWidth(pcbnew.FromMM(size[0]))
     via.SetDrill(pcbnew.FromMM(size[1]))
     via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-    gap = pcbnew.FromMM(CLEARANCE)
+    name = net.GetNetname()
+    code = net.GetNetCode()
     if not obstacles.inside.Contains(at):
         return None
     ring = pcbnew.SHAPE_CIRCLE(at, via.GetWidth(pcbnew.F_Cu) // 2)
@@ -218,12 +256,13 @@ def via_fits(board, obstacles, at, size, net):
             return None
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         shape = via.GetEffectiveShape(layer)
-        for other_net, other_layer, other, obox, item in obstacles.items:
-            if other_layer == layer and (other_net != net or net <= 0) and other.Collide(shape, gap):
+        for other_net, other_layer, other, obox, item, other_name, area in obstacles.items:
+            if other_layer == layer and (other_net != code or code <= 0) and \
+                    other.Collide(shape, pcbnew.FromMM(pair_gap(name, other_name, area))):
                 return None
     for item in board.GetTracks():
         if item.GetClass() == "PCB_VIA":
-            reach = (item.GetWidth(pcbnew.F_Cu) + via.GetWidth(pcbnew.F_Cu)) / 2 + gap
+            reach = (item.GetWidth(pcbnew.F_Cu) + via.GetWidth(pcbnew.F_Cu)) / 2 + pcbnew.FromMM(RF_CLEARANCE)
             if (item.GetPosition() - at).EuclideanNorm() < reach:
                 return None
     return via
@@ -234,10 +273,22 @@ def tee_to_via(board, obstacles):
     an end (KiCad's angle rule looks at tracks that share one; 3 x 134 degrees do not fit round a point)."""
     done, left = 0, []
     for o, layer, at, trunk in tees(board):
-        net = at[0].GetNetCode()
-        via = next((v for v in (via_fits(board, obstacles, o, size, net) for size in TEE_VIAS) if v is not None), None)
+        inset = pcbnew.FromMM(TEE_INSET)
+        fixed = [tr for tr in at if copied(tr, board)]
+        if (trunk is not None and copied(trunk, board)) or len(fixed) > 1:
+            left.append((pcbnew.ToMM(o.x), pcbnew.ToMM(o.y), short(at[0].GetNetname()) + " (copied copper)"))
+            continue
+        at = [tr for tr in at if not copied(tr, board)] + fixed
+        reach = [tr.GetLength() for tr in at if not copied(tr, board)]
+        if trunk is not None:
+            reach += [(trunk.GetStart() - o).EuclideanNorm(), (trunk.GetEnd() - o).EuclideanNorm()]
+        if min(reach) <= inset * 1.5:
+            left.append((pcbnew.ToMM(o.x), pcbnew.ToMM(o.y), short(at[0].GetNetname())))
+            continue
+        via = next((v for v in (via_fits(board, obstacles, o, size, at[0].GetNet()) for size in TEE_VIAS)
+                    if v is not None), None)
         if via is None:
-            left.append((pcbnew.ToMM(o.x), pcbnew.ToMM(o.y), at[0].GetNetname().rsplit("/", 1)[-1]))
+            left.append((pcbnew.ToMM(o.x), pcbnew.ToMM(o.y), short(at[0].GetNetname())))
             continue
         tracks = list(at)
         if trunk is not None:
@@ -251,11 +302,9 @@ def tee_to_via(board, obstacles):
             board.Add(tail)
             KEEP.append(tail)
             tracks += [trunk, tail]
-        inset = pcbnew.FromMM(TEE_INSET)
-        if any(tr.GetLength() <= inset * 1.5 for tr in tracks):
-            left.append((pcbnew.ToMM(o.x), pcbnew.ToMM(o.y), at[0].GetNetname().rsplit("/", 1)[-1]))
-            continue
         for tr in tracks:
+            if any(tr is f for f in fixed):
+                continue
             if key(tr.GetStart()) == key(o):
                 tr.SetStart(along(o, tr.GetEnd(), inset))
             else:
@@ -264,7 +313,7 @@ def tee_to_via(board, obstacles):
         board.Add(via)
         KEEP.append(via)
         for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
-            obstacles.items.append((net, lay, via.GetEffectiveShape(lay), via.GetBoundingBox(), via))
+            obstacles.add(via, lay)
         done += 1
     return done, left
 
@@ -299,8 +348,7 @@ def chamfer_corners(board, obstacles):
             board.Add(diagonal)
             KEEP.append(diagonal)
             layer = a.GetLayer()
-            obstacles.items.append((a.GetNetCode(), layer, diagonal.GetEffectiveShape(layer), diagonal.GetBoundingBox(),
-                                    diagonal))
+            obstacles.add(diagonal, layer)
             sizes[c] = sizes.get(c, 0) + 1
             cut += 1
             done = True
@@ -314,7 +362,7 @@ def widen_necks(board, obstacles):
     """Tracks below the board's minimum width (the router's neck-down at small pins) go to MIN_WIDTH where that clears."""
     widened, left = 0, []
     for tr in board.GetTracks():
-        if tr.GetClass() != "PCB_TRACK" or tr.GetWidth() >= pcbnew.FromMM(MIN_WIDTH):
+        if tr.GetClass() != "PCB_TRACK" or tr.GetWidth() >= pcbnew.FromMM(MIN_WIDTH) or copied(tr, board):
             continue
         was = tr.GetWidth()
         tr.SetWidth(pcbnew.FromMM(MIN_WIDTH))
@@ -328,6 +376,9 @@ def widen_necks(board, obstacles):
 
 def stage(apply, path=TARGET):
     board = pcbnew.LoadBoard(str(path))
+    first = pcbnew.LoadBoard(str(r2_copper.FIRST))
+    KEEP.append(first)
+    COPIED.update(r2_copper.copper(first))
     if not apply:
         print(f"{len(corners(board))} corners sharper than {MIN_ANGLE:g} degrees between two tracks; "
               f"{len(tees(board))} tees without a pad or via")
