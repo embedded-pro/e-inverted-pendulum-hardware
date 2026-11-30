@@ -4,27 +4,28 @@
     python3 scripts/pcb/r2_escape.py --spread [--board PATH]          our parts out of the MCU zone (one shot)
     python3 scripts/pcb/r2_escape.py --caps [--board PATH]            our decoupling caps further out (CAPS, CAP_ZONE)
     python3 scripts/pcb/r2_escape.py --route mcu [--board PATH]       U301's supplies, then its signals, first
-    python3 scripts/pcb/r2_escape.py --route simple|short|long|left   then route_simple (pass 1), route_maze --max-length
-                                                                      8 (pass 3), route_maze (pass 4), and pass 5's
-                                                                      relaxed limits (D-071) on what is left
+    python3 scripts/pcb/r2_escape.py --route simple|short|long|left   then route_simple (pass 1), route_maze
+                                                                      --max-length 8 (pass 3), route_maze (pass 4) and
+                                                                      pass 5's relaxed limits (D-071) on what is left
     python3 scripts/pcb/r2_escape.py --try-pins MAP --board PATH      a scratch copy only: U301's pads re-netted to a
                                                                       pin map (function pin per line), to compare maps
 
-Why (owner, 2026-11-30, "start by the MCU"): D-070 / D-071 left 25 signals open, most at U301's fan-out vias. Between 5
-and 8 mm from U301's centre r2 carried 4.4x the track per mm2 of the rest of the board (1.46 vs 0.33), almost all of it
-U301's own nets running round the MCU close in; 11 of its signal pins face ST's RF strip (MB1355's F.Cu / B.Cu GND pours,
-x -11.8..+18.2, y -12.7..-4.2 mm from U301's centre), which leaves them no way out.
+Why (owner, 2026-11-30, "start by the MCU"): D-070 / D-071 left 25 signals open, most at U301's fan-out vias.
+Between 5 and 8 mm from U301's centre r2 carried 4.4x the track per mm2 of the rest of the board (1.46 vs 0.33), almost
+all of it U301's own nets running round the MCU close in; 11 of its signal pins face ST's RF strip (MB1355's F.Cu /
+B.Cu GND pours, x -11.8..+18.2, y -12.7..-4.2 mm from U301's centre), which leaves them no way out.
 
 --spread: our parts with no reason to sit at U301 leave the square of half-size ZONE round its centre: the nearest legal
 spot (r2_place's rules: courtyard gap, edge, footprint keep-outs, the copies' copper) to the pin or part they serve
-(r2_place.ATTACH), or to where they stand (the test pads). They go in ATTACH order, a part's own support parts after it.
-Only SPREAD and the test pads move (with the parts attached to them); a part with no legal spot outside stays where it is,
-an obstacle to the rest.
+(r2_place.ATTACH), or to where they stand (the test pads). They go in ATTACH order, a part's own support parts after
+it. Only SPREAD and the test pads move (with the parts attached to them); a part with no legal spot outside stays where
+it is, an obstacle to the rest.
 
 --route: route_maze (D-057 / D-058). --via-free MM: no new via within that Chebyshev distance of U301's centre, except
 for U301's supplies (D-059's hops); off by default (the trial run: it cost the grounds and supplies near U301 their
 vias). --small-vias: the fan-out's 0.25 / 0.15 mm via is offered too. --inner: L3 (In2.Cu) is a third signal layer
-outside its hard pours (inner_layer). ZONE_COST can add a track cost near U301.
+outside its hard pours, signal classes only (inner_layer). --band: ST's F.Cu strip ground gives way in BAND.
+--nets REGEX: only the matching short net names. ZONE_COST can add a track cost near U301.
 'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
 signals by ORDER; the supplies' other connections wait for the later passes.
 """
@@ -44,7 +45,8 @@ MCU = "U301"
 ZONE = 11.0
 # The parts the owner agreed to move (2026-11-30): the VBAT divider (C103, its charge reservoir, stays at the ADC pin),
 # BOOT0's pull-down, the status LED and its resistor, the flash's WP pull-up, the LDO; and the test pads. A part
-# attached to one of them (r2_place.ATTACH) goes with it. The SPI clock resistors stay: source terminations at their pins.
+# attached to one of them (r2_place.ATTACH) goes with it. The SPI clock resistors stay: source terminations at their
+# pins.
 SPREAD = {"R104", "R105", "R302", "R801", "D801", "R703", "U202"}
 # (Chebyshev mm from U301's centre, cost multiplier), outermost first. Empty: a 2-4x cost near U301 made the A* search
 # exhaust maze.MAX_EXPANSIONS and report "no path" where one exists (trial run, 2026-11-30); routing U301's nets first
@@ -53,6 +55,9 @@ ZONE_COST = ()
 VIA_FREE = 0.0
 SMALL_VIAS = ((0.6, 0.3), (0.45, 0.2), (0.25, 0.15))
 SUPPLIES = ("+3V3", "VDDA")
+# The PWR_* classes on L3 (0.5 oz): None keeps them off it; a width (mm) lets them on at that width, on every layer of
+# the route (the plugin's netclasses check wants 0.297 mm for PWR_0.6A on 0.5 oz, D-072).
+INNER_POWER = None
 # --caps (owner, 2026-11-30: "move the caps away from the MCU to free J301's lines"): our decoupling caps round U301 go
 # to the nearest legal spot (r2_place's rules) with their courtyard outside the square of half-size CAP_ZONE round
 # U301's centre, their supply pad towards the pin they serve; they stay locked anchors. Not moved: C301 (pin 30, under
@@ -321,9 +326,10 @@ def mcu_first(RM, mcu_nets):
 
 def inner_layer(M, RS):
     """L3 (In2.Cu) as a third signal layer (owner, 2026-11-30; ST routes MB1355's top-side MCU pins on its inner
-    layers): maze routes on it outside its hard pours (the L3 VBAT corridor, ST's In2 RF-strip ground, TI's pours), and L3's
-    GND fill gives way like the outer GND fills (maze.soft_fill). A via or a through-hole pad can start or end a route on
-    it directly. L2 stays solid."""
+    layers): maze routes on it outside its hard pours (the L3 VBAT corridor, ST's In2 RF-strip ground, TI's pours),
+    and L3's GND fill gives way like the outer GND fills (maze.soft_fill). A via or a through-hole pad can start or end
+    a route on it directly. L2 stays solid. The PWR_* classes stay off it: L3 is 0.5 oz, where the plugin's netclasses
+    check wants 0.297 mm for PWR_0.6A against 0.15 mm outside (D-072)."""
     import pcbnew
     M.LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu)
     layers = RS.Terminal.layers
@@ -334,10 +340,22 @@ def inner_layer(M, RS):
             found = found + [pcbnew.In2_Cu]
         return found
     RS.Terminal.layers = with_inner
+    route = M.Router.route
+
+    def inner_width(self, a, b, width, *args, **kwargs):
+        if a.item.GetNetClassName().startswith("PWR_") and kwargs.get("layers") is None and len(args) < 3:
+            if INNER_POWER is None:
+                kwargs["layers"] = (0, 1)
+            else:
+                width = max(width, pcbnew.FromMM(INNER_POWER))
+        return route(self, a, b, width, *args, **kwargs)
+    M.Router.route = inner_width
 
 
-def stage(step, via_free=None, small_vias=False, inner=False, band=False):
-    global VIA_FREE
+def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=None, inner_power=None):
+    global VIA_FREE, INNER_POWER
+    if inner_power is not None:
+        INNER_POWER = inner_power
     if via_free is not None:
         VIA_FREE = via_free
     import pcbnew
@@ -366,6 +384,8 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False):
         M.VIA_SIZES = SMALL_VIAS
     if inner:
         inner_layer(M, RS)
+    if nets:
+        r2_maze.only(RM, nets)
     if step == "mcu":
         nets = {short(p.GetNetname()) for p in mcu.Pads() if p.GetNetCode() > 0} - {"GND"}
         mcu_first(RM, nets)
@@ -396,12 +416,16 @@ def main():
     parser.add_argument("--inner", action="store_true", help="with --route: L3 (In2.Cu) as a third signal layer")
     parser.add_argument("--band", action="store_true", help="with --route: ST's F.Cu strip ground gives way in BAND")
     parser.add_argument("--small-vias", action="store_true",
-                        help="with --route: the fan-out's 0.25 / 0.15 mm via too (D-048), after 0.6 / 0.3 and 0.45 / 0.2")
+                        help="with --route: the fan-out's 0.25 / 0.15 mm via (D-048) after 0.6 / 0.3 and 0.45 / 0.2")
+    parser.add_argument("--inner-power", type=float, metavar="MM",
+                        help="with --inner: the PWR_* classes on L3 too, at this width (INNER_POWER)")
+    parser.add_argument("--nets", metavar="REGEX",
+                        help="with --route short / long / left: only the matching short net names")
     args = parser.parse_args()
     if args.board:
         use(args.board)
     if args.stage:
-        stage(args.stage, args.via_free, args.small_vias, args.inner, args.band)
+        stage(args.stage, args.via_free, args.small_vias, args.inner, args.band, args.nets, args.inner_power)
         return
     step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith("pins:") and not args.board:
@@ -418,6 +442,10 @@ def main():
         command += ["--inner"]
     if args.band:
         command += ["--band"]
+    if args.nets:
+        command += ["--nets", args.nets]
+    if args.inner_power is not None:
+        command += ["--inner-power", str(args.inner_power)]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:

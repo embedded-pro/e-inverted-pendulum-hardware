@@ -63,6 +63,9 @@ PAD_HOLE_GAP = 0.28
 HOLE_TO_HOLE = 0.2
 HOLE_TO_COPPER = 0.2
 BODY_GAP = 0.1
+# A track's edge keeps this far from a track keep-out: KiCad's teardrop at a via or pad widens the track there, and a
+# teardrop inside the rule area is a DRC error (r2, BUCK_SS on L3 beside BUCK_SW_QUIET, D-072).
+KEEP_GAP = 0.1
 MEETING_MM = 0.25
 LABEL_GAP = 0.05
 VIA_SIZES = ((0.6, 0.3), (0.45, 0.2))
@@ -355,7 +358,7 @@ class Router:
         for layer in LAYERS:
             d = dist[layer]
             free.append((d["other"] >= half + clearance + tol) & (d["wide"] >= half + wide + tol)
-                        & (d["zone"] >= half + WIDE_CLEARANCE + tol) & (d["own"] >= half + tol) & (d["keep"] >= half + tol) & (npth >= half + NPTH_GAP + tol))
+                        & (d["zone"] >= half + WIDE_CLEARANCE + tol) & (d["own"] >= half + tol) & (d["keep"] >= half + KEEP_GAP + tol) & (npth >= half + NPTH_GAP + tol))
             mult = np.ones(d["other"].shape, dtype=np.uint8)
             if dist["hot"]:
                 mult[d["hot"] < PENALTY_MM] = PENALTY

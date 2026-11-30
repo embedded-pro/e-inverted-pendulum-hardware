@@ -206,7 +206,7 @@ def via_problems(board, world, net, position, size, pours_ok=()):
             problems.append(f"hole near {RS.short(item.GetNetname())}")
         if item.GetNetCode() == net.GetNetCode():
             continue
-        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for layer in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
             if item.IsOnLayer(layer) and (item.GetEffectiveShape(layer).Collide(ring, mm(max(0.2, R.rule_clearance(item, probe))))
                                           or item.GetEffectiveShape(layer).Collide(hole, mm(RS.HOLE_TO_COPPER))):
                 problems.append(f"copper {RS.short(item.GetNetname())}")
