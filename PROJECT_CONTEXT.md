@@ -99,8 +99,19 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   against the gyro's 25–29 kHz band (#2), and the flash's stock (2 at JLCPCB for 6 needed).
 - Placement: the owner's 83 anchors (locked), the plugin's optimizer, then `scripts/pcb/r2_place.py` puts 106 support
   parts at the pins they serve and the clamps at D-060's spots; the optimizer places the test pads. Gate: valid,
-  ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. No copper yet. Renders:
-  `docs/images/r2/`.
+  ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. Renders:
+  `docs/images/r2/`. The owner signed off the placement gate on 2026-11-29.
+- Routing (D-069, D-070, D-071, D-072):
+  - The copies' copper is copied from the first board: 326 tracks, 4 arcs, 421 vias, 17 pours and the L2 plane.
+  - The power path is scripted: L1 pours, the L3 VBAT corridor, via arrays and joins.
+  - The rest is routed by the first board's MCU fan-out (38 pins) and routing passes 1, 3 and 4 (`r2_maze.py`).
+  - Pass 5 (D-071): the 29 signals left open, with up to four vias and a wider search: 4 routed (ENC_R_Z,
+    VBAT_SENSE, SPI1_MISO, SPI1_MOSI); 25 find no path into the fan-out.
+  - D-072 replaced passes 1, 3, 4 and 5: U301's nets first (`r2_escape.py`), with L3 as a third signal layer for
+    the signal classes; L2 stays solid. U301 pins not reaching their part: 11 (D-071: 21).
+  - L1 / L4 GND fills with 107 stitching vias.
+  - DRC: 0 errors, parity 0, 41 unconnected. Freerouting's first pass left 86 open and 70 corner errors.
+  - Open items for the owner are listed in D-072.
 
 ## Still to check or do
 

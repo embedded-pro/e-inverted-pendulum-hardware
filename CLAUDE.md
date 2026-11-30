@@ -41,7 +41,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   must match the LCSC part's package exactly.
 - Stack-up: JLC04161H-7628, 4-layer 1.6 mm, 1 oz outer / 0.5 oz inner. L2 is solid GND and is
   never cut, except the copied MB1355 cut-out under the RF line (D-037) and the NFC coil keep-out (all layers,
-  D-039). Design rules are JLCPCB's (`pcb-design-rules`, D-036).
+  D-039). On r2, L3 carries signal tracks outside its hard pours (the VBAT corridor, ST's and TI's pours); the PWR_*
+  classes stay off it (0.5 oz, D-072). Design rules are JLCPCB's (`pcb-design-rules`, D-036).
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
@@ -170,6 +171,49 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   board's metrics). After a schematic change: `sync.py`, net-class patterns for new nets in r2's `.kicad_pro` (as
   `docs/power-map.md`), `netclasses.py apply` and `pcb_rules.py apply`, new parts into `ATTACH`, then from
   `r2_place.py --apply` on.
+- r2's copper (D-069), in order:
+  - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
+    plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.
+    Repeatable: it adds only what r2 lacks.
+  - `python3 scripts/pcb/r2_place.py --apply --only <refs>`: moves our parts that sit on copied copper, with the rest
+    held. A spot is legal where the pads clear other nets by 0.2 mm (a full `--apply` keeps whole courtyards off
+    copper, so it belongs before any copper of r2's own).
+  - `python3 scripts/pcb/r2_power.py --apply` (one shot): the L1 power-entry pours, the L3 VBAT corridor and GND, the
+    via arrays, the buck switch node, the thin VBAT branches and the clamps.
+  - `python3 scripts/pcb/r2_power.py --joins` (repeatable): ties every loose pad of the deliberate nets (VBAT, the
+    phases, the sense nodes and inputs) to its net's main copper.
+  - `python3 scripts/pcb/r2_maze.py --fanout | --simple | --maze [--max-length 8]` (D-070, D-071, r2's routing): runs the
+    first board's tools on r2 (`board.BOARD` set to r2 in its pcbnew stage), in this order:
+    - `--fanout`: `mcu_escape.py`'s MCU fan-out;
+    - `--simple`: `route_simple.py`, pass 1;
+    - `--maze --max-length 8`: `route_maze.py`, pass 3;
+    - `--maze`: `route_maze.py`, pass 4.
+
+    Each step is a no-op once done. `--maze --relaxed [--nets REGEX]` is pass 5 (D-071): the connections left, with up
+    to four vias, the 0.25 / 0.15 mm via too, a 25 mm window, 5× the expansions and six tries; `--nets` limits it to
+    the matching short net names. `--board PATH` runs a step on a scratch copy of r2's folder (pass 5 takes about an
+    hour). `--pin30` tries ST's pin-30 stub and via; it fails JLCPCB's hole-to-copper beside pin 29, so it isn't
+    applied (`docs/rf.md` §11).
+  - `python3 scripts/pcb/r2_route.py --apply [--passes 20] [--keep DIR]` (D-069, superseded by D-070, kept as the
+    record): Freerouting 2.5.0 (Java 25) through the plugin's `route.py` for the rest. The skip list covers the classes PWR_4.2A / PWR_2A / SENSE / RF_50 / CLK, the
+    switch nodes and the NFC coil. The scratch copy keeps tracks off L2 / L3 (power layers) and off the pours (D-058's
+    give-way rules). Each class's via list is 0.6/0.3, 0.45/0.2, 0.25/0.15. It works round three `route.py` bugs
+    (outline arcs, glob net classes, via padstacks).
+  - `python3 scripts/pcb/r2_tidy.py --check | --apply` (repeatable): 90° corners become two 45° bends (0.5 down to
+    0.05 mm), tees become vias (each track ends inside the via, on its own side), and the router's 0.075 mm necks are
+    widened. Clearances are r2's rules written out. Copied copper is never touched.
+  - `python3 scripts/pcb/r2_fill.py --apply [--board PATH]` (one shot): `gnd_fills.py`'s L1 / L4 GND fills and 5 mm
+    stitching, on r2 (stitching vias keep clear of L3 tracks).
+- r2's routing from the MCU out (D-072, replaces `r2_maze.py`'s passes 1, 3, 4 and 5 on r2; the fan-out stays):
+  `python3 scripts/pcb/r2_escape.py --route mcu --inner --small-vias`, then `--route simple`, `--route short`,
+  `--route long`, `--route left`, each with `--inner`, then `r2_tidy.py`, `r2_fill.py`, `pcb_rules apply`.
+  - `--route mcu`: U301's supply hops first (D-059), then its signals, longest first; the other nets wait.
+  - `--inner`: L3 as a third signal layer for the signal classes (`INNER_POWER`, `--inner-power MM` for PWR_* on L3).
+  - `--small-vias`: the fan-out's 0.25 / 0.15 mm via too; `--nets REGEX`: only those nets; `--board PATH`: a scratch
+    copy. `left` is pass 5's relaxed limits (D-071).
+  - Tried, not applied to r2 (worse, D-072): `--spread` (our free parts out of the 22 mm square round U301), `--caps` (U301's
+    decoupling caps further out), `--band` (ST's F.Cu strip ground gives way beside U301), `--via-free MM`,
+    `--try-pins MAP` (scratch only).
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).
