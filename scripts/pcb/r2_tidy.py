@@ -124,30 +124,34 @@ def pair_gap(name, other_name, other_is_area):
     return CLEARANCE
 
 
+# The signal layers: L1, L4 and L3 (In2.Cu, a signal layer outside its pours since D-072). L2 is the solid GND plane.
+SIGNAL_LAYERS = (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
+
+
 class Obstacles:
     def __init__(self, board):
         self.items = []
         for t in board.GetTracks():
-            layers = (pcbnew.F_Cu, pcbnew.B_Cu) if t.GetClass() == "PCB_VIA" else (t.GetLayer(),)
+            layers = SIGNAL_LAYERS if t.GetClass() == "PCB_VIA" else (t.GetLayer(),)
             for layer in layers:
                 self.items.append((t.GetNetCode(), layer, t.GetEffectiveShape(layer), t.GetBoundingBox(), t,
                                    t.GetNetname(), False))
         for fp in board.GetFootprints():
             for p in fp.Pads():
-                for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                for layer in SIGNAL_LAYERS:
                     if p.IsOnLayer(layer):
                         self.items.append((p.GetNetCode(), layer, p.GetEffectiveShape(layer), p.GetBoundingBox(), p,
                                            p.GetNetname(), False))
         for z in board.Zones():
             if z.GetIsRuleArea():
                 if z.GetDoNotAllowTracks():
-                    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                    for layer in SIGNAL_LAYERS:
                         if z.IsOnLayer(layer):
                             self.items.append((-1, layer, z.Outline(), z.GetBoundingBox(), z, "", True))
                 continue
             if z.GetNetname().rsplit("/", 1)[-1] == "GND":
                 continue
-            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            for layer in SIGNAL_LAYERS:
                 if z.IsOnLayer(layer):
                     self.items.append((z.GetNetCode(), layer, z.Outline(), z.GetBoundingBox(), z, z.GetNetname(), True))
         edge = pcbnew.SHAPE_POLY_SET()
@@ -254,9 +258,11 @@ def via_fits(board, obstacles, at, size, net):
     for z in board.Zones():
         if z.GetIsRuleArea() and z.GetDoNotAllowVias() and z.Outline().Collide(ring, 0):
             return None
-    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+    for layer in SIGNAL_LAYERS:
         shape = via.GetEffectiveShape(layer)
         for other_net, other_layer, other, obox, item, other_name, area in obstacles.items:
+            if area and layer == pcbnew.In2_Cu and item.GetClass() == "ZONE" and not item.GetIsRuleArea():
+                continue
             if other_layer == layer and (other_net != code or code <= 0) and \
                     other.Collide(shape, pcbnew.FromMM(pair_gap(name, other_name, area))):
                 return None
@@ -312,7 +318,7 @@ def tee_to_via(board, obstacles):
         via.SetNet(at[0].GetNet())
         board.Add(via)
         KEEP.append(via)
-        for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for lay in SIGNAL_LAYERS:
             obstacles.add(via, lay)
         done += 1
     return done, left
