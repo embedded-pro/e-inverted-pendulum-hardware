@@ -112,6 +112,13 @@ def only(RM, pattern):
     RM.candidates = chosen
 
 
+def use(board):
+    """Work on another copy of r2 (a scratch folder holding the whole project), not the repository's."""
+    global TARGET, PROJECT
+    TARGET = pathlib.Path(board).resolve()
+    PROJECT = TARGET.with_suffix(".kicad_pro")
+
+
 def stage(step, max_length, relaxed=False, nets=None):
     import pcbnew
     import board as B
@@ -147,7 +154,10 @@ def main():
     parser.add_argument("--max-length", type=float, help="with --maze: only connections up to this length (pass 3)")
     parser.add_argument("--relaxed", action="store_true", help="with --maze: pass 5's limits (RELAXED)")
     parser.add_argument("--nets", help="with --maze: only nets whose short name matches this regular expression")
+    parser.add_argument("--board", type=pathlib.Path, help="a scratch copy of r2's folder's board instead of r2's")
     args = parser.parse_args()
+    if args.board:
+        use(args.board)
     if args.stage:
         stage(args.stage, args.max_length, args.relaxed, args.nets)
         return
@@ -164,6 +174,8 @@ def main():
         command += ["--relaxed"]
     if args.nets:
         command += ["--nets", args.nets]
+    if args.board:
+        command += ["--board", str(TARGET)]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:
