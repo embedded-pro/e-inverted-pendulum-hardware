@@ -101,14 +101,16 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   parts at the pins they serve and the clamps at D-060's spots; the optimizer places the test pads. Gate: valid,
   ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. Renders:
   `docs/images/r2/`. The owner signed off the placement gate on 2026-11-29.
-- Routing (D-069, D-070):
+- Routing (D-069, D-070, D-071):
   - The copies' copper is copied from the first board: 326 tracks, 4 arcs, 421 vias, 17 pours and the L2 plane.
   - The power path is scripted: L1 pours, the L3 VBAT corridor, via arrays and joins.
   - The rest is routed by the first board's MCU fan-out (38 pins) and routing passes 1, 3 and 4 (`r2_maze.py`).
-  - L1 / L4 GND fills with 123 stitching vias.
-  - DRC: 0 errors, parity 0, 46 unconnected. Freerouting's first pass, which this replaces, left 86 open and 70
+  - Pass 5 (D-071): the 29 signals left open, with up to four vias and a wider search: 4 routed (ENC_R_Z,
+    VBAT_SENSE, SPI1_MISO, SPI1_MOSI); 25 find no path into the fan-out.
+  - L1 / L4 GND fills with 120 stitching vias.
+  - DRC: 0 errors, parity 0, 42 unconnected. Freerouting's first pass, which this replaces, left 86 open and 70
     corner errors.
-  - Open items for the owner are listed in D-070.
+  - Open items for the owner are listed in D-070 and D-071.
 
 ## Still to check or do
 

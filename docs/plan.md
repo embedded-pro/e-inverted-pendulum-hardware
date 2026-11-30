@@ -252,13 +252,14 @@ is frozen as committed.
 
 **r2 placement gate: signed off by the owner (2026-11-29).** "Route as placed", D505–D508 where they are.
 
-**r2 routing (D-069, D-070), for the owner's review.**
+**r2 routing (D-069, D-070, D-071), for the owner's review.**
 - The copies' copper is copied from the first board.
 - The power path and the deliberate joins are scripted.
 - The rest is routed by the first board's MCU fan-out and maze router (D-070). Freerouting's first pass (D-069) is
   replaced.
 - Then the L1 / L4 ground fills.
-- DRC: 0 errors, parity 0, 46 unconnected (the first board: 46). The open items are listed in D-070.
+- Pass 5 (D-071) retried the 29 open signals with relaxed limits (up to four vias): 4 routed.
+- DRC: 0 errors, parity 0, 42 unconnected (the first board: 46). The open items are listed in D-070 and D-071.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
