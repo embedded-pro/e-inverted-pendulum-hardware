@@ -6,6 +6,7 @@
     python3 scripts/pcb/r2_maze.py --simple                 route_simple.py, pass 1 (D-054)
     python3 scripts/pcb/r2_maze.py --maze --max-length 8    route_maze.py, pass 3 (D-057)
     python3 scripts/pcb/r2_maze.py --maze                   route_maze.py, pass 4 (D-058, D-059)
+    python3 scripts/pcb/r2_maze.py --maze --relaxed [--nets REGEX]   pass 5: what is left, with RELAXED limits (D-071)
 
 Those scripts work on board.BOARD, the frozen first board (D-067); their pcbnew stage runs here with board.BOARD and
 board.PROJECT set to r2, so the same code routes r2 and the first board's files are never touched. Each step keeps its
@@ -23,6 +24,7 @@ pad.
 
 import argparse
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -37,6 +39,12 @@ PIN30_STUB = ((136.7451, 89.0864), (136.7451, 88.7019), (136.7951, 88.6519), (13
 PIN30_STUB_WIDTH = 0.25
 PIN30_VIA = (136.8299, 88.4538)
 PIN30_VIA_SIZE = (0.3, 0.2)
+# Pass 5 (D-071): the router's limits for the connections passes 3 and 4 left (maze.py: two vias of 0.6 / 0.3 or
+# 0.45 / 0.2 mm, a window 4 then 12 mm round the ends, 600 000 expansions; route_maze: 3 tries per island gap). Here
+# up to four vias, the board's smallest via too (0.25 / 0.15 mm, the fan-out's, D-048; r2 already has 0.15 mm holes,
+# D-049), a third window of 25 mm, five times the expansions and six tries per gap.
+RELAXED = {"via_sizes": ((0.6, 0.3), (0.45, 0.2), (0.25, 0.15)), "max_vias": 4, "margins": (4.0, 12.0, 25.0),
+           "max_expansions": 3_000_000, "tries_per_gap": 6}
 KEEP = []
 
 
@@ -80,7 +88,31 @@ def pin30():
           f"{PIN30_VIA_SIZE[0]} / {PIN30_VIA_SIZE[1]} mm via at mechanical {RF.board_to_mech(via.GetPosition())}")
 
 
-def stage(step, max_length):
+def relax(M, RM):
+    """Pass 5's router limits (RELAXED): more vias and room for the connections passes 3 and 4 left."""
+    M.VIA_SIZES = RELAXED["via_sizes"]
+    M.MAX_VIAS = RELAXED["max_vias"]
+    M.MAX_EXPANSIONS = RELAXED["max_expansions"]
+    RM.TRIES_PER_GAP = RELAXED["tries_per_gap"]
+    route = M.Router.route
+
+    def wider(self, a, b, width, *args, **kwargs):
+        kwargs.setdefault("margins", RELAXED["margins"])
+        return route(self, a, b, width, *args, **kwargs)
+    M.Router.route = wider
+
+
+def only(RM, pattern):
+    """route_maze's candidate pairs limited to the nets whose short name matches pattern."""
+    candidates = RM.candidates
+    regex = re.compile(pattern)
+
+    def chosen(*args, **kwargs):
+        return [p for p in candidates(*args, **kwargs) if regex.fullmatch(p[1])]
+    RM.candidates = chosen
+
+
+def stage(step, max_length, relaxed=False, nets=None):
     import pcbnew
     import board as B
     B.pcbnew = pcbnew
@@ -94,7 +126,12 @@ def stage(step, max_length):
         import route_simple as RS
         RS.stage()
     else:
+        import maze as M
         import route_maze as RM
+        if relaxed:
+            relax(M, RM)
+        if nets:
+            only(RM, nets)
         RM.stage(max_length, None)
 
 
@@ -108,12 +145,14 @@ def main():
     steps.add_argument("--pcbnew-stage", choices=("pin30", "fanout", "simple", "maze"), dest="stage",
                        help=argparse.SUPPRESS)
     parser.add_argument("--max-length", type=float, help="with --maze: only connections up to this length (pass 3)")
+    parser.add_argument("--relaxed", action="store_true", help="with --maze: pass 5's limits (RELAXED)")
+    parser.add_argument("--nets", help="with --maze: only nets whose short name matches this regular expression")
     args = parser.parse_args()
     if args.stage:
-        stage(args.stage, args.max_length)
+        stage(args.stage, args.max_length, args.relaxed, args.nets)
         return
-    if args.max_length is not None and args.step != "maze":
-        parser.error("--max-length goes with --maze")
+    if (args.max_length is not None or args.relaxed or args.nets) and args.step != "maze":
+        parser.error("--max-length, --relaxed and --nets go with --maze")
     project = PROJECT.read_bytes()
     if args.step == "fanout":
         import mcu_escape as E
@@ -121,6 +160,10 @@ def main():
     command = [sys.executable, __file__, "--pcbnew-stage", args.step]
     if args.max_length is not None:
         command += ["--max-length", str(args.max_length)]
+    if args.relaxed:
+        command += ["--relaxed"]
+    if args.nets:
+        command += ["--nets", args.nets]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:
