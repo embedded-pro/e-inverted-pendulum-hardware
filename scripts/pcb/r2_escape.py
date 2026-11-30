@@ -22,7 +22,8 @@ an obstacle to the rest.
 
 --route: route_maze (D-057 / D-058). --via-free MM: no new via within that Chebyshev distance of U301's centre, except
 for U301's supplies (D-059's hops); off by default (the trial run: it cost the grounds and supplies near U301 their
-vias). --small-vias: the fan-out's 0.25 / 0.15 mm via is offered too. ZONE_COST can add a track cost near U301.
+vias). --small-vias: the fan-out's 0.25 / 0.15 mm via is offered too. --inner: L3 (In2.Cu) is a third signal layer
+outside its hard pours (inner_layer). ZONE_COST can add a track cost near U301.
 'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
 signals by ORDER; the supplies' other connections wait for the later passes.
 """
@@ -228,7 +229,24 @@ def mcu_first(RM, mcu_nets):
     RM.candidates = chosen
 
 
-def stage(step, via_free=None, small_vias=False):
+def inner_layer(M, RS):
+    """L3 (In2.Cu) as a third signal layer (owner, 2026-11-30; ST routes MB1355's top-side MCU pins on its inner
+    layers): maze routes on it outside its hard pours (the L3 VBAT corridor, ST's In2 RF-strip ground, TI's pours), and L3's
+    GND fill gives way like the outer GND fills (maze.soft_fill). A via or a through-hole pad can start or end a route on
+    it directly. L2 stays solid."""
+    import pcbnew
+    M.LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu)
+    layers = RS.Terminal.layers
+
+    def with_inner(self):
+        found = layers(self)
+        if self.kind == "via" or (self.kind == "pad" and self.item.HasHole()):
+            found = found + [pcbnew.In2_Cu]
+        return found
+    RS.Terminal.layers = with_inner
+
+
+def stage(step, via_free=None, small_vias=False, inner=False):
     global VIA_FREE
     if via_free is not None:
         VIA_FREE = via_free
@@ -251,6 +269,8 @@ def stage(step, via_free=None, small_vias=False):
     zone_patch(M, mcu.GetPosition())
     if small_vias:
         M.VIA_SIZES = SMALL_VIAS
+    if inner:
+        inner_layer(M, RS)
     if step == "mcu":
         nets = {short(p.GetNetname()) for p in mcu.Pads() if p.GetNetCode() > 0} - {"GND"}
         mcu_first(RM, nets)
@@ -276,13 +296,14 @@ def main():
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)
     parser.add_argument("--board", type=pathlib.Path, help="a scratch copy of r2's folder's board instead of r2's")
     parser.add_argument("--via-free", type=float, help="with --route: no new via within this Chebyshev mm of U301")
+    parser.add_argument("--inner", action="store_true", help="with --route: L3 (In2.Cu) as a third signal layer")
     parser.add_argument("--small-vias", action="store_true",
                         help="with --route: the fan-out's 0.25 / 0.15 mm via too (D-048), after 0.6 / 0.3 and 0.45 / 0.2")
     args = parser.parse_args()
     if args.board:
         use(args.board)
     if args.stage:
-        stage(args.stage, args.via_free, args.small_vias)
+        stage(args.stage, args.via_free, args.small_vias, args.inner)
         return
     step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith("pins:") and not args.board:
@@ -295,6 +316,8 @@ def main():
         command += ["--via-free", str(args.via_free)]
     if args.small_vias:
         command += ["--small-vias"]
+    if args.inner:
+        command += ["--inner"]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:

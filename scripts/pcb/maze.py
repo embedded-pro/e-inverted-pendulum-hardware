@@ -2,8 +2,9 @@
 """A grid router for the routing passes after the simple one (D-055, D-057, D-058).
 
 Not a script: vendor_gaps.py and route_maze.py use it. It routes one connection at a time, between two terminals of one
-net (route_simple.Terminal: a pad, a via or a free track end), on L1 (F.Cu) and L4 (B.Cu) only; L2 is the solid GND
-plane and L3 holds the planes (D-056).
+net (route_simple.Terminal: a pad, a via or a free track end), on L1 (F.Cu) and L4 (B.Cu); L2 is the solid GND
+plane and L3 holds the planes (D-056). A caller may add L3 (In2.Cu) to LAYERS as a third signal layer, outside its hard
+pours (the VBAT corridor, ST's RF-strip ground): r2_escape.py --inner (D-072).
   - The window covers both terminals plus a margin. Its grid (PITCH) is aligned to a point terminal (a track end or a
     via), so the track ends exactly on it.
   - The board's copper is drawn into the window per layer, sorted three ways. Other nets' copper keeps the class
@@ -50,6 +51,10 @@ MARGINS = (4.0, 12.0)
 SLACKS = (0.4, 0.9)
 ERROR = mm(0.002)
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
+# The layers a via's own clearance is checked against pours on: the outer ones. Inner pours (L2 GND, L3 VBAT / GND) are
+# carved by a via rather than in its way. A caller may append an inner signal layer to LAYERS (r2_escape --inner, D-072);
+# that layer's tracks still keep their clearance from a via.
+VIA_POUR_LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
 WIDE_CLASSES = {"PWR_4.2A", "PWR_2A", "RF_50"}   # the old PWR_BUS / MOTOR / RF (D-062)
 WIDE_CLEARANCE = 0.2
 EDGE = 0.2
@@ -71,7 +76,7 @@ SQRT2 = math.sqrt(2)
 COS45 = math.cos(math.radians(45)) - 1e-6
 INF = float("inf")
 # Costs in mm of straight track: per mm on each layer by direction (horizontal, diagonal, vertical), per 45-degree bend.
-LAYER_COST = {pcbnew.F_Cu: (1.0, 1.2, 1.6), pcbnew.B_Cu: (1.6, 1.2, 1.0)}
+LAYER_COST = {pcbnew.F_Cu: (1.0, 1.2, 1.6), pcbnew.B_Cu: (1.6, 1.2, 1.0), pcbnew.In2_Cu: (1.4, 1.4, 1.4)}
 BEND_COST = 0.3
 # Penalty areas (docs/power-map.md): a net matching the key costs PENALTY times more within PENALTY_MM of these nets.
 HOT = {"ENC_": ("MOT_", "SENSE_A", "SENSE_B"), "VBAT_SENSE": ("BUCK_SW", "SMPS_LX", "MOT_")}
@@ -361,8 +366,9 @@ class Router:
         for layer in LAYERS:
             d = dist[layer]
             via_ok &= ((d["other"] >= r + clearance + tol) & (d["wide"] >= r + wide + tol)
-                       & (d["zone"] >= r + WIDE_CLEARANCE + tol) & (d["own"] >= r + tol)
-                       & (d["term"] >= r + BODY_GAP + tol))
+                       & (d["own"] >= r + tol) & (d["term"] >= r + BODY_GAP + tol))
+            if layer in VIA_POUR_LAYERS:
+                via_ok &= d["zone"] >= r + WIDE_CLEARANCE + tol
         return free, via_ok, cost
 
     # Search.
@@ -375,10 +381,11 @@ class Router:
         flat_free = [bytearray(np.ascontiguousarray(f, dtype=np.uint8).tobytes()) for f in free]
         flat_cost = [bytearray(np.ascontiguousarray(c, dtype=np.uint8).tobytes()) for c in cost]
         flat_via = bytearray(np.ascontiguousarray(via_ok, dtype=np.uint8).tobytes())
-        g = array("d", [INF]) * (2 * n)
-        came = array("q", [-1]) * (2 * n)
-        heading = bytearray([8]) * (2 * n)
-        vias = bytearray(2 * n)
+        count = len(LAYERS)
+        g = array("d", [INF]) * (count * n)
+        came = array("q", [-1]) * (count * n)
+        heading = bytearray([8]) * (count * n)
+        vias = bytearray(count * n)
         p = win.pitch
         steps = []
         for k, (dx, dy) in enumerate(DIRS):
@@ -452,8 +459,9 @@ class Router:
                     vias[nidx] = vias[idx]
                     heapq.heappush(heap, (ng + h(ni, nj), ng, nidx))
             if allow_vias and flat_via[rest] and vias[idx] < MAX_VIAS and d0 != 8:
-                other = 1 - l
-                if other in layers and flat_free[other][rest]:
+                for other in layers:
+                    if other == l or not flat_free[other][rest]:
+                        continue
                     nidx = other * n + rest
                     ng = gc + via_cost
                     if ng < g[nidx]:
@@ -671,7 +679,7 @@ class Router:
                 elif shape.Collide(ring, mm(R.rule_clearance(item, probe))) or \
                         shape.Collide(hole, mm(HOLE_TO_COPPER)):
                     return "copper"
-        for layer in LAYERS:
+        for layer in VIA_POUR_LAYERS:
             for net, poly, gap in self.hard[layer]:
                 if net != probe.GetNetCode() and not self.soft(net, soft_pours) and poly.Collide(ring, gap):
                     return "pour"
@@ -690,7 +698,7 @@ class Router:
             return own, own
         return default, max(default, WIDE_CLEARANCE)
 
-    def route(self, a, b, width, allow_vias=True, via_cost=3.0, layers=(0, 1), margins=MARGINS, soft_pours=False,
+    def route(self, a, b, width, allow_vias=True, via_cost=3.0, layers=None, margins=MARGINS, soft_pours=False,
               quiet=((), 0.0)):
         """Route a to b (route_simple.Terminal) at this width (nm). Returns (tracks, vias) added, or (None, why).
         soft_pours: other nets' pours are not obstacles (a vendor's own connection, which its pour flows around); "GND":
@@ -698,6 +706,7 @@ class Router:
         net = a.item.GetNetCode()
         probe = RS.probe_for(self.board, a.item.GetNet())
         clearance, wide = self.clearances(probe)
+        layers = tuple(range(len(LAYERS))) if layers is None else layers
         self.soft_pours = soft_pours
         self.quiet = quiet
         origin = next((t.at for t in (a, b) if t.kind == "end"), None) or \
