@@ -9,6 +9,8 @@
                                                                       pass 5's relaxed limits (D-071) on what is left
     python3 scripts/pcb/r2_escape.py --try-pins MAP --board PATH      a scratch copy only: U301's pads re-netted to a
                                                                       pin map (function pin per line), to compare maps
+    python3 scripts/pcb/r2_escape.py --take-up REGEX --board PATH     a scratch copy only: the matching nets' tracks
+                                                                      and vias removed, their pads left without a net
     python3 scripts/pcb/r2_escape.py --why [--nets REGEX] [--json FILE]   why each open connection stays open (reads
                                                                       only; with --inner --small-vias as r2 was routed)
 
@@ -286,6 +288,28 @@ def try_pins(path):
     RPL.only_stage([ref for ref, host, key in RPL.ATTACH if host == MCU and not key.isdigit()])
 
 
+# --take-up
+
+def take_up(pattern):
+    """Scratch only: what the room of some nets is worth, before the schematic drops them (D-073). The tracks and vias
+    of the nets whose short name matches go, and their pads lose the net, so no later pass routes them again."""
+    import re
+    import pcbnew
+    board = pcbnew.LoadBoard(str(TARGET))
+    regex = re.compile(pattern)
+    gone = [t for t in board.GetTracks() if regex.fullmatch(short(t.GetNetname()))]
+    length = sum(t.GetLength() for t in gone if t.GetClass() != "PCB_VIA") / 1e6
+    vias = sum(1 for t in gone if t.GetClass() == "PCB_VIA")
+    for t in gone:
+        board.Remove(t)
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads() if regex.fullmatch(short(p.GetNetname()))]
+    for p in pads:
+        p.SetNetCode(0)
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
+    print(f"taken up: {len(gone) - vias} tracks ({length:.1f} mm), {vias} vias; {len(pads)} pads without a net")
+
+
 # --route
 
 def zone_patch(M, centre):
@@ -473,6 +497,9 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=N
     if step.startswith("pins:"):
         try_pins(step[5:])
         return
+    if step.startswith("takeup:"):
+        take_up(step[7:])
+        return
     import maze as M
     import route_maze as RM
     import route_simple as RS
@@ -515,6 +542,7 @@ def main():
     steps.add_argument("--route", choices=("mcu", "simple", "short", "long", "left"), dest="step",
                        help="a routing pass with the zone round U301")
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
+    steps.add_argument("--take-up", metavar="REGEX", help="scratch only: remove the matching nets' copper")
     steps.add_argument("--why", action="store_const", const="why", dest="step",
                        help="why each open connection stays open (reads only)")
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)
@@ -536,9 +564,12 @@ def main():
         stage(args.stage, args.via_free, args.small_vias, args.inner, args.band, args.nets, args.inner_power,
               args.json)
         return
-    step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
-    if step.startswith("pins:") and not args.board:
-        parser.error("--try-pins breaks schematic parity: only on a scratch copy (--board)")
+    if args.take_up:
+        step = f"takeup:{args.take_up}"
+    else:
+        step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
+    if step.startswith(("pins:", "takeup:")) and not args.board:
+        parser.error("--try-pins and --take-up break schematic parity: only on a scratch copy (--board)")
     project = PROJECT.read_bytes()
     command = [sys.executable, __file__, "--pcbnew-stage", step]
     if args.board:
