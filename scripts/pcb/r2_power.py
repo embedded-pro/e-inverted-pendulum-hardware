@@ -105,6 +105,7 @@ GROUND_REACH = 8
 NO_THIN = ("U201.4",)
 WIDTH_STEP = 0.02
 VENDOR_ZONES = ("BOOST-DRV8711", "MB1355", "MB1163")
+INNER_GAP = 0.2
 BUCK_PARTS = (("C203", 75.0, 78.195, 0.0), ("C201", 75.9, 80.07, 0.0))
 BUCK_GONE = (((74.35, 77.65),), ((76.85, 77.40),), ((77.97, 75.45), (77.28, 76.15)), ((76.90, 74.97), (76.90, 74.12)),
              ((77.35, 74.88), (78.25, 74.88)), ((78.25, 74.88), (78.60, 75.22)), ((78.60, 75.22), (78.60, 76.22)),
@@ -210,10 +211,29 @@ def join(board, router, islands, start, width, layers=(0, 1), allow_vias=True, m
         for t in sorted(terms, key=lambda t: (t.at - start.GetPosition()).EuclideanNorm())[:12]:
             result, why = router.route(here, t, mm(width), allow_vias=allow_vias, via_cost=3.0, layers=layers,
                                        margins=margins)
+            if result and inner_clash(board, result[1]):
+                why = inner_clash(board, result[1])
+                for item in result[0] + result[1]:
+                    board.Remove(item)
+                KEEP.extend(result[0] + result[1])
+                continue
             if result:
                 islands.union(RS.uid(start), RS.uid(t.item))
                 return f"joined to {t.name()} at {width} mm, {len(result[1])} via(s)"
     return f"not joined ({why})"
+
+
+def inner_clash(board, vias):
+    """A new via against L3's tracks. The joins route on L1 / L4, so maze does not look at L3, where D-072 put
+    signals: a via laid here can land on one."""
+    for via in vias:
+        ring = pcbnew.SHAPE_CIRCLE(via.GetPosition(), via.GetWidth(pcbnew.In2_Cu) // 2)
+        for track in board.GetTracks():
+            if track.GetClass() == "PCB_VIA" or track.GetNetCode() == via.GetNetCode() or not track.IsOnLayer(pcbnew.In2_Cu):
+                continue
+            if track.GetEffectiveShape(pcbnew.In2_Cu).Collide(ring, mm(INNER_GAP)):
+                return f"its via would touch {RS.short(track.GetNetname())} on L3"
+    return None
 
 
 def main_island(board, islands, net):
@@ -340,11 +360,12 @@ def soft_join(board, start, pick, width=SOFT_WIDTH, reach=6):
             if not result:
                 continue
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
-            why = worse(board, before)
+            why = inner_clash(board, result[1]) or worse(board, before)
             if why is None:
                 return f"joined to {t.name()} at {width} mm, the pours round it, {len(result[1])} via(s)"
             for item in result[0] + result[1]:
                 board.Remove(item)
+            KEEP.extend(result[0] + result[1])
             world, islands, router = rebuild(board)
     return f"not joined ({why})"
 
