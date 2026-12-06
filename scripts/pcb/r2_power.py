@@ -37,7 +37,17 @@ Last, the ground pads that only a cut-off piece of a ground fill holds (gnd_fill
 zone as one item, so pass 1's "one via per ground island" never saw them): each is linked the same way to the nearest
 ground via or through-hole pad, at the widest of GROUND_WIDTHS that fits its pad and routes. NO_THIN pads are left
 open: the buck's power ground (U201 pin 4) closes the converter's hot loop, where a thin link would not do.
---board PATH: a scratch copy of r2's folder's board (--joins only).
+--board PATH: a scratch copy of r2's folder's board (--joins and --buck).
+
+    python3 scripts/pcb/r2_power.py --buck --board PATH
+
+A proposal, on a scratch copy only until the owner signs the placement (D-073, docs/relayout.md): the buck's input
+loop as TI draws it. The hull of L1_VBAT_BUCK covers U201, so no route left pins 1, 2 and 4, and C203 stood 2 mm
+east of the pins with its ground on a via. Here C203 sits across pins 3 and 4 (BUCK_PARTS), C201 behind it; pin 3 runs
+straight into C203 pad 1 and pin 4 into pad 2 (BUCK_TRACKS); two GND vias beside C203 pad 2 and three VBAT vias to
+the L3 corridor (BUCK_VIAS); L1_VBAT_BUCK shrinks to BUCK_POUR; BUCK_EN leaves pin 2 westward to R201. The copper it
+replaces is BUCK_GONE. Coordinates are the board's, in mm, for r2's placement as D-072 left it; the stage stops when
+an item of BUCK_GONE is not there. One shot: a no-op once C203 is at its new spot.
 """
 
 import argparse
@@ -95,6 +105,20 @@ GROUND_REACH = 8
 NO_THIN = ("U201.4",)
 WIDTH_STEP = 0.02
 VENDOR_ZONES = ("BOOST-DRV8711", "MB1355", "MB1163")
+BUCK_PARTS = (("C203", 75.0, 78.195, 0.0), ("C201", 75.9, 80.07, 0.0))
+BUCK_GONE = (((74.35, 77.65),), ((76.85, 77.40),), ((77.97, 75.45), (77.28, 76.15)), ((76.90, 74.97), (76.90, 74.12)),
+             ((77.35, 74.88), (78.25, 74.88)), ((78.25, 74.88), (78.60, 75.22)), ((78.60, 75.22), (78.60, 76.22)),
+             ((78.60, 76.22), (78.20, 76.62)), ((78.20, 76.62), (78.20, 77.62)), ((78.20, 77.62), (77.40, 78.42)))
+BUCK_TRACKS = (("U201.3", 0.3, ((74.4, 76.79), (74.4, 78.0))),
+               ("U201.4", 0.3, ((74.9, 76.79), (74.9, 77.3), (75.5, 77.9))),
+               ("U201.4", 0.4, ((75.855, 78.195), (76.65, 77.4))),
+               ("U201.4", 0.4, ((75.775, 78.195), (76.345, 78.195), (76.8, 78.65))),
+               ("U201.4", 0.5, ((76.8, 78.65), (77.3, 79.15), (77.3, 79.8))),
+               ("U201.2", 0.15, ((73.9, 76.79), (73.9, 77.17), (73.65, 77.42), (72.75, 77.42), (72.3, 77.87), (72.3, 79.3))))
+BUCK_VIAS = (("U201.4", (76.65, 77.4)), ("U201.4", (76.8, 78.65)), ("U201.3", (72.95, 78.3)), ("U201.3", (73.3, 79.2)),
+             ("U201.3", (70.78, 78.4)))
+BUCK_VIA = (0.6, 0.3)
+BUCK_POUR = ((72.6, 77.8), (74.85, 77.8), (74.85, 78.75), (75.1, 79.0), (75.1, 81.05), (73.75, 81.05), (72.6, 79.9))
 KEEP = []
 
 
@@ -425,6 +449,69 @@ def joins_stage():
     pcbnew.SaveBoard(str(TARGET), board)
 
 
+def at(point, x, y, slack=0.02):
+    return abs(pcbnew.ToMM(point.x) - x) < slack and abs(pcbnew.ToMM(point.y) - y) < slack
+
+
+def buck_gone(board):
+    """The items of BUCK_GONE on the board: a via by its spot, an F.Cu track by its two ends."""
+    tracks, found = list(board.GetTracks()), []
+    for ends in BUCK_GONE:
+        via = len(ends) == 1
+        match = [t for t in tracks if (t.GetClass() == "PCB_VIA") == via and (via or t.GetLayer() == pcbnew.F_Cu)
+                 and any(at(t.GetStart(), *a) and at(t.GetEnd(), *b) for a, b in ((ends[0], ends[-1]), (ends[-1], ends[0])))]
+        if len(match) != 1:
+            sys.exit(f"--buck: {'via' if via else 'track'} {ends} is not on the board ({len(match)} found); nothing changed")
+        found.append(match[0])
+    return found
+
+
+def buck_stage():
+    board = pcbnew.LoadBoard(str(TARGET))
+    first = board.FindFootprintByReference(BUCK_PARTS[0][0])
+    if at(first.GetPosition(), *BUCK_PARTS[0][1:3]):
+        print("the buck's input loop is on the board: nothing to do")
+        sys.exit(3)
+    gone = buck_gone(board)
+    KEEP.extend(gone)
+    for item in gone:
+        board.Remove(item)
+    for ref, x, y, angle in BUCK_PARTS:
+        fp = board.FindFootprintByReference(ref)
+        fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+        fp.SetOrientationDegrees(angle)
+    for name, width, points in BUCK_TRACKS:
+        for a, b in zip(points, points[1:]):
+            track = pcbnew.PCB_TRACK(board)
+            track.SetStart(pcbnew.VECTOR2I(mm(a[0]), mm(a[1])))
+            track.SetEnd(pcbnew.VECTOR2I(mm(b[0]), mm(b[1])))
+            track.SetWidth(mm(width))
+            track.SetLayer(pcbnew.F_Cu)
+            track.SetNet(pad(board, name).GetNet())
+            board.Add(track)
+    for name, (x, y) in BUCK_VIAS:
+        via = pcbnew.PCB_VIA(board)
+        via.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+        via.SetWidth(pcbnew.F_Cu, mm(BUCK_VIA[0]))
+        via.SetDrill(mm(BUCK_VIA[1]))
+        via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+        via.SetNet(pad(board, name).GetNet())
+        board.Add(via)
+    pour = PP.zone_named(board, "L1_VBAT_BUCK").Outline()
+    pour.RemoveAllContours()
+    pour.NewOutline()
+    for x, y in BUCK_POUR:
+        pour.Append(mm(x), mm(y))
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    islands = RS.Islands(board)
+    for name in ("U201.2", "U201.3", "U201.4", "C201.1", "C202.1", "C203.1", "C201.2", "C203.2"):
+        p = pad(board, name)
+        net = RS.short(p.GetNetname())
+        joined = islands.find(RS.uid(p)) == main_island(board, islands, net)
+        print(f"{name} ({net}): {'on its net' if joined else 'NOT joined'}")
+    pcbnew.SaveBoard(str(TARGET), board)
+
+
 def stage():
     board = pcbnew.LoadBoard(str(TARGET))
     if any(z.GetZoneName() == PP.L3_VBAT for z in board.Zones()):
@@ -503,20 +590,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--apply", action="store_true", help="add r2's power copper (one shot)")
     parser.add_argument("--joins", action="store_true", help="join the deliberate nets' loose pads (repeatable)")
-    parser.add_argument("--pcbnew-stage", choices=("apply", "joins"), help=argparse.SUPPRESS)
-    parser.add_argument("--board", type=pathlib.Path, help="with --joins: a scratch copy of r2's folder's board")
+    parser.add_argument("--buck", action="store_true", help="scratch only: the buck's input loop as TI draws it (D-073)")
+    parser.add_argument("--pcbnew-stage", choices=("apply", "joins", "buck"), help=argparse.SUPPRESS)
+    parser.add_argument("--board", type=pathlib.Path, help="with --joins or --buck: a scratch copy of r2's folder's board")
     args = parser.parse_args()
     if args.board:
         if args.apply:
-            parser.error("--board goes with --joins only")
+            parser.error("--board goes with --joins or --buck")
         use(args.board)
     if args.pcbnew_stage:
-        (stage if args.pcbnew_stage == "apply" else joins_stage)()
+        {"apply": stage, "joins": joins_stage, "buck": buck_stage}[args.pcbnew_stage]()
         return
-    if args.apply == args.joins:
-        parser.error("give one of --apply, --joins")
+    if args.apply + args.joins + args.buck != 1:
+        parser.error("give one of --apply, --joins, --buck")
+    if args.buck and not args.board:
+        parser.error("--buck is a proposal: give it a scratch copy with --board (D-073)")
     project = PROJECT.read_bytes()
-    command = [sys.executable, __file__, "--pcbnew-stage", "apply" if args.apply else "joins"]
+    command = [sys.executable, __file__, "--pcbnew-stage", "apply" if args.apply else "joins" if args.joins else "buck"]
     result = subprocess.run(command + (["--board", str(TARGET)] if args.board else []))
     PROJECT.write_bytes(project)
     if result.returncode == 3:

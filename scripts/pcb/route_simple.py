@@ -303,7 +303,7 @@ class World:
         if any(area.Collide(shape, 0) for area in self.keep_tracks[layer]):
             return "rule area"
         own_ids = {uid(t.item) for t in own} | {uid(t.track) for t in own if t.track is not None}
-        meeting = [t.item.GetEffectiveShape(layer) if t.kind != "end" else pcbnew.SHAPE_CIRCLE(t.at, t.track.GetWidth() // 2)
+        meeting = [t.item.GetEffectiveShape(layer) if t.kind != "end" else pcbnew.SHAPE_SEGMENT(t.at, t.at, t.track.GetWidth())
                    for t in own]
         middle = V((a.x + b.x) // 2, (a.y + b.y) // 2)
         radius = (b - a).EuclideanNorm() / 2 + half + mm(NEAR)

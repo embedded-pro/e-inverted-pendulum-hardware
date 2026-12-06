@@ -13,6 +13,8 @@
                                                                       and vias removed, their pads left without a net
     python3 scripts/pcb/r2_escape.py --dead [--board PATH]            after a schematic drop: the tracks and vias of a
                                                                       net with fewer than two pads removed
+    python3 scripts/pcb/r2_escape.py --unblock [--board PATH]         a via of ours out of another pin's only exit
+                                                                      (UNBLOCK), along its own track
     python3 scripts/pcb/r2_escape.py --why [--nets REGEX] [--json FILE]   why each open connection stays open (reads
                                                                       only; with --inner --small-vias as r2 was routed)
 
@@ -88,6 +90,9 @@ ORDER = "longest"
 WHY_MARGIN = 12.0
 NEAR_MCU = 6.0
 FENCE_NAMES = 5
+# (net, the via's spot, its new spot), board mm. DRV_BIN2's via stood 0.035 mm from the only track that leaves U501
+# pin 12 (DRV_BIN1); 0.87 mm up its own track it clears that lane and the +3V3 track on L3.
+UNBLOCK = (("DRV_BIN2", (105.49, 105.87), (105.49, 105.0)),)
 STATE = {"win": None, "net": ""}
 KEEP = []
 
@@ -333,6 +338,50 @@ def dead():
     print(f"removed: {len(gone) - vias} tracks ({length:.1f} mm), {vias} vias of {', '.join(nets)}")
 
 
+def on_segment(track, x, y, slack=0.005):
+    ax, ay, bx, by = (v / 1e6 for v in (track.GetStart().x, track.GetStart().y, track.GetEnd().x, track.GetEnd().y))
+    length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+    if not length:
+        return False
+    along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length
+    across = abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / length
+    return -slack <= along <= length + slack and across <= slack
+
+
+def unblock():
+    """A via of ours that stands in another pin's only exit moves along its own track (D-073, docs/relayout.md).
+    UNBLOCK: (net, where the via is, where it goes). On a layer where one track of the net ends at the via, that end
+    follows it; on a layer where two meet there, they stay and the new spot must lie on one of them. DRC judges the
+    result. Repeatable: a no-op once no via of UNBLOCK is at its old spot."""
+    import pcbnew
+    board = pcbnew.LoadBoard(str(TARGET))
+    tracks = list(board.GetTracks())
+    moved = 0
+    for net, (x0, y0), (x1, y1) in UNBLOCK:
+        def here(point):
+            return abs(point.x / 1e6 - x0) < 0.02 and abs(point.y / 1e6 - y0) < 0.02
+        mine = [t for t in tracks if short(t.GetNetname()) == net]
+        via = next((t for t in mine if t.GetClass() == "PCB_VIA" and here(t.GetStart())), None)
+        if via is None:
+            continue
+        spot = pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1))
+        for layer in {t.GetLayer() for t in mine if t.GetClass() != "PCB_VIA"}:
+            ends = [t for t in mine if t.GetClass() != "PCB_VIA" and t.GetLayer() == layer
+                    and (here(t.GetStart()) or here(t.GetEnd()))]
+            if len(ends) == 1:
+                (ends[0].SetStart if here(ends[0].GetStart()) else ends[0].SetEnd)(spot)
+            elif ends and not any(on_segment(t, x1, y1) for t in ends):
+                sys.exit(f"--unblock: {net}'s tracks on {board.GetLayerName(layer)} do not pass ({x1}, {y1}); nothing saved")
+        via.SetPosition(spot)
+        moved += 1
+        print(f"{net}: via ({x0}, {y0}) -> ({x1}, {y1})")
+    if not moved:
+        print("no via of UNBLOCK at its old spot")
+        sys.exit(3)
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
+
+
 # --route
 
 def zone_patch(M, centre):
@@ -526,6 +575,9 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=N
     if step == "dead":
         dead()
         return
+    if step == "unblock":
+        unblock()
+        return
     import maze as M
     import route_maze as RM
     import route_simple as RS
@@ -571,6 +623,8 @@ def main():
     steps.add_argument("--take-up", metavar="REGEX", help="scratch only: remove the matching nets' copper")
     steps.add_argument("--dead", action="store_const", const="dead", dest="step",
                        help="remove the copper of nets with fewer than two pads (after a schematic drop)")
+    steps.add_argument("--unblock", action="store_const", const="unblock", dest="step",
+                       help="move the vias of UNBLOCK out of another pin's only exit")
     steps.add_argument("--why", action="store_const", const="why", dest="step",
                        help="why each open connection stays open (reads only)")
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)
