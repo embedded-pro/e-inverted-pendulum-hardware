@@ -11,6 +11,8 @@
                                                                       pin map (function pin per line), to compare maps
     python3 scripts/pcb/r2_escape.py --take-up REGEX --board PATH     a scratch copy only: the matching nets' tracks
                                                                       and vias removed, their pads left without a net
+    python3 scripts/pcb/r2_escape.py --dead [--board PATH]            after a schematic drop: the tracks and vias of a
+                                                                      net with fewer than two pads removed
     python3 scripts/pcb/r2_escape.py --why [--nets REGEX] [--json FILE]   why each open connection stays open (reads
                                                                       only; with --inner --small-vias as r2 was routed)
 
@@ -310,6 +312,27 @@ def take_up(pattern):
     print(f"taken up: {len(gone) - vias} tracks ({length:.1f} mm), {vias} vias; {len(pads)} pads without a net")
 
 
+def dead():
+    """After a schematic drop (D-073): a net with fewer than two pads has nothing to join, so its tracks and vias go.
+    Repeatable: a no-op on a board with none."""
+    from collections import Counter
+    import pcbnew
+    board = pcbnew.LoadBoard(str(TARGET))
+    pads = Counter(p.GetNetCode() for fp in board.GetFootprints() for p in fp.Pads())
+    gone = [t for t in board.GetTracks() if pads[t.GetNetCode()] < 2]
+    if not gone:
+        print("no copper on a net with fewer than two pads")
+        sys.exit(3)
+    nets = sorted({short(t.GetNetname()) for t in gone})
+    vias = sum(1 for t in gone if t.GetClass() == "PCB_VIA")
+    length = sum(t.GetLength() for t in gone if t.GetClass() != "PCB_VIA") / 1e6
+    for t in gone:
+        board.Remove(t)
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
+    print(f"removed: {len(gone) - vias} tracks ({length:.1f} mm), {vias} vias of {', '.join(nets)}")
+
+
 # --route
 
 def zone_patch(M, centre):
@@ -500,6 +523,9 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=N
     if step.startswith("takeup:"):
         take_up(step[7:])
         return
+    if step == "dead":
+        dead()
+        return
     import maze as M
     import route_maze as RM
     import route_simple as RS
@@ -543,6 +569,8 @@ def main():
                        help="a routing pass with the zone round U301")
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
     steps.add_argument("--take-up", metavar="REGEX", help="scratch only: remove the matching nets' copper")
+    steps.add_argument("--dead", action="store_const", const="dead", dest="step",
+                       help="remove the copper of nets with fewer than two pads (after a schematic drop)")
     steps.add_argument("--why", action="store_const", const="why", dest="step",
                        help="why each open connection stays open (reads only)")
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)

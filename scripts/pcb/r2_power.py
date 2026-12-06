@@ -28,6 +28,16 @@ each power-path net is one island. The zones are filled. One shot: a no-op once 
 joins every pad of the deliberate nets (JOIN_NETS: VBAT, the phases, the sense nodes and the DRV8711's sense inputs)
 that is off its net's main copper, by maze.Router, to the main copper: the clamps at 0.8 mm, VBAT's caps at 0.6 mm,
 the sense inputs at their class's 0.15 mm, test pads and motor caps at 0.3 mm. Repeatable: a no-op once none is loose.
+
+Then the pins that stand inside an L1 power pour (SOFT_JOINS: the FETs' gates, the buck's enable and bootstrap, D-073):
+no route leaves such a pad while the pour is an obstacle. Their link is laid at SOFT_WIDTH with the L1 power pours
+giving way (they are refilled round it), on F.Cu first, then with a via. A link stays only when no L1 pour's copper
+path between its pads gets narrower (pour_widths) and no copied pour loses area; otherwise it is taken out again.
+Last, the ground pads that only a cut-off piece of a ground fill holds (gnd_fills.cut_off; KiCad's connectivity holds a
+zone as one item, so pass 1's "one via per ground island" never saw them): each is linked the same way to the nearest
+ground via or through-hole pad, at the widest of GROUND_WIDTHS that fits its pad and routes. NO_THIN pads are left
+open: the buck's power ground (U201 pin 4) closes the converter's hot loop, where a thin link would not do.
+--board PATH: a scratch copy of r2's folder's board (--joins only).
 """
 
 import argparse
@@ -36,11 +46,12 @@ import subprocess
 import sys
 
 import pcbnew
-from shapely.geometry import LineString, Point, box as rect
+from shapely.geometry import LineString, Point, Polygon, box as rect
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import board as B  # noqa: E402
+import gnd_fills  # noqa: E402
 import maze as M  # noqa: E402
 import power_pours as PP  # noqa: E402
 import r2_seed  # noqa: E402
@@ -77,7 +88,20 @@ JOIN_NETS = ("VBAT", "MOT_L_P", "MOT_L_N", "MOT_R_P", "MOT_R_N", "SENSE_A", "SEN
 SENSE_WIDTH = 0.15
 VBAT_BRANCH = 0.6
 BRANCH = 0.3
+SOFT_JOINS = ("PP_G", "BUCK_EN", "BUCK_BST")
+SOFT_WIDTH = 0.2
+GROUND_WIDTHS = (0.3, 0.2, 0.15)
+GROUND_REACH = 8
+NO_THIN = ("U201.4",)
+WIDTH_STEP = 0.02
+VENDOR_ZONES = ("BOOST-DRV8711", "MB1355", "MB1163")
 KEEP = []
+
+
+def use(board):
+    global TARGET, PROJECT
+    TARGET = pathlib.Path(board).resolve()
+    PROJECT = TARGET.with_suffix(".kicad_pro")
 
 
 def pad(board, name):
@@ -209,6 +233,154 @@ def checks(board, ends):
     return problems
 
 
+def from_poly(poly_set):
+    pieces = []
+    for i in range(poly_set.OutlineCount()):
+        shell = [(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)) for p in (poly_set.Outline(i).CPoint(k)
+                                                               for k in range(poly_set.Outline(i).PointCount()))]
+        holes = [[(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)) for p in (poly_set.Hole(i, j).CPoint(k)
+                                                               for k in range(poly_set.Hole(i, j).PointCount()))]
+                 for j in range(poly_set.HoleCount(i))]
+        pieces.append(Polygon(shell, holes).buffer(0))
+    return unary_union(pieces)
+
+
+def path_width(shape, a, b):
+    """The width of the widest copper path from a to b in shape: twice the largest erosion that leaves them joined."""
+    depth = 0.0
+    while True:
+        eroded = shape.buffer(-(depth + WIDTH_STEP))
+        pieces = getattr(eroded, "geoms", [eroded])
+        reach = depth + 2 * WIDTH_STEP
+        if not any(not g.is_empty and g.buffer(reach).intersects(a) and g.buffer(reach).intersects(b) for g in pieces):
+            return 2 * depth
+        depth += WIDTH_STEP
+
+
+def pour_widths(board):
+    """Per L1 pour, the copper path's width from its first pad to each other pad (filled zones)."""
+    widths = {}
+    for name, (_, pads, _) in L1_POURS.items():
+        boxes = [pad_box(pad(board, p)) for p in pads]
+        shape = unary_union([from_poly(PP.zone_named(board, name).GetFilledPolysList(pcbnew.F_Cu))] + boxes)
+        for other, box in zip(pads[1:], boxes[1:]):
+            widths[f"{name} {pads[0]}-{other}"] = path_width(shape, boxes[0], box)
+    return widths
+
+
+def vendor_areas(board):
+    return {(z.GetZoneName(), layer): z.GetFilledPolysList(layer).Area()
+            for z in board.Zones() if not z.GetIsRuleArea() and z.GetZoneName().startswith(VENDOR_ZONES)
+            for layer in z.GetLayerSet().CuStack()}
+
+
+def worse(board, before):
+    """What a new link spoils: an L1 pour's path that got narrower, or a copied pour that lost copper."""
+    widths, areas = before
+    now = pour_widths(board)
+    for key, was in widths.items():
+        if now[key] < was - WIDTH_STEP / 2:
+            return f"{key} would narrow from {was:.2f} to {now[key]:.2f} mm"
+    for key, area in vendor_areas(board).items():
+        if area < areas[key] - mm(0.1) * mm(0.1):
+            return f"{key[0]} would lose copper"
+    return None
+
+
+def net_targets(main):
+    def pick(board, islands, start):
+        return [t for t in RS.terminals(board)[start.GetNetCode()]
+                if islands.find(RS.uid(t.item)) != islands.find(RS.uid(start))
+                and islands.find(RS.uid(t.item)) == islands.find(main)]
+    return pick
+
+
+def plane_targets(board, islands, start):
+    return [t for t in RS.terminals(board)[start.GetNetCode()]
+            if t.kind == "via" or (t.kind == "pad" and t.item.HasHole())]
+
+
+def soft_join(board, start, pick, width=SOFT_WIDTH, reach=6):
+    """Link a pad that an L1 power pour or a cut-off fill piece holds to its net's copper, the L1 power pours giving
+    way (D-073). pick(board, islands, start): the terminals it may end on."""
+    soft = frozenset(PP.net_of(board, net).GetNetCode() for net, _, _ in L1_POURS.values())
+    before = pour_widths(board), vendor_areas(board)
+    here = RS.Terminal(start, start.GetPosition())
+    why = "no other copper of the net"
+    for layers in ((0,), (0, 1)):
+        world, islands, router = rebuild(board)
+        terms = sorted(pick(board, islands, start), key=lambda t: (t.at - start.GetPosition()).EuclideanNorm())[:reach]
+        for t in terms:
+            result, why = router.route(here, t, mm(width), allow_vias=len(layers) > 1, via_cost=3.0, layers=layers,
+                                       margins=(4.0, 8.0), soft_pours=soft)
+            if not result:
+                continue
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+            why = worse(board, before)
+            if why is None:
+                return f"joined to {t.name()} at {width} mm, the pours round it, {len(result[1])} via(s)"
+            for item in result[0] + result[1]:
+                board.Remove(item)
+            world, islands, router = rebuild(board)
+    return f"not joined ({why})"
+
+
+def cut_off_pads(board):
+    """The ground pads that only a cut-off piece of a ground fill holds."""
+    gnd = board.FindNet("GND").GetNetCode()
+    names = tuple(sorted({z.GetZoneName() for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetCode() == gnd}))
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode() == gnd and not p.HasHole()]
+    found = {}
+    for _, layer, piece in gnd_fills.cut_off(board, names):
+        for p in pads:
+            if p.IsOnLayer(layer) and piece.Collide(p.GetEffectiveShape(layer), 0):
+                found[f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()}"] = p
+    return found
+
+
+def ground_joins(board, report):
+    done, tried = 0, set()
+    while True:
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        loose = {name: p for name, p in cut_off_pads(board).items() if name not in tried}
+        if not loose:
+            return done
+        name = min(loose)
+        tried.add(name)
+        p = loose[name]
+        if name in NO_THIN:
+            report.append(f"{name} (GND, off the plane): left open (a power ground: no thin link)")
+            continue
+        side = pcbnew.ToMM(min(p.GetSize().x, p.GetSize().y))
+        for width in [w for w in GROUND_WIDTHS if w <= side + 1e-6] or GROUND_WIDTHS[-1:]:
+            result = soft_join(board, p, plane_targets, width, GROUND_REACH)
+            if result.startswith("joined"):
+                break
+        report.append(f"{name} (GND, off the plane): {result}")
+        done += result.startswith("joined")
+
+
+def soft_joins(board, report):
+    done = 0
+    for net in SOFT_JOINS:
+        code = PP.net_of(board, net).GetNetCode()
+        while True:
+            world, islands, router = rebuild(board)
+            main = main_island(board, islands, net)
+            loose = [p for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()) for p in fp.Pads()
+                     if p.GetNetCode() == code and islands.find(RS.uid(p)) != main]
+            tried = {line.split(" ")[0] for line in report}
+            loose = [p for p in loose if f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()}" not in tried]
+            if not loose:
+                break
+            p = loose[0]
+            anchor = next(t.item for t in RS.terminals(board)[code] if islands.find(RS.uid(t.item)) == main)
+            result = soft_join(board, p, net_targets(RS.uid(anchor)))
+            report.append(f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()} ({net}): {result}")
+            done += result.startswith("joined")
+    return done
+
+
 def join_width(ref, net):
     """The clamps carry the phase current (PWR_2A); VBAT's caps a branch; the DRV8711's sense inputs their SENSE class
     width; test pads and the motor caps a branch."""
@@ -242,6 +414,8 @@ def joins_stage():
                 done += 1
                 world, islands, router = rebuild(board)
                 main = main_island(board, islands, net)
+    done += soft_joins(board, report)
+    done += ground_joins(board, report)
     for line in report:
         print(line)
     if not done:
@@ -330,14 +504,20 @@ def main():
     parser.add_argument("--apply", action="store_true", help="add r2's power copper (one shot)")
     parser.add_argument("--joins", action="store_true", help="join the deliberate nets' loose pads (repeatable)")
     parser.add_argument("--pcbnew-stage", choices=("apply", "joins"), help=argparse.SUPPRESS)
+    parser.add_argument("--board", type=pathlib.Path, help="with --joins: a scratch copy of r2's folder's board")
     args = parser.parse_args()
+    if args.board:
+        if args.apply:
+            parser.error("--board goes with --joins only")
+        use(args.board)
     if args.pcbnew_stage:
         (stage if args.pcbnew_stage == "apply" else joins_stage)()
         return
     if args.apply == args.joins:
         parser.error("give one of --apply, --joins")
     project = PROJECT.read_bytes()
-    result = subprocess.run([sys.executable, __file__, "--pcbnew-stage", "apply" if args.apply else "joins"])
+    command = [sys.executable, __file__, "--pcbnew-stage", "apply" if args.apply else "joins"]
+    result = subprocess.run(command + (["--board", str(TARGET)] if args.board else []))
     PROJECT.write_bytes(project)
     if result.returncode == 3:
         return

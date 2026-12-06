@@ -631,8 +631,10 @@ class Router:
                    and self.pour_problem(p, q, layer, width, probe) is None for p, q in legs)
 
     def soft(self, zone_net, soft_pours):
-        """True when a pour of this net gives way in this route: every pour (soft_pours True) or the ground pours only
-        (soft_pours "GND")."""
+        """True when a pour of this net gives way in this route: every pour (soft_pours True), the ground pours only
+        (soft_pours "GND"), or the pours of the given net codes (a frozenset)."""
+        if isinstance(soft_pours, frozenset):
+            return zone_net in soft_pours
         return soft_pours is True or (soft_pours == "GND" and zone_net == self.gnd)
 
     def pour_problem(self, a, b, layer, width, probe):
@@ -712,7 +714,8 @@ class Router:
               quiet=((), 0.0)):
         """Route a to b (route_simple.Terminal) at this width (nm). Returns (tracks, vias) added, or (None, why).
         soft_pours: other nets' pours are not obstacles (a vendor's own connection, which its pour flows around); "GND":
-        only the ground pours give way. quiet: (net names, gap mm) the route keeps clear of."""
+        only the ground pours give way; a frozenset of net codes: only those nets' pours. quiet: (net names, gap mm) the
+        route keeps clear of."""
         net = a.item.GetNetCode()
         probe = RS.probe_for(self.board, a.item.GetNet())
         clearance, wide = self.clearances(probe)

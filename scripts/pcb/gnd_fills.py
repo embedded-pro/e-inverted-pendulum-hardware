@@ -164,15 +164,15 @@ def stitch(board):
     return added, skipped
 
 
-def fits(board, world, gnd, at, fills, avoid, stitch=True):
+def fits(board, world, gnd, at, fills, avoid, stitch=True, via=VIA):
     if not any(f.Contains(at) for f in fills) or any(a.Contains(at) for a in avoid):
         return False
-    ring = pcbnew.SHAPE_CIRCLE(at, mm(VIA[0]) // 2)
+    ring = pcbnew.SHAPE_CIRCLE(at, mm(via[0]) // 2)
     if any(court.Collide(ring, 0) for _, court in world.courts):
         return False
     if any(label.Collide(ring, mm(LABEL_GAP)) for label in world.labels):
         return False
-    return not RP.via_problems(board, world, gnd, at, VIA)
+    return not RP.via_problems(board, world, gnd, at, via)
 
 
 def cut_off(board, names):
@@ -236,31 +236,37 @@ def cut_off(board, names):
     return [(name, layer, piece) for pkey, name, layer, piece, _ in pieces if name in names and find(pkey) != plane]
 
 
-def repair_islands(board):
-    """One GND via in each piece of TI's GND fills that the routing cut off: TI's own vias tie its ground to the plane."""
+def via_spot(board, world, gnd, piece, via):
+    inner = pcbnew.SHAPE_POLY_SET(piece)
+    inner.Deflate(mm(via[0] / 2 + 0.1), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(0.01))
+    if not inner.OutlineCount():
+        return None
+    box = inner.BBox()
+    y = box.GetTop()
+    while y <= box.GetBottom():
+        x = box.GetLeft()
+        while x <= box.GetRight():
+            at = pcbnew.VECTOR2I(x, y)
+            if inner.Contains(at) and fits(board, world, gnd, at, [inner], [], stitch=False, via=via):
+                return at
+            x += mm(STEP)
+        y += mm(STEP)
+    return None
+
+
+def repair_islands(board, names=TI_GROUND, sizes=(VIA,)):
+    """One GND via in each piece of these GND fills that the routing cut off (TI's by default: TI's own vias tie its
+    ground to the plane). sizes: the vias to try, widest first."""
     world = RS.World(board)
     gnd = board.FindNet("GND")
     added = 0
-    for name, layer, piece in cut_off(board, TI_GROUND):
-        inner = pcbnew.SHAPE_POLY_SET(piece)
-        inner.Deflate(mm(VIA[0] / 2 + 0.1), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(0.01))
-        if not inner.OutlineCount():
-            continue
-        box = inner.BBox()
-        spot = None
-        y = box.GetTop()
-        while y <= box.GetBottom() and spot is None:
-            x = box.GetLeft()
-            while x <= box.GetRight():
-                at = pcbnew.VECTOR2I(x, y)
-                if inner.Contains(at) and fits(board, world, gnd, at, [inner], [], stitch=False):
-                    spot = at
-                    break
-                x += mm(STEP)
-            y += mm(STEP)
-        if spot is not None:
-            RP.add_via(board, world, gnd, spot, VIA)
-            added += 1
+    for name, layer, piece in cut_off(board, names):
+        for via in sizes:
+            spot = via_spot(board, world, gnd, piece, via)
+            if spot is not None:
+                RP.add_via(board, world, gnd, spot, via)
+                added += 1
+                break
     return added
 
 
