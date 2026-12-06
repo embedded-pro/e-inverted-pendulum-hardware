@@ -16,7 +16,7 @@ TI = "e-inverted-pendulum:BOOST_"
 DRV_NETS = {
     "8": "DRV_NSLEEP", "9": "DRV_RESET", "16": "DRV_SCS", "14": "SPI1_SCK_BUS", "15": "SPI1_MOSI",
     "17": "SPI1_MISO", "10": "DRV_AIN1", "11": "DRV_AIN2", "12": "DRV_BIN1", "13": "DRV_BIN2",
-    "18": "DRV_NFAULT", "19": "DRV_NSTALL", "20": "DRV_BEMF", "6": "DRV_V5", "7": "DRV_VINT",
+    "18": "DRV_NFAULT", "19": None, "20": "DRV_BEMF", "6": "DRV_V5", "7": "DRV_VINT",
     "3": "DRV_VCP", "1": "DRV_CP1", "2": "DRV_CP2",
     "37": "MOT_R_P", "30": "MOT_R_N", "28": "MOT_L_P", "21": "MOT_L_N",
     "36": "A1HS", "35": "A1LS", "31": "A2HS", "32": "A2LS",
@@ -138,13 +138,13 @@ def build(project, values):
         "VCP C509 1 uF to VM; CP1-CP2 C510 100 nF 100 V; V5 C511 100 nF; VINT C512 1 uF; BEMF C513 1 nF (SLVSC40H pin table)."])
 
     pulls = [R(sh, "R515", "10k", 33.02, 177.8, "DRV_NFAULT", "+3V3", rot=180, purpose="nFAULT open-drain pull-up"),
-             R(sh, "R516", "10k", 55.88, 177.8, "DRV_NSTALL", "+3V3", rot=180, purpose="nSTALL open-drain pull-up"),
              R(sh, "R517", "2.2k", 78.74, 177.8, "SPI1_MISO", "+3V3", rot=180,
                purpose="SDATO open-drain pull-up on the shared MISO")]
     sh.rail("+3V3", 170.18, [p["2"] for p in pulls], tap=(22.86, (0, -1)))
     R(sh, "R518", "10k", 109.22, 177.8, "DRV_NSLEEP", "GND", purpose="sleep while the MCU is in reset (no internal pull)")
     sh.note(20.32, 203.2, [
-        "nFAULT, nSTALL: open drain, 10k to +3V3.  SDATO is open drain on the shared MISO: 2.2k (tau ~66 ns, SPI <= 4 MHz).",
+        "nFAULT: open drain, 10k to +3V3.  nSTALL (pin 19, unused in PWM mode) is left open (D-073).",
+        "SDATO is open drain on the shared MISO: 2.2k (tau ~66 ns, SPI <= 4 MHz).",
         "nSLEEP: 10k pull-down, no internal pull, so the driver sleeps while the MCU is in reset (SLVSC40 p.3).",
         "PWMMODE 1: TIM1 drives AIN1/AIN2/BIN1/BIN2 directly (indexer bypassed).  Firmware: IDRIVE 00,",
         "TBLANK >= 1.2 us, SCLK <= 4 MHz, SCS active high.  Trip 2.0 A: ISGAIN 20, TORQUE 186 (D-027, S0)."])

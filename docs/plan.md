@@ -263,6 +263,13 @@ is frozen as committed.
   (L2 stays solid): 41 open (D-071: 42), U301 pins not reaching their part 11 (21), every supply whole. L3's GND
   fill is split in four pieces under B.Cu.
 - DRC: 0 errors, parity 0, 41 unconnected (the first board: 46). The open items are listed in D-072.
+- D-073, the re-layout study (`docs/relayout.md`): ENC_L_Z, ENC_R_Z and DRV_NSTALL dropped through the schematic,
+  local fixes for the grounds on cut-off fill pieces, the pins inside the L1 power pours and DRV_BIN1 at U501.
+  DRC: 0 errors, parity 0, 34 unconnected (15 on MCU signals, 19 elsewhere); U301 pins that miss an IC or a
+  connector: 10.
+- **Waiting for the owner (D-073, `docs/relayout.md` §8):** the test pads to remove; the buck's input loop (U201
+  pin 4, the buck's power ground, is open until C203 moves); the IMU's pins. The first two re-open the placement gate
+  for the parts they move.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.

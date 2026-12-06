@@ -62,7 +62,7 @@ distances):
 | D501–D504 SS34 | phase-node clamps, anode GND (S2: the dead-time body-diode swing passes the −0.6 V phase-pin absolute maximum, SLVSC40H §6.1) | 5.4–7.0 mm from the FET's phase pads |
 | C502 / C503, C505 / C506 | 10 µF + 100 nF per bridge at the high-side drains | 2.0–6.4 mm |
 | C501 / C504 | 1 nF across xISENP / xISENN, not fitted | 2.8–2.9 mm from the ISEN pins |
-| R515–R518 | nFAULT / nSTALL / SDATO pull-ups, nSLEEP pull-down | 1.5–4.8 mm from their pins |
+| R515, R517, R518 | nFAULT / SDATO pull-ups, nSLEEP pull-down (r2 has no R516: nSTALL is open, D-073) | 1.5–4.8 mm from their pins |
 
 **Dropped** (owner, D-040): the 8 gate and 4 sense series 0 Ω resistors. They would have cut TI's traces; the
 DRV8711's IDRIVE sets the gate slew instead.

@@ -176,6 +176,53 @@ One more measured figure. The copper path of PP_S between Q101's two source pads
 asks for no neck below 2.2 mm on that path (`docs/power-map.md`). `r2_power.py --joins` now measures it
 (`pour_widths`); the links added here do not change it.
 
+## 6. Trials
+
+Each trial is a scratch copy of r2 given pass 5 (`r2_escape.py --route left --inner --small-vias`) in the order named,
+then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are those that miss an IC or a connector.
+
+| Trial | Board | Order | Open | Pins short |
+|---|---|---|---|---|
+| D-072 | r2 | - | 41: 17 / 24 | 11 |
+| t1 | r2 | IMU and flash lines first, then the rest | 35: 11 / 24 | 7 |
+| t2 | r2 | J301's lines first, then the rest | 36: 12 / 24 | 8 |
+| t3 | r2 less ENC_L_Z, ENC_R_Z, DRV_NSTALL (`--take-up`) | J301's and the north lines, then IMU and flash | 32: 8 / 24 | 6 |
+
+- Order matters as much as room: t1 and t2 differ only in order and close different lines.
+- Without the three signals four more MCU lines route (t2 against t3). The owner allowed the drop, so it is made
+  through the schematic (section 7).
+- Detours, reported as the plan asks: FLASH_NCS 10.7 mm direct, 63.1 mm with four vias in t3; LED_GREEN 6.2 mm direct,
+  77.8 mm in t2. Both are static lines. A candidate with such a route is kept only when nothing shorter exists.
+
+## 7. What changed on r2
+
+1. **Three signals dropped through the schematic** (owner, 2026-12-06): ENC_L_Z (PC5), ENC_R_Z (PC3) and DRV_NSTALL
+   (PB2, with R516). The buffers' third channels keep a grounded input and an open output; DRV8711 pin 19 is open.
+   `sync.py`, then `r2_escape.py --dead` took their copper off the board.
+2. **Ground pads on cut-off fill pieces**: `r2_fill.py --islands` gives a piece a via where one fits;
+   `r2_power.py --joins` links the others to the nearest ground via (U201 pin 1, Y301 pad 2).
+3. **Pins walled in by an L1 power pour**: `r2_power.py --joins` lays PP_G (twice) and BUCK_BST through the pour at
+   0.2 mm and takes a link back when a pour's path gets narrower.
+4. **A via in a pin's only exit**: `r2_escape.py --unblock` moves DRV_BIN2's via 0.87 mm up its own track. It stood
+   0.035 mm from the only track that leaves U501 pin 12. DRV_BIN1 then routes: both its connections close.
+
+r2 after steps 1 to 4: DRC 0 errors, parity 0, **34 open: 15 on MCU signals, 19 elsewhere**; 10 pins miss an IC or a
+connector (D-072: 41, 17 / 24, 11).
+
+Next, not yet on r2: pass 5 to a fixed point, in the order the trials favour. Ten of the 15 have a legal path.
+
+Left open on purpose, each with its cause:
+
+| Open | Cause | Way out |
+|---|---|---|
+| U201 pin 4 (GND), BUCK_EN | The pour's shape and C203's place | Section 8.2, the owner's gate |
+| U301 pins 30 / 33, C301, C302 (+3V3) | ST's pin-30 via fails JLCPCB's hole-to-copper | `docs/rf.md` §11 |
+| C303, C305, C306 pad 2 (GND); C303 / C305 pad 1 (+3V3) | Fenced by SPI1_MISO's via and QWIIC_SCL's, FLASH_NCS's and IMU_MOSI's tracks | A rip-up of those four lines, or section 8.1's pads |
+| D505 (VBAT, MOT_R_P) | Enclosed by TI's ground pour and its own track | A hand lane; the clamp's place is the owner's (D-060) |
+| TP501, TP502 (SENSE_A / B) | A link would cut TI's pours | Section 8.1 |
+| IMU_REGOUT | Fenced by IMU_MISO's pad and via at U701 | A rip-up of IMU_MISO at U701 |
+| NFC_AC1, 2 | AE801's three pads numbered 2: no routing gap | None needed (D-069) |
+
 ## 8. For the owner
 
 Three things need a decision. None is applied to r2.

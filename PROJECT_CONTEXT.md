@@ -43,7 +43,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 ### Encoders, sensors, I/O
 
 - One JST PH 6-pin per motor (MG310 pinout, D-028). Hall A/B → TPD4E05U06 ESD → 100 Ω + 1 nF → SN74LVC3G17 → LPTIM1 /
-  TIM2. No index: the third buffer input is grounded, so PC5 / PC3 read low.
+  TIM2. No index: the third buffer channel is unused (input grounded, output open); PC5 / PC3 are free (D-073).
 - MPU-6500 on SPI2 (INT to PC6); W25Q16JV on SPI1 shared with the DRV8711 (33 Ω SCK termination).
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
@@ -111,7 +111,11 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
     the signal classes; L2 stays solid. U301 pins not reaching their part: 11 (D-071: 21).
   - L1 / L4 GND fills with 107 stitching vias.
   - DRC: 0 errors, parity 0, 41 unconnected. Freerouting's first pass left 86 open and 70 corner errors.
-  - Open items for the owner are listed in D-072.
+  - D-073 (`docs/relayout.md`): the index lines and nSTALL dropped; grounds on cut-off fill pieces, pins inside the
+    L1 power pours and DRV_BIN1 at U501 fixed by script. DRC: 0 errors, parity 0, 34 unconnected (15 on MCU signals,
+    19 elsewhere); 10 U301 pins miss an IC or a connector (D-072: 11).
+  - Open items for the owner are listed in D-072 and D-073. U201 pin 4 (the buck's ground) is open: no 5 V until the
+    owner signs the buck's input loop (`docs/relayout.md` §8.2).
 
 ## Still to check or do
 

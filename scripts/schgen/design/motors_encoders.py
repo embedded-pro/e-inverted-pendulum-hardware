@@ -1,7 +1,7 @@
 """Sheet 6: MG310 motor + encoder connectors and A/B encoder inputs (ESD -> RC -> Schmitt buffer), D-012, D-028.
 
 One JST PH 6-pin per motor carries the motor and its Hall encoder (MG310 pinout: 1 M-, 2 encoder VCC, 3 A, 4 B,
-5 GND, 6 M+). The MG310 has no index, so the buffer's third input is grounded and the index pins read low.
+5 GND, 6 M+). The MG310 has no index, so the buffer's third channel is unused: input grounded, output open (D-073).
 Sources: docs/design-calcs.md (Encoders), SCES470D (SN74LVC3G17), SLVSCO7A (TPD4E05U06-Q1), interface-layout s2.
 """
 
@@ -10,7 +10,7 @@ from sch import Sheet
 
 BUFFER = "74xGxx:74LVC3G17"
 SSOP8 = "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm"
-BUFFER_PURPOSE = "Schmitt buffer, I_off: 5 V inputs while 3V3 is off; 3rd input grounded (no index, D-028)"
+BUFFER_PURPOSE = "Schmitt buffer, I_off: 5 V inputs while 3V3 is off; 3rd channel unused (no index, D-028, D-073)"
 
 
 def buffer(sh, ref, x, y, unit):
@@ -52,7 +52,7 @@ def side_box(sh, side, name, x0, y0, refs):
     channel(sh, side, "B", x0, y0 + 50.8, 2, ("6", "2"), refs["b"], refs["buf"])
     z = buffer(sh, refs["buf"], x0 + 142.24, y0 + 73.66, 3)
     sh.vrail("GND", x0 + 124.46, [z["3"]], tap=(y0 + 76.2, (0, 1)))
-    sh.net(z["5"], f"ENC_{side}_Z")
+    sh.nc(z["5"])
     pwr = active(sh, refs["buf"], "SN74LVC3G17DCTR", BUFFER, SSOP8, x0 + 167.64, y0 + 101.6, unit=4,
                  purpose=BUFFER_PURPOSE)
     pwr.fpos = (5.08, -5.08, "left")
@@ -61,7 +61,7 @@ def side_box(sh, side, name, x0, y0, refs):
     sh.rail("GND", y0 + 111.76, [byp["2"], pwr["4"]], tap=(x0 + 154.94, (0, 1)))
     sh.note(x0 + 5.08, y0 + 119.38, [
         f"{refs['j']}: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  {refs['snub']} DNP: fit at the motor if needed.",
-        f"{refs['esd']} at the connector, pass-through routing.  The third buffer input is grounded: ENC_{side}_Z reads low."])
+        f"{refs['esd']} at the connector, pass-through routing.  The third buffer channel is unused: input grounded, output open."])
 
 
 def build(project, values):
@@ -91,7 +91,7 @@ def build(project, values):
         "-> 100 Ohm + 1 nF: f_c 1.59 MHz >> 2.4 kHz channel rate (S0: 13 PPR x 182 rev/s), rise 220 ns",
         "-> SN74LVC3G17 Schmitt buffer at 3V3: V_T+ <= 1.87 V, 5.5 V tolerant inputs with I_off (SCES470D)",
         "-> LPTIM1 (left) / TIM2 (right) encoder inputs.",
-        "The MG310 has no index: the third input is grounded, PC5 / PC3 read low (D-028).",
+        "The MG310 has no index (D-028): the third channel's input is grounded, its output is open (D-073).",
         "Layout: MOT_x away from every ENC_* trace on all layers (docs/power-map.md)."])
 
     side_box(sh, "L", "left", 15.24, 81.28, {"j": "J601", "snub": "C603", "esd": "U601", "buf": "U602", "byp": "C606",
