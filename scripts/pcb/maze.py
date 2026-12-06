@@ -20,6 +20,11 @@ pours (the VBAT corridor, ST's RF-strip ground): r2_escape.py --inner (D-072).
   - The cells become segments. Jogs and zigzags are straightened where the straight version passes. Every segment and
     via is checked exactly (route_simple.World, the board's clearances) before anything is added; a failure is retried
     with more slack, then with a wider window.
+  - Router.why (D-073) says why a connection stays open, and adds nothing: it floods the free cells from each terminal
+    with no bend, via-count or search limit (pocket). A terminal whose flood stays inside the window is enclosed, and
+    the items on the flood's border are named (fence). Where the flood does reach the other terminal, one search runs
+    and its end is reported: a path the exact check passes or refuses, the search limit, or no path under the bend and
+    via rules.
 """
 
 import heapq
@@ -404,6 +409,7 @@ class Router:
 
         heap = []
         start_dirs = {}
+        self.limited = False
         for l, i, j, allowed in sources:
             if l not in layers or not win.inside(i, j):
                 continue
@@ -419,6 +425,7 @@ class Router:
                 continue
             expanded += 1
             if expanded > MAX_EXPANSIONS:
+                self.limited = True
                 return None
             if idx in target_index:
                 allowed = target_index[idx]
@@ -809,3 +816,122 @@ class Router:
         self.islands.union(RS.uid(a.item), RS.uid(b.item))
         return added_tracks, added_vias
 
+    # Why a connection stays open (D-073).
+
+    def pocket(self, free, via_ok, seeds, layers):
+        """The cells a track could reach from the seeds if bends, the via count and the search limit did not count: a
+        flood over each layer's free cells, changing layer where a via fits."""
+        eight = np.ones((3, 3), dtype=bool)
+        reach = [np.zeros(f.shape, dtype=bool) for f in free]
+        for k, i, j in seeds:
+            if k in layers:
+                reach[k][j, i] = True
+        while True:
+            for k in layers:
+                reach[k] = ndimage.binary_propagation(reach[k], structure=eight, mask=free[k] | reach[k])
+            hops = via_ok & np.logical_or.reduce([reach[k] for k in layers])
+            fresh = {k: hops & free[k] & ~reach[k] for k in layers}
+            if not any(f.any() for f in fresh.values()):
+                return reach
+            for k, f in fresh.items():
+                reach[k] |= f
+
+    def named(self, win, net, terminals, layer):
+        """The window's obstacles on a layer as an image of indices into the returned names (0: nothing)."""
+        names = [None]
+        image = Image.new("I", (win.nx, win.ny), 0)
+        draw = ImageDraw.Draw(image)
+
+        def paint(name, shapes):
+            if name not in names:
+                names.append(name)
+            for pts in shapes:
+                if len(pts) >= 3 and win.overlaps(pts):
+                    draw.polygon([tuple(c) for c in (pts - (win.x0, win.y0)) / win.p + 0.5], fill=names.index(name))
+
+        paint("board edge", self.outside)
+        owned = [(zone, fp.GetReference()) for fp in self.board.GetFootprints() for zone in fp.Zones()]
+        for zone, ref in [(zone, "") for zone in self.board.Zones()] + owned:
+            if zone.GetIsRuleArea() and zone.IsOnLayer(layer) and zone.GetDoNotAllowTracks():
+                paint(f"rule area {zone.GetZoneName() or ref}".strip(), outlines(zone.Outline()))
+        for zone_net, zone_name, fills in self.fills[layer]:
+            if zone_net != net:
+                paint(f"{zone_name} pour", fills)
+        ends = {RS.uid(t.item) for t in terminals} | {RS.uid(t.track) for t in terminals if t.track is not None}
+        for item in self.world.pads + self.world.tracks:
+            if item.IsOnLayer(layer) and RS.uid(item) not in ends:
+                paint(item_name(item, net), self.shapes.of(item, layer))
+        return np.array(image), names
+
+    def fence(self, win, net, terminals, reach, layers):
+        """What stands on a pocket's border: (name, share of the border cells), largest first."""
+        eight = np.ones((3, 3), dtype=bool)
+        found = {}
+        for k in layers:
+            border = ndimage.binary_dilation(reach[k], structure=eight) & ~reach[k]
+            if not border.any():
+                continue
+            image, names = self.named(win, net, terminals, LAYERS[k])
+            if not image.any():
+                continue
+            jj, ii = ndimage.distance_transform_edt(image == 0, return_distances=False, return_indices=True)
+            for index, cells in zip(*np.unique(image[jj[border], ii[border]], return_counts=True)):
+                found[names[index]] = found.get(names[index], 0) + int(cells)
+        total = sum(found.values()) or 1
+        return sorted(((name, cells / total) for name, cells in found.items()), key=lambda f: -f[1])
+
+    def side(self, win, net, terminals, term, cells, free, via_ok, layers):
+        """One terminal's pocket: its reach, whether it runs out of the window, how far it goes (mm), its fence."""
+        reach = self.pocket(free, via_ok, cells, layers)
+        seen = np.logical_or.reduce([reach[k] for k in layers])
+        runs_out = bool(seen[0, :].any() or seen[-1, :].any() or seen[:, 0].any() or seen[:, -1].any())
+        jj, ii = np.nonzero(seen)
+        ci, cj = (term.at.x - win.x0) / win.p, (term.at.y - win.y0) / win.p
+        extent = float(np.hypot(ii - ci, jj - cj).max() * win.pitch) if len(ii) else 0.0
+        fence = [] if runs_out else self.fence(win, net, terminals, reach, layers)
+        return {"reach": reach, "open": runs_out, "extent": extent, "fence": fence}
+
+    def why(self, a, b, width, layers=None, margin=12.0, via_cost=3.0):
+        """Why a to b stays open; nothing is added. {'verdict', 'a': side, 'b': side}; a side is None where the other
+        terminal's flood already reaches it."""
+        net = a.item.GetNetCode()
+        probe = RS.probe_for(self.board, a.item.GetNet())
+        clearance, wide = self.clearances(probe)
+        layers = tuple(range(len(LAYERS))) if layers is None else layers
+        self.soft_pours, self.quiet = False, ((), 0.0)
+        pad = mm(margin)
+        box = (min(a.at.x, b.at.x) - pad, min(a.at.y, b.at.y) - pad,
+               max(a.at.x, b.at.x) + pad, max(a.at.y, b.at.y) + pad)
+        origin = next((t.at for t in (a, b) if t.kind == "end"), None) or \
+            next((t.at for t in (a, b) if t.kind == "via"), a.at)
+        win = Window(box, origin, PITCH)
+        dist = self.distances(win, net, (a, b), False)
+        size = VIA_SIZES[-1]
+        free, via_ok, cost = self.masks(dist, clearance, wide, width / 1e6, SLACKS[0], size, win.pitch)
+        sources = self.ends(win, a, width, free, True)
+        targets = self.ends(win, b, width, free, False)
+        if not sources or not targets:
+            return {"verdict": "terminal blocked", "a": None, "b": None}
+        from_a = self.side(win, net, (a, b), a, list(sources), free, via_ok, layers)
+        if not any(from_a["reach"][k][j, i] for k, i, j in targets if k in layers):
+            from_b = self.side(win, net, (a, b), b, list(targets), free, via_ok, layers)
+            closed = [name for name, side in (("a", from_a), ("b", from_b)) if not side["open"]]
+            verdict = " and ".join(closed) + " enclosed" if closed else "a wall between them in the window"
+            return {"verdict": verdict, "a": from_a, "b": from_b}
+        path = self.search(win, free, via_ok, cost, [(k, i, j, allowed) for (k, i, j), allowed in sources.items()],
+                           targets, win.cell(b.at), True, via_cost, layers)
+        if path is None:
+            verdict = "search limit" if self.limited else "no path under the bend and via rules"
+            return {"verdict": verdict, "a": from_a, "b": None}
+        runs, via_points = self.geometry(win, path, a, b)
+        runs = self.straighten(runs, net, width, probe, a, b)
+        problem = self.check(runs, via_points, width, probe, a, b, size)
+        return {"verdict": "routes" if problem is None else f"exact check: {problem}", "a": from_a, "b": None}
+
+
+def item_name(item, net):
+    """A pad as REF.PAD NET, a track or via as NET track / via; the routed net's own copper as 'own'."""
+    name = "own" if item.GetNetCode() == net and net > 0 else (RS.short(item.GetNetname()) or "no net")
+    if item.GetClass() == "PAD":
+        return f"{item.GetParentFootprint().GetReference()}.{item.GetNumber()} {name}"
+    return f"{name} {'via' if item.GetClass() == 'PCB_VIA' else 'track'}"

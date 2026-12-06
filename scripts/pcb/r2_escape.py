@@ -9,6 +9,8 @@
                                                                       pass 5's relaxed limits (D-071) on what is left
     python3 scripts/pcb/r2_escape.py --try-pins MAP --board PATH      a scratch copy only: U301's pads re-netted to a
                                                                       pin map (function pin per line), to compare maps
+    python3 scripts/pcb/r2_escape.py --why [--nets REGEX] [--json FILE]   why each open connection stays open (reads
+                                                                      only; with --inner --small-vias as r2 was routed)
 
 Why (owner, 2026-11-30, "start by the MCU"): D-070 / D-071 left 25 signals open, most at U301's fan-out vias.
 Between 5 and 8 mm from U301's centre r2 carried 4.4x the track per mm2 of the rest of the board (1.46 vs 0.33), almost
@@ -28,6 +30,12 @@ outside its hard pours, signal classes only (inner_layer). --band: ST's F.Cu str
 --nets REGEX: only the matching short net names. ZONE_COST can add a track cost near U301.
 'mcu' routes only nets with a pad on U301: the MCU supply hops first (route_maze's MCU_REACH, D-059), then the
 signals by ORDER; the supplies' other connections wait for the later passes.
+
+--why (D-073): one terminal pair per missing connection (per net, the closest pairs that join its copper islands;
+ground islands to the L2 plane only), each given to maze.Router.why with pass 5's limits (r2_maze.RELAXED) in a window
+WHY_MARGIN round the pair. Per connection: the verdict, and for an enclosed end how far its pocket goes, how far the
+terminal is from U301's pad ring, and what stands on the pocket's border. An end is "at the MCU" within NEAR_MCU of the
+pad ring. Fill islands with no pad, via or track end have no terminal and are not listed (kicad-cli DRC counts them).
 """
 
 import argparse
@@ -73,6 +81,9 @@ CAP_MAX = 4.5
 # mm) by 1.7 mm, below the RF_50 line (y -7.41, 0.6 mm) by 1.5 mm.
 BAND = (-0.3, -5.6, 18.2, -4.1)
 ORDER = "longest"
+WHY_MARGIN = 12.0
+NEAR_MCU = 6.0
+FENCE_NAMES = 5
 STATE = {"win": None, "net": ""}
 KEEP = []
 
@@ -352,7 +363,98 @@ def inner_layer(M, RS):
     M.Router.route = inner_width
 
 
-def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=None, inner_power=None):
+# --why
+
+def gaps(RS, RM, board, islands, plane):
+    """One terminal pair per missing connection: (length mm, net, a, b), closest first within a net."""
+    import itertools
+    from collections import defaultdict
+    found = []
+    for terms in RS.terminals(board).values():
+        skip = RM.escaped(islands, terms)
+        groups = defaultdict(list)
+        for t in terms:
+            if RS.uid(t.item) not in skip:
+                groups[islands.find(RS.uid(t.item))].append(t)
+        name = RS.short(terms[0].item.GetNetname()) if terms else ""
+        pairs = []
+        for p, q in itertools.combinations(groups, 2):
+            if name == RM.GND and plane not in (p, q):
+                continue
+            a, b = min(((a, b) for a in groups[p] for b in groups[q]),
+                       key=lambda ab: (ab[1].at - ab[0].at).EuclideanNorm())
+            pairs.append(((b.at - a.at).EuclideanNorm() / 1e6, p, q, a, b))
+        joined = {root: root for root in groups}
+
+        def find(root):
+            while joined[root] != root:
+                root = joined[root]
+            return root
+        for length, p, q, a, b in sorted(pairs, key=lambda pair: pair[0]):
+            if find(p) != find(q):
+                joined[find(p)] = find(q)
+                found.append((length, name, a, b))
+    return sorted(found, key=lambda gap: (gap[1], gap[0]))
+
+
+def why_row(M, router, mcu, length, name, a, b):
+    """One connection's diagnosis as a plain dict (no pcbnew objects)."""
+    ring = max(max(abs(p.GetPosition().x - mcu.GetPosition().x), abs(p.GetPosition().y - mcu.GetPosition().y))
+               for p in mcu.Pads() if p.GetNumber().isdigit())
+    power = a.item.GetNetClassName().startswith("PWR_") and INNER_POWER is None
+    layers = (0, 1) if power and len(M.LAYERS) > 2 else None
+    width = M.RS.link_width(a.item.GetNetClassName(), a, b)
+    result = router.why(a, b, width, layers, WHY_MARGIN)
+    row = {"net": name, "class": a.item.GetNetClassName(), "a": a.name(), "b": b.name(), "length": round(length, 2),
+           "verdict": result["verdict"]}
+    for key, term in (("a", a), ("b", b)):
+        side = result[key]
+        centre = mcu.GetPosition()
+        away = max(abs(term.at.x - centre.x), abs(term.at.y - centre.y)) - ring
+        row[f"{key}_from_mcu"] = round(max(0.0, away / 1e6), 2)
+        if side is not None and not side["open"]:
+            row[f"{key}_pocket"] = round(side["extent"], 2)
+            row[f"{key}_fence"] = [[n, round(share, 2)] for n, share in side["fence"][:FENCE_NAMES]]
+    return row
+
+
+def why(M, RM, RS, board, pattern, out):
+    import json
+    import re
+    import r2_maze
+    import r2_reach
+    r2_maze.relax(M, RM)
+    world = RS.World(board)
+    islands = RS.Islands(board)
+    router = M.Router(board, world, islands)
+    mcu = board.FindFootprintByReference(MCU)
+    wanted = r2_reach.signals()
+    rows = []
+    for length, name, a, b in gaps(RS, RM, board, islands, islands.find(RS.uid(world.plane))):
+        if pattern and not re.fullmatch(pattern, name):
+            continue
+        row = why_row(M, router, mcu, length, name, a, b)
+        row["group"] = "mcu" if r2_reach.mcu_net(name, wanted) else "rest"
+        rows.append(row)
+        print(f"{row['net']:13} {row['a']:>24} -> {row['b']:<24} {row['length']:6.2f} mm  {row['verdict']}", flush=True)
+        for key in ("a", "b"):
+            if f"{key}_pocket" in row:
+                fence = ", ".join(f"{n} {share:.0%}" for n, share in row[f"{key}_fence"])
+                print(f"    {key}: pocket {row[f'{key}_pocket']:.2f} mm, {row[f'{key}_from_mcu']:.2f} mm from {MCU}: "
+                      f"{fence}", flush=True)
+    for group in ("mcu", "rest"):
+        mine = [r for r in rows if r["group"] == group]
+        enclosed = [r for r in mine if "enclosed" in r["verdict"]]
+        at_mcu = [r for r in enclosed if any(f"{k}_pocket" in r and r[f"{k}_from_mcu"] <= NEAR_MCU for k in "ab")]
+        print(f"{group}: {len(mine)} connections, {len(enclosed)} with an enclosed end, {len(at_mcu)} of them within "
+              f"{NEAR_MCU:.0f} mm of {MCU}'s pads; verdicts: "
+              + ", ".join(f"{v} {sum(1 for r in mine if r['verdict'] == v)}"
+                          for v in sorted({r['verdict'] for r in mine})))
+    if out:
+        pathlib.Path(out).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+
+
+def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=None, inner_power=None, out=None):
     global VIA_FREE, INNER_POWER
     if inner_power is not None:
         INNER_POWER = inner_power
@@ -384,6 +486,9 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=N
         M.VIA_SIZES = SMALL_VIAS
     if inner:
         inner_layer(M, RS)
+    if step == "why":
+        why(M, RM, RS, board, nets, out)
+        sys.exit(3)
     if nets:
         r2_maze.only(RM, nets)
     if step == "mcu":
@@ -410,6 +515,8 @@ def main():
     steps.add_argument("--route", choices=("mcu", "simple", "short", "long", "left"), dest="step",
                        help="a routing pass with the zone round U301")
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
+    steps.add_argument("--why", action="store_const", const="why", dest="step",
+                       help="why each open connection stays open (reads only)")
     steps.add_argument("--pcbnew-stage", dest="stage", help=argparse.SUPPRESS)
     parser.add_argument("--board", type=pathlib.Path, help="a scratch copy of r2's folder's board instead of r2's")
     parser.add_argument("--via-free", type=float, help="with --route: no new via within this Chebyshev mm of U301")
@@ -420,12 +527,14 @@ def main():
     parser.add_argument("--inner-power", type=float, metavar="MM",
                         help="with --inner: the PWR_* classes on L3 too, at this width (INNER_POWER)")
     parser.add_argument("--nets", metavar="REGEX",
-                        help="with --route short / long / left: only the matching short net names")
+                        help="with --route short / long / left and --why: only the matching short net names")
+    parser.add_argument("--json", type=pathlib.Path, metavar="FILE", help="with --why: write the rows here")
     args = parser.parse_args()
     if args.board:
         use(args.board)
     if args.stage:
-        stage(args.stage, args.via_free, args.small_vias, args.inner, args.band, args.nets, args.inner_power)
+        stage(args.stage, args.via_free, args.small_vias, args.inner, args.band, args.nets, args.inner_power,
+              args.json)
         return
     step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith("pins:") and not args.board:
@@ -446,6 +555,8 @@ def main():
         command += ["--nets", args.nets]
     if args.inner_power is not None:
         command += ["--inner-power", str(args.inner_power)]
+    if args.json:
+        command += ["--json", str(args.json.resolve())]
     result = subprocess.run(command)
     PROJECT.write_bytes(project)
     if result.returncode == 3:
