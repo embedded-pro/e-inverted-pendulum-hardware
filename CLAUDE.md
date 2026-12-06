@@ -57,7 +57,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 ## 4. Tooling
 
 - KiCad 10 (`kicad-cli`, 10.0.8 from `ppa:kicad/kicad-10.0-releases`): ERC, DRC, exports.
-  `pcbnew` SWIG still imports in 10.0.x.
+  `pcbnew` SWIG still imports in 10.0.x. It is built for the system Python (3.12 on Ubuntu 24.04): where `python3` is
+  newer, put a `python3` link to it first in `PATH` (the cloud sessions use `/opt/kicad-python/bin`).
+  `schgen/build.py` needs the `kicad-symbols` and `kicad-footprints` packages.
 - ngspice, plus Python 3 with numpy, scipy, matplotlib and spicelib.
 - `python3 simulation/sizing.py`: motor/drive sizing (S0).
 - `python3 scripts/check_pinmap.py`: pin map validation.
@@ -214,6 +216,26 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - Tried, not applied to r2 (worse, D-072): `--spread` (our free parts out of the 22 mm square round U301), `--caps` (U301's
     decoupling caps further out), `--band` (ST's F.Cu strip ground gives way beside U301), `--via-free MM`,
     `--try-pins MAP` (scratch only).
+- r2's re-layout study and its local fixes (D-073, `docs/relayout.md`). The first three read only:
+  - `python3 scripts/pcb/r2_reach.py [--board PATH] [--json FILE]`: U301's signal pins that copper does not join to
+    their parts, and the open connections in two groups (MCU signals; the rest). Judge a routing pass per group.
+  - `python3 scripts/pcb/r2_floorplan.py --study [--board PATH]`: each signal's package side, its part's bearing, the
+    off-side pins, the pin-order score, the free GPIO and a block map.
+  - `python3 scripts/pcb/r2_escape.py --why --inner --small-vias [--nets REGEX] [--json FILE]`: per open connection,
+    whether a legal path exists now, or how far the enclosed end's pocket goes and what stands on its border.
+  - `python3 scripts/pcb/r2_shots.py [--board PATH] [--out DIR] [--name NAME]`: two pictures (board, U301 zoom) of the
+    pins that reach their parts and those that do not.
+  - `python3 scripts/pcb/r2_escape.py --take-up REGEX --board PATH`: scratch only, a what-if before a schematic drop.
+  - `python3 scripts/pcb/r2_escape.py --dead [--board PATH]`: after a schematic drop and `sync.py`, removes the copper
+    of nets with fewer than two pads. Repeatable.
+  - `python3 scripts/pcb/r2_fill.py --islands [--board PATH]` (repeatable): one GND via per cut-off piece of any ground
+    fill with room for one (0.6 / 0.3, 0.45 / 0.2 or 0.25 / 0.15 mm).
+  - `python3 scripts/pcb/r2_power.py --joins [--board PATH]` also joins PP_G, BUCK_EN and BUCK_BST through the L1 power
+    pours (0.2 mm), and each ground pad on a cut-off fill piece to the nearest ground via (0.3 down to 0.15 mm). It
+    takes a link back when a power pour's path gets narrower or a vendor's pour is cut (`pour_widths`, `vendor_areas`).
+    U201 pin 4 gets no thin link: it sits in the buck's hot loop.
+  - After a schematic drop: `schgen/build.py`, plugin `sync.py`, `r2_escape.py --dead`, `r2_fill.py --islands`,
+    `r2_power.py --joins`, then `r2_escape.py --route left --inner --small-vias` until it routes nothing.
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).
