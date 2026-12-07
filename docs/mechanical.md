@@ -8,8 +8,9 @@ become anchors once the parts are measured. `mechanical/mass_budget.csv` is the 
 
 - **x:** across the plate, along the wheel axle; x = 0 on the vertical centreline. The plate spans x −42.5 … +42.5 mm.
 - **z:** up the plate, with z = 0 on the wheel axle at the centre of the 25 mm bracket strip. The bottom edge is
-  z −12.5. The top edge is z +117.5 at the antenna tab and right of x +6.1 (the NFC corner), and z +110.02 between
-  them (D-024, D-037 and D-039 outline, D-026 axle).
+  z −12.5. On r2 the top edge is two arched ears: z +121.72 at their tops, z +110.02 between them (D-076; D-024,
+  D-026 axle). Rev A keeps ST's outline: z +117.5 at the antenna tab and right of x +6.1, z +110.02 between them
+  (D-037, D-039).
 - **y:** through the plate, from its mid-plane, positive toward the **back** (where the bracket, motors and battery
   are). The front is the component side.
 
@@ -22,7 +23,7 @@ Side view (robot drives left/right on the page):
 ```
                  front │ │ back
                 (parts)│ │
-   z 117.5 ────────────┤ │  2.4 GHz antenna tab (top-left) and NFC coil (top-right); z 110 between them
+   z 121.7 ────────────┤ │  tops of the two ears (D-076); the 2.4 GHz antenna is in the left one; z 110 between them
                        │ │
    z 75    ────────────┤ ├────────┐
                        │ │BATTERY │ 22 mm thick, on a printed cradle (4 × M3)
@@ -36,12 +37,13 @@ Side view (robot drives left/right on the page):
 Front view (component side):
 
 ```
- x −42.5                                              +42.5
-   ┌──────────────────────┐ z 117.5         ┌──────────────────┐ z 117.5
-   │ ░ antenna tab ░░░░░░░ ╲               │  (no parts)      │
-   │ ░ (MB1355) no ground ░ ╲______________│ ANT14 NFC coil   │ z 110.0 between, step at x +6.1
-   │  MCU + RF corner   M24SR64-Y tag ◄──── │ (MB1163 copy)    │
-   │  (MB1355 copy)     (left of the coil)  └──────────────────│ z 76.5 (coil bottom)
+ x −42.5          −11.9            +11.9           +42.5
+   ╭─────────────────╮                ╭─────────────────╮ z 121.7: the ears' tops (r2, D-076)
+   │ ░ antenna ░░░░░ │                │  bare FR-4,     │
+   │ ░ (MB1355) ░░░░ │                │  no copper      │
+   │ ░ no ground ░░░ ╰────────────────╯                 │ z 110.0 between the ears
+   │  MCU + RF corner   M24SR64-Y tag ◄── ANT14 NFC coil│
+   │  (MB1355 copy)     (left of the coil) (MB1163 copy)│ z 76.5 (coil bottom)
    │                                                    │ z ~76
    │       (battery behind this band: SMD parts only)   │
    │                                                    │ z ~40
@@ -59,9 +61,14 @@ Left edge, top to bottom: J301 (STDC14, left of the MCU, D-047), SW101 (power sw
   phases run on the strip's front copper, between the bracket holes' keep-outs (z 9.9–13.5, x −15 to +29); nothing on
   the back (the bracket base).
 - **Back:** the bracket in the strip, the motors behind it, and the battery above them. No parts.
-- **Plate:** 85 mm wide × 1.6 mm; 130 mm tall at the top-left antenna tab (x −42.5 to −14.0) and right of x +6.1, where
-  the MB1163 NFC corner sits (D-039); 122.5 mm between them, where the top edge steps down to z 110.02 (MB1355's
-  outline, D-037).
+- **Plate (r2, D-076):** 85 mm wide × 1.6 mm; 134.22 mm tall at the tops of two arched ears, 122.52 mm between them
+  (top edge z 110.02, ST's ground line, D-037).
+  - Each ear is 30.6 mm wide and 11.7 mm high: three tangent arcs, R 10 mm at the sides and R 19.13 mm at the crown.
+  - R 2 mm fillets join the ears to the dip. The dip is 23.8 mm wide between the ears' feet; 20.1 mm of it is straight.
+  - The left ear stands on MB1355's antenna tab (x −42.5 to −11.9). The right ear is its mirror, over the NFC corner.
+  - The ears carry no copper and no part. `scripts/pcb/r2_ears.py` draws and checks them.
+- **Plate (rev A):** 130 mm tall at the top-left antenna tab (x −42.5 to −14.0) and right of x +6.1, where the MB1163
+  NFC corner sits (D-039); 122.5 mm between them (MB1355's outline, D-037).
 - **Mechanical holes:** NPTH with an outer-layer copper keep-out (7 mm for M3, 5.5 mm for M2). The strip has no
   B.Cu copper at all, because the steel base presses on it.
 
@@ -96,7 +103,7 @@ From the owner's drawing (2026-11-13):
 
 | Item | Mass | Position (z above the axle, y from the axle; + = back) | Source |
 |---|---|---|---|
-| PCB plate 85 × 130 × 1.6, minus the step between the tab and the NFC corner (10 899 mm²) | 32.3 g | z 51.7, y −18.8 mm | D-024, D-037, D-039, FR-4 1.85 g/cm³ |
+| PCB plate, r2's outline with the two ears: 10 981 mm² × 1.6 mm (rev A: 10 899 mm², 32.3 g, z 51.7) | 32.5 g | z 52.2, y −18.8 mm | D-024, D-076, `scripts/pcb/r2_ears.py`, FR-4 1.85 g/cm³ |
 | Components | 30 g | z 60, y −20.8 mm | ASSUMPTION |
 | 3S 1000 mAh LiPo, 75 × 35 × 22 | 85 g | z 57.5, y −7.0 mm (on the back, z 40–75) | ASSUMPTION |
 | Battery cradle | 10 g | z 57.5, y −12.8 mm | ASSUMPTION |
@@ -106,10 +113,10 @@ From the owner's drawing (2026-11-13):
 | 2 × wheel, Ø65 mm | 2 × 30 g | wheel mass M | owner: 65 mm; mass ASSUMPTION |
 
 Result (S0, `simulation/results/sizing_summary.json`):
-- body m = 0.386 kg;
-- ℓ = 28.5 mm;
-- J about the CoM = 4.32e-04 kg·m²;
-- **fall time constant τ = 83 ms**: about 41 updates per τ at 500 Hz.
+- body m = 0.387 kg;
+- ℓ = 28.6 mm;
+- J about the CoM = 4.36e-04 kg·m²;
+- **fall time constant τ = 83 ms**: about 42 updates per τ at 500 Hz.
 
 ## Consequences for the firmware
 

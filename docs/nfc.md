@@ -114,6 +114,11 @@ External Qwiic devices must avoid 0x50 and 0x56.
 - **Outline:** right of x +6.1 the top edge is back at z 117.5. x +6.1 is the coil's left edge minus ST's 4.4 mm
   coil-to-pour gap. Between the RF tab and x +6.1 the edge stays on MB1355's step at z 110.02 (D-037). With the coil
   8 mm lower, the strip above it (z 107.5 to 117.5) carries no parts, only the keep-outs.
+- **Outline on r2 (D-076):** the right of two arched ears stands over the corner, from x +11.9 to the right edge, with
+  its top at z 121.72. Between the ears the edge is at z 110.02.
+  - The coil's copper keeps 2.0 mm to the right edge, as before, and 2.58 mm to the ear and the dip.
+  - A bare piece of the corner left of the ear is gone: 50 mm², x +6.1 to +15.3, above z 110.02. No copper, no part.
+  - `NFC_COIL` and `NFC_POUR_GAP` reach 1 mm over the ear's top: the ear carries no copper.
 - **Rule areas** (all four layers, so L2 is open under the coil, the NFC exception to "L2 never cut"):
   - `NFC_COIL`: the coil + 0.5 mm, to the board edges. No tracks, vias or pour; only the coil footprint's own copper.
   - `NFC_POUR_GAP`: the coil + ST's 4.4 mm pour gap (MB1163's pour edge). No pour or vias. ST's own cluster copper sits

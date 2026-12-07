@@ -45,6 +45,7 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   classes stay off it (0.5 oz, D-072). Design rules are JLCPCB's (`pcb-design-rules`, D-036).
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
+  The decided exception on r2: the tab's outline is an arched ear (D-076); the copper stays ST's.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
   (D-039, `docs/nfc.md`), under the same rule.
 - The motor-driver power stage (DRV8711, CSD88537ND bridges, shunts, net ties, support caps, copper) is a copy of TI's
@@ -173,6 +174,15 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   board's metrics). After a schematic change: `sync.py`, net-class patterns for new nets in r2's `.kicad_pro` (as
   `docs/power-map.md`), `netclasses.py apply` and `pcb_rules.py apply`, new parts into `ATTACH`, then from
   `r2_place.py --apply` on.
+- **r2 since D-075:** the owner reset r2's copper to the three vendor copies. r2's layout is the owner's
+  (2026-12-07): run no placement or routing script on r2 unless the owner asks. The r2 copper, routing and re-layout
+  chains below (D-069 to D-073) are the record of the routed board.
+  - `python3 scripts/pcb/r2_reset.py --apply` (one shot, D-075): takes every track, via and pour off r2 but the copies'
+    (`r2_copper.chosen`, less the D-049 lattice and D-060's phases), and the `no fill: sliver` areas. No part moves.
+  - `python3 scripts/pcb/r2_ears.py --apply [--board PATH]` (repeatable, D-076): r2's top edge as two arched ears
+    (three tangent arcs each, R 2 mm fillets to the dip), the four keep-outs grown over them and the `EAR_FOOT` no-pour
+    area at the tab's foot. It checks the outline, ST's FR-4 near the antenna, the antenna's and the coil's distance
+    to the edge and the pours' fills. It writes nothing when a check fails.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

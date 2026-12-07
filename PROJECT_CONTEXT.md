@@ -6,7 +6,7 @@ Paste or attach this file at the start of a new conversation to restore the cont
 
 The hardware for the embedded-pro `e-inverted-pendulum` two-wheeled self-balancing robot
 (github.com/embedded-pro/e-inverted-pendulum-hardware; firmware in github.com/embedded-pro/e-inverted-pendulum).
-The PCB is the robot's chassis: one vertical 85 × 130 mm board carries the electronics and the battery, and a WHEELTEC
+The PCB is the robot's chassis: one vertical 85 × 134 mm board (r2, with two rounded ears at the top, D-076) carries the electronics and the battery, and a WHEELTEC
 102 mm steel U-bracket with two MG310 gear motors bolts to its bottom 25 mm strip. Built and assembled at JLCPCB.
 
 The firmware is the requirement source: every hardware requirement in `docs/requirements.md` traces to a firmware
@@ -103,7 +103,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   parts at the pins they serve and the clamps at D-060's spots; the optimizer places the test pads. Gate: valid,
   ratsnest 1.049× and crossings 1.000× the first board's; JLC spacing clean; DRC 0, parity 0. Renders:
   `docs/images/r2/`. The owner signed off the placement gate on 2026-11-29.
-- Routing (D-069, D-070, D-071, D-072):
+- Routing (D-069 to D-073). **History since D-075: r2 is unrouted again.**
   - The copies' copper is copied from the first board: 326 tracks, 4 arcs, 421 vias, 17 pours and the L2 plane.
   - The power path is scripted: L1 pours, the L3 VBAT corridor, via arrays and joins.
   - The rest is routed by the first board's MCU fan-out (38 pins) and routing passes 1, 3 and 4 (`r2_maze.py`).
@@ -118,13 +118,19 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
     MCU signals, 16 elsewhere); 6 U301 pins miss an IC or a connector (D-072: 41, 17 / 24, 11).
   - Open at U301's fan-out: SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA, NFC_RF_DIS. IMU_SCK_BUS is open too. The board
     has no programming access and no IMU clock until these close.
-  - D-074 (the IMU on SPI1) is in the schematic only. The board is behind it: it holds R705, TP701 to TP703 and
-    the SPI2 copper, and DRC reports parity errors. The board's layout is the owner's (2026-12-07).
-  - Open items for the owner are listed in D-072 and D-073. U201 pin 4 (the buck's ground) is open: no 5 V until the
-    owner signs the buck's input loop (`docs/relayout.md` §8.2).
+  - D-074 (the IMU on SPI1) came as a schematic change. The board's layout is the owner's (2026-12-07).
+  - Open items of the routed board are listed in D-072 and D-073.
+- **D-075 (2026-12-07): the owner reset r2's copper to the three vendor copies.**
+  - The board's parts and nets match the schematic (R705 and TP701 to TP703 are gone).
+  - r2 holds 271 tracks, 4 arcs, 251 vias and 17 pours, each one ST's or TI's (`scripts/pcb/r2_reset.py`).
+  - No L2 plane, no power pours, no routing of ours. All 248 parts stand where they were.
+  - DRC: 0 errors, parity 0, 401 unconnected. The layout is the owner's.
+- **D-076: r2's top edge is two arched ears**, 85 × 134.22 mm (`scripts/pcb/r2_ears.py`). The antenna tab's outline
+  is no longer ST's on r2: measure S11 at bring-up (`docs/rf.md` open item 12).
 
 ## Still to check or do
 
+- r2's layout from the vendor copies up (the owner, D-075): the L2 plane, the power path, the routing, the fills.
 - The 60 connections routing left (`docs/layout.md`), GND fill on L1 / L4 with stitching, then DRC with schematic parity, and the `power-pcb-layout` §7 / `rf-layout` §12
   checklists (Phase 3 gate).
 - Mechanical ASSUMPTIONS in `docs/mechanical.md`: MG310 mass and stall current (the listing says "≤ 2 mA"), battery

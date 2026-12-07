@@ -3,6 +3,9 @@
 Why r2's routing stalls, what was tried, and what is left for the owner (D-073). It follows D-072, which left
 **41 connections open** and **11 of U301's signal pins short of their IC or connector**.
 
+**Since D-075 (2026-12-07) this is the record of a board that is gone.** The owner reset r2's copper to the three
+vendor copies and takes the layout. The counts, pictures and commands below describe the routed board, not r2 as it is.
+
 The owner's scope (2026-12-06): pins and free parts first, no anchor moves. The encoder index lines, DRV_NSTALL and
 some test pads may be dropped. `hminhphi/kicad-pcb-workflow` gives ideas only: nothing is installed, no code is copied.
 
@@ -382,7 +385,7 @@ guard, `r2_place.py` gets the two spots and `r2_power.py` builds the pour from `
 
 ### 8.3 The IMU's pins
 
-D-074 put the IMU on SPI1 in the schematic: IMU_SCK, IMU_MOSI and IMU_MISO are gone. The board is not changed yet;
+D-074 put the IMU on SPI1 in the schematic: IMU_SCK, IMU_MOSI and IMU_MISO are gone, on the board too since D-075;
 its layout is the owner's (2026-12-07). Two IMU lines still leave U301 on its west side, 142° off their part. This map would turn them to the south side (ST DS11929,
 `pin-data/stm32wb55rgvx_vfqfpn68.csv`):
 

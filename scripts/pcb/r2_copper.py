@@ -61,8 +61,8 @@ KEEP = []
 COPPER = ("PCB_TRACK", "PCB_ARC", "PCB_VIA")
 
 
-def key(item, board):
-    net = item.GetNetname()
+def key(item, board, net=None):
+    net = net or item.GetNetname()
     if item.GetClass() == "PCB_VIA":
         p = item.GetPosition()
         return ("via", net, p.x, p.y, item.GetWidth(pcbnew.F_Cu), item.GetDrillValue())
@@ -154,6 +154,64 @@ def clash(r2, item, nets):
     return None
 
 
+def chosen(r2, first, folder, less=LESS, phases=True):
+    """The first board's tracks, arcs and vias that belong on r2, each with its net on r2: the copies' own (less the
+    steps in `less`) and, with `phases`, D-060's. Also the count left behind and the nets r2 lacks."""
+    nets = {short(str(name)): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()}
+    nets.update({str(name): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()})
+    area = region(first, r2)
+    gnd_fill = fills(first)
+    frozen = set(copper(first))
+    vendor_nets = {pad.GetNetname() for fp in r2.GetFootprints() if fp.GetReference() in VENDOR for pad in fp.Pads()}
+    drive_nets = ti_nets(first, r2)
+    source = board_at(KEEP_AT, folder)
+    wanted = {k: v for k, v in copper(source).items() if k in frozen}
+    for after, before in less:
+        drop = set(copper(board_at(after, folder))) - set(copper(board_at(before, folder)))
+        wanted = {k: v for k, v in wanted.items() if k not in drop}
+    candidates = [(item, False) for item in wanted.values()]
+    if phases:
+        phase_board, prior = board_at(PHASES[0], folder), board_at(PHASES[1], folder)
+        earlier = set(copper(prior))
+        candidates += [(item, True) for k, item in copper(phase_board).items() if k not in earlier and k in frozen]
+    picked, outside, missing = [], 0, set()
+    for item, is_phase in candidates:
+        name = item.GetNetname()
+        net = nets.get(name) or nets.get(short(name))
+        if net is None:
+            missing.add(short(name))
+            continue
+        stitching = item.GetClass() == "PCB_VIA" and short(name) == "GND" and inside(item, gnd_fill)
+        drive = net.GetNetname() in drive_nets and short(name) != "GND" and inside(item, gnd_fill)
+        if not (is_phase and short(name) in PHASE_NETS) and not stitching and not drive and (
+                net.GetNetname() not in vendor_nets or not inside(item, area)):
+            outside += 1
+            continue
+        picked.append((item, net))
+    return picked, outside, missing
+
+
+def duplicate(r2, item, net):
+    """A copy of a first-board track, arc or via for r2, on r2's net; not added yet."""
+    if item.GetClass() == "PCB_VIA":
+        copy = pcbnew.PCB_VIA(r2)
+        copy.SetPosition(item.GetPosition())
+        copy.SetViaType(item.GetViaType())
+        copy.SetWidth(item.GetWidth(pcbnew.F_Cu))
+        copy.SetDrill(item.GetDrillValue())
+        copy.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+    else:
+        copy = pcbnew.PCB_ARC(r2) if item.GetClass() == "PCB_ARC" else pcbnew.PCB_TRACK(r2)
+        copy.SetStart(item.GetStart())
+        if item.GetClass() == "PCB_ARC":
+            copy.SetMid(item.GetMid())
+        copy.SetEnd(item.GetEnd())
+        copy.SetWidth(item.GetWidth())
+        copy.SetLayer(item.GetLayer())
+    copy.SetNet(net)
+    return copy
+
+
 def stage():
     r2 = pcbnew.LoadBoard(str(TARGET))
     present = set(copper(r2))
@@ -161,54 +219,16 @@ def stage():
     nets = {short(str(name)): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()}
     nets.update({str(name): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()})
     first = pcbnew.LoadBoard(str(FIRST))
-    area = region(first, r2)
-    gnd_fill = fills(first)
-    frozen = set(copper(first))
-    vendor_nets = {pad.GetNetname() for fp in r2.GetFootprints() if fp.GetReference() in VENDOR for pad in fp.Pads()}
-    drive_nets = ti_nets(first, r2)
     with tempfile.TemporaryDirectory() as folder:
-        source = board_at(KEEP_AT, folder)
-        wanted = {k: v for k, v in copper(source).items() if k in frozen}
-        for after, before in LESS:
-            drop = set(copper(board_at(after, folder))) - set(copper(board_at(before, folder)))
-            wanted = {k: v for k, v in wanted.items() if k not in drop}
-        phase_board, prior = board_at(PHASES[0], folder), board_at(PHASES[1], folder)
-        phase = {k: v for k, v in copper(phase_board).items() if k not in set(copper(prior)) and k in frozen}
-        candidates = [(item, False) for item in wanted.values()] + [(item, True) for item in phase.values()]
-        added, blocking, outside, missing = [], {}, 0, set()
-        for item, is_phase in candidates:
-            name = item.GetNetname()
-            net = nets.get(name) or nets.get(short(name))
-            if net is None:
-                missing.add(short(name))
+        picked, outside, missing = chosen(r2, first, folder)
+        added, blocking = [], {}
+        for item, net in picked:
+            if key(item, first) in present:
                 continue
-            stitching = item.GetClass() == "PCB_VIA" and short(name) == "GND" and inside(item, gnd_fill)
-            drive = net.GetNetname() in drive_nets and short(name) != "GND" and inside(item, gnd_fill)
-            if not (is_phase and short(name) in PHASE_NETS) and not stitching and not drive and (
-                    net.GetNetname() not in vendor_nets or not inside(item, area)):
-                outside += 1
-                continue
-            if key(item, source) in present:
-                continue
-            if item.GetClass() == "PCB_VIA":
-                copy = pcbnew.PCB_VIA(r2)
-                copy.SetPosition(item.GetPosition())
-                copy.SetViaType(item.GetViaType())
-                copy.SetWidth(item.GetWidth(pcbnew.F_Cu))
-                copy.SetDrill(item.GetDrillValue())
-                copy.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-            else:
-                copy = pcbnew.PCB_ARC(r2) if item.GetClass() == "PCB_ARC" else pcbnew.PCB_TRACK(r2)
-                copy.SetStart(item.GetStart())
-                if item.GetClass() == "PCB_ARC":
-                    copy.SetMid(item.GetMid())
-                copy.SetEnd(item.GetEnd())
-                copy.SetWidth(item.GetWidth())
-                copy.SetLayer(item.GetLayer())
-            copy.SetNet(net)
+            copy = duplicate(r2, item, net)
             why = clash(r2, copy, nets)
             if why:
-                blocking.setdefault(why.split(".")[0], set()).add(short(name))
+                blocking.setdefault(why.split(".")[0], set()).add(short(item.GetNetname()))
             r2.Add(copy)
             KEEP.append(copy)
             added.append(copy)

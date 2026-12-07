@@ -138,13 +138,26 @@ MCU fan-out:
 ## Antenna and the tab
 
 - **Antenna:** the meander antenna of MB1355 (ST AN3359 type), copied as copper: one custom pad on F.Cu, under solder mask.
-- **The tab**, with MB1355's outline copied at our top-left corner (D-037, D-024 amended):
+- **The tab on r2 is the left of two arched ears (D-076, the owner's choice): a deviation from ST's outline.**
+  - The ear spans x −42.5 to −11.9 and rises 11.7 mm above the ground line, to z 121.72. It is three tangent arcs
+    (R 10 mm, R 19.13 mm, R 10 mm) and an R 2 mm fillet to the dip (`scripts/pcb/r2_ears.py`).
+  - Unchanged: the antenna's copper and position, the ground line (z 109.98), the feed and the match.
+  - A no-pour rule area (`EAR_FOOT`) follows ST's board edge at the tab's foot. There the fillet moved the edge
+    away, and ST's ground fill would grow by 0.2 mm² per layer without it.
+  - Changed: the FR-4 round the antenna. ST's edge is 1.11 mm above the antenna's copper. The ear's edge is 1.51 mm
+    away at the nearest point and up to 5.3 mm above it.
+  - Right of the antenna every point of ST's tab is inside the ear. At the top-left corner the ear's shoulder leaves
+    out 6.2 mm² of ST's tab, 13.8 mm or more from the antenna's copper.
+  - Effect: dielectric beside a printed antenna lowers its resonance (rf-layout §4: a plastic enclosure, 100–200 MHz).
+    The shift from this FR-4 is not known. **ASSUMPTION:** C401, L401 and C402 can correct it (open item 12).
+- **The tab on rev A**, with MB1355's outline copied at our top-left corner (D-037, D-024 amended):
   - 28.5 mm wide, from the left edge to x −14.0, with ST's 45° chamfers;
   - the board edge is 1.1 mm above the antenna;
   - ground starts 7.5 mm down, at z 109.98;
   - right of the tab the top edge steps down to z 110.02, the ground line, as on ST (where ST's edge SMA sits; not
     fitted here, D-038), up to x +6.1, where it rises back to z 117.5 for the MB1163 NFC corner (D-039).
-- **Keep-out:** rule area `ANTENNA_TAB` on all four layers: no pour and no vias.
+- **Keep-out:** rule area `ANTENNA_TAB` on all four layers: no pour and no vias. On r2 it reaches 1 mm over the
+  ear's top and 0.5 mm past its fillet (D-076).
   - A project DRC rule allows only the antenna feed (RF_ANT) to cross it.
   - It replaces the full-width `ANTENNA_KEEPOUT` / `ANTENNA_BASE` band of D-029.
 - **Positions:** antenna feed at mechanical (−22.87, 110.26); the MCU centre is at about (−17.6, 97.2).
@@ -234,3 +247,9 @@ MCU fan-out:
       and the stub is 0.098 mm from it (the class's 0.15 mm). ST built to its own 0.1 mm rules, which our
       `.kicad_dru` grants only to the RF, SMPS and HSE nets.
     - So pin 30, pin 33, C301 and C302 stay open on r2, for the owner.
+12. **r2's ear (D-076).** Measure the antenna's S11 on the first assembled board, before any range test.
+    **ASSUMPTION:** the pi network (C401, L401, C402) corrects the shift from the FR-4 above the antenna. If it does
+    not, the remedy is ST's outline, as on rev A.
+13. **Since D-075 r2 holds ST's copper only.** The L2 plane (items 4 and 6), the stitching grid (item 7), U301's pad
+    vias (item 10) and D-059's VDDRF hops (item 11) are on rev A, not on r2. The owner's layout puts back what it
+    needs. ST's L2 cut-out rule area, the strip's three ground pours and the RF_50 pour are on r2.
