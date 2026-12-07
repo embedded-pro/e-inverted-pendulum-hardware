@@ -84,6 +84,13 @@ pull-up is our R517 2.2 kΩ, sized for our shared SPI bus.
     bottom-right, at (24.7, 18.9).
   - The DRV8711's 12 PowerPAD thermal vias (0.33 mm, plated, no lead) now sit inside `BATTERY_BACK`. The battery rule
     was scoped to plated holes over 0.4 mm, so they count as vias (already allowed there); real leads are still caught.
+- **Since D-078 the stage stands under the MCU on r2** (the owner, 2026-12-07; `scripts/pcb/r2_blocks.py`).
+  - TI's 19 parts with their 170 tracks and 144 vias, and 20 of our parts, moved 23.25 mm to the left as one piece.
+  - The DRV8711 is at (−16.35, 40.0), 1.26 mm right of the MCU's axis. The FET row is still at z 25.0; C507 is at
+    (1.45, 18.9).
+  - J601 sets the limit: the stage's courtyards are 0.51 mm from J601's (bodies 1.12 mm). J602 is 25.8 mm away.
+  - D507 and TP517 (ours) would touch J601. They wait beside the board with 18 other parts (D-078).
+  - The spots in "Position" above are rev A's.
 - **Since D-077 r2 has none of TI's pours** (the owner, 2026-12-07). TI's parts, tracks and vias stay. The owner draws
   the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The text below on pours describes
   rev A.

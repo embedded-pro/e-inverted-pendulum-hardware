@@ -179,6 +179,8 @@ kept out of the repository in `reference/mb1355/` (ST's Open Platform License).
 The NFC corner is a copy of ST's X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039): the M24SR64-Y, its ANT14 coil, tuning caps,
 copper and pour, pasted the same way (`docs/nfc.md`). `scripts/nfc_reference.py` re-derives `scripts/pcb/mb1163_nfc.json`
 and the `MB1163_*` footprints from ST's Gerbers in `reference/mb1163/`; `scripts/nfc_coil.py` checks the coil.
+On r2 the coil is ours: round, 26.6 mm, in the right ear (D-079). `scripts/nfc_round_coil.py` calculates it and writes
+its footprint.
 
 ```bash
 python3 scripts/pcb/nfc_block.py --apply

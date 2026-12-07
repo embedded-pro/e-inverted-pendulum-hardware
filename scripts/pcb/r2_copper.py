@@ -22,6 +22,8 @@ stitching restored by pass 2, are taken from there); or on a phase net. The copi
 own clearances are the first board's, already checked (RF1 to pin 30 keeps ST's 0.104 mm rule); r2's own parts that
 now sit on the copied copper are listed: r2_place.py moves them off it. Nets are matched by name. Zones are filled. One
 shot: a no-op once r2 has tracks.
+Since D-078 TI's stage sits elsewhere on r2. The keys are the first board's coordinates, so the script refuses to run
+while STAGE_ANCHOR is not at the first board's spot (stage_moved).
 """
 
 import argparse
@@ -55,6 +57,8 @@ OURS = {"J101", "J601", "J602", "J801", "J301", "SW101", "U701"} | {f"D{n}" for 
 VENDOR = set(r2_seed.ANCHORS) - OURS
 ANCHOR_MARGIN = 2.0
 CLEARANCE = 0.15
+STAGE_ANCHOR = "U501"
+MOVED = "TI's stage is not at the first board's spot (D-078): its copper's keys do not match, nothing is done"
 KEEP = []
 
 
@@ -212,8 +216,16 @@ def duplicate(r2, item, net):
     return copy
 
 
+def stage_moved(board):
+    """True when TI's stage is off the first board's spot (D-078): provenance by coordinates then takes it for ours."""
+    spot, home = board.FindFootprintByReference(STAGE_ANCHOR).GetPosition(), B.to_board(*B.placement.DRIVE_TARGET)
+    return abs(spot.x - home.x) > 1 or abs(spot.y - home.y) > 1
+
+
 def stage():
     r2 = pcbnew.LoadBoard(str(TARGET))
+    if stage_moved(r2):
+        sys.exit(MOVED)
     present = set(copper(r2))
     zone_names = {z.GetZoneName() for z in r2.Zones()}
     nets = {short(str(name)): r2.FindNet(str(name)) for name in r2.GetNetsByName().keys()}

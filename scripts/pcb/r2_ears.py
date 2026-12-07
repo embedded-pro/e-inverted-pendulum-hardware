@@ -14,8 +14,9 @@ Checks (the board is not written when one fails):
   - the antenna's copper keeps ST's ANTENNA_EDGE to the edge; the NFC coil is no nearer to the edge than before;
   - every pad and track that is inside the outline today stays EDGE inside it.
   - no pour's fill changes by more than FILL_TOL.
-The keep-outs ANTENNA_TAB, PLACE_KEEPOUT_RF_4, NFC_COIL and NFC_POUR_GAP grow to 1 mm over the ears' tops, and the left
-two to 0.5 mm past the fillet: the ears carry no copper and no part. The fillet moves the edge away from ST's ground at
+The keep-outs ANTENNA_TAB and PLACE_KEEPOUT_RF_4 grow to 1 mm over the left ear's top and to 0.5 mm past the fillet:
+the left ear carries no copper and no part. The right ear carries the round NFC coil since D-079: its two rule areas
+(NFC_COIL, NFC_POUR_GAP) are r2_blocks.py's, not this script's. The fillet moves the edge away from ST's ground at
 the tab's foot, so a no-pour rule area (EAR_FOOT) follows ST's edge there at the board's copper-to-edge clearance:
 ST's ground keeps the edge it has. The pours are filled again. Repeatable: it takes up the outline above DIP and
 EAR_FOOT and draws them afresh. --board runs it on a scratch copy of r2's folder.
@@ -58,7 +59,6 @@ FILL_TOL = 0.005
 STEPS = 256
 TOL = 1e-3
 LEFT_AREAS = ("ANTENNA_TAB", "PLACE_KEEPOUT_RF_4")
-RIGHT_AREAS = ("NFC_COIL", "NFC_POUR_GAP")
 KEEP = []
 
 
@@ -198,16 +198,16 @@ def redraw(board, shapes):
 
 
 def grow(board, apex, foot):
-    """The four keep-outs up to OVER above the ears; the left two also to PAST the fillet's foot."""
+    """The left ear's two keep-outs up to OVER above the ear and to PAST the fillet's foot."""
     top, right = mm(apex - OVER), mm(foot + PAST)
     for zone in board.Zones():
         name = zone.GetZoneName()
-        if not zone.GetIsRuleArea() or name not in LEFT_AREAS + RIGHT_AREAS:
+        if not zone.GetIsRuleArea() or name not in LEFT_AREAS:
             continue
         chain = zone.Outline().Outline(0)
         for k in range(chain.PointCount()):
             p = chain.CPoint(k)
-            x = right if name in LEFT_AREAS and p.x > mm(OLD_RIGHT) - mm(TOL) else p.x
+            x = right if p.x > mm(OLD_RIGHT) - mm(TOL) else p.x
             y = top if p.y < mm(OLD_TOP) + mm(TOL) else p.y
             chain.SetPoint(k, pcbnew.VECTOR2I(x, y))
         zone.SetNeedRefill(True)

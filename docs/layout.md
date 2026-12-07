@@ -10,6 +10,14 @@ slate:
 From now on the `.kicad_pcb` is the source of truth for placement. `scripts/pcb/board.py` never moves, reshapes or deletes
 anything on the board.
 
+**r2 since D-078 and D-079 (2026-12-07).** This document describes rev A, and r2 up to D-077. On r2 now:
+- the motor-driver stage stands under the MCU: the DRV8711 at (−16.35, 40.0), 23.25 mm left of its rev A spot;
+- the power column is at the right edge: SW101, the buck and the LDO, the battery entry with J101;
+- the NFC coil is round, 26.6 mm, in the right ear (`docs/nfc.md`); `NFC_COIL` and `NFC_POUR_GAP` follow it;
+- 20 parts wait beside the board for the owner (D-078 lists them).
+
+`scripts/pcb/r2_blocks.py --report` prints each block's spot and its distances. The spots below are rev A's.
+
 **Sources:**
 - `docs/mechanical.md`: coordinates, bracket, battery, mass;
 - `docs/rf.md`: 2.4 GHz antenna and RF path;
@@ -43,8 +51,8 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
 |---|---|---|---|
 | `ANTENNA_TAB` | MB1355's tab, x −42.5 to −14.0, z 109.98 → top edge, all layers | no vias or pour; only the antenna feed (RF_ANT) may cross it (project rule) | Ground-free antenna tab (D-037, `docs/rf.md`) |
 | project rules (D-046) | the MB1355 and BOOST-DRV8711 copies | ST's 0.10 mm on the RF / SMPS / HSE nets and C318, TI's 0.178 mm on DRV_* nets (not to pours); Y301 / Y302 tight placement; the copied 90° corners are DRC exclusions | Vendor geometry kept as copied; anything new is checked in full |
-| `NFC_COIL` | ANT14 + 0.5 mm: x 10.0 → edge, z 76.0 → edge, all layers | no tracks, vias or pour (the coil footprint excepted) | MB1163 copy (D-039, `docs/nfc.md`) |
-| `NFC_POUR_GAP` | ANT14 + ST's 4.4 mm coil-to-pour gap: x 6.1 → edge, z 72.1 → edge, all layers | no vias or pour | ST's pour edge on MB1163; ST's own cluster copper sits in it |
+| `NFC_COIL` | ANT14 + 0.5 mm: x 10.0 → edge, z 76.0 → edge, all layers. r2: the round coil's circle + 0.5 mm and its feed (D-079) | no tracks, vias or pour (the coil footprint excepted) | MB1163 copy (D-039, `docs/nfc.md`) |
+| `NFC_POUR_GAP` | ANT14 + ST's 4.4 mm coil-to-pour gap: x 6.1 → edge, z 72.1 → edge, all layers. r2: a circle of radius 17.7 mm round the coil's centre (D-079) | no vias or pour | ST's pour edge on MB1163; ST's own cluster copper sits in it |
 | `BRACKET_STRIP` | bottom 25 mm, front and back | **no footprints** except the bracket holes MB1–MB8 (project rule) | Chassis attachment (D-026) |
 | `BRACKET_BASE_CONTACT` | bottom 25 mm, B.Cu | no tracks, vias or pour | The steel bracket base sits on the back |
 | `BATTERY_BACK` | x ±38.5, z 39–76, B.Cu | **no through-hole pins** (project rule; NPTH holes allowed), except J601 / J602 / J101 over the cradle's relief | The battery lies on the back (D-025, D-044, D-047) |

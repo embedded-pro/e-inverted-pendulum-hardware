@@ -162,7 +162,8 @@ MCU fan-out:
   - It replaces the full-width `ANTENNA_KEEPOUT` / `ANTENNA_BASE` band of D-029.
 - **Positions:** antenna feed at mechanical (−22.87, 110.26); the MCU centre is at about (−17.6, 97.2).
 - **Near field:** no metal within about 5 mm of the tab.
-  - The NFC coil (ANT14, x ≥ 10.5, D-039) is ≥ 24.5 mm away from the antenna (x ≤ −14.0).
+  - The NFC coil (ANT14, x ≥ 10.5, D-039) is ≥ 24.5 mm away from the antenna (x ≤ −14.0). On r2 the round coil
+    in the right ear (D-079) is 30.6 mm from the antenna's copper (`scripts/pcb/r2_blocks.py --report`).
   - The battery (top edge z 75, on the back) is ≥ 35 mm below.
   - The bracket holes are at the bottom.
   - The bumper screws must stay clear of the tab (the owner places them).

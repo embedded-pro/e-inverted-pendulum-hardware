@@ -47,7 +47,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
   The decided exception on r2: the tab's outline is an arched ear (D-076); the copper stays ST's.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
-  (D-039, `docs/nfc.md`), under the same rule.
+  (D-039, `docs/nfc.md`), under the same rule. The decided exception on r2: the coil is ours, round, in the right ear
+  (D-079); the tag, its capacitors and its copper stay ST's.
 - The motor-driver power stage (DRV8711, CSD88537ND bridges, shunts, net ties, support caps, copper) is a copy of TI's
   BOOST-DRV8711 (D-040, `docs/drive.md`), under the same rule; our extras sit beside it. The decided exception on r2:
   TI's 12 pours are gone (D-077); the stage's power copper comes from the board's pours, drawn by the owner.
@@ -67,6 +68,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/check_pinmap.py`: pin map validation.
 - `python3 scripts/gcpw.py`: 50 Ω GCPW width/gap for the stack-up (`docs/rf.md`).
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
+- `python3 scripts/nfc_round_coil.py`: r2's round NFC coil (D-079): inductance by two methods, f0 with ST's capacitors,
+  `simulation/results/nfc_round_coil.json` and the footprint `NFC_Coil_Round_26.6mm`. It writes nothing when a check fails.
 - `python3 scripts/design_calcs.py`: values -> `scripts/schgen/values.json`, `docs/design-calcs.md`.
 - **Two boards (D-066, D-067):** `hardware/e-inverted-pendulum-r2/` (rev B) is the design; `hardware/e-inverted-pendulum/`
   (rev A) is frozen as committed: no script writes its schematic or PCB any more. The libraries stay in the rev A folder,
@@ -180,11 +183,18 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   chains below (D-069 to D-073) are the record of the routed board.
   - `python3 scripts/pcb/r2_reset.py --apply` (one shot, D-075, D-077): takes every track and via off r2 but the
     copies' (`r2_copper.chosen`, less the D-049 lattice and D-060's phases), every pour but ST's five (`POURS`), and
-    the `no fill: sliver` areas. No part moves.
+    the `no fill: sliver` areas. No part moves. Since D-078 it refuses to run: TI's stage is off its first-board spot,
+    and the script knows TI's copper by those coordinates. `r2_copper.py` refuses for the same reason.
   - `python3 scripts/pcb/r2_ears.py --apply [--board PATH]` (repeatable, D-076): r2's top edge as two arched ears
-    (three tangent arcs each, R 2 mm fillets to the dip), the four keep-outs grown over them and the `EAR_FOOT` no-pour
-    area at the tab's foot. It checks the outline, ST's FR-4 near the antenna, the antenna's and the coil's distance
-    to the edge and the pours' fills. It writes nothing when a check fails.
+    (three tangent arcs each, R 2 mm fillets to the dip), the left ear's two keep-outs grown over it and the `EAR_FOOT`
+    no-pour area at the tab's foot. It checks the outline, ST's FR-4 near the antenna, the antenna's and the coil's
+    distance to the edge and the pours' fills. It writes nothing when a check fails.
+  - `python3 scripts/pcb/r2_blocks.py --apply [--board PATH]` (one shot, D-078, D-079), after the plugin's `sync.py`:
+    moves whole blocks as one piece. The motor-driver stage goes under the MCU with TI's tracks and vias. SW101, the
+    battery entry and the buck with the LDO go to the right edge, each turned 180°. AE801, the round coil, goes to the
+    right ear. It draws `NFC_COIL` and `NFC_POUR_GAP` round the coil, parks the free parts a block covers beside the
+    board (the owner places them) and lays the labels out (`silk.py`). It writes nothing when a check fails.
+    `--report` prints the figures the documents quote; it reads only.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

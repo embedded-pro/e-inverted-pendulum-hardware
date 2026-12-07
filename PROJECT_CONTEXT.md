@@ -49,6 +49,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   the IMU alone on SPI2.
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
+  On r2 the coil is ours: round, 26.6 mm, in the right ear (D-079).
 - 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through an SN74AHCT1G125; green status LED on PB0.
   No buttons, no buzzer: the robot doubles as a toy (D-035).
 - Test pads with net names on the silkscreen on every sheet: rails, motor phases and shunts, PWM, SPI, encoders,
@@ -128,6 +129,14 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   - DRC: 0 errors, parity 0, 499 unconnected. The layout is the owner's.
 - **D-076: r2's top edge is two arched ears**, 85 × 134.22 mm (`scripts/pcb/r2_ears.py`). The antenna tab's outline
   is no longer ST's on r2: measure S11 at bring-up (`docs/rf.md` open item 12).
+- **D-078: r2's floor plan changed** (the owner's requests; `scripts/pcb/r2_blocks.py`, whole blocks moved as one piece).
+  - The motor-driver stage stands under the MCU: the DRV8711 at x −16.35, 1.26 mm right of the MCU's axis.
+  - The power column (SW101, the buck and the LDO, the battery entry with J101) is at the right edge.
+  - 20 parts lost their spot and wait beside the board; the owner places them.
+  - +3V3 is long now: the LDO is 51.9 mm from the MCU.
+- **D-079: r2's NFC coil is round and ours**, 26.6 mm, 4 + 4 turns, in the right ear (`scripts/nfc_round_coil.py`).
+  - Calculated 2.312 µH and 14.88 MHz with ST's capacitors (ANT14: 2.298 µH, 14.92 MHz).
+  - It is not ST's proven coil: measure f0 and the read range at bring-up (`docs/nfc.md` open items 9 to 13).
 
 ## Still to check or do
 

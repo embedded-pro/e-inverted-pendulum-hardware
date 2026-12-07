@@ -14,6 +14,8 @@ rule area stays. A copy's item that r2 lacks is put back. No footprint is touche
 Since D-077 TI's 12 pours go too (the owner, 2026-12-07: the stage will take its copper from the board's pours); TI's
 tracks and vias stay. The pours kept are ST's five (POURS). They are filled again. One shot: a no-op once nothing else
 is left.
+Since D-078 TI's stage sits elsewhere on r2: the script refuses to run (r2_copper.stage_moved), or it would take the
+stage's copper for ours and remove it.
 """
 
 import argparse
@@ -38,6 +40,8 @@ KEEP = []
 
 def stage():
     r2 = pcbnew.LoadBoard(str(TARGET))
+    if RC.stage_moved(r2):
+        sys.exit(RC.MOVED)
     first = pcbnew.LoadBoard(str(RC.FIRST))
     with tempfile.TemporaryDirectory() as folder:
         picked, _, _ = RC.chosen(r2, first, folder, less=RC.LESS + (LATTICE,), phases=False)

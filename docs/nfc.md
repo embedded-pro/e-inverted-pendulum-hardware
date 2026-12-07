@@ -11,6 +11,10 @@ Since D-039 the **NFC corner is a copy of ST's X-NUCLEO-NFC01A1, board MB1163 re
 
 The owner's reason, as for the RF corner (D-037): follow the manufacturer's proven design instead of our own coil.
 
+**On r2 the coil is ours (D-079).** The owner asked for a round coil in the right ear, to make room on the board.
+The copy still covers the tag, its capacitors, its supply filter, its pull-ups and ST's copper. ANT14 stays on rev A.
+See "Coil on r2" below.
+
 | Device | Part (LCSC) | I2C address (7-bit) | Other pins | Source |
 |---|---|---|---|---|
 | EEPROM 64 Kbit | M24C64-RMN6TP (C79988) | 0x50 (E2..E0 = 0) | WC low: writes enabled | DocID16891 Rev 33, Fig. 2, s2.3–2.4 |
@@ -54,7 +58,7 @@ External Qwiic devices must avoid 0x50 and 0x56.
 | Ours | MB1163 | Part | Role |
 |---|---|---|---|
 | U803 | U1 | M24SR64-YMN6T/2 (C222221) | NFC Forum Type 4 tag, I2C |
-| AE801 | Antenna1 "ANT14" | printed coil, `MB1163_ANT14` | 13.56 MHz antenna |
+| AE801 | Antenna1 "ANT14" | printed coil, `MB1163_ANT14`; on r2 `NFC_Coil_Round_26.6mm` (ours, D-079) | 13.56 MHz antenna |
 | C820, C819 | C8, C6 | 47 pF C0G 0603 (CL10C470JB8NNNC, C1671) | AC0 / AC1 to GND: 23.5 pF across the coil |
 | C822, C821 | C9, C7 | not fitted | tuning spares, AC0 / AC1 to GND |
 | C823 | C2 | not fitted | tuning spare across the coil |
@@ -97,8 +101,47 @@ External Qwiic devices must avoid 0x50 and 0x56.
     C821 / C822.
   - Fit these only after a loop-probe / VNA measurement or a phone read-range check.
 
+## Coil on r2: round, 26.6 mm (`scripts/nfc_round_coil.py`, D-079)
+
+| Item | Value | Source |
+|---|---|---|
+| Geometry | Outer diameter 26.6 mm; 4 turns on F.Cu and 4 on B.Cu, wound the same way; 0.4 mm track, 0.4 mm gap; mean radii 12.9 to 10.5 mm; each turn is two half circles | `nfc_round_coil.py` |
+| Layer changes | Two plated holes, 0.6 mm pad / 0.3 mm drill: one 0.5 mm inside the inner turn, one 1.0 mm outside the outer turn | `nfc_round_coil.py` |
+| Feed | Two 0.4 mm tracks on F.Cu, in the footprint: 10.5 mm long, 1.57 mm apart, 11.8 nH | `nfc_round_coil.py` |
+| Inductance (JLC04161H-7628, copper 1.551 mm apart) | **2.312 µH** with the feed (ANT14: 2.298 µH) | `nfc_round_coil.py` |
+| Capacitance across the coil | As ANT14's row above: 49.5 pF typ | `nfc_coil.py` |
+| f0 | **14.88 MHz** (14.52–15.27 over C_TUN); ANT14 14.92 MHz, −0.3 % | `nfc_round_coil.py` |
+| Method check, one layer | Coaxial rings 0.702 µH, current sheet 0.712 µH: −1.4 % | `nfc_round_coil.py` |
+| Outline area | 556 mm², 60 % of ANT14's 930 mm²; turns × area 3 461 mm² | `nfc_round_coil.py` |
+
+**Method.** Each turn is a ring at its mean radius.
+- Mutual inductance between two rings: Maxwell's formula for coaxial circles, with elliptic integrals.
+- Self-inductance of a ring: the same formula at the track's geometric mean distance (Grover, *Inductance
+  Calculations*, 1946).
+- The check uses Mohan's current-sheet formula for a circular spiral (IEEE JSSC 34(10), 1999).
+- The results are in `simulation/results/nfc_round_coil.json`.
+
+**What the numbers say:**
+- **ST's capacitors stay.** The inductance is 0.6 % above ANT14's, so f0 moves by −0.3 %.
+- **The tuning is calculated, not proven.** ANT14 on MB1163 is ST's tested design; this coil is not.
+  - The calculation leaves out the capacitance between the stacked spirals, as ANT14's does.
+  - To bring the calculated f0 to 13.56 MHz would take about +10.1 pF across the coil (C823), or about 20.2 pF on each
+    of C821 / C822. Fit these only after a measurement.
+- **Expect a shorter read range.** The coil's outline is 60 % of ANT14's (**ASSUMPTION**: the range is not calculated
+  and not measured).
+
 ## Layout
 
+- **r2 since D-078 and D-079.** The items below describe rev A and r2 up to D-077. On r2 now:
+  - AE801 is the round coil, centred at (+27.195, 106.0) on the right ear's axis. Its ring spans x +13.9 to +40.5
+    and z 92.7 to 119.3: 2.0 mm from the right edge (**ASSUMPTION**, as ANT14's 2 mm) and 2.4 mm from the ear's arch.
+  - The feed ends on ST's two antenna tracks at (+7.8, 91.1) and (+7.8, 92.4). ST's tag cluster does not move.
+  - `NFC_COIL`: the coil's circle plus 0.5 mm, and the feed from x +9.3 to the ring. No tracks, vias or pour.
+  - `NFC_POUR_GAP`: a circle of radius 17.7 mm round the coil's centre (the coil plus ST's 4.4 mm). No pour or vias.
+  - The battery's top edge (z 75) is 17.7 mm below the coil (ANT14: 1.5 mm). The right LED ring is out of the gap.
+  - Nearest metal (`scripts/pcb/r2_blocks.py --report`): SW101's pins 4.86 mm from the outer turn, the buck IC U201
+    7.4 mm, its inductor L201 12.4 mm. The 2.4 GHz antenna's copper is 30.6 mm away.
+  - Both layer changes are plated, as ANT14's are on our boards (see "Deviation" below).
 - **What is left of the copy (D-046, owner):** AE801, the 14 cluster parts, ST's 58 tracks and 13 vias; no group and no
   pours, all unlocked. ST's GND pour (F.Cu and B.Cu, cut to the cluster, 0.3 mm clearance) is gone: the owner pours the
   ground, and `NFC_POUR_GAP` still keeps any pour 4.4 mm from the coil. Every reference is on the silkscreen (D-041).
@@ -160,4 +203,15 @@ External Qwiic devices must avoid 0x50 and 0x56.
    1.5 mm² F.Cu patch is left out: here it would reach one pad only). C803 is back on ST's land in the cluster (D-051).
 8. **The right LED ring's top row (D809–D811, D-050) sits in the 4.4 mm pour gap,** its pads about 1.6 mm below the coil.
    D-039's rule forbids vias and pour there, not pads, and ST's own cluster copper sits in the gap too. Keep the LED
-   routing's vias out of it, and measure f0 with the LEDs fitted.
+   routing's vias out of it, and measure f0 with the LEDs fitted. Rev A only: on r2 the ring is out of the gap (D-079).
+
+**r2's round coil (D-079).** Items 1, 2, 3 and 4 hold for r2 too. Items 5 to 8 are ANT14's. For r2 add:
+
+9. **The tuning is calculated.** Measure f0 on the first assembled board (loop probe / VNA), with the battery fitted,
+   before any range test. Trim with C823 or C821 / C822.
+10. **ASSUMPTION:** the read range with 60 % of ANT14's outline area is enough for a phone. Check it with an Android
+    and an iOS phone, with the bumper fitted.
+11. **ASSUMPTION:** the coil's copper 2.0 mm from the board edge (2.4 mm from the ear's arch).
+12. **The buck stands 7.4 mm (U201) and 12.4 mm (L201) from the coil; SW101's pins 4.86 mm.** The effect on the tag is
+    not known. Read the tag with the robot powered and the motors driven, and compare with the robot off.
+13. **The feed pair (10.5 mm) is unshielded.** Keep other tracks out of `NFC_COIL`; route nothing along the pair.

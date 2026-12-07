@@ -138,12 +138,13 @@ def qwiic_eeprom(sh):
 def nfc(sh):
     """MB1163 rev C-01 (ST X-NUCLEO-NFC01A1) sheet 1, as ST drew it, plus our I2C3 / PA2 / PA3 (D-039)."""
     sh.box(210.82, 101.6 + DY, 405.13, 198.12 + DY,
-           "NFC tag: M24SR64-Y + ANT14 coil, copy of ST X-NUCLEO-NFC01A1 MB1163 rev C-01 (D-039)")
+           "NFC tag: M24SR64-Y, copy of ST X-NUCLEO-NFC01A1 MB1163 rev C-01 (D-039); round coil, ours (D-079)")
     tag = active(sh, "U803", "M24SR64-YMN6T/2", "e-inverted-pendulum:M24SR64-Y", NFC + "SO8", 325.12, 175.26,
                  purpose="MB1163 U1: NFC Type 4 tag on I2C3 (0x56); GPO to PA2, RF disable from PA3 (D-039)")
     tag.fpos = (2.54, -13.97, "left")
-    coil = nobom(sh, "AE801", "e-inverted-pendulum:NFC_Coil", "ANT14", NFC + "ANT14", 233.68, 175.26, 270,
-                 purpose="MB1163 ANT14: printed coil, about 4 turns on F.Cu + 3.5 on B.Cu (docs/nfc.md)")
+    coil = nobom(sh, "AE801", "e-inverted-pendulum:NFC_Coil", "NFC_Coil_26.6mm",
+                 "e-inverted-pendulum:NFC_Coil_Round_26.6mm", 233.68, 175.26, 270,
+                 purpose="Printed round coil in the right ear, 4 turns on F.Cu + 4 on B.Cu (D-079, docs/nfc.md)")
     coil.fpos = (-3.81, -1.27, "right")
     fb = active(sh, "FB801", "742792042", "Device:FerriteBead_Small", NFC + "L_0805", 251.46, 142.24, 90,
                 purpose="MB1163 L1: VCC ferrite")
@@ -188,8 +189,9 @@ def nfc(sh):
     sh.rail("NFC_RF_DIS", 180.34, [tag["1"], rf_off["1"]], label="right", ext=5.08)
     sh.note(215.9, 203.2, [
         "Copy of ST X-NUCLEO-NFC01A1 (MB1163 rev C-01): values, lands and copper as ST's (scripts/pcb/mb1163_nfc.json, D-039).",
+        "The coil is ours (D-079): round, 26.6 mm, 4 + 4 turns of 0.4 mm, 2.31 uH against 2.30 uH for ST's ANT14.",
         "M24SR64-Y: NFC Forum Type 4 (ISO 14443-A) on I2C3 at 0x56; GPO open drain -> PA2; RF disable <- PA3 (high = RF off).",
-        "ANT14 + C_TUN 25 pF + C819 / C820 (47 pF each to GND): f0 about 14.9 MHz by calculation (scripts/nfc_coil.py).",
+        "Coil + C_TUN 25 pF + C819 / C820 (47 pF each to GND): f0 about 14.9 MHz by calculation (scripts/nfc_round_coil.py).",
         "C821 / C822 / C823 not fitted, as on MB1163: tuning spares.  R805 / R806 not fitted: I2C3 has its 2.2k pull-ups.",
         "Derived from STMicroelectronics MB1163 rev C-01, Open Platform License (www.st.com/opla).  Keep metal off the coil."])
 
@@ -204,7 +206,7 @@ def not_fitted(sh, ref, x, y, n1, n2, purpose):
 def build(project, values):
     sh = Sheet(project, 8, "ui", "User interface, expansion, test points")
     sh.desc = ["Status LED (PB0) + 12 RGB LEDs (PA7)", "Qwiic I2C3 + ESD, M24C64 EEPROM",
-               "M24SR64-Y NFC tag + ANT14 coil (D-039)", "No buttons, no buzzer (D-035)"]
+               "M24SR64-Y NFC tag (D-039) + round coil (D-079)", "No buttons, no buzzer (D-035)"]
     status_led(sh)
     rgb_chain(sh)
     qwiic_eeprom(sh)
