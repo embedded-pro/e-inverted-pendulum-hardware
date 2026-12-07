@@ -196,18 +196,21 @@ then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are 
 
 ### Pass 5 after the local fixes
 
-The start is r2 with section 7's steps 1 to 3 (36 open: 17 / 19). Each trial gives pass 5 in the order named, then the
-closing chain of section 7.
+The start is r2 with section 7's steps 1 to 3 (36 open: 17 / 19). Each trial gives pass 5 in the order named. The
+closing chain of section 7 follows for o2 and o3.
 
 | Trial | Order | Open | Pins short |
 |---|---|---|---|
 | o1 | IMU and flash lines; J301's and the north lines; every open connection | 25: 8 / 17 | 7 |
-| o2 | J301's and the north lines; IMU and flash lines; every open connection | still running | - |
+| o2 | J301's and the north lines; IMU and flash lines; every open connection | 26: 8 / 18 | 6 |
+| o2 + closing chain | - | still running | - |
 | o3 | Nine short MCU nets; every open connection | 25: 8 / 17 | 7 |
 | o3 + closing chain (**r2 now**) | - | **23: 7 / 16** | **6** |
 
 - The nine nets of o3: LED_GREEN, BOOT0, SWDIO, VCP_TX, VCP_RX, NRST, FLASH_NCS, SPI1_SCK_BUS, VBAT_SENSE.
 - o1 and o3 end with the same open connections.
+- o2 routes SWDIO (two vias) and VCP_TX (four vias), which o3 leaves open. It leaves IMU_INT and SPI1_SCK_BUS open,
+  which o3 routes. The two sets compete for the same room at U301: the order decides which one gets it.
 - No route is over twice its direct length or has more than four vias. The longest ratio is IMU_MISO: 25.9 mm direct,
   49.3 mm routed, four vias. FLASH_NCS: 10.7 mm direct, 17.5 mm routed, three vias.
 
@@ -245,9 +248,10 @@ of the lines that fence these six.
    `r2_power.py --joins`, `r2_fill.py --islands`, `pcb_rules.py apply`.
    - `--joins` now checks a new via against L3's tracks. Its routes use L1 and L4, so one ground via landed on
      DRV_AIN2's L3 track in the first run.
-   - `--islands` now takes out bare slivers. The centre of IMU_INT's new L3 track is 0.34 mm below ST's L3 ground. Two pieces of
-     our L3 ground, 0.064 mm high, stayed between them; they touch no pad, via or track. Each gets a no-fill rule area
-     of its own shape. ST's fill loses 0.07 mm² beside them: four wedges thinner than the fill's minimum width.
+   - `--islands` now takes out bare slivers. The centre of IMU_INT's new L3 track is 0.34 mm below ST's L3 ground.
+     Two pieces of our L3 ground, 0.064 mm high, stayed between them; they touch no pad, via or track. Each gets a
+     no-fill rule area of its own shape. ST's fill loses 0.07 mm² beside them: four wedges thinner than the fill's
+     minimum width.
 
 **r2 now: DRC 0 errors, parity 0, 23 open: 7 on MCU signals, 16 elsewhere; 6 pins miss an IC or a connector**
 (D-072: 41, 17 / 24, 11). No part moved: the 97 locked footprints and the 155 free ones stand where D-072 left them.
