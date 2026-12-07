@@ -203,7 +203,7 @@ closing chain of section 7 follows for o2 and o3.
 |---|---|---|---|
 | o1 | IMU and flash lines; J301's and the north lines; every open connection | 25: 8 / 17 | 7 |
 | o2 | J301's and the north lines; IMU and flash lines; every open connection | 26: 8 / 18 | 6 |
-| o2 + closing chain | - | still running | - |
+| o2 + closing chain | - | 24: 7 / 17 | 5 |
 | o3 | Nine short MCU nets; every open connection | 25: 8 / 17 | 7 |
 | o3 + closing chain (**r2 now**) | - | **23: 7 / 16** | **6** |
 
@@ -211,6 +211,10 @@ closing chain of section 7 follows for o2 and o3.
 - o1 and o3 end with the same open connections.
 - o2 routes SWDIO (two vias) and VCP_TX (four vias), which o3 leaves open. It leaves IMU_INT and SPI1_SCK_BUS open,
   which o3 routes. The two sets compete for the same room at U301: the order decides which one gets it.
+- r2 holds o3's board: one connection fewer. o2's board has one pin fewer short and it has SWD (SWDIO and SWCLK), but
+  the flash has no clock and the IMU has no interrupt. Neither board can be built, so the count decides.
+- o2's `--nets` lists, to build it again: first `SWDIO|VCP_TX|VCP_RX|LED_GREEN|NRST|BOOT0|DRV_BIN1|LED_DATA|NFC_RF_DIS`;
+  then `FLASH_NCS|IMU_INT|IMU_NCS|IMU_SCK_BUS|SPI1_SCK_BUS|VBAT_SENSE|IMU_MISO|GND` plus the first list; then none.
 - No route is over twice its direct length or has more than four vias. The longest ratio is IMU_MISO: 25.9 mm direct,
   49.3 mm routed, four vias. FLASH_NCS: 10.7 mm direct, 17.5 mm routed, three vias.
 
