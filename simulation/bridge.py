@@ -15,6 +15,10 @@ firmware's) at both loop corners, with the back-EMF at full speed under the 7.4 
 a regenerating point (duty 0.2 against +E) and a full-speed reversal (duty 0.59 against -E; no chopping here, so the
 current is an upper bound: the 2.0 A trip limits it on the board), with the SS34 clamps to GND only and with SS34
 clamps from each phase to VBAT added (D505-D508).
+
+Since D-080 the schematic has no clamps (the owner dropped D501-D508): "current" is whatever the schematic holds, read
+from it, and the dropped SS34 set runs beside it for comparison. The phase-pin checks then report the abs-max excursions
+that D-080 leaves open.
 """
 
 import itertools
@@ -120,10 +124,12 @@ def main():
     drives = {"IDRIVE 00 (50/100 mA)": (0.05, 0.10), "IDRIVE 11 (200/400 mA)": (0.20, 0.40)}
     loops = {"loop 5 nH": 5e-9, "loop 15 nH": 15e-9}
     points = {"stall D0.5": (0.5, 0.0), "stall D0.59 (7.4 V cap)": (0.59, 0.0), "running D0.59 E5V": (0.59, 5.0)}
-    assert all(kicad_values.values()[f"D50{i}"]["raw"] == "SS34" for i in range(1, 5)), "SS34 clamps missing"
-    vbat = has_vbat_clamps()
-    variants = {"phase1 (no clamps)": (False, False),
-                ("current (SS34 D501-D508)" if vbat else "current (SS34 D501-D504)"): (True, vbat)}
+    gnd, vbat = has_gnd_clamps(), has_vbat_clamps()
+    if gnd:
+        variants = {"phase1 (no clamps)": (False, False),
+                    ("current (SS34 D501-D508)" if vbat else "current (SS34 D501-D504)"): (True, vbat)}
+    else:
+        variants = {"current (no clamps, D-080)": (False, False), "dropped (SS34 D501-D508, D-068)": (True, True)}
     results, traces = {}, {}
     for (vname, (schottky, high)), (dname, (isrc, isnk)), (lname, loop), (pname, (duty, emf)) in itertools.product(
             variants.items(), drives.items(), loops.items(), points.items()):
@@ -149,18 +155,28 @@ def main():
         "ripple_below_150mA_pp": all(m["i_ripple_pp_mA"] < 150 for m in results.values()),
     }
     regen, vbat_clamps = regeneration()
-    current = [m for k, m in regen.items() if k.startswith("SS34 to GND and VBAT" if vbat_clamps else "SS34 to GND only")]
+    lead = "no clamps" if not gnd else ("SS34 to GND and VBAT" if vbat_clamps else "SS34 to GND only")
+    current = [m for k, m in regen.items() if k.startswith(lead)]
     checks["phase_node_peak_below_VM_plus_0V6_regen_reversal"] = all(
         m["phase_peak_above_vm_V"] < PHASE_MAX_ABOVE_VM for m in current)
     common.save("s2_bridge", {"results": results, "regeneration": regen, "checks": checks,
-                               "recommended": "IDRIVE 00 (firmware) with the SS34 clamps D501-D504"
-                                              + (" and D505-D508 to VBAT" if vbat_clamps else "") + " in the schematic",
+                               "recommended": ("IDRIVE 00 (firmware) with the SS34 clamps D501-D504"
+                                               + (" and D505-D508 to VBAT" if vbat_clamps else "") + " in the schematic")
+                                              if gnd else "IDRIVE 00 (firmware); the schematic has no clamps (D-080): "
+                                                          "the phase-pin checks below are its open item",
+                               "gnd_clamps_in_schematic": gnd,
                                "e_full_speed_V": E_FULL, "vbat_clamps_in_schematic": vbat_clamps,
                                "assumptions": {k: A[k] for k in ("motor_r", "motor_l", "mlcc_10u_bus_at_12v")}})
     plot(traces)
     for k, v in checks.items():
         print(("PASS " if v else "FAIL ") + k)
     return checks
+
+
+def has_gnd_clamps():
+    """D501-D504: SS34 from GND to each phase node in the schematic (D-022; dropped by D-080)."""
+    vals = kicad_values.values()
+    return all(vals.get(f"D50{i}", {}).get("raw") == "SS34" for i in range(1, 5))
 
 
 def has_vbat_clamps():
@@ -175,12 +191,13 @@ def regeneration():
     vbat_clamps = has_vbat_clamps()
     isrc, isnk = 0.05, 0.10
     points = {f"regen D0.2 E+{E_FULL:.2f}V": (0.2, E_FULL), f"reversal D0.59 E-{E_FULL:.2f}V": (0.59, -E_FULL)}
-    variants = {"SS34 to GND only (D501-D504)": False, "SS34 to GND and VBAT (D501-D508)": True}
+    variants = {"no clamps (D-080)": (False, False), "SS34 to GND only (D501-D504)": (True, False),
+                "SS34 to GND and VBAT (D501-D508)": (True, True)}
     out = {}
-    for (vname, vbat), (lname, loop), (pname, (duty, emf)) in itertools.product(
+    for (vname, (gnd, vbat)), (lname, loop), (pname, (duty, emf)) in itertools.product(
             variants.items(), {"loop 5 nH": 5e-9, "loop 15 nH": 15e-9}.items(), points.items()):
-        tag = f"regen_{'vbat' if vbat else 'gnd'}_{round(loop * 1e9)}nH_{pname.split()[0]}"
-        m = metrics(run(duty, emf, isrc, isnk, loop, tag, True, vbat), duty)
+        tag = f"regen_{'vbat' if vbat else 'gnd' if gnd else 'none'}_{round(loop * 1e9)}nH_{pname.split()[0]}"
+        m = metrics(run(duty, emf, isrc, isnk, loop, tag, gnd, vbat), duty)
         key = f"{vname} | IDRIVE 00 | {lname} | {pname}"
         out[key] = m
         print(f"{key:80} I={m['i_motor_avg_A']:+.2f}A peak above VM={m['phase_peak_above_vm_V']:.2f}V "

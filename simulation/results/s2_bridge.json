@@ -1,6 +1,6 @@
 {
   "results": {
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.5": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.5": {
       "freewheel_plateau_V": -0.73946649,
       "ns_below_minus_0V6_per_period": 3025.8943729982147,
       "duty": 0.5,
@@ -21,7 +21,7 @@
       "c502_rms_A": 0.3024582867477285,
       "c503_rms_A": 0.24243477268970992
     },
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.747070905,
       "ns_below_minus_0V6_per_period": 3031.951981651881,
       "duty": 0.59,
@@ -42,7 +42,7 @@
       "c502_rms_A": 0.3530389062061453,
       "c503_rms_A": 0.2835955089608465
     },
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 5 nH | running D0.59 E5V": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 5 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.698740535,
       "ns_below_minus_0V6_per_period": 2992.451221692029,
       "duty": 0.59,
@@ -63,7 +63,7 @@
       "c502_rms_A": 0.11303633196954238,
       "c503_rms_A": 0.0930249068375573
     },
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.5": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.5": {
       "freewheel_plateau_V": -0.7392902299999999,
       "ns_below_minus_0V6_per_period": 3022.2760445521026,
       "duty": 0.5,
@@ -84,7 +84,7 @@
       "c502_rms_A": 0.28987210321980644,
       "c503_rms_A": 0.24132091771757982
     },
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.746897465,
       "ns_below_minus_0V6_per_period": 3029.793634071455,
       "duty": 0.59,
@@ -105,7 +105,7 @@
       "c502_rms_A": 0.3464217115332984,
       "c503_rms_A": 0.2851348239924709
     },
-    "phase1 (no clamps) | IDRIVE 00 (50/100 mA) | loop 15 nH | running D0.59 E5V": {
+    "current (no clamps, D-080) | IDRIVE 00 (50/100 mA) | loop 15 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.698515915,
       "ns_below_minus_0V6_per_period": 2991.7189751567535,
       "duty": 0.59,
@@ -126,7 +126,7 @@
       "c502_rms_A": 0.10770466608829087,
       "c503_rms_A": 0.09291647223675976
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.5": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.5": {
       "freewheel_plateau_V": -0.73897788,
       "ns_below_minus_0V6_per_period": 3284.372022627265,
       "duty": 0.5,
@@ -147,7 +147,7 @@
       "c502_rms_A": 0.3110914339995273,
       "c503_rms_A": 0.2634818264201733
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.74664794,
       "ns_below_minus_0V6_per_period": 3285.7557500726953,
       "duty": 0.59,
@@ -168,7 +168,7 @@
       "c502_rms_A": 0.38021559013038586,
       "c503_rms_A": 0.31349134209033885
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 5 nH | running D0.59 E5V": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 5 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.6978088650000001,
       "ns_below_minus_0V6_per_period": 3272.2955434037935,
       "duty": 0.59,
@@ -189,7 +189,7 @@
       "c502_rms_A": 0.11204486813618429,
       "c503_rms_A": 0.11091550115843317
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.5": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.5": {
       "freewheel_plateau_V": -0.73890562,
       "ns_below_minus_0V6_per_period": 3276.67802172919,
       "duty": 0.5,
@@ -210,7 +210,7 @@
       "c502_rms_A": 0.30453976954808853,
       "c503_rms_A": 0.26050902670779374
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.74656486,
       "ns_below_minus_0V6_per_period": 3277.252940770808,
       "duty": 0.59,
@@ -231,7 +231,7 @@
       "c502_rms_A": 0.35794197706609615,
       "c503_rms_A": 0.3062114963859581
     },
-    "phase1 (no clamps) | IDRIVE 11 (200/400 mA) | loop 15 nH | running D0.59 E5V": {
+    "current (no clamps, D-080) | IDRIVE 11 (200/400 mA) | loop 15 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.697490645,
       "ns_below_minus_0V6_per_period": 3265.5830623322686,
       "duty": 0.59,
@@ -252,7 +252,7 @@
       "c502_rms_A": 0.1078749454579366,
       "c503_rms_A": 0.10102001864291109
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.5": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.5": {
       "freewheel_plateau_V": -0.37765943,
       "ns_below_minus_0V6_per_period": 6.180037080248234,
       "duty": 0.5,
@@ -273,7 +273,7 @@
       "c502_rms_A": 0.2896550003068395,
       "c503_rms_A": 0.22959303528937208
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.39449052,
       "ns_below_minus_0V6_per_period": 7.660065110520094,
       "duty": 0.59,
@@ -294,7 +294,7 @@
       "c502_rms_A": 0.3411768289039408,
       "c503_rms_A": 0.27134919701531535
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 5 nH | running D0.59 E5V": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 5 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.30370188,
       "ns_below_minus_0V6_per_period": 0.0,
       "duty": 0.59,
@@ -315,7 +315,7 @@
       "c502_rms_A": 0.10999763734675072,
       "c503_rms_A": 0.0882620681248441
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.5": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.5": {
       "freewheel_plateau_V": -0.37751947,
       "ns_below_minus_0V6_per_period": 14.080112640932004,
       "duty": 0.5,
@@ -336,7 +336,7 @@
       "c502_rms_A": 0.2818785283453812,
       "c503_rms_A": 0.2309209474093678
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.39434928,
       "ns_below_minus_0V6_per_period": 14.920041030083212,
       "duty": 0.59,
@@ -357,7 +357,7 @@
       "c502_rms_A": 0.3311285300440376,
       "c503_rms_A": 0.27140952921065314
     },
-    "current (SS34 D501-D508) | IDRIVE 00 (50/100 mA) | loop 15 nH | running D0.59 E5V": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 00 (50/100 mA) | loop 15 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.30337285,
       "ns_below_minus_0V6_per_period": 4.530026047589914,
       "duty": 0.59,
@@ -378,7 +378,7 @@
       "c502_rms_A": 0.10631712032162886,
       "c503_rms_A": 0.08917960887849852
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.5": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.5": {
       "freewheel_plateau_V": -0.37705393,
       "ns_below_minus_0V6_per_period": 5.780010114950416,
       "duty": 0.5,
@@ -399,7 +399,7 @@
       "c502_rms_A": 0.3150690414748021,
       "c503_rms_A": 0.2486086210917342
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 5 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.39393492,
       "ns_below_minus_0V6_per_period": 7.430016717512574,
       "duty": 0.59,
@@ -420,7 +420,7 @@
       "c502_rms_A": 0.3744741956521128,
       "c503_rms_A": 0.2951728502792632
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 5 nH | running D0.59 E5V": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 5 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.30242566000000004,
       "ns_below_minus_0V6_per_period": 0.0,
       "duty": 0.59,
@@ -441,7 +441,7 @@
       "c502_rms_A": 0.110711014493061,
       "c503_rms_A": 0.09470241661138089
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.5": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.5": {
       "freewheel_plateau_V": -0.3770343,
       "ns_below_minus_0V6_per_period": 9.460042570121507,
       "duty": 0.5,
@@ -462,7 +462,7 @@
       "c502_rms_A": 0.29630149598813244,
       "c503_rms_A": 0.24767526554809613
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 15 nH | stall D0.59 (7.4 V cap)": {
       "freewheel_plateau_V": -0.393911205,
       "ns_below_minus_0V6_per_period": 12.340070955279204,
       "duty": 0.59,
@@ -483,7 +483,7 @@
       "c502_rms_A": 0.35111072531486925,
       "c503_rms_A": 0.2933129677859947
     },
-    "current (SS34 D501-D508) | IDRIVE 11 (200/400 mA) | loop 15 nH | running D0.59 E5V": {
+    "dropped (SS34 D501-D508, D-068) | IDRIVE 11 (200/400 mA) | loop 15 nH | running D0.59 E5V": {
       "freewheel_plateau_V": -0.302388725,
       "ns_below_minus_0V6_per_period": 1.1300025425441131,
       "duty": 0.59,
@@ -506,6 +506,90 @@
     }
   },
   "regeneration": {
+    "no clamps (D-080) | IDRIVE 00 | loop 5 nH | regen D0.2 E+6.96V": {
+      "freewheel_plateau_V": 0.0,
+      "ns_below_minus_0V6_per_period": 0.0,
+      "duty": 0.2,
+      "i_motor_avg_A": -1.0395588652863577,
+      "i_ripple_pp_mA": 94.34020999999993,
+      "out_overshoot_V": 1.0062760884424602,
+      "out_undershoot_V": 0.035678711,
+      "phase_peak_above_vm_V": 0.7283910000000002,
+      "ns_above_vm_plus_0V6_per_period": 3019.569627202532,
+      "vds_hs_max_V": 12.80712806,
+      "vds_ls_max_V": 13.95690404,
+      "dvdt_max_V_per_ns": 2.223083782688967,
+      "shoot_through_A": 1.9112006e-21,
+      "p_hs_W": 0.0031072260096667217,
+      "p_ls_W": 0.02292655233233713,
+      "package_tj_C": 41.95253337565029,
+      "c507_rms_A": 0.18408429601058587,
+      "c502_rms_A": 0.21022096493302816,
+      "c503_rms_A": 0.16933218624342253
+    },
+    "no clamps (D-080) | IDRIVE 00 | loop 5 nH | reversal D0.59 E-6.96V": {
+      "freewheel_plateau_V": -0.78362526,
+      "ns_below_minus_0V6_per_period": 3059.414475315854,
+      "duty": 0.59,
+      "i_motor_avg_A": 3.6344407701379344,
+      "i_ripple_pp_mA": 121.1028999999999,
+      "out_overshoot_V": 0.5498543047921487,
+      "out_undershoot_V": 1.2930139,
+      "phase_peak_above_vm_V": -0.044127999999998835,
+      "ns_above_vm_plus_0V6_per_period": 0.0,
+      "vds_hs_max_V": 14.2825502,
+      "vds_ls_max_V": 14.019300300000001,
+      "dvdt_max_V_per_ns": 2.681071800248469,
+      "shoot_through_A": 6.221906e-21,
+      "p_hs_W": 0.13895204364737387,
+      "p_ls_W": 0.06634211023863383,
+      "package_tj_C": 55.397061541450576,
+      "c507_rms_A": 0.7758543671838168,
+      "c502_rms_A": 0.651930702336186,
+      "c503_rms_A": 0.5327696674382105
+    },
+    "no clamps (D-080) | IDRIVE 00 | loop 15 nH | regen D0.2 E+6.96V": {
+      "freewheel_plateau_V": 0.0,
+      "ns_below_minus_0V6_per_period": 0.0,
+      "duty": 0.2,
+      "i_motor_avg_A": -1.0390545378726763,
+      "i_ripple_pp_mA": 94.34200999999997,
+      "out_overshoot_V": 1.3727212306918783,
+      "out_undershoot_V": 0.09165243,
+      "phase_peak_above_vm_V": 0.7282900000000012,
+      "ns_above_vm_plus_0V6_per_period": 3020.0190600571614,
+      "vds_hs_max_V": 13.4597937,
+      "vds_ls_max_V": 14.64269245,
+      "dvdt_max_V_per_ns": 1.757991769217751,
+      "shoot_through_A": 4.3843144e-21,
+      "p_hs_W": 0.0031061059307031995,
+      "p_ls_W": 0.02281952401013086,
+      "package_tj_C": 41.944422245562556,
+      "c507_rms_A": 0.18535801766397408,
+      "c502_rms_A": 0.20217195896046306,
+      "c503_rms_A": 0.16828096540209847
+    },
+    "no clamps (D-080) | IDRIVE 00 | loop 15 nH | reversal D0.59 E-6.96V": {
+      "freewheel_plateau_V": -0.7834757699999999,
+      "ns_below_minus_0V6_per_period": 3054.568327409928,
+      "duty": 0.59,
+      "i_motor_avg_A": 3.6348121718593545,
+      "i_ripple_pp_mA": 121.12170000000022,
+      "out_overshoot_V": 1.3654275068718231,
+      "out_undershoot_V": 2.3542441,
+      "phase_peak_above_vm_V": -0.04431500000000099,
+      "ns_above_vm_plus_0V6_per_period": 0.0,
+      "vds_hs_max_V": 16.3033528,
+      "vds_ls_max_V": 17.6722157,
+      "dvdt_max_V_per_ns": 2.6018745452511594,
+      "shoot_through_A": 6.2248456e-21,
+      "p_hs_W": 0.13745116351128847,
+      "p_ls_W": 0.06633008764969478,
+      "package_tj_C": 55.283593837073745,
+      "c507_rms_A": 0.7747219798671756,
+      "c502_rms_A": 0.6473142916826352,
+      "c503_rms_A": 0.5350203878101673
+    },
     "SS34 to GND only (D501-D504) | IDRIVE 00 | loop 5 nH | regen D0.2 E+6.96V": {
       "freewheel_plateau_V": 0.0,
       "ns_below_minus_0V6_per_period": 0.0,
@@ -677,17 +761,18 @@
   },
   "checks": {
     "no_shoot_through": true,
-    "phase_node_plateau_above_minus_0V6_recommended": true,
-    "phase_node_spike_below_20ns_at_5nH_recommended": true,
+    "phase_node_plateau_above_minus_0V6_recommended": false,
+    "phase_node_spike_below_20ns_at_5nH_recommended": false,
     "switch_node_overshoot_below_20pct_recommended": true,
     "vds_below_80pct_rating": true,
     "fet_tj_below_100C": true,
     "ripple_below_150mA_pp": true,
-    "phase_node_peak_below_VM_plus_0V6_regen_reversal": true
+    "phase_node_peak_below_VM_plus_0V6_regen_reversal": false
   },
-  "recommended": "IDRIVE 00 (firmware) with the SS34 clamps D501-D504 and D505-D508 to VBAT in the schematic",
+  "recommended": "IDRIVE 00 (firmware); the schematic has no clamps (D-080): the phase-pin checks below are its open item",
+  "gnd_clamps_in_schematic": false,
   "e_full_speed_V": 6.956,
-  "vbat_clamps_in_schematic": true,
+  "vbat_clamps_in_schematic": false,
   "assumptions": {
     "motor_r": {
       "value": 3.7,

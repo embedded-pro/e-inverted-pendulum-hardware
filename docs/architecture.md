@@ -21,7 +21,7 @@ graph LR
     MCU -->|SPI1 + DRDY| IMU[MPU-6500]
     MCU -->|RF1| MLPF[MLPF-WB55-01E3] --> MATCH[0R + 3.6 nH / 1.2 pF, MB1355 copy] --> ANT[meander antenna on the tab]
     MCU --> DBG[STDC14: SWD + VCP]
-    MCU -->|PA7 via AHCT buffer| RGB[12 RGB LEDs on 5V0]
+    MCU -->|PA7 via AHCT buffer| RGB[18 RGB LEDs on 5V0, two 3 x 3 eyes]
     MCU --> UI[Status LED, Qwiic, EEPROM, NFC tag]
 ```
 
@@ -41,12 +41,12 @@ Numbers marked **A** are ASSUMPTIONS to replace with datasheet maxima during the
 | **3V3 total** | | **≈ 115 mA** | TLV75533 (500 mA): (5.0 − 3.3) × 0.115 ≈ 0.20 W |
 | 5V0 | 3V3 rail | 115 mA | above |
 | 5V0 | 2 MG310 Hall encoders | 20 mA | **ASSUMPTION**, about 10 mA each for a Hall encoder board |
-| 5V0 | 12 × WS2812B-2020-V6 at full white (D-035) | 432 mA | 12 mA per colour (WS2812B-2020-V6 p.1) × 3 × 12 |
-| **5V0 total** | | **≈ 567 mA** | TPS62933 (3 A), L201 peak 0.83 A at 12.6 V (`docs/design-calcs.md`) |
-| VBAT | 5V0 buck input at 9.9 V, η ≈ 0.85 | ≈ 340 mA | 5 × 0.567 / 0.85 / 9.9 |
+| 5V0 | 18 × WS2812B-2020-V6 at full white (D-035, D-081) | 648 mA | 12 mA per colour (WS2812B-2020-V6 p.1) × 3 × 18 |
+| **5V0 total** | | **≈ 783 mA** | TPS62933 (3 A), L201 peak 1.05 A at 12.6 V (`docs/design-calcs.md`) |
+| VBAT | 5V0 buck input at 9.9 V, η ≈ 0.85 | ≈ 465 mA | 5 × 0.783 / 0.85 / 9.9 |
 | VBAT | Two motors at I_trip (peak) | 2 × 2.0 A | S0 (D-027) |
 | VBAT | Two motors, continuous (rated) | 2 × 0.5 A | MG310 listing |
-| **VBAT peak** | | **≈ 4.2 A** | 4 A fuse (1206FA-4A): 1.2 A continuous is within 75 % derating; 4.2 A recovery bursts (≪ 1 s) are 105 % of rating, which the fuse holds for ≥ 4 h; it opens at 250 % within 5 s (datasheet time-current table) |
+| **VBAT peak** | | **≈ 4.5 A** | 4 A fuse (1206FA-4A): 1.5 A continuous is within 75 % derating; 4.5 A recovery bursts (≪ 1 s, LEDs at full white) are 112 % of rating (105 % with 12 LEDs), below the 250 % that opens it within 5 s (datasheet time-current table) |
 
 ## Safety chain (hardware part)
 

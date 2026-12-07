@@ -44,7 +44,7 @@ from sexpr import Str, Sym, dump  # noqa: E402
 NAME = "NFC_Coil_Round_26.6mm"
 RESULT = ROOT / "simulation" / "results" / "nfc_round_coil.json"
 CENTRE = (27.195, 106.0)
-FEED_ENDS = {"1": (7.8, 91.1), "2": (7.8, 92.4)}
+FEED_ENDS = {"1": (12.8, 91.1), "2": (12.8, 92.4)}
 OUTER_D = 26.6
 TRACK = 0.4
 GAP = 0.4

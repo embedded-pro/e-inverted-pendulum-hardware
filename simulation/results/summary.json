@@ -2,7 +2,7 @@
   "scripts": {
     "sizing.py": "pass",
     "power_entry.py": "pass",
-    "bridge.py": "pass",
+    "bridge.py": "fail",
     "bus.py": "pass",
     "rails.py": "pass",
     "analog.py": "pass"
@@ -11,13 +11,13 @@
     "s1_power_entry": {},
     "s2_bridge": {
       "no_shoot_through": true,
-      "phase_node_plateau_above_minus_0V6_recommended": true,
-      "phase_node_spike_below_20ns_at_5nH_recommended": true,
+      "phase_node_plateau_above_minus_0V6_recommended": false,
+      "phase_node_spike_below_20ns_at_5nH_recommended": false,
       "switch_node_overshoot_below_20pct_recommended": true,
       "vds_below_80pct_rating": true,
       "fet_tj_below_100C": true,
       "ripple_below_150mA_pp": true,
-      "phase_node_peak_below_VM_plus_0V6_regen_reversal": true
+      "phase_node_peak_below_VM_plus_0V6_regen_reversal": false
     },
     "s3_bus": {
       "c507_ripple_within_rating_at_continuous_current": true,

@@ -13,8 +13,10 @@ LED = "LED_SMD:LED_0603_1608Metric"
 RGB = "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 NFC = "e-inverted-pendulum:MB1163_"
-RGB_COUNT = 12
+RGB_COUNT = 18
 RGB_PER_ROW = 6
+RGB_ROW_Y = (43.18, 76.2, 109.22)
+RGB_CAPS = [f"C{806 + i}" for i in range(12)] + [f"C{825 + i}" for i in range(6)]  # C818-C824 are taken
 DY = 27.94
 
 
@@ -56,9 +58,9 @@ def rgb_chain(sh):
     leds = []
     for i in range(RGB_COUNT):
         row, col = divmod(i, RGB_PER_ROW)
-        led = active(sh, f"D{802 + i}", "WS2812B-2020-V6", "LED:WS2812B-2020", RGB, 177.8 + 27.94 * col,
-                     50.8 + 40.64 * row, value="WS2812B-2020", purpose=f"RGB LED {i + 1} of {RGB_COUNT} (D-035)")
-        led.fpos = (2.54, -12.7, "left")
+        led = active(sh, f"D{802 + i}", "WS2812B-2020-V6", "LED:WS2812B-2020", RGB, 177.8 + 26.67 * col,
+                     RGB_ROW_Y[row], value="WS2812B-2020", purpose=f"RGB LED {i + 1} of {RGB_COUNT} (D-035, D-081)")
+        led.fpos = (6.35, -6.35, "left")
         sh.net(led["4"], "+5V")
         sh.net(led["2"], "GND")
         leds.append(led)
@@ -69,31 +71,33 @@ def rgb_chain(sh):
         if i % RGB_PER_ROW:
             sh.link(prev, nxt, net)
         else:
-            sh.path(net, [prev, (prev.x + 5.08, prev.y), (prev.x + 5.08, 69.85), (nxt.x - 5.08, 69.85),
+            sh.path(net, [prev, (prev.x + 5.08, prev.y), (prev.x + 5.08, prev.y + 16.51), (nxt.x - 5.08, prev.y + 16.51),
                           (nxt.x - 5.08, nxt.y), nxt])
     sh.nc(leds[-1]["1"])
 
     caps = []
-    for i in range(RGB_COUNT):
+    for i, ref in enumerate(RGB_CAPS):
         row, col = divmod(i, 4)
-        caps.append(C(sh, f"C{806 + i}", "100n_0402_16V_X7R", 345.44 + 15.24 * col, 40.64 + 27.94 * row, "+5V", "GND",
+        caps.append(C(sh, ref, "100n_0402_16V_X7R", 345.44 + 15.24 * col, 35.56 + 17.78 * row, "+5V", "GND",
                       purpose=f"LED {i + 1} VDD decoupling, at its pin (WS2812B-2020-V6 C_n)"))
-    for row in range(3):
-        y = 40.64 + 27.94 * row
+    for row in range(5):
+        y = 35.56 + 17.78 * row
         group = caps[4 * row:4 * row + 4]
-        sh.rail("+5V", y - 7.62, [c["1"] for c in group], tap=(337.82, (0, -1)))
-        sh.rail("GND", y + 7.62, [c["2"] for c in group], tap=(397.51, (0, 1)))
+        sh.rail("+5V", y - 5.08, [c["1"] for c in group], tap=(337.82, (0, -1)))
+        sh.rail("GND", y + 5.08, [c["2"] for c in group], tap=(397.51, (0, 1)))
     c801 = C(sh, "C801", "100n_0402_16V_X7R", 101.6, 88.9, "+5V", "GND", purpose="buffer VCC bypass")
     c805 = C(sh, "C805", "10u_0805_25V_X5R", 116.84, 88.9, "+5V", "GND", purpose="LED chain local bulk (ASSUMPTION)")
     sh.rail("+5V", 81.28, [c801["1"], c805["1"]], tap=(93.98, (0, -1)))
     sh.rail("GND", 96.52, [c801["2"], c805["2"]], tap=(93.98, (0, 1)))
-    sh.note(91.44, 106.68, [
-        "12 mA per colour, 36 mA per LED at full white: 432 mA for the chain; +5V budget ~570 mA, well inside the "
-        "TPS62933F (3 A) and L201 (I_sat 3.2 A).",
-        "LED V_IH is 0.55 VDD = 2.75 V at 5 V; a 3.3 V GPIO gives only 0.15 V margin, so U804 (TTL input, 5 V output) "
-        "drives the chain.",
-        "WS2812 protocol, GRB order, 800 kHz from TIM17 + DMA; reset >= 280 us.  One 100 nF per LED at its VDD pin "
-        "(C806-C817).  Brightness is a firmware choice."])
+    sh.note(91.44, 104.14, [
+        "12 mA per colour, 36 mA per LED at full white:",
+        "648 mA for 18 (D-081); +5V budget ~783 mA, inside",
+        "the TPS62933F (3 A) and L201 (I_sat 3.2 A).",
+        "LED V_IH 0.55 VDD = 2.75 V at 5 V: U804 (TTL in,",
+        "5 V out) drives the chain (3.3 V GPIO: 0.15 V margin).",
+        "WS2812, GRB, 800 kHz from TIM17 + DMA, reset >= 280 us.",
+        "100 nF per LED at its VDD pin (C806-C817, C825-C830).",
+        "Two 3 x 3 eyes (D-081).  Brightness: firmware."])
 
 
 def qwiic_eeprom(sh):
@@ -205,7 +209,7 @@ def not_fitted(sh, ref, x, y, n1, n2, purpose):
 
 def build(project, values):
     sh = Sheet(project, 8, "ui", "User interface, expansion, test points")
-    sh.desc = ["Status LED (PB0) + 12 RGB LEDs (PA7)", "Qwiic I2C3 + ESD, M24C64 EEPROM",
+    sh.desc = ["Status LED (PB0) + 18 RGB LEDs (PA7)", "Qwiic I2C3 + ESD, M24C64 EEPROM",
                "M24SR64-Y NFC tag (D-039) + round coil (D-079)", "No buttons, no buzzer (D-035)"]
     status_led(sh)
     rgb_chain(sh)

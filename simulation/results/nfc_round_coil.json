@@ -13,26 +13,26 @@
   ],
   "feed_ends_mm": {
     "1": [
-      7.8,
+      12.8,
       91.1
     ],
     "2": [
-      7.8,
+      12.8,
       92.4
     ]
   },
   "copper_distance_mm": 1.5512,
-  "L_uH": 2.312,
-  "L_feed_nH": 11.75,
-  "f0_MHz": 14.877,
+  "L_uH": 2.3077,
+  "L_feed_nH": 7.54,
+  "f0_MHz": 14.891,
   "f0_range_MHz": [
-    14.515,
-    15.268
+    14.529,
+    15.282
   ],
-  "f0_vs_ant14_pct": -0.31,
+  "f0_vs_ant14_pct": -0.22,
   "trim_to_13p56_pF": {
-    "across_coil_C823": 10.09,
-    "each_of_C821_C822": 20.17
+    "across_coil_C823": 10.19,
+    "each_of_C821_C822": 20.39
   },
   "outline_area_mm2": 555.7,
   "ant14_outline_area_mm2": 930.0,

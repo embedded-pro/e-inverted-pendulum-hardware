@@ -200,6 +200,13 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     right ear. It draws `NFC_COIL` and `NFC_POUR_GAP` round the coil, parks the free parts a block covers beside the
     board (the owner places them) and lays the labels out (`silk.py`). It writes nothing when a check fails.
     `--report` prints the figures the documents quote; it reads only.
+  - `python3 scripts/pcb/r2_moves.py --eyes | --stage | --nfc | --caps-back [--board PATH]` (one shot each, in that
+    order, D-081 to D-086), after the plugin's `sync.py` and `r2_escape.py --dead` on the owner's 594f2ef; `--nfc` needs
+    `nfc_round_coil.py` run first. `--eyes`: each 2 × 3 eye 4 mm out with its copper, the new top row, C210 down;
+    `--stage`: the motor-driver stage +12.7 mm with the copper it owns (told apart by connectivity); `--nfc`: ST's NFC
+    copy +5 mm and AE801's footprint replaced in place; `--caps-back`: U301's decoupling to the back under its pins
+    (`r2_escape.py`'s placer, in passes). It refuses a step that is done or a board it doesn't recognise, and saves with
+    every track's and via's own net (stale fills otherwise rename moved vias).
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

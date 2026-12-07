@@ -20,16 +20,17 @@ ngspice simulation suite. The firmware lives in its own repository and is the so
 ## Highlights
 
 - **STM32WB55RGV6** with BLE 5. The whole RF corner is a copy of ST's NUCLEO-WB55 (MB1355 rev D-01, D-037): internal
-  SMPS, 32 MHz HSE without external caps, `MLPF-WB55-01E3` → 3.6 nH / 1.2 pF match → printed meander antenna on
-  ST's ground-free tab at the top-left corner (PCB antenna only, D-038). The MCU decoupling sits on top at the
-  Nucleo's spots, or the nearest free spot to each pin (DS11929 Fig. 16 values, D-038).
+  SMPS, 32 MHz HSE without external caps and no LSE (the BLE wake-up clock is HSE / 1024, D-082), `MLPF-WB55-01E3`
+  → 3.6 nH / 1.2 pF match → printed meander antenna on ST's ground-free tab at the top-left corner (PCB antenna only,
+  D-038). On r2 the MCU decoupling sits on the back, under its pins, as DS11929 Fig. 16 asks (D-084).
 - **DRV8711 gate driver with four external half-bridges** (`CSD88537ND`) for two MG310 gear motors: indexer bypassed
-  (PWMMODE 1), 50 mΩ low-side shunts with Kelvin taps, 2.0 A trip, SS34 clamps on every phase node. The power stage is
-  a copy of TI's BOOST-DRV8711 (D-040, `docs/drive.md`).
+  (PWMMODE 1), 50 mΩ low-side shunts with Kelvin taps, 2.0 A trip; no phase clamps on r2, as on TI's board (D-080). The
+  power stage is a copy of TI's BOOST-DRV8711 (D-040, `docs/drive.md`).
 - **Battery path:** XT30, 4 A fuse, back-to-back `AO4805` P-FETs for reverse polarity and switching, with a simulated
   Miller soft start; `SMBJ15A` after the FETs.
 - **Rails:** `TPS62933F` buck to 5 V (encoders, RGB LEDs, LDO), `TLV75533P` LDO to 3.3 V, ferrite-filtered VDDA.
-- **12 RGB LEDs** (`WS2812B-2020-V6`) on one PA7 timer/DMA pin through a 5 V `SN74AHCT1G125`: it is also a toy (D-035).
+- **18 RGB LEDs** (`WS2812B-2020-V6`), two 3 × 3 eyes for the bear (D-081), on one PA7 timer/DMA pin through a 5 V
+  `SN74AHCT1G125`: it is also a toy (D-035).
   No buttons, no buzzer.
 - **Test pads** on every sheet (rails, motor phases and shunts, PWM, SPI, encoders, IMU, I2C), net names on the silk.
 - **Sensors and storage:** `MPU-6500` IMU and `W25Q16JV` flash on SPI1 with the DRV8711 (one SPI bus, D-074);
@@ -53,7 +54,7 @@ e-psu-hardware pattern, D-033):
 | `drive` | Gate driver, four half-bridges, current sense | `DRV8711`, `CSD88537ND` |
 | `motors_encoders` | Motor + encoder connectors, encoder conditioning | JST PH 6-pin, `TPD4E05U06`, `SN74LVC3G17` |
 | `imu_flash` | IMU and SPI flash | `MPU-6500`, `W25Q16JV` |
-| `ui` | Status LED, 12 RGB LEDs, Qwiic, EEPROM, NFC tag | `WS2812B-2020-V6`, `SN74AHCT1G125`, `M24C64`, `M24SR64-Y` |
+| `ui` | Status LED, 18 RGB LEDs, Qwiic, EEPROM, NFC tag | `WS2812B-2020-V6`, `SN74AHCT1G125`, `M24C64`, `M24SR64-Y` |
 
 ---
 

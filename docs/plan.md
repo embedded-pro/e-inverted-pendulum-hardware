@@ -28,9 +28,9 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
                                                   ├─ VBAT divider ─ ADC
                                                   └─ TPS62933 buck → 5V0 ─ TLV75533 LDO → 3V3 ─ STM32WB55RG (SMPS on, 10µH+10nH)
                                                                        │                         ├ SPI1 ─ DRV8711 + W25Q16 flash   ├ RF1 ─ MLPF ─ match ─ antenna (MB1355)
-                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz / LSE 32.768 kHz
+                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz (r2: no LSE, D-082)
                                                                          ABZ ×2 ─ ESD ─ LVC3G17 ─┤ (5 V-tolerant Schmitt buffers powered from 3V3)
-                                                                                                 └ STDC14, status LED, 12 RGB LEDs (D-035), Qwiic (I2C3)
+                                                                                                 └ STDC14, status LED, 18 RGB LEDs (D-035, D-081), Qwiic (I2C3)
 ```
 \* On r2 the IMU is on SPI1 with the DRV8711 and the flash (D-074).
 
@@ -62,12 +62,12 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 | MCU | STM32WB55RGV6 | C401505 | 225 |
 | RF IPD | MLPF-WB55-01E3 | C2651048 | 3.3k |
 | HSE 32 MHz (ST-recommended, no load caps, HSETUNE) | NX2016SA-32M-EXS00A-CS06465 | C1986260 | 49.7k |
-| LSE 32.768 kHz | NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF) on MB1355's X2 land (D-037) | C889705 | 3.7k (2026-11-15) |
+| ~~LSE 32.768 kHz~~ | none on r2 (D-082); rev A: NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF) on MB1355's X2 land (D-037) | C889705 | — |
 | SMPS L / series L / caps | LQM21FN100M80L (10 µH) / LQG15HS10NJ02D (10 nH) / CL05A475MP5NRNC | C162582 / C77103 / C23733 | ok |
 | Motor driver | DRV8711DCPR | C60013 | 128 |
 | Bridge FETs (×4 duals, one half-bridge each) | CSD88537ND, 60 V | C117439 | 14.8k |
 | Sense resistors ×2 | WSL2512R0500FEA (50 mΩ, firmware default) | C413486 | 44.8k |
-| IMU | MPU-6500 | C50278 | 3.6k |
+| IMU | MPU-6500 | C50278 | 3.6k; **0 on 2026-12-07** (`bom/stock_check.json`, review 2026-12-07 #8) |
 | Buck 5 V | TPS62933DRLR (3.8–30 V) | C3200405 | 22k |
 | LDO 3V3 | TLV75533PDBVR | C404027 | 95k |
 | Power-path FET | AO4805 (dual P, 30 V) | C3040596 | 12k |
@@ -283,7 +283,7 @@ is frozen as committed.
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
 - `docs/bringup.md`, in order:
   1. Bench supply 12 V at 100 mA, then the rails.
-  2. SWD connect; HSE and LSE start.
+  2. SWD connect; HSE start (no LSE on r2, D-082).
   3. HSE trim with a counter per AN5042, stored in OTP.
   4. BLE advertising and RSSI.
   5. MPU-6500 WHO_AM_I and DRV8711 register read-back (REQ-SYS-003).
@@ -296,7 +296,9 @@ is frozen as committed.
 
 ## Firmware follow-ups (separate task in `e-inverted-pendulum`; no pin changes)
 - New board preset and PlatformImpl, copied from `targets/platform_implementations/st/`, with:
-  - clock config: SMPS on, HSE trim, LSE;
+  - clock config: SMPS on, HSE trim; r2 has no LSE (D-082): RF wake-up clock HSE / 1024 (`RfWakeupClock::highSpeedExternal`),
+    no LSE start, no Stop modes while the radio is on;
+  - RGB chain of 18 (D-081): 18 × 24-bit frame, an average-brightness cap and gyro bias tracking against TEMP_OUT;
   - IMU WHO_AM_I accepting 0x70 (MPU-6500);
   - IMU axis map for vertical mounting.
 - VBAT ADC and the under-voltage fault.
@@ -319,5 +321,5 @@ is frozen as committed.
 2. Wheel: 65–68 mm (firmware uses r = 0.034 m).
 3. Battery capacity and size: default 3S 1000 mAh, about 75 × 35 × 25 mm. This sets the strap slots and CoM.
 4. Encoder part, line count and output type (push-pull or open-collector): set by the purchased encoder. Defaults are 5V0 supply, OC pull-ups DNP, and CPR taken from S0.
-5. LSE crystal variant: in stock with C_L ≤ 7 pF.
+5. LSE crystal variant: in stock with C_L ≤ 7 pF. Moot on r2: no LSE (D-082).
 6. Rsense: stays 50 mΩ unless S0 or S2 says otherwise.

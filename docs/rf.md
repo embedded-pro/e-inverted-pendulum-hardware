@@ -4,7 +4,7 @@ The radio is chip-down with no certification (D-007). Since D-037 its **whole RF
 board, MB1355 rev D-01**:
 - the RF path and antenna;
 - the VDDRF / VDDSMPS decoupling and the SMPS inductors;
-- the HSE and LSE crystals.
+- the HSE and LSE crystals (r2 has no LSE since D-082).
 
 The copy covers schematic values, parts and land patterns, and the copper as ST laid it out. The owner's reason: copy
 the manufacturer's proven layout instead of designing our own, to lower the risk. The `rf-layout` skill still governs
@@ -46,7 +46,7 @@ what the copy doesn't decide; its sections are cited as rf-layout §n.
 | C314, C309, C318 | C29, C23, C24 | 4.7 µF, 4.7 µF + 100 nF | VFBSMPS; VDDSMPS |
 | C307, C308 | C33, C34 | 100 nF, 100 pF | VDDRF (pin 33) |
 | Y301 | X1 | NX2016SA 32 MHz (same part) | HSE, no external caps (HSETUNE) |
-| Y302, C315, C316 | X2, C6, C7 | NX2012SA 32.768 kHz + 2 × 6.8 pF | LSE |
+| Y302, C315, C316 | X2, C6, C7 | NX2012SA 32.768 kHz + 2 × 6.8 pF | LSE (rev A only; r2 has none, D-082) |
 | SC401–SC404 | SC1–SC4 | Harwin S0951-46R clips, not fitted; removed from the board by the owner (D-047) | 17.2 × 17.2 mm shield (custom part) |
 
 **PCB antenna only (D-038):** MB1355's SMA branch (R13, C39, L4, C40, J2) and its copper are left out. R401 stays as
@@ -61,7 +61,8 @@ ST laid it out; its RF_50 pad is where a conducted test attaches (see Tuning and
 - **SMPS inductors:** ST's parts are out of stock at JLCPCB (74479777310A: 2 left; LQP15MN10NG02D: 0).
   - LQM21FN100M80L (10 µH) and LQG15HS10NJ02D (10 nH) sit on ST's pads.
   - ST's part numbers are listed as alternates in `bom/parts.csv`.
-- **LSE:** ST's C_L 7 pF crystal (EXS00A-MU00389) isn't stocked.
+- **LSE:** ST's C_L 7 pF crystal (EXS00A-MU00389) isn't stocked. (Rev A; r2 has no LSE: the RF wake-up clock is
+  HSE / 1024, AN5289 Rev 18 p. 47, D-082.)
   - NX2012SA STD-MUB-3 (C_L 6 pF, C889705) sits on ST's land with 2 × 6.8 pF (AN2867; ST: 2 × 10 pF).
   - With 10 pF, either stocked variant would pull 30–40 ppm.
 - **Shield:** ST's 17.2 mm brass shield is a custom part. The clip pads are copied; the clips and the shield are not
@@ -112,6 +113,32 @@ MCU fan-out:
 - Since D-052 every reference is on F.Fab (only test pads' names on the silkscreen), and JLCPCB's 0.5 mm assembly gap
   moved C302 (0.45 mm), C303 (1.4), C307 (1.2, turned), C308 (2.0, turned), C301 (+0.05) and C317 (+0.15): each
   cap's nearest pad is now 1.9–3.6 mm from its pin (C306 10.2 mm, the Nucleo's spot).
+
+## MCU decoupling on r2: on the back (D-084, D-083)
+
+Each cap in the table above is required: DS11929 Rev 18 §6.1.6 Fig. 16 lists them (VDD n × 100 nF + 4.7 µF; VDDA
+10 nF + 1 µF behind the ferrite; VREF+ 100 nF + 1 µF; VDDRF 100 nF + 100 pF), AN5165 Rev 11 Fig. 9 shows the same set,
+and two more are ST's: C304 on VBAT (AN5165 Fig. 9, C7–C10) and C317 on NRST (MB1355 C3). The one exception is C305 on
+VDDUSB, in neither figure: it is gone (D-083). DS11929 asks for the caps "as close as possible to (or below) the
+appropriate pins on the underside of the PCB", and MB1355 has C19, C20, C32, C33, C34, L2 and C3 on its bottom. On r2
+(`scripts/pcb/r2_moves.py --caps-back`, D-084) they are on the back; U301's exposed pad is kept clear. Centre to pin:
+
+| Ours | Pin | r2, top (before) | r2, back |
+|---|---|---|---|
+| C301 | VDD 30 | 2.52 mm | 0.08 mm, under the pin |
+| C302 | VDD 45 | 1.97 mm | 0.07 mm, under the pin |
+| C303 | VDD 68 | 3.73 mm | 0.09 mm, under the pin |
+| C304 | VBAT 1 | 2.73 mm | 0.90 mm |
+| C306 | VDD bulk | 10.20 mm | 1.59 mm |
+| C307 / C308 | VDDRF 33 | 2.82 / 3.59 mm | 0.38 / 1.50 mm |
+| C310 / C311 | VDDA 14 | 3.00 / 7.95 mm | 1.78 / 2.33 mm |
+| C312 / C313 | VREF+ 13 | 1.92 / 4.65 mm | 0.10 / 3.90 mm |
+| C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin |
+| FB301 | VDDA 14 | 6.85 mm | 4.07 mm |
+
+C309, C314 and C318 stay on top on ST's lands: the SMPS loop wants ESL ≤ 2.0 nH (AN5165 Rev 11 §5.3.2). The board is
+now assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
+`docs/relayout.md` §6).
 
 ## Stack-up and the RF line
 

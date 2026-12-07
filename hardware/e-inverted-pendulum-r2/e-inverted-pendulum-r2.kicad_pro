@@ -778,7 +778,7 @@
         "pattern": "*/BUCK_SW"
       },
       {
-        "netclass": "PWR_0.6A",
+        "netclass": "PWR_1A",
         "pattern": "+5V"
       },
       {
@@ -856,14 +856,6 @@
       {
         "netclass": "CLK",
         "pattern": "*/HSE_OUT"
-      },
-      {
-        "netclass": "CLK",
-        "pattern": "*/OSC32_IN"
-      },
-      {
-        "netclass": "CLK",
-        "pattern": "*/OSC32_OUT"
       },
       {
         "netclass": "GND",
@@ -1060,6 +1052,30 @@
       {
         "netclass": "SIGNAL",
         "pattern": "/8 User interface, expansion, test points/LED_D9"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D13"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D14"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D15"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D16"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D17"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/LED_D18"
       },
       {
         "netclass": "SIGNAL",

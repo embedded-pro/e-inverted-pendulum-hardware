@@ -1762,7 +1762,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 116.84) (xy 106.68 121.92)
+			(xy 106.68 116.84) (xy 106.68 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2072,6 +2072,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 81.28) (xy 106.68 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a354697f-07fb-5764-935b-b8e31399cbae")
+	)
+	(wire
+		(pts
 			(xy 303.53 86.36) (xy 317.5 86.36)
 		)
 		(stroke
@@ -2092,7 +2102,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 78.74) (xy 106.68 83.82)
+			(xy 106.68 81.28) (xy 106.68 78.74)
 		)
 		(stroke
 			(width 0)
@@ -2209,6 +2219,16 @@
 			(type default)
 		)
 		(uuid "eb1db9b3-152c-51c8-9dc8-bde8ce1a1c1d")
+	)
+	(wire
+		(pts
+			(xy 106.68 119.38) (xy 106.68 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f28d9a35-a55a-5fa1-b964-b8dc616e41ae")
 	)
 	(wire
 		(pts
@@ -2580,8 +2600,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 337.82 114.3 0)
+		(lib_id "power:+3V3")
+		(at 22.86 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2589,9 +2609,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "03110cb0-7500-513c-82ad-bf77fa13db08")
-		(property "Reference" "#PWR0088"
-			(at 337.82 114.3 0)
+		(uuid "14444513-f0da-5167-bba7-e64bfd70f76f")
+		(property "Reference" "#PWR0074"
+			(at 22.86 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2601,8 +2621,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 337.82 118.11 0)
+		(property "Value" "+3V3"
+			(at 22.86 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2612,7 +2632,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 337.82 114.3 0)
+			(at 22.86 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2623,7 +2643,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 114.3 0)
+			(at 22.86 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2634,7 +2654,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 337.82 114.3 0)
+			(at 22.86 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2644,88 +2664,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "da73b58e-4738-58ce-b89e-e5becd6440e3")
+			(uuid "e35d8bda-b1cb-58b6-9f3e-510334175b7b")
 		)
 		(instances
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0088")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 106.68 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0387d60e-0fd4-5357-b2ab-960411f5f2d6")
-		(property "Reference" "#PWR0086"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.68 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5148ef37-6a81-54f2-b12d-cf868f8326ff")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0086")
+					(reference "#PWR0074")
 					(unit 1)
 				)
 			)
@@ -2844,7 +2788,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 38.1 53.34 0)
+		(at 337.82 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2852,9 +2796,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2ccbedb0-9e24-58bc-9bce-7b699e5a9045")
-		(property "Reference" "#PWR0084"
-			(at 38.1 53.34 0)
+		(uuid "43b45d7f-78be-5525-917a-605bab0388ce")
+		(property "Reference" "#PWR0079"
+			(at 337.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2865,7 +2809,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 38.1 57.15 0)
+			(at 337.82 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2875,7 +2819,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 53.34 0)
+			(at 337.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2886,7 +2830,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 53.34 0)
+			(at 337.82 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2897,7 +2841,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 38.1 53.34 0)
+			(at 337.82 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2907,12 +2851,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5140976e-8c7c-542d-897f-b037d81991ec")
+			(uuid "19cde72c-bbdc-5b4f-81c9-ce983305ca1f")
 		)
 		(instances
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0084")
+					(reference "#PWR0079")
 					(unit 1)
 				)
 			)
@@ -3030,8 +2974,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 22.86 30.48 0)
+		(lib_id "power:GND")
+		(at 106.68 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3039,9 +2983,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4993c0eb-5e42-574d-b313-3afca98e787e")
-		(property "Reference" "#PWR0083"
-			(at 22.86 30.48 0)
+		(uuid "487ee037-d2d5-5941-a2d0-06adf85147c8")
+		(property "Reference" "#PWR0077"
+			(at 106.68 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3051,8 +2995,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 22.86 26.67 0)
+		(property "Value" "GND"
+			(at 106.68 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3062,7 +3006,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 30.48 0)
+			(at 106.68 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3073,7 +3017,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 30.48 0)
+			(at 106.68 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3084,7 +3028,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 30.48 0)
+			(at 106.68 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3094,12 +3038,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "f220c12d-5fc5-572c-8581-6f69f08ee58b")
+			(uuid "68f75156-7525-5a8a-bc24-e81b5175514a")
 		)
 		(instances
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0083")
+					(reference "#PWR0077")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 106.68 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "547f2c36-0df7-5844-94aa-36a846945545")
+		(property "Reference" "#PWR0076"
+			(at 106.68 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 106.68 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6e0b8c15-9c32-5af0-8418-e0d1589e24c7")
+		)
+		(instances
+			(project "e-inverted-pendulum-r2"
+				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
+					(reference "#PWR0076")
 					(unit 1)
 				)
 			)
@@ -3213,6 +3233,158 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
 					(reference "C702")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6976e0eb-0a06-55ea-92ce-bdb2c7371246")
+		(property "Reference" "#PWR0080"
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "76935375-8e5b-5aa1-97c8-2dce74bce5a0")
+		)
+		(instances
+			(project "e-inverted-pendulum-r2"
+				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
+					(reference "#PWR0080")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 337.82 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7cf9fb6e-32ae-5a7e-bc9f-64f08239ddd0")
+		(property "Reference" "#PWR0078"
+			(at 337.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 337.82 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 337.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 337.82 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dd6da25b-5096-5552-9aab-c85e12686a9c")
+		)
+		(instances
+			(project "e-inverted-pendulum-r2"
+				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
+					(reference "#PWR0078")
 					(unit 1)
 				)
 			)
@@ -3618,6 +3790,82 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
 					(reference "U701")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 38.1 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f0a036f-2c9a-547a-8000-0efe4b51b737")
+		(property "Reference" "#PWR0075"
+			(at 38.1 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.1 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fe2b69c2-9cf3-5db2-a064-eee5d4032e43")
+		)
+		(instances
+			(project "e-inverted-pendulum-r2"
+				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
+					(reference "#PWR0075")
 					(unit 1)
 				)
 			)
@@ -4094,8 +4342,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 337.82 66.04 0)
+		(lib_id "power:GND")
+		(at 106.68 106.68 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4103,9 +4351,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c58abbb3-4931-5729-a33e-45c31eb277b5")
-		(property "Reference" "#PWR0087"
-			(at 337.82 66.04 0)
+		(uuid "d63826da-bfda-520f-96c7-8f2785d86afe")
+		(property "Reference" "#PWR0081"
+			(at 106.68 106.68 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4115,8 +4363,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 337.82 62.23 0)
+		(property "Value" "GND"
+			(at 102.08 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4126,7 +4374,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 337.82 66.04 0)
+			(at 106.68 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4137,7 +4385,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 337.82 66.04 0)
+			(at 106.68 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4148,7 +4396,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 337.82 66.04 0)
+			(at 106.68 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4158,88 +4406,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec7be495-bb9d-5058-ae67-2c9c5cd5ae05")
+			(uuid "9cd43d02-f181-5ad3-9a8a-a53f1f94f52f")
 		)
 		(instances
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0087")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 106.68 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cf64ad02-5da2-58ba-9749-8b981ad46de0")
-		(property "Reference" "#PWR0085"
-			(at 106.68 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 106.68 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "daab7cab-e8b1-52ab-8c68-8cdc34795b7c")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0085")
+					(reference "#PWR0081")
 					(unit 1)
 				)
 			)
@@ -4464,158 +4636,6 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
 					(reference "TP706")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 106.68 106.68 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f4d22fb9-ae1e-5574-aa7a-e87a3c116fbd")
-		(property "Reference" "#PWR0090"
-			(at 106.68 106.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 102.08 106.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "76863b0c-96b8-5854-a5cc-aafcf4654781")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0090")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 46.99 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f8264777-8356-5ae7-adf1-fae97418ab80")
-		(property "Reference" "#PWR0089"
-			(at 83.82 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 46.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da8d97a9-6863-5e8d-9d1a-e73cbfd96b04")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/c3f3d4e4-8648-59c7-b1f0-f002e9321156"
-					(reference "#PWR0089")
 					(unit 1)
 				)
 			)

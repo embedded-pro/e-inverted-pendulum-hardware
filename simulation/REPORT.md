@@ -4,14 +4,15 @@ Reproduce everything: `python3 simulation/fetch_models.py` (TI models, not commi
 `python3 simulation/run_all.py`. Per-step results are in `results/*.json` and plots in `plots/`.
 Values are read from `hardware/e-inverted-pendulum-r2/*.kicad_sch` (`kicad_values.py`; r2, rev B, carries the design since
 D-067); the Phase 1 values are kept as explicit comparison variants so the before/after numbers stay reproducible.
-Last full run: 2026-11-29 (D-068), every script passing.
+Last full run: 2026-12-07 (D-080, D-081, 18 RGB LEDs): every script passes except `bridge.py`, whose phase-pin checks
+fail without the SS34 clamps. That is D-080's open item (S2, finding 6).
 
 ## Phase 2 summary
 
 | Step | Question | Result | Change made |
 |---|---|---|---|
 | S1 | Power entry: inrush, hot plug, reverse battery, regeneration | **2 failures found and fixed** | R102 10k→100k, C101 220n→47n, new C102 1 µF gate-source |
-| S2 | H-bridge switching, phase-node limits, FET losses | **2 abs-max violations found and fixed** | SS34 clamps to GND D501–D504; SS34 to VBAT D505–D508 (2026-11-29, D-068); firmware IDRIVE 00 |
+| S2 | H-bridge switching, phase-node limits, FET losses | **2 abs-max violations found and fixed; open again since D-080** | SS34 clamps to GND D501–D504; SS34 to VBAT D505–D508 (2026-11-29, D-068); firmware IDRIVE 00. The owner dropped the clamps on 2026-12-07 (D-080): bench item |
 | S3 | Motor bus ripple, battery sag, UVLO margins | pass | firmware undervoltage disarm |
 | S4 | 5V0 / 3V3 rails | pass (buck by equations: TI model won't run in ngspice) | — (bench item: buck load step) |
 | S5 | VBAT ADC accuracy, encoder edges | pass with conditions | firmware per-board calibration; 10k pull-ups fitted (D-068): OC encoders ≤ ~68 lines |
@@ -19,7 +20,7 @@ Last full run: 2026-11-29 (D-068), every script passing.
 Device models: `models/devices.lib` (ours, from datasheets; cross-checked: CSD88537ND R_DS(on) 12.5 mΩ at
 10 V vs 12.5 typ; AO4805 15.0 mΩ at −10 V vs ~15 typ, 25.6 mΩ at −4.5 V vs ≤ 26 max). TI models for S4 are
 fetched by `fetch_models.py` (TI copyright, no redistribution grant). Assumptions are listed in `common.py`
-(battery 60/150 mΩ, MLCC DC-bias derating, motor R/L, logic load 3.34 W with the 12 RGB LEDs at full white, D-035).
+(battery 60/150 mΩ, MLCC DC-bias derating, motor R/L, logic load 4.61 W with the 18 RGB LEDs at full white, D-035, D-081).
 
 ## S0: motor, voltage cap and current trip (`sizing.py`)
 
@@ -98,7 +99,7 @@ purchased motor** (stall current at 7.4 V, no-load speed and current, L, spin-do
 
 **Scope.** Battery = EMF + R_int (60 / 150 mΩ) + 150 nH leads → fuse (35 mΩ) → AO4805 back-to-back pair with
 its gate network → VBAT bulk (220 µF electrolytic with ESR/ESL, MLCCs derated for DC bias) → SMBJ15A; the
-buck is a 3.34 W constant-power load above its 9.1 V UVLO (RGB LEDs at full white); motors are R + L + back-EMF behind body diodes.
+buck is a 4.61 W constant-power load above its 9.1 V UVLO (18 RGB LEDs at full white, D-081); motors are R + L + back-EMF behind body diodes.
 
 ### Findings
 
@@ -112,22 +113,23 @@ buck is a 3.34 W constant-power load above its 9.1 V UVLO (RGB LEDs at full whit
 
 | Case | Phase 1 values | Current schematic |
 |---|---|---|
-| Switch-on inrush (new / aged pack) | 1.24 / 1.22 A | **0.69 / 0.69 A** |
-| Switch-on 10–90 % rise | 2.2 ms | 7.2 ms (hand: 0.08 mA / 47 nF ≈ 1.7 V/ms → ~7 ms) |
-| Hot plug, switch on: peak current | **44.6 A** | **0.69 A** |
-| Hot plug, switch off: VBAT peak | **10.5 V** | **0.002 V** |
+| Switch-on inrush (new / aged pack) | 1.52 / 1.50 A | **0.81 / 0.81 A** |
+| Switch-on 10–90 % rise | 2.2 ms | 7.6 ms (hand: 0.08 mA / 47 nF ≈ 1.7 V/ms → ~7 ms) |
+| Hot plug, switch on: peak current | **44.6 A** | **0.81 A** |
+| Hot plug, switch off: VBAT peak | **10.4 V** | **0.002 V** |
 | On-state V_GS at 12.6 V | −11.4 V | −5.5 V (R_DS(on) ≈ 20 mΩ) |
 | Reverse battery (switch on / off): load current, V_GS | 0, ≤ 0.69 V | 0, ≈ 0 V |
-| Switch-off with both MG310s stalled at full voltage (3.4 A each, no trip: pessimistic) | VBAT 12.84 V | VBAT 12.82 V; FET energy 7.1 mJ |
-| Switch-off while pushed at 20 V back-EMF (above no-load speed) | VBAT 17.84 V | VBAT 17.81 V (TVS onset); FET 32 mJ |
+| Switch-off with both MG310s stalled at full voltage (3.4 A each, no trip: pessimistic) | VBAT 12.81 V | VBAT 12.80 V; FET energy 11.2 mJ |
+| Switch-off while pushed at 20 V back-EMF (above no-load speed) | VBAT 17.79 V | VBAT 17.79 V (TVS onset); FET 30 mJ |
 
 Hand cross-check for the pushed case: 2 × (20 − 12.6 − 1.6) / 3.7 ≈ 3.1 A into the battery; simulated peak 2.9 A.
 Regeneration needs the wheels above the motors' no-load speed (MG310: 545 rpm × 12.6 / 7.4 = 928 rpm, ≈ 3.2 m/s on
 65 mm wheels), far outside the 1.5 m/s design limit, and even then the TVS keeps VBAT < 24 V. The FET energy
-(32 mJ) is spread over the ~100 ms soft turn-off, about 0.3 W on average. The LCSC datasheet for C3040596 is
+(30 mJ) is spread over the ~100 ms soft turn-off, about 0.3 W on average. The LCSC datasheet for C3040596 is
 image-only, so the transient thermal rating is a bench check (thermocouple on Q101 during a pushed switch-off).
-Re-run 2026-11-13 with the MG310 (D-027), and 2026-11-14 with the 3.34 W logic load of the RGB LEDs (D-035): the
-larger buck load during the ramp raises the switch-on peak from 0.54 to 0.69 A, still far below the 4 A fuse.
+Re-run 2026-11-13 with the MG310 (D-027), 2026-11-14 with the 3.34 W logic load of the RGB LEDs (D-035), and
+2026-12-07 with 4.61 W for 18 LEDs (D-081): the larger buck load during the ramp raises the switch-on peak from 0.54 to
+0.69 to 0.81 A, still far below the 4 A fuse.
 
 **Constraint:** turn-off is now slow (τ = 100k × 1.05 µF ≈ 105 ms); don't switch off while the motors are driven.
 
@@ -160,18 +162,34 @@ Hand cross-checks: ripple at D 0.5 = V·T/(4L) = 126 mA (sim 124 mA); stall curr
    that limits it on the board) keeps the phase below VM and shows ns spikes to −1.06 V (5 nH) / −2.12 V (15 nH) on the
    low side: a bench check with the trip active.
 
+6. **Without the clamps (2026-12-07, D-080): the violations of findings 1 and 5 are back.** The owner dropped D501–D508,
+   as on TI's board; `bridge.py` reads them from the schematic and runs the clamped circuit as the comparison.
+
+   | Case (IDRIVE 00) | No clamps | SS34 to GND and VBAT (D-068) | SLVSC40H §6.1 |
+   |---|---|---|---|
+   | Dead-time plateau, stall D 0.5 / 0.59 | −0.74 / −0.75 V, 3.0 µs per period | −0.38 / −0.39 V | ≥ −0.6 V |
+   | Edge spike, stall D 0.5, 5 / 15 nH | −1.07 / −1.63 V | −0.74 / −1.32 V | ≥ −0.6 V |
+   | Regeneration, duty 0.2 against 6.96 V | VM + 0.73 V for 3.0 µs per period | VM + 0.36 V | ≤ VM + 0.6 V |
+   | Full-speed reversal, 5 / 15 nH | −1.29 / −2.35 V | −1.08 / −2.12 V | ≥ −0.6 V |
+   | FET Tj, stall D 0.59 | 45 °C | 44 °C | < 100 °C |
+
+   Three checks fail (`phase_node_plateau_above_minus_0V6_recommended`, `phase_node_spike_below_20ns_at_5nH_recommended`,
+   `phase_node_peak_below_VM_plus_0V6_regen_reversal`); shoot-through, V_DS, Tj and ripple still pass. **Open item:**
+   scope the phase pins on the bench (stall, regeneration, reversal, a TIM1 break into Z/Z fast decay) before the
+   design freezes; the fallback is D-022 / D-068's SS34 pair per phase.
+
 ## S3: motor bus (`bus.py`)
 
 **Scope.** Both bridges reduced to their bus current (I_motor × square(duty), in phase on one timer),
-battery 60 / 150 mΩ, the VBAT capacitor set, 3.34 W logic load.
+battery 60 / 150 mΩ, the VBAT capacitor set, 4.61 W logic load (D-081).
 
 | Case | Result | Limit |
 |---|---|---|
-| Electrolytic C507 ripple, both motors at the 2.0 A trip, D 0.5 (recovery burst) | 0.878 A rms | 0.57 A (600 mA × 0.95 at 25 kHz): **exceeded during bursts only** |
-| C507 ripple at the continuous current (0.5 A each, D 0.5) | **0.219 A rms** | 0.57 A |
-| VBAT ripple p-p (2.0 A / 0.5 A) | 324 / 81 mV | — |
-| Sag, aged pack at 9.9 V OCV, 4.0 A step | 8.92 V (hand 8.92 V) | logic UVLO stop 8.47 V |
-| Sag, aged pack at 9.0 V OCV, 4.0 A step | 8.10 V (hand 8.02 V) | below 8.47 V: logic cuts off (intended); DRV8711 still above 8.0 V |
+| Electrolytic C507 ripple, both motors at the 2.0 A trip, D 0.5 (recovery burst) | 0.879 A rms | 0.57 A (600 mA × 0.95 at 25 kHz): **exceeded during bursts only** |
+| C507 ripple at the continuous current (0.5 A each, D 0.5) | **0.220 A rms** | 0.57 A |
+| VBAT ripple p-p (2.0 A / 0.5 A) | 325 / 81 mV | — |
+| Sag, aged pack at 9.9 V OCV, 4.0 A step | 8.88 V (hand 8.90 V) | logic UVLO stop 8.47 V |
+| Sag, aged pack at 9.0 V OCV, 4.0 A step | 8.10 V (hand 7.99 V) | below 8.47 V: logic cuts off (intended); DRV8711 above its 8.0 V minimum in the simulation, 15 mV below it by hand (D-081's load): the firmware disarms at 9.5 V first |
 
 **Constraints for firmware:** enforce the continuous current with the I²t model (the bulk capacitor is sized
 for it, not for sustained 2 A at D 0.5: electrolytic ripple heating is a thermal, time-averaged limit); raise an undervoltage fault and disarm below ~9.5 V under load so
@@ -184,8 +202,8 @@ ngspice-42: the time step collapses after ~10 µs whatever the integration metho
 STEADY_STATE setting. The board's TPS62933F has no unencrypted model at all. So the **buck is covered by the
 datasheet design equations** (SLUSEA4 s10.2.2), and its load-step and loop behaviour is a **bench item**.
 The **LDO is simulated with TI's TLV75533P transient model** (SBVM831), fed from a 5V0 that carries the buck's
-switching ripple, an assumed 50 mV p-p of the 25 kHz motor-bus ripple and an assumed 675 mV dip when the RGB chain steps from off
-to full white (+432 mA; the earlier 150 mV buzzer-step assumption scaled linearly, pessimistic).
+switching ripple, an assumed 50 mV p-p of the 25 kHz motor-bus ripple and an assumed 1.01 V dip when the RGB chain steps from off
+to full white (+648 mA for 18 LEDs, D-081; the earlier 150 mV buzzer-step assumption scaled linearly, pessimistic).
 
 | Item | Result | Target |
 |---|---|---|
@@ -196,11 +214,12 @@ to full white (+432 mA; the earlier 150 mV buzzer-step assumption scaled linearl
 | UVLO start / stop (R201/R202) | 9.11 / 8.47 V | hysteresis ≥ 0.5 V |
 | 3V3 regulation at 60 mA | 3.312 V | ±1.5 % |
 | 3V3 start-up overshoot | 0.3 mV, in regulation 4.6 ms after the 5V0 ramp starts | < 3 % |
-| 3V3 dip: +50 mA step / 675 mV dip on 5V0 | 6.1 / 7.0 mV | < 100 mV |
+| 3V3 dip: +50 mA step / 1.01 V dip on 5V0 | 6.1 / 10.5 mV | < 100 mV |
 | 3V3 ripple: switching / with 25 kHz line ripple | < 0.01 / 0.6 mV p-p | < 5 mV (AN5165 VDDRF window 5–15 mV) |
 
 **Bench items:** 5V0 response to the RGB-chain step (off to full white) and to motor-bus transients (expected well
-under the assumed 675 mV); 5V0 ripple with the real inductor and layout; radio sensitivity with the STM32WB SMPS on and off
+under the assumed 1.01 V); the LED chain's PWM repeats that step at about 2 kHz, so it is ripple on 3V3 as well
+(review 2026-12-07 #10: a 2 kHz step train is not simulated yet); 5V0 ripple with the real inductor and layout; radio sensitivity with the STM32WB SMPS on and off
 (rf-layout s5).
 
 
@@ -228,8 +247,8 @@ open-collector encoder needs a 2.2k or 1k pull-up (D-016 default is push-pull).
 | R102 | 10 k | 100 k | Miller current 0.08 mA → 1.7 V/ms soft start (S1) |
 | C101 | 220 nF | 47 nF | same; smaller coupling on hot plug (S1) |
 | C102 (new) | — | 1 µF X5R 50 V, gate–source | holds V_GS at −0.55 V on hot plug: FET stays off, no 44 A spike (S1) |
-| D501–D504 (new) | — | SS34 (C8678), GND → each phase node | freewheel at −0.36 V instead of −0.73 V; DRV8711 phase pins ≥ −0.6 V (S2) |
-| D505–D508 (new, 2026-11-29) | — | SS34 (C8678), each phase node → VBAT | regenerating: 0.36 V above VM instead of 0.73 V; phase pins ≤ VM + 0.6 V (S2, D-068) |
+| D501–D504 (new; removed 2026-12-07, D-080) | — | SS34 (C8678), GND → each phase node | freewheel at −0.36 V instead of −0.73 V; DRV8711 phase pins ≥ −0.6 V (S2) |
+| D505–D508 (new, 2026-11-29; removed 2026-12-07, D-080) | — | SS34 (C8678), each phase node → VBAT | regenerating: 0.36 V above VM instead of 0.73 V; phase pins ≤ VM + 0.6 V (S2, D-068) |
 | C201, C202, C502, C505 (2026-11-29) | 10 µF 25 V 0805 | 10 µF 50 V 1206 X5R | 50 V above the 24.4 V clamp; the −50 % DC-bias ASSUMPTION is now at 25 % of the rating (D-068) |
 | C211 (new, 2026-11-29) | — | 22 µF 25 V 0805 on +5V | third buck output cap for the RGB off-step (S4 ripple 2.9 → 2.2 mV; D-068) |
 | R603 / R605 / R607 / R609 (2026-11-29) | 2.2k DNP | 10k fitted | defined encoder inputs with the cable unplugged (S5, D-068) |

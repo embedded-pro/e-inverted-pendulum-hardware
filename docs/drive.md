@@ -59,7 +59,7 @@ distances):
 
 | Part | Where | Distance from its target |
 |---|---|---|
-| D501–D504 SS34 | phase-node clamps, anode GND (S2: the dead-time body-diode swing passes the −0.6 V phase-pin absolute maximum, SLVSC40H §6.1) | 5.4–7.0 mm from the FET's phase pads |
+| D501–D504 SS34 (rev A only; none on r2, D-080) | phase-node clamps, anode GND (S2: the dead-time body-diode swing passes the −0.6 V phase-pin absolute maximum, SLVSC40H §6.1) | 5.4–7.0 mm from the FET's phase pads |
 | C502 / C503, C505 / C506 | 10 µF + 100 nF per bridge at the high-side drains | 2.0–6.4 mm |
 | C501 / C504 | 1 nF across xISENP / xISENN, not fitted | 2.8–2.9 mm from the ISEN pins |
 | R515, R517, R518 | nFAULT / SDATO pull-ups, nSLEEP pull-down (r2 has no R516: nSTALL is open, D-073) | 1.5–4.8 mm from their pins |
@@ -91,6 +91,17 @@ pull-up is our R517 2.2 kΩ, sized for our shared SPI bus.
   - J601 sets the limit: the stage's courtyards are 0.51 mm from J601's (bodies 1.12 mm). J602 is 25.8 mm away.
   - D507 and TP517 (ours) would touch J601. They wait beside the board with 18 other parts (D-078).
   - The spots in "Position" above are rev A's.
+- **Since D-080 r2 has no phase clamps** (the owner, 2026-12-07): D501–D508 are gone, as on TI's board.
+  - S2 without them (`simulation/bridge.py`, 2026-12-07): the dead-time freewheel holds the phase at −0.74 V for 3.0 µs
+    of every 40 µs period; regenerating, it sits at VM + 0.73 V for 3.0 µs. SLVSC40H §6.1 allows −0.6 V and VM + 0.6 V.
+    Edge spikes: −1.07 V at 5 nH, −1.63 V at 15 nH (stall, duty 0.5); −1.29 / −2.35 V in a full-speed reversal.
+  - A TIM1 break, an OCP shutdown or SLEEPn sets the bridges to Z/Z, asynchronous fast decay (SLVSC40H Table 2): the
+    motor current then decays through the body diodes for about L·I / V = 1 mH × 2 A / 13 V ≈ 150 µs (derived).
+  - The hot loop (C507 → FETs → shunts, ≤ 5 nH, S2) is now the only limit on the ringing: keep it tight when the owner
+    draws the stage's pours.
+- **Since D-085 the stage stands 12.7 mm further right on r2** (`scripts/pcb/r2_moves.py --stage`): TI's 19 parts and 11
+  of ours with their 264 tracks and vias. The block is centred (courtyards x −18.64 to +18.58), 13.11 mm from J601 and
+  13.18 mm from J602. U501 is at (−3.65, 40.0); TP514 moved to (−8.35, 45.55), clear of it.
 - **Since D-077 r2 has none of TI's pours** (the owner, 2026-12-07). TI's parts, tracks and vias stay. The owner draws
   the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The text below on pours describes
   rev A.
@@ -134,8 +145,9 @@ pull-up is our R517 2.2 kΩ, sized for our shared SPI bus.
 
 1. Owner: route the logic pins still open (SPI, AIN / BIN, nFAULT, nSLEEP, RESET) to the MCU, and the sense test pads
    TP501 / TP502. The phases are routed (D-060).
-2. The SS34 clamps sit 4.5–5.1 mm from the phase pads (D-060). Check the phase-node swing on the bench with the clamps
-   fitted and not fitted.
+2. r2 has no clamps (D-080): scope the phase pins in stall, regeneration, a full-speed reversal and a TIM1 break (Z/Z
+   fast decay) against SLVSC40H §6.1's −0.6 V / VM + 0.6 V. S2 puts the plateau at −0.74 V / VM + 0.73 V. If the bench
+   confirms it, the fallback is the SS34 pair per phase of D-022 / D-068 on a later revision.
 3. Shunt temperature at the 2.0 A trip (0.2 W in a 3 W 2512, TI's part).
 4. Confirm TI's design-file licence for publishing the derived footprints and geometry.
 

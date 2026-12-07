@@ -3,7 +3,7 @@
 The power stage is a copy of TI's BOOST-DRV8711 BoosterPack (SLVC575B design files, D-040): TI's parts, values and
 land patterns, placed by scripts/pcb/drv_block.py from reference/boost-drv8711/boost_drv8711.json (D-063). Q502 / Q504 are wired as TI's
 Q2 / Q4 (FET1 low side, FET2 high side), the Kelvin taps are TI's four net ties, and there are no gate or sense series
-resistors. Kept on top of TI's circuit (owner, D-040): the SS34 phase clamps (to GND, D-040; to VBAT, D-068), the per-bridge 10 uF + 100 nF, the 1 nF
+resistors. The SS34 phase clamps (D-022, D-068) are gone (owner, D-080), as on TI's board. Kept on top of TI's circuit (owner, D-040): the per-bridge 10 uF + 100 nF, the 1 nF
 sense caps (not fitted) and the logic pulls. Sources: TI SLVSC40H (pin table, s6.1, s10), BOOST-DRV8711 schematic and
 BOM, docs/design-calcs.md (DRV8711), S0 sizing (Rsense 50 mOhm, trip 2.0 A, D-027), docs/drive.md.
 """
@@ -26,7 +26,7 @@ DRV_NETS = {
 UNIT_PINS = {1: {"s": "1", "g": "2", "d": ("7", "8")}, 2: {"s": "3", "g": "4", "d": ("5", "6")}}
 
 
-def half_bridge(sh, name, out, x, y, q, d, dv, mirrored=False):
+def half_bridge(sh, name, out, x, y, q, mirrored=False):
     """HS FET over LS FET at column x, gates labelled straight from the DRV8711 (no series R, as TI's board). Mirrored
     is TI's Q2 / Q4: FET1 (pins 1/2/7/8) is the low side and FET2 (3/4/5/6) the high side."""
     hs_unit, ls_unit = (2, 1) if mirrored else (1, 2)
@@ -38,17 +38,10 @@ def half_bridge(sh, name, out, x, y, q, d, dv, mirrored=False):
     hp, lp = UNIT_PINS[hs_unit], UNIT_PINS[ls_unit]
     sh.net(hs[hp["g"]], f"{name}HS")
     sh.net(ls[lp["g"]], f"{name}LS")
-    clamp = active(sh, d, "SS34", "Device:D_Schottky", "Diode_SMD:D_SMA", x + 25.4, y + 12.7, 270,
-                   purpose="clamps the dead-time freewheel to -0.36 V (DRV8711 phase pin abs max -0.6 V, S2)")
-    sh.net(clamp["2"], "GND")
-    high = active(sh, dv, "SS34", "Device:D_Schottky", "Diode_SMD:D_SMA", x + 33.02, y + 5.08, 270,
-                  purpose="holds the phase below VM + 0.6 V while regenerating (DRV8711 phase pin abs max VM + 0.6 V, "
-                          "SLVSC40H s6.1; S2, D-068)")
-    sh.net(high["1"], "VBAT")
     node = (hs[hp["s"]].x, y + 8.89)
     sh.vrail(out, hs[hp["s"]].x, [hs[hp["s"]], ls[lp["d"][0]], node])
     sh.link(ls[lp["d"][1]], ls[lp["d"][0]], out)
-    sh.rail(out, y + 8.89, [node, clamp["1"], high["2"]], label="right", ext=5.08)
+    sh.rail(out, y + 8.89, [node], label="right", ext=5.08)
     sh.link(hs[hp["d"][1]], hs[hp["d"][0]], "VBAT")
     return hs[hp["d"][0]], ls[lp["s"]]
 
@@ -93,8 +86,8 @@ def bridge_box(sh, bridge, motor, y0, refs):
     sh.note(210.82, y0 + 86.36, [
         f"BOOST-DRV8711 copy (D-040): {q1} FET1 high side, {q2} FET1 low side (TI's Q2 / Q4 wiring); gates straight from"
         " the DRV8711.",
-        "SS34 from GND to each phase node: freewheel at -0.36 V, not the -0.73 V body diode (phase pins abs max -0.6 V, S2).",
-        "SS34 from each phase node to VBAT: 0.36 V above VM while regenerating, not 0.73 V (abs max VM + 0.6 V; S2, D-068).",
+        "No SS34 phase clamps (owner, D-080), as on TI's board: the FETs' body diodes clamp (S2: 0.73 V past the rails,",
+        "over the phase pins' -0.6 V / VM + 0.6 V abs max; an open item for the bench, docs/drive.md).",
         f"{refs['sense'][0]} 50 mOhm 2512: the motor current flows straight through it; Kelvin taps {refs['sense'][1]} /"
         f" {refs['sense'][2]} at its pads (TI's net ties).",
         f"{refs['sense'][3]} 1 nF not fitted.  {refs['bulk']} + {refs['hf']} at the HS drains: our extras on TI's layout."])
@@ -102,7 +95,7 @@ def bridge_box(sh, bridge, motor, y0, refs):
 
 def build(project, values):
     sh = Sheet(project, 5, "drive", "Motor drive (DRV8711 + external FETs)")
-    sh.desc = ["Copy of TI BOOST-DRV8711 (D-040), PWMMODE 1", "Four CSD88537ND half-bridges, SS34 clamps to GND and VBAT",
+    sh.desc = ["Copy of TI BOOST-DRV8711 (D-040), PWMMODE 1", "Four CSD88537ND half-bridges, no phase clamps (D-080)",
                "Rsense 50 mOhm 2512 + Kelvin net ties, trip 2.0 A", "VM bulk 220 uF, charge pump, pull-ups"]
 
     sh.box(15.24, 20.32, 200.66, 218.44, "DRV8711 gate driver (PWMMODE 1, REQ-DRIVE-002)")
@@ -149,9 +142,9 @@ def build(project, values):
         "PWMMODE 1: TIM1 drives AIN1/AIN2/BIN1/BIN2 directly (indexer bypassed).  Firmware: IDRIVE 00,",
         "TBLANK >= 1.2 us, SCLK <= 4 MHz, SCS active high.  Trip 2.0 A: ISGAIN 20, TORQUE 186 (D-027, S0)."])
 
-    bridge_box(sh, "A", "right", 20.32, {"h1": ("Q501", "D501", "D505"), "h2": ("Q502", "D502", "D506"), "bulk": "C502", "hf": "C503",
+    bridge_box(sh, "A", "right", 20.32, {"h1": ("Q501",), "h2": ("Q502",), "bulk": "C502", "hf": "C503",
                                         "sense": ("R509", "NT501", "NT503", "C501")})
-    bridge_box(sh, "B", "left", 134.62, {"h1": ("Q503", "D503", "D507"), "h2": ("Q504", "D504", "D508"), "bulk": "C505", "hf": "C506",
+    bridge_box(sh, "B", "left", 134.62, {"h1": ("Q503",), "h2": ("Q504",), "bulk": "C505", "hf": "C506",
                                           "sense": ("R512", "NT502", "NT504", "C504")})
 
     sh.box(15.24, 223.52, 200.66, 264.16, "Test points: motor current, phases, PWM, SPI")

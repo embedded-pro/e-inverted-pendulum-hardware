@@ -52,7 +52,7 @@ def buck():
            f"{ripple[12.6]:.2f} A at 12.6 V", "Eq. 16 range 2.1-6.2 uH; ripple >= 10 % of 3 A for slope "
            "compensation (s10.2.2.7); peak at 0.3 A load ~0.6 A << I_sat; below I_HS_LIMIT 5.8 A only in a hard short")
     record("TPS62933F", "C_OUT", "3 x 22 uF 25 V 0805 X5R (~39 uF effective at 5 V, 13 uF each, simulation/common.py "
-           "ASSUMPTION) + 100 nF; the third for the 432 mA RGB off-step (D-068)",
+           "ASSUMPTION) + 100 nF; the third for the RGB off-step (D-068; 648 mA with 18 LEDs, D-081)",
            "Table 10-2: 20 uF typ effective at 1.2 MHz / 5 V; WS2812B-2020-V6 VDD max 5.3 V")
     record("TPS62933F", "C_IN", "2 x 10 uF 50 V 1206 X5R (CL31A106KBHNNNE) + 100 nF 50 V at the VIN pin; 50 V above the "
            "SMBJ15A's 24.4 V clamp (D-068)", "s10.2.2.9, s11 layout; SMBJ15A V_C (C83846)")
@@ -97,16 +97,9 @@ def ldo():
 
 
 def lse():
-    cl, stray, c0, esr, f = 6.0, 2.5, 1.5, 80e3, 32768.0
-    each = 2 * (cl - stray)
-    gm_crit = 4 * esr * (2 * math.pi * f) ** 2 * ((c0 + cl) * 1e-12) ** 2
-    record("LSE", "crystal", "NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF, ESR <= 80 kOhm) on MB1355's X2 land (D-037)",
-           "NDK NX2012SA spec (C889705); ST's C_L 7 pF EXS00A-MU00389 is not stocked at JLCPCB")
-    record("LSE", "load caps", f"2 x 6.8 pF C0G (computed {each:.1f} pF for C_L 6 pF, stray {stray} pF)",
-           "AN2867 C_L formula (mcu-circuit-design s4); MB1355 uses 2 x 10 pF with its C_L 7 pF part")
-    record("LSE", "drive", f"LSEDRV = 10 (firmware): g_m,crit {gm_crit * 1e6:.2f} uA/V vs 1.70 uA/V -> margin "
-           f"{1.70e-6 / gm_crit:.1f}", "DS11929 Table 54; C0 1.5 pF is an ASSUMPTION (not in the NDK spec)")
-    values["lse_cap"] = {"key": "6.8p_0402_50V_C0G", "source": "LSE load: AN2867, C_L 6 pF (D-037)"}
+    record("LSE", "none", "no 32.768 kHz crystal (D-082): the RF wake-up clock is HSE / 1024 = 31.25 kHz; the firmware "
+           "never enters Stop modes, so the HSE stays on", "AN5289 Rev 18 p. 47; ST knowledge article 'Configuring "
+           "STM32WB for Bluetooth LE without an LSE crystal'; DS11929 Rev 18 Table 56 (HSE 350 uA at device level)")
     record("HSE", "crystal", "NX2016SA-32MHZ-EXS00A-CS06654, no external caps (HSETUNE), MB1355 X1 land",
            "DS11929 Table 5 note 1 reference part; Table 52 C_L 6-8 pF, ESR <= 100 Ohm; same part as MB1355")
 
@@ -136,8 +129,8 @@ def power_path():
     c_load = 220e-6 + 6 * 10e-6
     record("Power path", "soft start", f"47 nF + 1k gate-to-VBAT (Miller): I_G ~{i_gate * 1e3:.2f} mA -> ~{slew / 1e3:.1f} V/ms, "
            f"inrush ~{c_load * slew:.2f} A for ~{12.6 / slew * 1e3:.0f} ms",
-           "S1: 0.69 A peak with the 3.34 W logic load (D-035), 7.2 ms 10-90 % rise (was 44.6 A on hot plug with the "
-           "Phase 1 values)")
+           "S1: 0.81 A peak with the 4.61 W logic load (18 RGB LEDs at full white, D-081), 7.6 ms 10-90 % rise (was "
+           "44.6 A on hot plug with the Phase 1 values)")
     record("Power path", "hot plug, switch off", f"1 uF gate-source cap: V_GS step = -12.6 x 47n/(47n+1u) = "
            f"{-12.6 * c_miller / (c_miller + c_gs):.2f} V (< |V_th,min| 1.0 V), FET stays off",
            "S1: VBAT stays at 0.002 V (was 10.5 V with the Phase 1 values)")
@@ -158,8 +151,9 @@ def drive():
            "SLVSC40 p.3; SPI <= 4 MHz (p.8)")
     record("DRV8711", "SLEEPn", "10k pull-down: no internal pull, keeps the driver asleep while the MCU is in reset",
            "SLVSC40 p.3; AINx/BINx/RESET/SCS have internal pull-downs")
-    record("DRV8711", "low-side clamps", "SS34 Schottky from GND to each phase node: freewheel at -0.36 V instead of the "
-           "-0.73 V body diode", "S2; DRV8711 phase pins abs max -0.6 V (SLVSC40 Abs Max)")
+    record("DRV8711", "phase clamps", "none (D-080), as on TI's board: the FETs' body diodes hold the phase at -0.74 V "
+           "(dead time) and VM + 0.73 V (regenerating) for ~3 us per period, past the -0.6 V / VM + 0.6 V abs max: an "
+           "open item for the bench", "S2 (2026-12-07); SLVSC40H s6.1; BOOST-DRV8711 SLVC575B (no clamps)")
     record("DRV8711", "Rsense", "50 mOhm 2512 3 W 50 ppm/C (CRA2512, BOOST-DRV8711 R1 / R2, D-040); 2.0 A trip -> 0.2 W; ISGAIN 20, TORQUE 186",
            "D-027; S0 (simulation/REPORT.md); Eq. 1 p.11")
     record("DRV8711", "ISENSE filter", "Kelvin taps by TI's net ties NT501-NT504 (no series resistors, D-040); 1 nF C0G "
@@ -186,7 +180,7 @@ def interfaces():
     record("SPI1 bus", "SCK", "R301 33 Ohm at PB3: one source termination for the DRV8711, the flash and the IMU "
            "(D-074)", "mcu-circuit-design s9 (0-33 Ohm); firmware-interface.md (IMU reads up to 20 MHz)")
     record("Status LED", "series R", "green 470 Ohm on PB0 (V_F 2.45 V at 2 mA -> ~1.8 mA)", "KT-0603G IF-VF curve p.5")
-    leds, i_channel = 12, 12e-3
+    leds, i_channel = 18, 12e-3  # D-081: two 3 x 3 eyes
     i_chain = leds * 3 * i_channel
     record("RGB LEDs", "chain", f"{leds} x WS2812B-2020-V6 on +5V, 12 mA per colour, 36 mA per LED at full white -> "
            f"{i_chain * 1e3:.0f} mA for the chain; 100 nF per LED, 10 uF at the chain input",

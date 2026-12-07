@@ -31,7 +31,7 @@ def pin_nets():
         "VBAT": "+3V3", "NRST": "NRST", "VREF+": "VDDA", "VDDA": "VDDA", "VDD": "+3V3", "RF1": "RF1",
         "VSSRF": "GND", "VDDRF": "+3V3", "OSC_OUT": "HSE_OUT", "OSC_IN": "HSE_IN", "AT0": None, "AT1": None,
         "VFBSMPS": "VFBSMPS", "VSSSMPS": "GND", "VLXSMPS": "SMPS_LX", "VDDSMPS": "+3V3", "VDDUSB": "+3V3",
-        "VSS": "GND", "PC14": "OSC32_IN", "PC15": "OSC32_OUT",
+        "VSS": "GND", "PC14": None, "PC15": None,
     }
     return {row["number"]: fixed[row["name"]] if row["name"] in fixed else by_name.get(row["name"])
             for row in package}
@@ -40,14 +40,14 @@ def pin_nets():
 def build(project, values):
     v = values
     sh = Sheet(project, 3, "mcu", "MCU, clocks, supplies, debug")
-    sh.desc = ["STM32WB55RGV6 (BLE 5), pin map from", "pin-data/pinmap.csv; core SMPS, HSE 32 MHz,",
-               "LSE 32.768 kHz, NRST / BOOT0 pads,", "STDC14 SWD + virtual COM port"]
+    sh.desc = ["STM32WB55RGV6 (BLE 5), pin map from", "pin-data/pinmap.csv; core SMPS, HSE 32 MHz",
+               "(no LSE, D-082), NRST / BOOT0 pads,", "STDC14 SWD + virtual COM port"]
 
     sh.box(15.24, 20.32, 284.48, 76.2, "Supplies and decoupling (DS11929 Fig. 16)")
     decoupling = [
         ("C301", "100n_0402_16V_X7R", "VDD pin 30", "VDD 30"), ("C302", "100n_0402_16V_X7R", "VDD pin 45", "VDD 45"),
         ("C303", "100n_0402_16V_X7R", "VDD pin 68", "VDD 68"), ("C304", "100n_0402_16V_X7R", "VBAT pin 1", "VBAT 1"),
-        ("C305", "100n_0402_16V_X7R", "VDDUSB pin 55", "VDDUSB 55"), ("C306", "4.7u_0402_10V_X5R", "VDD bulk", "VDD bulk"),
+        ("C306", "4.7u_0402_10V_X5R", "VDD bulk", "VDD bulk"),
         ("C307", "100n_0402_16V_X7R", "VDDRF", "VDDRF 33"), ("C308", "100p_0402_50V_C0G", "VDDRF HF", "VDDRF 33"),
         ("C309", "4.7u_0402_10V_X5R", "VDDSMPS", "VDDSMPS 44"), ("C318", "100n_0402_16V_X7R", "VDDSMPS HF", "VDDSMPS 44"),
     ]
@@ -75,7 +75,8 @@ def build(project, values):
         "One 100 nF per supply pin, at the pin, each with its own via; 4.7 uF bulk on VDD.  VDDRF 100 nF + 100 pF at pin 33,",
         "VDDSMPS 4.7 uF + 100 nF at pin 44: values and land patterns from MB1355 D-01 (C33 / C34 / C23 / C24, D-037).",
         "VDDA and VREF+ through FB301: 10 nF + 1 uF on VDDA, 100 nF + 1 uF on VREF+ (mcu-circuit-design s2).",
-        "VDDUSB to VDD: USB unused (DS11929 s3.7).  VBAT to VDD: no backup domain battery."])
+        "VDDUSB to VDD: USB unused (DS11929 s3.7), no cap of its own (D-083: not in DS11929 Fig. 16 or AN5165 Fig. 9).",
+        "VBAT to VDD: no backup domain battery; C304 as AN5165 Fig. 9 (C7-C10 on VDD / VBAT)."])
 
     sh.box(157.48, 81.28, 284.48, 200.66, "STM32WB55RGV6 (VFQFPN68)")
     u = active(sh, "U301", "STM32WB55RGV6", "MCU_ST_STM32WB:STM32WB55RGVx", QFN68, 220.98, 139.7, purpose="D-001")
@@ -100,26 +101,16 @@ def build(project, values):
         "As on MB1355 D-01 (D-037): VLXSMPS -> L302 10 nH -> L301 10 uH -> VFBSMPS, C314 4.7 uF (DS11929 Table 6).",
         "ST's land patterns and copper; in-stock equivalents on ST's pads (ST: LQP15MN10NG02, 74479777310A)."])
 
-    sh.box(15.24, 129.54, 152.4, 180.34, "Clocks: HSE 32 MHz, LSE 32.768 kHz")
+    sh.box(15.24, 129.54, 152.4, 180.34, "Clock: HSE 32 MHz (no LSE, D-082)")
     hse = sh.part("Device:Crystal_GND24", "Y301", "32MHz", (38.1, 147.32), fp=MB1355 + "NX2016_4P",
                   lcsc="C5441424", mpn="NX2016SA-32MHZ-EXS00A-CS06654",
                   Purpose="HSE, internal load caps trimmed by HSETUNE (no external caps)")
     hse.fpos = (-3.81, -7.62, "left")
     sh.nets(hse, {"1": "HSE_IN", "3": "HSE_OUT", "2": "GND", "4": "GND"})
-    lse = sh.part("Device:Crystal", "Y302", "32.768kHz", (101.6, 144.78), fp=MB1355 + "NX2012_2P",
-                  lcsc="C889705", mpn="NX2012SA-32.768KHZ-STD-MUB-3",
-                  Purpose="LSE, MB1355 X2 package and position, C_L 6 pF (ST's C_L 7 pF part is not stocked)")
-    lse.fpos = (-3.81, -7.62, "left")
-    c315 = C(sh, "C315", v["lse_cap"]["key"], 88.9, 152.4, "OSC32_IN", "GND", purpose=v["lse_cap"]["source"],
-             fp=MB1355 + "0402_CAP_NPOL")
-    c316 = C(sh, "C316", v["lse_cap"]["key"], 114.3, 152.4, "OSC32_OUT", "GND", purpose=v["lse_cap"]["source"],
-             fp=MB1355 + "0402_CAP_NPOL")
-    sh.rail("OSC32_IN", 144.78, [c315["1"], lse["1"]], label="left", ext=7.62)
-    sh.rail("OSC32_OUT", 144.78, [lse["2"], c316["1"]], label="right", ext=7.62)
-    sh.rail("GND", 160.02, [c315["2"], c316["2"]], tap=(101.6, (0, 1)))
     sh.note(20.32, 165.1, [
         "HSE NX2016SA (as MB1355 X1): no external caps, load trimmed by HSETUNE (DS11929 Table 5 note 1).",
-        "LSE NX2012SA MUB-3 C_L 6 pF on MB1355's X2 land: 2 x 6.8 pF C0G (AN2867); ST fits a C_L 7 pF part + 2 x 10 pF."])
+        "No LSE (D-082): the RF wake-up clock is HSE / 1024 (AN5289 Rev 18 p. 47); PC14 / PC15 are free.",
+        "Firmware: RfWakeupClock::highSpeedExternal and a clock init without the LSE; no Stop modes with the radio on."])
 
     sh.box(15.24, 185.42, 152.4, 243.84, "Reset, boot and SPI1 clock termination")
     c317 = C(sh, "C317", "100n_0402_16V_X7R", 30.48, 204.47, "NRST", "GND",

@@ -57,8 +57,8 @@
 	(net_tie_pad_groups "1,2")
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -12.2422 6.9956)
-		(end -19.395 13.6)
+		(start -11.0883 8.7098)
+		(end -14.395 13.6)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -67,8 +67,8 @@
 		(uuid "2cdc0e36-61a4-5f68-91c3-0ca684eb0c74")
 	)
 	(fp_line
-		(start -10.5569 7.7564)
-		(end -19.395 14.9)
+		(start -9.3099 9.2161)
+		(end -14.395 14.9)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -77,8 +77,8 @@
 		(uuid "086ff842-0aad-50bd-a989-af19035cf28e")
 	)
 	(fp_line
-		(start -7.9781 5.8617)
-		(end -7.5752 5.5657)
+		(start -7.0357 6.9648)
+		(end -6.6804 6.6131)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -87,9 +87,9 @@
 		(uuid "87b7c57c-19a7-5e43-b772-174c9863f688")
 	)
 	(fp_arc
-		(start -9.9122 7.2827)
-		(mid -7.1972 -10.4714)
-		(end 10.5569 -7.7564)
+		(start -8.7413 8.6533)
+		(mid -8.6504 -9.307)
+		(end 9.3099 -9.2161)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -98,9 +98,9 @@
 		(uuid "e424d797-1567-59ea-a2b7-9a5fafb86d44")
 	)
 	(fp_arc
-		(start -9.2675 6.8091)
-		(mid -6.723591 -9.826706)
-		(end 9.9122 -7.2827)
+		(start -8.1728 8.0905)
+		(mid -8.08765 -8.73845)
+		(end 8.7413 -8.6533)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -109,9 +109,9 @@
 		(uuid "84450d6a-643b-546a-afed-d1c595598783")
 	)
 	(fp_arc
-		(start -8.6228 6.3354)
-		(mid -6.2499 -9.182)
-		(end 9.2675 -6.8091)
+		(start -7.6042 7.5276)
+		(mid -7.524725 -8.169875)
+		(end 8.1728 -8.0905)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -120,9 +120,9 @@
 		(uuid "0f4585a0-b996-52ac-b7f0-e15a3b585e2c")
 	)
 	(fp_arc
-		(start -7.9781 5.8617)
-		(mid -5.7762 -8.5373)
-		(end 8.6228 -6.3354)
+		(start -7.0357 6.9648)
+		(mid -6.962024 -7.601475)
+		(end 7.6042 -7.5276)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -131,9 +131,9 @@
 		(uuid "bebeecb7-f6f0-58e7-b684-b723e4b0f9e5")
 	)
 	(fp_arc
-		(start 8.6228 -6.3354)
-		(mid 6.3354 8.6228)
-		(end -8.6228 6.3354)
+		(start 7.6042 -7.5276)
+		(mid 7.5276 7.6042)
+		(end -7.6042 7.5276)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -142,9 +142,9 @@
 		(uuid "fca0a012-1b8f-55d0-8305-3b6bfc9840b8")
 	)
 	(fp_arc
-		(start 9.2675 -6.8091)
-		(mid 6.8091 9.2675)
-		(end -9.2675 6.8091)
+		(start 8.1728 -8.0905)
+		(mid 8.0905 8.1728)
+		(end -8.1728 8.0905)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -153,9 +153,9 @@
 		(uuid "54c38f68-46fc-580f-8485-e907533f3de9")
 	)
 	(fp_arc
-		(start 9.9122 -7.2827)
-		(mid 7.2827 9.9122)
-		(end -9.9122 7.2827)
+		(start 8.7413 -8.6533)
+		(mid 8.6533 8.7413)
+		(end -8.7413 8.6533)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -164,9 +164,9 @@
 		(uuid "cb13eba7-0cae-5651-84e0-688a91faf141")
 	)
 	(fp_arc
-		(start 10.5569 -7.7564)
-		(mid 7.7564 10.5569)
-		(end -10.5569 7.7564)
+		(start 9.3099 -9.2161)
+		(mid 9.2161 9.3099)
+		(end -9.3099 9.2161)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -175,8 +175,8 @@
 		(uuid "f83741fc-d851-5f74-adc5-bd7302367709")
 	)
 	(fp_line
-		(start -11.374 6.4995)
-		(end -12.2422 6.9956)
+		(start -10.3019 8.0921)
+		(end -11.0883 8.7098)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -185,8 +185,8 @@
 		(uuid "625f101d-a78d-554f-9a1f-555e0e6805b8")
 	)
 	(fp_line
-		(start -7.9781 5.8617)
-		(end -7.5752 5.5657)
+		(start -7.0357 6.9648)
+		(end -6.6804 6.6131)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -195,9 +195,9 @@
 		(uuid "07b38aee-7149-59e7-a6ec-caed8bc780bb")
 	)
 	(fp_arc
-		(start -11.374 6.4995)
-		(mid -7.1396 -10.9834)
-		(end 10.5569 -7.7564)
+		(start -10.3019 8.0921)
+		(mid -8.6683 -9.822)
+		(end 9.3099 -9.2161)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -206,9 +206,9 @@
 		(uuid "1cc2be18-bc5d-53df-b732-7552f6c643f7")
 	)
 	(fp_arc
-		(start -9.9122 7.2827)
-		(mid -7.2827 -9.9122)
-		(end 9.9122 -7.2827)
+		(start -8.7413 8.6533)
+		(mid -8.6533 -8.7413)
+		(end 8.7413 -8.6533)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -217,9 +217,9 @@
 		(uuid "47716e81-ff0d-5520-8567-35818cbc13e1")
 	)
 	(fp_arc
-		(start -9.2675 6.8091)
-		(mid -6.8091 -9.2675)
-		(end 9.2675 -6.8091)
+		(start -8.1728 8.0905)
+		(mid -8.0905 -8.1728)
+		(end 8.1728 -8.0905)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -228,9 +228,9 @@
 		(uuid "f7029cda-93c7-5490-bb35-f3ff4a9be406")
 	)
 	(fp_arc
-		(start -8.6228 6.3354)
-		(mid -6.3354 -8.6228)
-		(end 8.6228 -6.3354)
+		(start -7.6042 7.5276)
+		(mid -7.5276 -7.6042)
+		(end 7.6042 -7.5276)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -239,9 +239,9 @@
 		(uuid "db4a66c4-c128-5f9c-a60a-3c1157a2e0de")
 	)
 	(fp_arc
-		(start 8.6228 -6.3354)
-		(mid 6.4209 8.0636)
-		(end -7.9781 5.8617)
+		(start 7.6042 -7.5276)
+		(mid 7.5305 7.0386)
+		(end -7.0357 6.9648)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -250,9 +250,9 @@
 		(uuid "ae01660c-bb8d-5048-b8da-e75680130117")
 	)
 	(fp_arc
-		(start 9.2675 -6.8091)
-		(mid 6.8946 8.7083)
-		(end -8.6228 6.3354)
+		(start 8.1728 -8.0905)
+		(mid 8.0933 7.6071)
+		(end -7.6042 7.5276)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -261,9 +261,9 @@
 		(uuid "29531122-a5f7-5dc7-8019-51bbfe682f46")
 	)
 	(fp_arc
-		(start 9.9122 -7.2827)
-		(mid 7.3683 9.353)
-		(end -9.2675 6.8091)
+		(start 8.7413 -8.6533)
+		(mid 8.6561 8.1756)
+		(end -8.1728 8.0905)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -272,9 +272,9 @@
 		(uuid "d0352739-a3b2-5c5f-9677-5ec2ec330e9c")
 	)
 	(fp_arc
-		(start 10.5569 -7.7564)
-		(mid 7.8419 9.9977)
-		(end -9.9122 7.2827)
+		(start 9.3099 -9.2161)
+		(mid 9.219 8.7442)
+		(end -8.7413 8.6533)
 		(stroke
 			(width 0.4)
 			(type solid)
@@ -305,19 +305,19 @@
 		(uuid "89d62a39-9335-5c5d-a87a-ad5134e1ff6f")
 	)
 	(pad "1" smd circle
-		(at -19.395 14.9)
+		(at -14.395 14.9)
 		(size 0.4 0.4)
 		(layers "F.Cu")
 		(uuid "e6408f57-9869-5519-beef-0450c7250b37")
 	)
 	(pad "2" smd circle
-		(at -19.395 13.6)
+		(at -14.395 13.6)
 		(size 0.4 0.4)
 		(layers "F.Cu")
 		(uuid "3f634610-9626-52be-88e7-2d7b2f9e559a")
 	)
 	(pad "2" thru_hole circle
-		(at -12.2422 6.9956)
+		(at -11.0883 8.7098)
 		(size 0.6 0.6)
 		(drill 0.3)
 		(layers "*.Cu")
@@ -326,7 +326,7 @@
 		(uuid "95673084-313c-506c-a2ce-d695d35bbe90")
 	)
 	(pad "2" thru_hole circle
-		(at -7.5752 5.5657)
+		(at -6.6804 6.6131)
 		(size 0.6 0.6)
 		(drill 0.3)
 		(layers "*.Cu")

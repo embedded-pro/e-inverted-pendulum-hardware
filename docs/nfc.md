@@ -107,10 +107,10 @@ External Qwiic devices must avoid 0x50 and 0x56.
 |---|---|---|
 | Geometry | Outer diameter 26.6 mm; 4 turns on F.Cu and 4 on B.Cu, wound the same way; 0.4 mm track, 0.4 mm gap; mean radii 12.9 to 10.5 mm; each turn is two half circles | `nfc_round_coil.py` |
 | Layer changes | Two plated holes, 0.6 mm pad / 0.3 mm drill: one 0.5 mm inside the inner turn, one 1.0 mm outside the outer turn | `nfc_round_coil.py` |
-| Feed | Two 0.4 mm tracks on F.Cu, in the footprint: 10.5 mm long, 1.57 mm apart, 11.8 nH | `nfc_round_coil.py` |
-| Inductance (JLC04161H-7628, copper 1.551 mm apart) | **2.312 µH** with the feed (ANT14: 2.298 µH) | `nfc_round_coil.py` |
+| Feed | Two 0.4 mm tracks on F.Cu, in the footprint: 6.8 mm long, 1.57 mm apart, 7.5 nH (10.5 mm and 11.8 nH before D-086) | `nfc_round_coil.py` |
+| Inductance (JLC04161H-7628, copper 1.551 mm apart) | **2.308 µH** with the feed (ANT14: 2.298 µH) | `nfc_round_coil.py` |
 | Capacitance across the coil | As ANT14's row above: 49.5 pF typ | `nfc_coil.py` |
-| f0 | **14.88 MHz** (14.52–15.27 over C_TUN); ANT14 14.92 MHz, −0.3 % | `nfc_round_coil.py` |
+| f0 | **14.89 MHz** (14.53–15.28 over C_TUN); ANT14 14.92 MHz, −0.2 % | `nfc_round_coil.py` |
 | Method check, one layer | Coaxial rings 0.702 µH, current sheet 0.712 µH: −1.4 % | `nfc_round_coil.py` |
 | Outline area | 556 mm², 60 % of ANT14's 930 mm²; turns × area 3 461 mm² | `nfc_round_coil.py` |
 
@@ -122,7 +122,7 @@ External Qwiic devices must avoid 0x50 and 0x56.
 - The results are in `simulation/results/nfc_round_coil.json`.
 
 **What the numbers say:**
-- **ST's capacitors stay.** The inductance is 0.6 % above ANT14's, so f0 moves by −0.3 %.
+- **ST's capacitors stay.** The inductance is 0.4 % above ANT14's, so f0 moves by −0.2 %.
   - The field-solver check (next section) gives the other sign: f0 0.97 % above ANT14's on MB1163. Both figures are
     inside the 2 % limit.
 - **The tuning is calculated, not proven.** ANT14 on MB1163 is ST's tested design; this coil is not.
@@ -238,8 +238,10 @@ The limit is 1 %.
 - **r2 since D-078 and D-079.** The items below describe rev A and r2 up to D-077. On r2 now:
   - AE801 is the round coil, centred at (+27.195, 106.0) on the right ear's axis. Its ring spans x +13.9 to +40.5
     and z 92.7 to 119.3: 2.0 mm from the right edge (**ASSUMPTION**, as ANT14's 2 mm) and 2.4 mm from the ear's arch.
-  - The feed ends on ST's two antenna tracks at (+7.8, 91.1) and (+7.8, 92.4). ST's tag cluster does not move.
-  - `NFC_COIL`: the coil's circle plus 0.5 mm, and the feed from x +9.3 to the ring. No tracks, vias or pour.
+  - Since D-086 ST's tag cluster (14 parts and their copper) stands 5.0 mm to the right, as one piece: its tuning
+    capacitors touch `NFC_POUR_GAP`. The feed ends on ST's two antenna tracks at (+12.8, 91.1) and (+12.8, 92.4)
+    ((+7.8, …) before).
+  - `NFC_COIL`: the coil's circle plus 0.5 mm, and the feed from x +13.4 to the ring. No tracks, vias or pour.
   - `NFC_POUR_GAP`: a circle of radius 17.7 mm round the coil's centre (the coil plus ST's 4.4 mm). No pour or vias.
   - The battery's top edge (z 75) is 17.7 mm below the coil (ANT14: 1.5 mm). The right LED ring is out of the gap.
   - Nearest metal (`scripts/pcb/r2_blocks.py --report`): SW101's pins 4.86 mm from the outer turn, the buck IC U201
@@ -310,7 +312,7 @@ The limit is 1 %.
 
 **r2's round coil (D-079).** Items 1, 2, 3 and 4 hold for r2 too. Items 5 to 8 are ANT14's. For r2 add:
 
-9. **The tuning is calculated, by two methods now, not measured** (ring formulas: 14.88 MHz; the filament solver:
+9. **The tuning is calculated, by two methods now, not measured** (ring formulas: 14.89 MHz; the filament solver:
    15.05 MHz with the pours and the parts round it). Measure f0 on the first assembled board (loop probe / VNA), with
    the battery fitted, before any range test. Trim with C823 or C821 / C822.
 10. **ASSUMPTION:** the read range with 60 % of ANT14's outline area is enough for a phone. Check it with an Android
@@ -320,7 +322,7 @@ The limit is 1 %.
     move the coil's inductance by under 0.02 % ("Field-solver check"). Two effects stay open: SW101's steel as a
     magnetic body (bound: at most +1.9 % of L) and the buck's switching noise in the tag. Read the tag with the robot
     powered and the motors driven, and compare with the robot off.
-13. **The feed pair (10.5 mm) is unshielded.** Keep other tracks out of `NFC_COIL`; route nothing along the pair.
+13. **The feed pair (6.8 mm since D-086) is unshielded.** Keep other tracks out of `NFC_COIL`; route nothing along the pair.
 14. **No independent solver confirms the field check.** FastHenry was not built: the session's permission check
     refused the build. Owner: permit the build for a cross-check, or take item 9's measurement as the check.
 15. **Owner: no closed copper loop round the coil.** No guard ring and no track that closes round it: a closed track
