@@ -84,6 +84,9 @@ pull-up is our R517 2.2 kΩ, sized for our shared SPI bus.
     bottom-right, at (24.7, 18.9).
   - The DRV8711's 12 PowerPAD thermal vias (0.33 mm, plated, no lead) now sit inside `BATTERY_BACK`. The battery rule
     was scoped to plated holes over 0.4 mm, so they count as vias (already allowed there); real leads are still caught.
+- **Since D-077 r2 has none of TI's pours** (the owner, 2026-12-07). TI's parts, tracks and vias stay. The owner draws
+  the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The text below on pours describes
+  rev A.
 - **Copper:** TI's 2-layer copper went on our F.Cu and B.Cu: 173 tracks, 144 vias and 12 pours (VM, phase, GND_A / B,
   GND). Since D-046 (owner) the group is gone; the parts, tracks and vias stay, unlocked, for the owner to edit.
   **TI's 12 pours are back since D-053** (`scripts/pcb/pours.py`, TI's polygons and settings moved with the stage): they

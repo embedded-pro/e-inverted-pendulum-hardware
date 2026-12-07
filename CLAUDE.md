@@ -49,7 +49,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
   (D-039, `docs/nfc.md`), under the same rule.
 - The motor-driver power stage (DRV8711, CSD88537ND bridges, shunts, net ties, support caps, copper) is a copy of TI's
-  BOOST-DRV8711 (D-040, `docs/drive.md`), under the same rule; our extras sit beside it.
+  BOOST-DRV8711 (D-040, `docs/drive.md`), under the same rule; our extras sit beside it. The decided exception on r2:
+  TI's 12 pours are gone (D-077); the stage's power copper comes from the board's pours, drawn by the owner.
 - Phases have gates (`docs/plan.md`). Do not start a phase before the previous gate is
   signed off by the user.
 - Layout: the user places the anchors and they are never moved (`power-pcb-layout` §1).
@@ -177,8 +178,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - **r2 since D-075:** the owner reset r2's copper to the three vendor copies. r2's layout is the owner's
   (2026-12-07): run no placement or routing script on r2 unless the owner asks. The r2 copper, routing and re-layout
   chains below (D-069 to D-073) are the record of the routed board.
-  - `python3 scripts/pcb/r2_reset.py --apply` (one shot, D-075): takes every track, via and pour off r2 but the copies'
-    (`r2_copper.chosen`, less the D-049 lattice and D-060's phases), and the `no fill: sliver` areas. No part moves.
+  - `python3 scripts/pcb/r2_reset.py --apply` (one shot, D-075, D-077): takes every track and via off r2 but the
+    copies' (`r2_copper.chosen`, less the D-049 lattice and D-060's phases), every pour but ST's five (`POURS`), and
+    the `no fill: sliver` areas. No part moves.
   - `python3 scripts/pcb/r2_ears.py --apply [--board PATH]` (repeatable, D-076): r2's top edge as two arched ears
     (three tangent arcs each, R 2 mm fillets to the dip), the four keep-outs grown over them and the `EAR_FOOT` no-pour
     area at the tab's foot. It checks the outline, ST's FR-4 near the antenna, the antenna's and the coil's distance

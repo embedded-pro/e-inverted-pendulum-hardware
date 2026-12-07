@@ -122,9 +122,10 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   - Open items of the routed board are listed in D-072 and D-073.
 - **D-075 (2026-12-07): the owner reset r2's copper to the three vendor copies.**
   - The board's parts and nets match the schematic (R705 and TP701 to TP703 are gone).
-  - r2 holds 271 tracks, 4 arcs, 251 vias and 17 pours, each one ST's or TI's (`scripts/pcb/r2_reset.py`).
+  - r2 holds 271 tracks, 4 arcs and 251 vias, each one ST's or TI's, and ST's 5 pours (`scripts/pcb/r2_reset.py`).
+    TI's 12 pours went too (D-077): the stage takes its power copper from the board's pours.
   - No L2 plane, no power pours, no routing of ours. All 248 parts stand where they were.
-  - DRC: 0 errors, parity 0, 401 unconnected. The layout is the owner's.
+  - DRC: 0 errors, parity 0, 499 unconnected. The layout is the owner's.
 - **D-076: r2's top edge is two arched ears**, 85 × 134.22 mm (`scripts/pcb/r2_ears.py`). The antenna tab's outline
   is no longer ST's on r2: measure S11 at bring-up (`docs/rf.md` open item 12).
 

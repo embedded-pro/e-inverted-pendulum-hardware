@@ -275,8 +275,8 @@ is frozen as committed.
   pin 4, the buck's power ground, is open until C203 moves); the IMU's pins. The first two re-open the placement gate
   for the parts they move.
 - **D-075 (2026-12-07): the owner reset r2's copper to the three vendor copies and takes the layout.** The list above
-  is the record of the routed board. r2 now: 271 tracks, 4 arcs, 251 vias and 17 pours, each one a copy's; 248 parts
-  in place; DRC 0 errors, parity 0, 401 unconnected.
+  is the record of the routed board. r2 now: 271 tracks, 4 arcs and 251 vias, each one a copy's, and ST's 5 pours
+  (TI's 12 pours went with D-077); 248 parts in place; DRC 0 errors, parity 0, 499 unconnected.
 - **D-076:** r2's top edge is two arched ears; the board is 85 × 134.22 mm.
 
 ## Phase 4: fab and bring-up

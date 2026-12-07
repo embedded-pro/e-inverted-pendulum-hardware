@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reset r2's copper to the three vendor copies (D-075): everything else on the copper layers goes.
+"""Reset r2's copper to the three vendor copies (D-075, D-077): everything else on the copper layers goes.
 
     python3 scripts/pcb/r2_reset.py --apply
 
@@ -9,9 +9,11 @@ ST's MB1163 NFC corner, TI's BOOST-DRV8711 stage; r2_copper.chosen), less two th
   - the D-049 ground-via lattice (33 vias in U301's exposed pad, 128 in ST's RF strip: 9f89f20 against a5cfe40);
   - D-060's motor phases and the clamps' ground vias.
 What goes: every other track, arc and via (the fan-out, the routing passes, the joins, the stitching), every pour that
-is not a copy's (L1_*, L2_GND, L3_*, L4_GND) and the `no fill: sliver` rule areas the ground fills left. The copies'
-17 pours and every other rule area stay. A copy's item that r2 lacks is put back. No footprint is touched. The copies'
-pours are filled again. One shot: a no-op once nothing of ours is left.
+is not a copy's (L1_*, L2_GND, L3_*, L4_GND) and the `no fill: sliver` rule areas the ground fills left. Every other
+rule area stays. A copy's item that r2 lacks is put back. No footprint is touched.
+Since D-077 TI's 12 pours go too (the owner, 2026-12-07: the stage will take its copper from the board's pours); TI's
+tracks and vias stay. The pours kept are ST's five (POURS). They are filled again. One shot: a no-op once nothing else
+is left.
 """
 
 import argparse
@@ -29,6 +31,7 @@ import r2_copper as RC  # noqa: E402
 TARGET = RC.TARGET
 PROJECT = RC.PROJECT
 LATTICE = ("9f89f20", "a5cfe40")
+POURS = ("MB1355", "MB1163")
 SLIVER = "no fill: sliver"
 KEEP = []
 
@@ -40,7 +43,7 @@ def stage():
         picked, _, _ = RC.chosen(r2, first, folder, less=RC.LESS + (LATTICE,), phases=False)
         vendor = {RC.key(item, first, net.GetNetname()): (item, net) for item, net in picked}
     ours = [t for t in r2.GetTracks() if t.GetClass() in RC.COPPER and RC.key(t, r2) not in vendor]
-    pours = [z for z in r2.Zones() if not z.GetIsRuleArea() and not z.GetZoneName().startswith(RC.ZONE_PREFIXES)]
+    pours = [z for z in r2.Zones() if not z.GetIsRuleArea() and not z.GetZoneName().startswith(POURS)]
     slivers = [z for z in r2.Zones() if z.GetIsRuleArea() and z.GetZoneName() == SLIVER]
     present = set(RC.copper(r2))
     back = [RC.duplicate(r2, item, net) for k, (item, net) in vendor.items() if k not in present]
