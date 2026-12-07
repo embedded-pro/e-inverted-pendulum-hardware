@@ -3,6 +3,8 @@
 
     python3 scripts/pcb/r2_escape.py --spread [--board PATH]          our parts out of the MCU zone (one shot)
     python3 scripts/pcb/r2_escape.py --caps [--board PATH]            our decoupling caps further out (CAPS, CAP_ZONE)
+    python3 scripts/pcb/r2_escape.py --caps-back --board PATH         a scratch copy only: our 0402 caps at U301's pins
+                                                                      on the back, under their pins (CAPS_BACK)
     python3 scripts/pcb/r2_escape.py --route mcu [--board PATH]       U301's supplies, then its signals, first
     python3 scripts/pcb/r2_escape.py --route simple|short|long|left   then route_simple (pass 1), route_maze
                                                                       --max-length 8 (pass 3), route_maze (pass 4) and
@@ -81,6 +83,16 @@ INNER_POWER = None
 CAPS = {"C302": "45", "C303": "68", "C304": "1", "C305": "55", "C310": "14", "C312": "13", "C313": "13", "C317": "8"}
 CAP_ZONE = 6.6
 CAP_MAX = 4.5
+# --caps-back (owner, 2026-12-07: "Scratch trial first"): a trial of bottom-side parts, on a scratch copy only. Our
+# 0402 caps that serve a U301 pin go to the back, under the pin: ST's DS11929 section 6.1.6 asks for the decoupling
+# under the pins on the underside; D-048 put it on top, 1.95 to 3.89 mm from the pins (one-sided assembly, D-038). Not
+# moved: ST's copied caps, the 0603 caps C310 / C313 and the bulk C306. A cap ends with its pad on the pin's net at
+# most CAP_BACK_MAX mm from the pin (pad centres, seen through the board), else it stays on top.
+CAPS_BACK = {"C301": "30", "C302": "45", "C303": "68", "C304": "1", "C305": "55", "C312": "13", "C317": "8"}
+CAP_BACK_MAX = 1.5
+CAP_BACK_TIER = 0.1
+# A via hole keeps JLCPCB's minimum solder-mask web (0.10 mm, the pcb-design-rules fab table) from a pad of any net.
+HOLE_WEB = 0.1
 # --band (owner, 2026-11-30: "pour gives way in a band"): ST's F.Cu RF-strip ground gives way to our tracks in a band
 # above U301's top pins, as ST's own pour does on MB1355 (its top-side pins route through it), and as its B.Cu ground
 # already does below RF_BAND_Z (D-058). mm from U301's centre (x right, y down): east of the RF1 stub (x -1.99, 0.265
@@ -212,6 +224,151 @@ def caps():
                    if q.GetNetCode() == pins[ref].GetNetCode())
         print(f"  {ref:5s} moved {moved:4.2f} mm; its supply pad {near:4.2f} mm from {MCU} pin {pins[ref].GetNumber()}"
               + (f" (no spot outside within {CAP_MAX} mm: kept)" if ref in stuck else ""))
+
+
+# --caps-back
+
+def on_pads(board, fp):
+    """The tracks and vias of fp's own nets that end on one of its pads."""
+    hits = []
+    for pad in fp.Pads():
+        for item in board.GetTracks():
+            if item.GetNetCode() != pad.GetNetCode():
+                continue
+            if item.GetClass() == "PCB_VIA":
+                ends = [item.GetPosition()]
+            elif pad.IsOnLayer(item.GetLayer()):
+                ends = [item.GetStart(), item.GetEnd()]
+            else:
+                continue
+            if any(pad.HitTest(end) for end in ends):
+                hits.append(item)
+    return hits
+
+
+def near(window, items):
+    """The items (their bounding box third) that touch the window."""
+    return [item for item in items if window.Intersects(item[2])]
+
+
+def holes_clear(fp, holes, layer, mask):
+    """No via hole in or at a pad's solder-mask opening, whatever the via's net (HOLE_WEB): an open hole there draws
+    the solder off the pad."""
+    import pcbnew
+    for pad in fp.Pads():
+        if not pad.IsOnLayer(layer):
+            continue
+        shape = pad.GetEffectiveShape(layer)
+        margin = max(0, pad.GetSolderMaskExpansion(mask)) + pcbnew.FromMM(HOLE_WEB)
+        for at, drill, box in holes:
+            if box.Intersects(pad.GetBoundingBox()) and shape.Collide(pcbnew.SHAPE_CIRCLE(at, drill // 2), margin):
+                return False
+    return True
+
+
+def back_spot(place, fp, pin, centre, grid, items, holes, RPL):
+    """The legal spot on the back with fp's pad on the pin's net nearest the pin; at one distance (in steps of
+    CAP_BACK_TIER), the spot nearest U301's centre first (the other pad towards the exposed pad's ground vias). None
+    when there is none within CAP_BACK_MAX."""
+    import numpy as np
+    import pcbnew
+    from shapely.geometry import box as rect
+    tx, ty = RPL.mm_of(pin.GetPosition())
+    d, rot, x, y, boxes = place.candidates(fp, pin, tx, ty, grid)
+    inward = np.hypot(x - centre[0], y - centre[1])
+    order = np.lexsort((inward, np.floor(d / CAP_BACK_TIER)))
+    order = order[d[order] <= CAP_BACK_MAX + 1e-6]
+    taken = place.taken
+    for gap in (RPL.GAP, RPL.MIN_GAP):
+        for i in order:
+            b = boxes[i]
+            if len(taken) and np.any((b[0] < taken[:, 2] + gap) & (taken[:, 0] < b[2] + gap) &
+                                     (b[1] < taken[:, 3] + gap) & (taken[:, 1] < b[3] + gap)):
+                continue
+            shape = rect(*b)
+            if not place.inside.contains(shape) or (place.blocked and place.blocked.intersects(shape)):
+                continue
+            fp.SetOrientationDegrees(float(rot[i]))
+            fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(float(x[i])), pcbnew.FromMM(float(y[i]))))
+            if RPL.pads_clear(fp, items, pcbnew.B_Cu) and holes_clear(fp, holes, pcbnew.B_Cu, pcbnew.B_Mask):
+                return float(d[i]), gap
+    return None
+
+
+def caps_back():
+    """Scratch only: CAPS_BACK flipped to the back, each at the nearest legal spot under its pin. A spot is legal when
+    the courtyard clears the other back-side courtyards (r2_place's GAP, then MIN_GAP), the edge and the back's
+    footprint keep-outs; the pads clear other nets' B.Cu copper, every other-net via and the through-hole pads by
+    r2_place's PAD_GAP; and no via hole lies in a pad's mask opening. A cap with copper on its pads stays on top (a
+    copied or routed connection is never taken up here: run this before the routing passes). The caps stay locked."""
+    import numpy as np
+    import pcbnew
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+    import r2_place as RPL
+    RPL.TARGET = TARGET
+    board = pcbnew.LoadBoard(str(TARGET))
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    mcu = fps[MCU]
+    back = pcbnew.B_Cu
+    centre = RPL.mm_of(mcu.GetPosition())
+    pins = {ref: next(p for p in mcu.Pads() if p.GetNumber() == pin) for ref, pin in CAPS_BACK.items()}
+    place = RPL.Place(board, back)
+    keepouts = [RPL.polygon(z.Outline(), 0) for z in board.Zones()
+                if z.GetIsRuleArea() and z.GetDoNotAllowFootprints() and z.IsOnLayer(back)]
+    place.blocked = prep(unary_union(keepouts)) if keepouts else None
+    for ref, fp in fps.items():
+        if fp.IsFlipped() and ref not in CAPS_BACK:
+            place.take(RPL.court(fp))
+    copper = RPL.f_copper(board, back)
+    copper += [(p.GetNetCode(), p.GetEffectiveShape(back), p.GetBoundingBox()) for ref, fp in fps.items()
+               if ref not in CAPS_BACK for p in fp.Pads() if p.IsOnLayer(back)]
+    vias = [(t.GetPosition(), t.GetDrillValue(), t.GetBoundingBox()) for t in board.GetTracks()
+            if t.GetClass() == "PCB_VIA"]
+    n = int(CAP_BACK_MAX / RPL.GRID)
+    g = np.arange(-n, n + 1) * RPL.GRID
+    grid = tuple(v.ravel() for v in np.meshgrid(g, g))
+    reach = pcbnew.FromMM(CAP_BACK_MAX + 3.0)
+    rows, moved = [], 0
+    for ref, pin in pins.items():
+        fp = fps[ref]
+        if fp.IsFlipped():
+            rows.append((ref, pin, "already on the back"))
+            place.take(RPL.court(fp))
+            continue
+        if on_pads(board, fp):
+            rows.append((ref, pin, "copper on its pads: kept on top"))
+            continue
+        start = fp.GetPosition(), fp.GetOrientation()
+        fp.SetLocked(False)
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        window = pin.GetBoundingBox()
+        window.Inflate(reach)
+        spot = back_spot(place, fp, pin, centre, grid, near(window, copper), near(window, vias), RPL)
+        if spot is None:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            fp.SetOrientation(start[1])
+            fp.SetPosition(start[0])
+            rows.append((ref, pin, f"no legal spot within {CAP_BACK_MAX} mm of its pin: kept on top"))
+        else:
+            place.take(RPL.court(fp))
+            copper += [(p.GetNetCode(), p.GetEffectiveShape(back), p.GetBoundingBox()) for p in fp.Pads()]
+            moved += 1
+            rows.append((ref, pin, f"on the back, {spot[1]} mm courtyard gap"))
+        fp.SetLocked(True)
+    for ref, pin, note in rows:
+        fp = fps[ref]
+        x, y = RPL.mm_of(fp.GetPosition())
+        own = min(pcbnew.ToMM((q.GetPosition() - pin.GetPosition()).EuclideanNorm()) for q in fp.Pads()
+                  if q.GetNetCode() == pin.GetNetCode())
+        print(f"  {ref:5s} {MCU} pin {pin.GetNumber():>2s} ({short(pin.GetNetname())}): at ({x:.2f}, {y:.2f}), "
+              f"{fp.GetOrientationDegrees():.0f} deg, its pad {own:4.2f} mm from the pin; {note}")
+    on_back = sum(1 for ref in CAPS_BACK if fps[ref].IsFlipped())
+    print(f"{on_back} of {len(CAPS_BACK)} caps on the back, each within {CAP_BACK_MAX} mm of its pin")
+    if not moved:
+        sys.exit(3)
+    pcbnew.ZONE_FILLER(board).Fill([z for z in board.Zones() if not z.GetIsRuleArea()])
+    pcbnew.SaveBoard(str(TARGET), board)
 
 
 def band_patch(M, centre):
@@ -566,6 +723,9 @@ def stage(step, via_free=None, small_vias=False, inner=False, band=False, nets=N
     if step == "caps":
         caps()
         return
+    if step == "capsback":
+        caps_back()
+        return
     if step.startswith("pins:"):
         try_pins(step[5:])
         return
@@ -617,6 +777,8 @@ def main():
     steps.add_argument("--spread", action="store_const", const="spread", dest="step", help="parts out of the zone")
     steps.add_argument("--caps", action="store_const", const="caps", dest="step",
                        help="our decoupling caps outside CAP_ZONE round U301")
+    steps.add_argument("--caps-back", action="store_const", const="capsback", dest="step",
+                       help="scratch only: CAPS_BACK to the back, under their U301 pins")
     steps.add_argument("--route", choices=("mcu", "simple", "short", "long", "left"), dest="step",
                        help="a routing pass with the zone round U301")
     steps.add_argument("--try-pins", metavar="MAP", help="scratch only: re-net U301's pads to a pin map")
@@ -652,6 +814,9 @@ def main():
         step = args.step or f"pins:{pathlib.Path(args.try_pins).resolve()}"
     if step.startswith(("pins:", "takeup:")) and not args.board:
         parser.error("--try-pins and --take-up break schematic parity: only on a scratch copy (--board)")
+    if step == "capsback" and not args.board:
+        parser.error("--caps-back is a trial: parts on the back are the owner's decision (D-048), so only on a "
+                     "scratch copy (--board)")
     project = PROJECT.read_bytes()
     command = [sys.executable, __file__, "--pcbnew-stage", step]
     if args.board:

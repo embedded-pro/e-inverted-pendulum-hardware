@@ -129,18 +129,19 @@ def target(fps, ref, key):
     return pads[0]
 
 
-def copper(board):
-    """The copper already on the board as areas our parts keep off: F.Cu tracks and every via (half the width plus
-    COPPER_GAP), and the F.Cu pours other than GND fills (parts may sit in a GND fill; it flows round their pads)."""
+def copper(board, layer=pcbnew.F_Cu):
+    """The copper already on the board as areas our parts keep off, on the parts' side (layer: F.Cu, or B.Cu for parts
+    on the back): its tracks and every via (half the width plus COPPER_GAP), and its pours other than GND fills (parts
+    may sit in a GND fill; it flows round their pads)."""
     shapes = []
     for item in board.GetTracks():
         if item.GetClass() == "PCB_VIA":
-            shapes.append(Point(mm_of(item.GetPosition())).buffer(pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) / 2 + COPPER_GAP))
-        elif item.GetClass() == "PCB_TRACK" and item.GetLayer() == pcbnew.F_Cu:
+            shapes.append(Point(mm_of(item.GetPosition())).buffer(pcbnew.ToMM(item.GetWidth(layer)) / 2 + COPPER_GAP))
+        elif item.GetClass() == "PCB_TRACK" and item.GetLayer() == layer:
             shapes.append(LineString([mm_of(item.GetStart()), mm_of(item.GetEnd())]).buffer(
                 pcbnew.ToMM(item.GetWidth()) / 2 + COPPER_GAP))
     for zone in board.Zones():
-        if (not zone.GetIsRuleArea() and zone.GetLayer() == pcbnew.F_Cu
+        if (not zone.GetIsRuleArea() and zone.GetLayer() == layer
                 and zone.GetNetname().rsplit("/", 1)[-1] != "GND"):
             shapes.append(polygon(zone.Outline(), 0).buffer(COPPER_GAP))
     return shapes
@@ -158,13 +159,17 @@ def offsets(reach):
 
 
 class Place:
-    def __init__(self, board):
+    """Legal spots for parts on one side of the board (side: F.Cu, or B.Cu for the back). The footprint keep-outs and
+    the copper are that side's; the caller gives take() the courtyards of that side's parts only."""
+
+    def __init__(self, board, side=pcbnew.F_Cu):
         outline = pcbnew.SHAPE_POLY_SET()
         board.GetBoardPolygonOutlines(outline, False)
         board_poly = unary_union([polygon(outline, i) for i in range(outline.OutlineCount())])
         self.inside = prep(board_poly.buffer(-EDGE))
-        blocked = [polygon(z.Outline(), 0) for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowFootprints()]
-        blocked += copper(board)
+        blocked = [polygon(z.Outline(), 0) for z in board.Zones()
+                   if z.GetIsRuleArea() and z.GetDoNotAllowFootprints() and z.IsOnLayer(side)]
+        blocked += copper(board, side)
         self.blocked = prep(unary_union(blocked)) if blocked else None
         self.taken = np.zeros((0, 4))
         self.grids = [offsets(reach) for reach in REACH]
@@ -239,16 +244,16 @@ class Place:
         return float(d[pick]), MIN_GAP if pick is closer else GAP
 
 
-def f_copper(board):
-    """The F.Cu copper a part's pads must clear, as (net, shape, bbox): every track, arc and via on F.Cu, and every
-    F.Cu pour but the GND fills (they flow round the pads)."""
+def f_copper(board, layer=pcbnew.F_Cu):
+    """The copper a part's pads must clear on their side (layer: F.Cu, or B.Cu for a part on the back), as (net,
+    shape, bbox): every track, arc and via on it, and every pour on it but the GND fills (they flow round the pads)."""
     items = []
     for item in board.GetTracks():
-        if item.GetClass() != "PCB_VIA" and item.GetLayer() != pcbnew.F_Cu:
+        if item.GetClass() != "PCB_VIA" and item.GetLayer() != layer:
             continue
-        items.append((item.GetNetCode(), item.GetEffectiveShape(pcbnew.F_Cu), item.GetBoundingBox()))
+        items.append((item.GetNetCode(), item.GetEffectiveShape(layer), item.GetBoundingBox()))
     for zone in board.Zones():
-        if zone.GetIsRuleArea() or not zone.IsOnLayer(pcbnew.F_Cu):
+        if zone.GetIsRuleArea() or not zone.IsOnLayer(layer):
             continue
         if zone.GetNetname().rsplit("/", 1)[-1] == "GND":
             continue
@@ -256,13 +261,13 @@ def f_copper(board):
     return items
 
 
-def pads_clear(fp, copper_items):
-    """Every pad of fp clears all copper but its own net's by PAD_GAP."""
+def pads_clear(fp, copper_items, layer=pcbnew.F_Cu):
+    """Every pad of fp on layer clears all copper but its own net's by PAD_GAP (copper_items: f_copper of that layer)."""
     gap = pcbnew.FromMM(PAD_GAP)
     for pad in fp.Pads():
-        if not pad.IsOnLayer(pcbnew.F_Cu):
+        if not pad.IsOnLayer(layer):
             continue
-        shape = pad.GetEffectiveShape(pcbnew.F_Cu)
+        shape = pad.GetEffectiveShape(layer)
         box = pad.GetBoundingBox()
         box.Inflate(gap)
         net = pad.GetNetCode()

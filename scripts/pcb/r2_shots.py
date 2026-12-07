@@ -5,7 +5,7 @@
 
 Two PNGs in DIR (default docs/images/r2): NAME_board.png, the whole board, and NAME_mcu.png, U301 and ZOOM mm round it.
 Drawn from the board itself (matplotlib), top view: courtyards grey, pads dark, tracks by layer (F.Cu red, L3 green,
-B.Cu blue), vias as dots. A U301 pin is green when copper joins it to every part of its net, orange when only a
+B.Cu blue), vias as dots. A part on the back has a dashed dark-blue outline and dark-blue pads, seen through the board. A U301 pin is green when copper joins it to every part of its net, orange when only a
 passive or a test pad is left, red when its IC or connector is not reached; a red or orange dashed line runs from the
 pin to each part it misses, with the net's name at the part. Reads only.
 """
@@ -29,6 +29,7 @@ import r2_seed  # noqa: E402
 ZOOM = 18.0
 LAYER_COLOURS = {pcbnew.F_Cu: "#d9534f", pcbnew.In2_Cu: "#3c9d4a", pcbnew.B_Cu: "#3b6fd4"}
 STATE_COLOURS = {"ok": "#1a9c3c", "part": "#f08c00", "short": "#e01b24"}
+BACK_COLOUR = "#1f3f8f"
 SIZE_INCHES = 10.0
 
 
@@ -46,17 +47,23 @@ def body(fp):
 
 
 def draw_parts(ax, board, labels):
-    bodies, pads = [], []
+    bodies, pads, back_bodies, back_pads = [], [], [], []
     for fp in board.GetFootprints():
+        back = fp.IsFlipped()
         outline = body(fp)
         if outline:
-            bodies.append(Rectangle(outline[:2], outline[2], outline[3]))
+            (back_bodies if back else bodies).append(Rectangle(outline[:2], outline[2], outline[3]))
             if labels:
                 ax.text(outline[0] + outline[2] / 2, outline[1] + outline[3] / 2, fp.GetReference(), fontsize=4,
-                        ha="center", va="center", color="#555555", clip_on=True)
-        pads += [Rectangle(box(p)[:2], box(p)[2], box(p)[3]) for p in fp.Pads() if p.GetNumber()]
+                        ha="center", va="center", color=BACK_COLOUR if back else "#555555", clip_on=True,
+                        zorder=7 if back else None)
+        (back_pads if back else pads).extend(Rectangle(box(p)[:2], box(p)[2], box(p)[3])
+                                             for p in fp.Pads() if p.GetNumber())
     ax.add_collection(PatchCollection(bodies, facecolor="#eeeeee", edgecolor="#999999", linewidth=0.4))
     ax.add_collection(PatchCollection(pads, facecolor="#777777", edgecolor="none", alpha=0.6))
+    ax.add_collection(PatchCollection(back_pads, facecolor=BACK_COLOUR, edgecolor="none", alpha=0.45, zorder=6))
+    ax.add_collection(PatchCollection(back_bodies, facecolor="none", edgecolor=BACK_COLOUR, linewidth=0.6,
+                                      linestyle=(0, (3, 2)), zorder=6))
 
 
 def draw_copper(ax, board, per_mm):
