@@ -468,172 +468,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_Schottky"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "D_Schottky"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Schottky diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "diode Schottky"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "D_Schottky_0_1"
-				(polyline
-					(pts
-						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "D_Schottky_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:NetTie_2"
 			(pin_numbers
 				(hide yes)
@@ -2708,12 +2542,6 @@
 		(uuid "3130e638-f79c-5d5e-9cbe-10c3b8a39433")
 	)
 	(junction
-		(at 337.82 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "353cf941-2202-5bed-b790-fd6240c0b6f7")
-	)
-	(junction
 		(at 335.28 193.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2738,22 +2566,10 @@
 		(uuid "4cab72e6-3dbe-5d26-88d5-7d4644d670f7")
 	)
 	(junction
-		(at 345.44 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4ecd194e-be4d-539c-aed9-3a4435287a49")
-	)
-	(junction
 		(at 365.76 204.47)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "50397205-15d4-5d58-b02f-82ff79ba88d0")
-	)
-	(junction
-		(at 269.24 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "521cf9fd-8f9a-5926-8009-2d53be387621")
 	)
 	(junction
 		(at 63.5 38.1)
@@ -2798,18 +2614,6 @@
 		(uuid "711b6963-afd8-5ffa-adc4-068e0d63bdc6")
 	)
 	(junction
-		(at 276.86 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "83673ac9-c6bb-5a63-93a2-821f7eea7d66")
-	)
-	(junction
-		(at 276.86 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "851afda2-be22-5303-af1a-b8e34d16ba20")
-	)
-	(junction
 		(at 314.96 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2822,16 +2626,10 @@
 		(uuid "90a38cc2-3684-5ec1-ae18-54eda2ec78eb")
 	)
 	(junction
-		(at 269.24 173.99)
+		(at 314.96 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9ee4aae4-11d9-576d-83d4-64bd85d13bcf")
-	)
-	(junction
-		(at 345.44 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a38c2843-d7a6-5c17-b84e-9815cb630a82")
+		(uuid "a7b13eae-3346-4d86-b4ef-cddfbb0b5e75")
 	)
 	(junction
 		(at 314.96 78.74)
@@ -2864,12 +2662,6 @@
 		(uuid "cb12c0a4-d64f-5de6-8708-7b0cc800aa97")
 	)
 	(junction
-		(at 337.82 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d0e157e3-2f71-51ce-91dc-5191068dedd1")
-	)
-	(junction
 		(at 335.28 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2880,12 +2672,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "db051112-9775-5619-9af7-f9a29d009d23")
-	)
-	(junction
-		(at 314.96 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e2c89e58-9f54-594e-8eac-61443c7a7ac6")
 	)
 	(junction
 		(at 246.38 40.64)
@@ -3017,7 +2803,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 144.78) (xy 77.47 147.32)
+			(xy 77.47 144.78) (xy 77.47 149.86)
 		)
 		(stroke
 			(width 0)
@@ -3207,16 +2993,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 166.37) (xy 345.44 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26e0d266-081c-51e3-b798-b9a29dbc92f9")
-	)
-	(wire
-		(pts
 			(xy 78.74 181.61) (xy 78.74 184.15)
 		)
 		(stroke
@@ -3224,16 +3000,6 @@
 			(type default)
 		)
 		(uuid "2a1844ae-8bbd-50d3-b556-7382a58b24c2")
-	)
-	(wire
-		(pts
-			(xy 314.96 173.99) (xy 337.82 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c71179a-2157-5c24-b5d0-f9d9e505f16d")
 	)
 	(wire
 		(pts
@@ -3337,7 +3103,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 59.69) (xy 269.24 59.69)
+			(xy 246.38 59.69) (xy 281.94 59.69)
 		)
 		(stroke
 			(width 0)
@@ -3364,16 +3130,6 @@
 			(type default)
 		)
 		(uuid "36a33173-de7a-5171-acc5-8b41e95210e9")
-	)
-	(wire
-		(pts
-			(xy 269.24 181.61) (xy 269.24 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3798191f-130f-52c6-b1c4-26991faac70a")
 	)
 	(wire
 		(pts
@@ -3647,16 +3403,6 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 59.69) (xy 345.44 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54eeb70d-19bd-5e0c-94e2-9a0b6715fc5f")
-	)
-	(wire
-		(pts
 			(xy 80.01 106.68) (xy 77.47 106.68)
 		)
 		(stroke
@@ -3717,16 +3463,6 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 67.31) (xy 337.82 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d45f019-0451-5e03-9e28-cd891b53b57b")
-	)
-	(wire
-		(pts
 			(xy 80.01 101.6) (xy 77.47 101.6)
 		)
 		(stroke
@@ -3767,16 +3503,6 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 86.36) (xy 130.81 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65f50589-f435-5070-bbce-ec8e4566c145")
-	)
-	(wire
-		(pts
 			(xy 246.38 59.69) (xy 246.38 63.5)
 		)
 		(stroke
@@ -3794,16 +3520,6 @@
 			(type default)
 		)
 		(uuid "673f8154-fea9-54ea-a6c5-c9920db8ac66")
-	)
-	(wire
-		(pts
-			(xy 345.44 173.99) (xy 350.52 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "68d69bec-5545-5c49-a222-105335d0e1a1")
 	)
 	(wire
 		(pts
@@ -3844,16 +3560,6 @@
 			(type default)
 		)
 		(uuid "6c40593e-3a84-5bd6-9315-5ac74d1ca81f")
-	)
-	(wire
-		(pts
-			(xy 276.86 173.99) (xy 281.94 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ff46c55-46cd-5b18-9fbb-81a4971ad460")
 	)
 	(wire
 		(pts
@@ -3967,7 +3673,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 86.36) (xy 130.81 83.82)
+			(xy 130.81 83.82) (xy 130.81 88.9)
 		)
 		(stroke
 			(width 0)
@@ -4217,7 +3923,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 59.69) (xy 337.82 59.69)
+			(xy 314.96 59.69) (xy 342.9 59.69)
 		)
 		(stroke
 			(width 0)
@@ -4277,16 +3983,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 59.69) (xy 350.52 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aa482b2e-b57c-57e4-a55a-721718683825")
-	)
-	(wire
-		(pts
 			(xy 76.2 254) (xy 76.2 251.46)
 		)
 		(stroke
@@ -4304,16 +4000,6 @@
 			(type default)
 		)
 		(uuid "ab342958-8785-5afd-8662-175bb72119ad")
-	)
-	(wire
-		(pts
-			(xy 276.86 52.07) (xy 276.86 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac9ec4d4-e25e-5fec-a2f1-cd800163fa70")
 	)
 	(wire
 		(pts
@@ -4337,16 +4023,6 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 67.31) (xy 269.24 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "adb2fe5f-9c0c-5dba-87bb-8068ab58475d")
-	)
-	(wire
-		(pts
 			(xy 353.06 204.47) (xy 365.76 204.47)
 		)
 		(stroke
@@ -4354,16 +4030,6 @@
 			(type default)
 		)
 		(uuid "ae0306c4-cd68-5634-be25-2901ef18152e")
-	)
-	(wire
-		(pts
-			(xy 269.24 173.99) (xy 276.86 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afd0be9c-e7cf-5927-93ab-48821b45bf30")
 	)
 	(wire
 		(pts
@@ -4404,16 +4070,6 @@
 			(type default)
 		)
 		(uuid "b2aad7e0-21eb-5a83-a862-08075309746f")
-	)
-	(wire
-		(pts
-			(xy 276.86 166.37) (xy 276.86 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3761840-be14-576b-b9bd-5ba3b60ff489")
 	)
 	(wire
 		(pts
@@ -4627,26 +4283,6 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 181.61) (xy 337.82 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d3ecf645-d70d-5035-a98f-df95b7e3d97b")
-	)
-	(wire
-		(pts
-			(xy 269.24 59.69) (xy 276.86 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5d69cac-80cc-596f-8cce-1a0f26885795")
-	)
-	(wire
-		(pts
 			(xy 128.27 106.68) (xy 130.81 106.68)
 		)
 		(stroke
@@ -4657,7 +4293,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 173.99) (xy 269.24 173.99)
+			(xy 246.38 173.99) (xy 281.94 173.99)
 		)
 		(stroke
 			(width 0)
@@ -4714,16 +4350,6 @@
 			(type default)
 		)
 		(uuid "de817576-d60c-5052-8683-314cb4c7b275")
-	)
-	(wire
-		(pts
-			(xy 77.47 147.32) (xy 77.47 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfaa98cc-e8af-5bf7-b5c7-7c8accd0ebae")
 	)
 	(wire
 		(pts
@@ -4787,16 +4413,6 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 52.07) (xy 345.44 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb7be84d-a540-531d-a764-350500b20f12")
-	)
-	(wire
-		(pts
 			(xy 246.38 160.02) (xy 246.38 154.94)
 		)
 		(stroke
@@ -4827,7 +4443,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 173.99) (xy 345.44 173.99)
+			(xy 314.96 173.99) (xy 350.52 173.99)
 		)
 		(stroke
 			(width 0)
@@ -4844,16 +4460,6 @@
 			(type default)
 		)
 		(uuid "f3f37973-b909-54d3-8891-c9c03b562e26")
-	)
-	(wire
-		(pts
-			(xy 276.86 59.69) (xy 281.94 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f84ba794-ab54-599b-a94c-6da9086c0bde")
 	)
 	(wire
 		(pts
@@ -5290,7 +4896,7 @@
 	)
 	(global_label "MOT_R_N"
 		(shape bidirectional)
-		(at 350.52 59.69 0)
+		(at 342.9 59.69 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5300,7 +4906,7 @@
 		)
 		(uuid "099070d3-3569-5267-9193-aea68891af66")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 350.52 59.69 0)
+			(at 342.9 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6411,82 +6017,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 337.82 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0fff1b29-e299-576a-bcd0-23ecfc45dd23")
-		(property "Reference" "#PWR0053"
-			(at 337.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 337.82 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 337.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 337.82 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65a82583-23ec-54a5-a2a0-18372b8f29d7")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0053")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 77.47 149.86 0)
 		(unit 1)
 		(body_style 1)
@@ -7217,119 +6747,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 337.82 177.8 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "293ab969-b881-5842-9def-f632a69d4b15")
-		(property "Reference" "D504"
-			(at 340.36 176.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 340.36 179.07 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 337.82 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 337.82 177.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 337.82 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 337.82 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "clamps the dead-time freewheel to -0.36 V (DRV8711 phase pin abs max -0.6 V, S2)"
-			(at 337.82 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7a6fd766-4154-5106-a81a-69dbcc8ddad0")
-		)
-		(pin "2"
-			(uuid "cda88bef-1ae4-5466-a849-4e3a00b01bcf")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D504")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 25.4 254 180)
 		(unit 1)
@@ -7820,195 +7237,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 269.24 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2e2ae330-da93-54c4-98ba-04b6491c6755")
-		(property "Reference" "#PWR0051"
-			(at 269.24 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 269.24 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 269.24 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 269.24 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 269.24 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c4e46e2f-dede-5b89-bb1c-f8a316185e38")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 269.24 177.8 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2fe15a57-3dc0-573d-9853-053727024c6a")
-		(property "Reference" "D503"
-			(at 271.78 176.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 271.78 179.07 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 269.24 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 269.24 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 269.24 177.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 269.24 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 269.24 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "clamps the dead-time freewheel to -0.36 V (DRV8711 phase pin abs max -0.6 V, S2)"
-			(at 269.24 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "86d91dd8-629f-5857-bf19-eea78c23a834")
-		)
-		(pin "2"
-			(uuid "4ab9c40a-c4ff-56ef-b53d-c3c4d4e9803f")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 142.24 52.07 0)
 		(unit 1)
 		(body_style 1)
@@ -8210,232 +7438,6 @@
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
 					(reference "Q501")
 					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 337.82 63.5 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "39365dab-ce9a-5b67-af98-f7556c619334")
-		(property "Reference" "D502"
-			(at 340.36 62.23 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 340.36 64.77 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 337.82 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 337.82 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 337.82 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 337.82 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "clamps the dead-time freewheel to -0.36 V (DRV8711 phase pin abs max -0.6 V, S2)"
-			(at 337.82 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2d661d2a-8819-5cde-8d6f-ad2955ea2e3c")
-		)
-		(pin "2"
-			(uuid "ff03e79a-5bef-5e0d-ba0c-a692130f0f85")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D502")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 345.44 170.18 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3c736052-d5b4-57ab-ac34-b66eb456dc47")
-		(property "Reference" "D508"
-			(at 347.98 168.91 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 347.98 171.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 345.44 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 345.44 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 345.44 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "holds the phase below VM + 0.6 V while regenerating (DRV8711 phase pin abs max VM + 0.6 V, SLVSC40H s6.1; S2, D-068)"
-			(at 345.44 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f01bfd4a-1611-5160-b443-537c32ae5fa8")
-		)
-		(pin "2"
-			(uuid "4ad2b3ea-3863-52fc-8336-6582308b1a38")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D508")
-					(unit 1)
 				)
 			)
 		)
@@ -9380,119 +8382,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 276.86 55.88 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "51373578-191f-530e-82c6-8c49e4ab202d")
-		(property "Reference" "D505"
-			(at 279.4 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 279.4 57.15 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 276.86 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 276.86 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 276.86 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 276.86 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "holds the phase below VM + 0.6 V while regenerating (DRV8711 phase pin abs max VM + 0.6 V, SLVSC40H s6.1; S2, D-068)"
-			(at 276.86 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ddec23c5-96ba-5b2a-b09b-5804b974f8cb")
-		)
-		(pin "2"
-			(uuid "c858b45a-0eee-58ee-bf6e-1850eb051667")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D505")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:NetTie_2")
 		(at 350.52 90.17 180)
 		(unit 1)
@@ -9600,82 +8489,6 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
 					(reference "NT503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 337.82 184.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5871003f-7651-5d0a-99d8-6de1b0a5955b")
-		(property "Reference" "#PWR0059"
-			(at 337.82 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 337.82 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 337.82 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 337.82 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bfbc6b52-3d16-5eb5-aa2d-821ed42376c1")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0059")
 					(unit 1)
 				)
 			)
@@ -10244,232 +9057,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 345.44 55.88 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "66067e14-9e3f-51a9-933c-abc85da56e49")
-		(property "Reference" "D506"
-			(at 347.98 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 347.98 57.15 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "holds the phase below VM + 0.6 V while regenerating (DRV8711 phase pin abs max VM + 0.6 V, SLVSC40H s6.1; S2, D-068)"
-			(at 345.44 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "28435c96-38d7-5ce7-99c0-c8165b00c8ca")
-		)
-		(pin "2"
-			(uuid "fa27cc4c-9701-532d-927d-727c2ba3df34")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D506")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 269.24 63.5 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70466af1-0ddb-5564-a355-95243c382f88")
-		(property "Reference" "D501"
-			(at 271.78 62.23 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 271.78 64.77 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 269.24 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 269.24 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 269.24 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 269.24 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 269.24 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "clamps the dead-time freewheel to -0.36 V (DRV8711 phase pin abs max -0.6 V, S2)"
-			(at 269.24 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dda728e8-8a82-539f-b4e9-0ca9bfef2be7")
-		)
-		(pin "2"
-			(uuid "7c1c2ce7-559c-50c7-9e51-e3937acca09a")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D501")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 76.2 52.07 0)
 		(unit 1)
@@ -10659,119 +9246,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 276.86 170.18 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "75b8ea0e-0d50-5a44-b6ce-6c0dfa0cb941")
-		(property "Reference" "D507"
-			(at 279.4 168.91 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SS34"
-			(at 279.4 171.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 276.86 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 276.86 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C8678"
-			(at 276.86 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS34"
-			(at 276.86 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Purpose" "holds the phase below VM + 0.6 V while regenerating (DRV8711 phase pin abs max VM + 0.6 V, SLVSC40H s6.1; S2, D-068)"
-			(at 276.86 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e48a0f42-645d-5d85-b23b-bd98fcdb7909")
-		)
-		(pin "2"
-			(uuid "81dfc9b1-d2bf-5fbc-bdbd-5b96199d254e")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "D507")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 358.14 162.56 0)
 		(unit 1)
@@ -10879,82 +9353,6 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
 					(reference "C505")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 276.86 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "796b4a52-0461-5386-912a-c0f14c66040a")
-		(property "Reference" "#PWR0052"
-			(at 276.86 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 276.86 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 276.86 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 276.86 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d07e5a3-9afa-505d-ae8f-c2b5822ceb64")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0052")
 					(unit 1)
 				)
 			)
@@ -11142,158 +9540,6 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
 					(reference "#PWR0038")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 345.44 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "82f6b082-7b73-5eec-8fc9-1ae0c7530b03")
-		(property "Reference" "#PWR0054"
-			(at 345.44 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 345.44 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 345.44 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bdf8c3b7-44d2-5eb9-977e-d38f68431892")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 276.86 163.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "88a7ecd9-f0b3-5f95-8fd8-d120617d61b5")
-		(property "Reference" "#PWR0058"
-			(at 276.86 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 276.86 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 276.86 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 276.86 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 276.86 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f5573210-6225-567b-bf03-41ede94f3d55")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0058")
 					(unit 1)
 				)
 			)
@@ -12927,82 +11173,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 269.24 184.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b68f2afb-2d70-5da8-8f98-7dda8bccd9fa")
-		(property "Reference" "#PWR0057"
-			(at 269.24 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 269.24 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 269.24 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 269.24 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 269.24 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dc8bb24c-6307-5a08-bfbe-afc49bf7f729")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 88.9 45.72 0)
 		(unit 1)
@@ -13676,82 +11846,6 @@
 			(project "e-inverted-pendulum-r2"
 				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
 					(reference "Q504")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 345.44 163.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cfd5dd29-bcb7-5bb0-82f3-93d0a77490d0")
-		(property "Reference" "#PWR0060"
-			(at 345.44 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 345.44 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 345.44 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6d6edeb-4087-5c7e-b5e7-cec4c2807b19")
-		)
-		(instances
-			(project "e-inverted-pendulum-r2"
-				(path "/59c7cc85-6aaa-5d75-b473-66e6d9d7b7ba/7b3a43e2-b476-59e0-83da-7003e59fa461"
-					(reference "#PWR0060")
 					(unit 1)
 				)
 			)
