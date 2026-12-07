@@ -229,13 +229,25 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `python3 scripts/pcb/r2_escape.py --dead [--board PATH]`: after a schematic drop and `sync.py`, removes the copper
     of nets with fewer than two pads. Repeatable.
   - `python3 scripts/pcb/r2_fill.py --islands [--board PATH]` (repeatable): one GND via per cut-off piece of any ground
-    fill with room for one (0.6 / 0.3, 0.45 / 0.2 or 0.25 / 0.15 mm).
+    fill with room for one (0.6 / 0.3, 0.45 / 0.2 or 0.25 / 0.15 mm). It also takes out bare slivers: a ground fill piece
+    that touches no GND pad, via or track gets a no-fill rule area (`no fill: sliver`) of its own shape. It lays these
+    areas afresh on each run.
   - `python3 scripts/pcb/r2_power.py --joins [--board PATH]` also joins PP_G, BUCK_EN and BUCK_BST through the L1 power
     pours (0.2 mm), and each ground pad on a cut-off fill piece to the nearest ground via (0.3 down to 0.15 mm). It
-    takes a link back when a power pour's path gets narrower or a vendor's pour is cut (`pour_widths`, `vendor_areas`).
-    U201 pin 4 gets no thin link: it sits in the buck's hot loop.
+    takes a link back when a power pour's path gets narrower, a vendor's pour is cut or its via would touch a track on
+    L3 (`pour_widths`, `vendor_areas`, `inner_clash`). U201 pin 4 gets no thin link: it sits in the buck's hot loop.
+  - `python3 scripts/pcb/r2_escape.py --unblock [--board PATH]` (repeatable): moves the vias in `UNBLOCK` along their
+    own tracks, out of a pin's only exit (DRV_BIN2's via beside U501 pin 12).
+  - `python3 scripts/pcb/r2_power.py --buck --board PATH`: scratch only, the proposal for the buck's input loop
+    (`docs/relayout.md` §8.2). It refuses r2 itself until the owner signs the move of C201 and C203.
   - After a schematic drop: `schgen/build.py`, plugin `sync.py`, `r2_escape.py --dead`, `r2_fill.py --islands`,
-    `r2_power.py --joins`, then `r2_escape.py --route left --inner --small-vias` until it routes nothing.
+    `r2_power.py --joins`.
+  - Pass 5 again, the order that r2 holds (`docs/relayout.md` §6): `r2_escape.py --route left --inner --small-vias
+    --nets 'LED_GREEN|BOOT0|SWDIO|VCP_TX|VCP_RX|NRST|FLASH_NCS|SPI1_SCK_BUS|VBAT_SENSE'`, then the same without
+    `--nets`. Each run takes up to an hour.
+  - The closing chain: `r2_escape.py --unblock`, `r2_escape.py --route left --inner --small-vias --nets DRV_BIN1`,
+    `r2_tidy.py --apply`, `r2_fill.py --islands`, `r2_power.py --joins`, `r2_fill.py --islands`, plugin
+    `pcb_rules.py apply --fab jlcpcb --netclasses`.
 - `python3 scripts/plugin.py <skill> <script> [args]`: run any hardware-design plugin script at the pinned tag
   (`PLUGIN_TAG`, fetched into the gitignored `.hw/`; `$HW` overrides). The export, BOM, stock, datasheet and visual-diff
   scripts below are thin wrappers around the plugin's (D-064).

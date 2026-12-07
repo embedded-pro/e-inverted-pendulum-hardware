@@ -112,8 +112,10 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   - L1 / L4 GND fills with 107 stitching vias.
   - DRC: 0 errors, parity 0, 41 unconnected. Freerouting's first pass left 86 open and 70 corner errors.
   - D-073 (`docs/relayout.md`): the index lines and nSTALL dropped; grounds on cut-off fill pieces, pins inside the
-    L1 power pours and DRV_BIN1 at U501 fixed by script. DRC: 0 errors, parity 0, 34 unconnected (15 on MCU signals,
-    19 elsewhere); 10 U301 pins miss an IC or a connector (D-072: 11).
+    L1 power pours and DRV_BIN1 at U501 fixed by script; pass 5 again. DRC: 0 errors, parity 0, 23 unconnected (7 on
+    MCU signals, 16 elsewhere); 6 U301 pins miss an IC or a connector (D-072: 41, 17 / 24, 11).
+  - Open at U301's fan-out: SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA, NFC_RF_DIS. IMU_SCK_BUS is open too. The board
+    has no programming access and no IMU clock until these close.
   - Open items for the owner are listed in D-072 and D-073. U201 pin 4 (the buck's ground) is open: no 5 V until the
     owner signs the buck's input loop (`docs/relayout.md` §8.2).
 

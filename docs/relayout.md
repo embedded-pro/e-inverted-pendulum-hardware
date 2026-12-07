@@ -194,6 +194,41 @@ then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are 
 - Detours, reported as the plan asks: FLASH_NCS 10.7 mm direct, 63.1 mm with four vias in t3; LED_GREEN 6.2 mm direct,
   77.8 mm in t2. Both are static lines. A candidate with such a route is kept only when nothing shorter exists.
 
+### Pass 5 after the local fixes
+
+The start is r2 with section 7's steps 1 to 3 (36 open: 17 / 19). Each trial gives pass 5 in the order named, then the
+closing chain of section 7.
+
+| Trial | Order | Open | Pins short |
+|---|---|---|---|
+| o1 | IMU and flash lines; J301's and the north lines; every open connection | 25: 8 / 17 | 7 |
+| o2 | J301's and the north lines; IMU and flash lines; every open connection | still running | - |
+| o3 | Nine short MCU nets; every open connection | 25: 8 / 17 | 7 |
+| o3 + closing chain (**r2 now**) | - | **23: 7 / 16** | **6** |
+
+- The nine nets of o3: LED_GREEN, BOOT0, SWDIO, VCP_TX, VCP_RX, NRST, FLASH_NCS, SPI1_SCK_BUS, VBAT_SENSE.
+- o1 and o3 end with the same open connections.
+- No route is over twice its direct length or has more than four vias. The longest ratio is IMU_MISO: 25.9 mm direct,
+  49.3 mm routed, four vias. FLASH_NCS: 10.7 mm direct, 17.5 mm routed, three vias.
+
+### What stops the seven open MCU signals now
+
+`r2_escape.py --why` on r2 after pass 5:
+
+| Signal | Open between | Verdict | On the pocket's border |
+|---|---|---|---|
+| SWDIO | U301's via and J301 pin 4 | Enclosed, 1.2 mm from U301 | +3V3's via, DRV_AIN2's, SWCLK's and DRV_AIN1's tracks |
+| VCP_TX | U301's via and J301 pin 14 | Enclosed, 1.2 mm from U301 | ENC_L_B's track, SPI1_MISO's via, DRV_RESET's and SPI1_MOSI's tracks |
+| VCP_RX | U301's via and J301 pin 13 | Enclosed, 0.8 mm from U301 | The same four, and VCP_TX's via |
+| NRST | U301's via and TP301, J301 pin 12 | Enclosed, 1.2 mm from U301 | ENC_R_B's and ENC_L_A's tracks, Y302 pad 2, DRV_RESET's via |
+| LED_DATA | U301's via and TP801, U804 | Enclosed, 1.2 mm from U301 | DRV_BIN2's, DRV_NFAULT's and BOOT0's tracks, DRV_BIN1's via |
+| NFC_RF_DIS | U301's via and R804 | Enclosed, 0.8 mm from U301 | DRV_NFAULT's and DRV_SCS's tracks, DRV_SCS's via |
+| IMU_SCK_BUS | R705 and U701 pin 23 | A wall across the search window | - |
+
+Six of the seven are enclosed within 6 mm of U301. Before the local fixes it was five of 17, under the third that gate
+G0 asks. Now the fan-out at U301 is the cause, so the next step is at the package: other pins (section 8.3) or a rip-up
+of the lines that fence these six.
+
 ## 7. What changed on r2
 
 1. **Three signals dropped through the schematic** (owner, 2026-12-06): ENC_L_Z (PC5), ENC_R_Z (PC3) and DRV_NSTALL
@@ -205,23 +240,57 @@ then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are 
    0.2 mm and takes a link back when a pour's path gets narrower.
 4. **A via in a pin's only exit**: `r2_escape.py --unblock` moves DRV_BIN2's via 0.87 mm up its own track. It stood
    0.035 mm from the only track that leaves U501 pin 12. DRV_BIN1 then routes: both its connections close.
+5. **Pass 5 again**, in o3's order (section 6): 11 more connections close (34 to 23, with step 6).
+6. **The closing chain**: `r2_escape.py --unblock` and DRV_BIN1 (step 4), `r2_tidy.py --apply`, `r2_fill.py --islands`,
+   `r2_power.py --joins`, `r2_fill.py --islands`, `pcb_rules.py apply`.
+   - `--joins` now checks a new via against L3's tracks. Its routes use L1 and L4, so one ground via landed on
+     DRV_AIN2's L3 track in the first run.
+   - `--islands` now takes out bare slivers. The centre of IMU_INT's new L3 track is 0.34 mm below ST's L3 ground. Two pieces of
+     our L3 ground, 0.064 mm high, stayed between them; they touch no pad, via or track. Each gets a no-fill rule area
+     of its own shape. ST's fill loses 0.07 mm² beside them: four wedges thinner than the fill's minimum width.
 
-r2 after steps 1 to 4: DRC 0 errors, parity 0, **34 open: 15 on MCU signals, 19 elsewhere**; 10 pins miss an IC or a
-connector (D-072: 41, 17 / 24, 11).
+**r2 now: DRC 0 errors, parity 0, 23 open: 7 on MCU signals, 16 elsewhere; 6 pins miss an IC or a connector**
+(D-072: 41, 17 / 24, 11). No part moved: the 97 locked footprints and the 155 free ones stand where D-072 left them.
+Pictures of the pins that reach their parts: [the board](images/r2/reach_board.png),
+[U301](images/r2/reach_mcu.png) (`r2_shots.py --name reach`).
 
-Next, not yet on r2: pass 5 to a fixed point, in the order the trials favour. Ten of the 15 have a legal path.
+The kit's gates, same command on both boards (`pcb_rules.py check --fab jlcpcb --allow-unrouted`):
 
-Left open on purpose, each with its cause:
+| Metric | D-072 | r2 now |
+|---|---|---|
+| Shorts, clearance, acute or right-angle corners, track junctions | 0 | 0 |
+| zone_islands | 0 | 0 |
+| jogs | 1 | 1 |
+| dangling | 18 | 11 |
+| unstitched_ground | 10 | 9 |
+| gnd_plane_splits | 3 | 5 |
+| signal_over_plane_gap_mm | 470.8 | 543.2 |
+| detour_p90 | 1.63 | 1.69 |
+| segments_per_connection_p90 | 8.29 | 10.00 |
+| vias_per_connection_max | 4 | 4 |
+| long_diagonals | 203 | 211 |
+| nets_in_default / tracks_below_class_width | 2 / 86 | 2 / 86 |
+
+Two get worse, and both come from more signals on L3. L3's ground fill is in six pieces (four before), and signal
+tracks run 72 mm more over gaps in their nearest plane. L2 stays solid under L1. B.Cu's nearest plane is L3, so each new
+L3 track costs B.Cu some reference.
+
+Still open, each with its cause:
 
 | Open | Cause | Way out |
 |---|---|---|
+| SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA, NFC_RF_DIS | Enclosed at U301's fan-out (section 6) | Other pins, or a rip-up at U301 |
+| IMU_SCK_BUS | A wall between R705 and U701 | Section 8.3 |
 | U201 pin 4 (GND), BUCK_EN | The pour's shape and C203's place | Section 8.2, the owner's gate |
-| U301 pins 30 / 33, C301, C302 (+3V3) | ST's pin-30 via fails JLCPCB's hole-to-copper | `docs/rf.md` §11 |
-| C303, C305, C306 pad 2 (GND); C303 / C305 pad 1 (+3V3) | Fenced by SPI1_MISO's via and QWIIC_SCL's, FLASH_NCS's and IMU_MOSI's tracks | A rip-up of those four lines, or section 8.1's pads |
+| U301 pins 30 / 33, C301, C302 (+3V3, 3 connections) | ST's pin-30 via fails JLCPCB's hole-to-copper | `docs/rf.md` §11 |
+| C303, C305, C306 pad 2 (GND); C305 pad 1 (+3V3) | Fenced by SPI1_MISO's via and SPI1_SCK's track | A rip-up of those lines, or section 8.1's pads |
 | D505 (VBAT, MOT_R_P) | Enclosed by TI's ground pour and its own track | A hand lane; the clamp's place is the owner's (D-060) |
 | TP501, TP502 (SENSE_A / B) | A link would cut TI's pours | Section 8.1 |
 | IMU_REGOUT | Fenced by IMU_MISO's pad and via at U701 | A rip-up of IMU_MISO at U701 |
 | NFC_AC1, 2 | AE801's three pads numbered 2: no routing gap | None needed (D-069) |
+
+What the board cannot do as it stands: no programming or console (SWDIO, VCP), no reset from J301, no IMU (its clock),
+no LED chain, no 5 V or 3.3 V (U201 pin 4).
 
 ## 8. For the owner
 

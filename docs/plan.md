@@ -264,9 +264,11 @@ is frozen as committed.
   fill is split in four pieces under B.Cu.
 - DRC: 0 errors, parity 0, 41 unconnected (the first board: 46). The open items are listed in D-072.
 - D-073, the re-layout study (`docs/relayout.md`): ENC_L_Z, ENC_R_Z and DRV_NSTALL dropped through the schematic,
-  local fixes for the grounds on cut-off fill pieces, the pins inside the L1 power pours and DRV_BIN1 at U501.
-  DRC: 0 errors, parity 0, 34 unconnected (15 on MCU signals, 19 elsewhere); U301 pins that miss an IC or a
-  connector: 10.
+  local fixes for the grounds on cut-off fill pieces, the pins inside the L1 power pours and DRV_BIN1 at U501, then
+  pass 5 again. DRC: 0 errors, parity 0, 23 unconnected (7 on MCU signals, 16 elsewhere); U301 pins that miss an IC
+  or a connector: 6. No part moved. L3's GND fill is in six pieces.
+- Six of the seven open MCU signals are enclosed at U301's fan-out (SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA,
+  NFC_RF_DIS). The next step is at the package: other pins, or a rip-up of the lines that fence them.
 - **Waiting for the owner (D-073, `docs/relayout.md` §8):** the test pads to remove; the buck's input loop (U201
   pin 4, the buck's power ground, is open until C203 moves); the IMU's pins. The first two re-open the placement gate
   for the parts they move.
