@@ -70,6 +70,11 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
 - `python3 scripts/nfc_round_coil.py`: r2's round NFC coil (D-079): inductance by two methods, f0 with ST's capacitors,
   `simulation/results/nfc_round_coil.json` and the footprint `NFC_Coil_Round_26.6mm`. It writes nothing when a check fails.
+- `python3 scripts/nfc_field.py [--tests] [--no-convergence] [--picture]`: r2's round coil at 13.56 MHz, alone and
+  with the pours, SW101, the buck and the battery round it, and ANT14 the same way (`docs/nfc.md`, "Field-solver
+  check"). The solver is `scripts/peec.py` (straight filaments, loop analysis, numpy). Known-answer tests gate the
+  cases. It reads r2's board and writes only `simulation/results/nfc_field.json`; pictures go to the gitignored
+  `simulation/work/nfc_field/`. It needs the Python with `pcbnew`, and about 40 minutes with the convergence runs.
 - `python3 scripts/design_calcs.py`: values -> `scripts/schgen/values.json`, `docs/design-calcs.md`.
 - **Two boards (D-066, D-067):** `hardware/e-inverted-pendulum-r2/` (rev B) is the design; `hardware/e-inverted-pendulum/`
   (rev A) is frozen as committed: no script writes its schematic or PCB any more. The libraries stay in the rev A folder,

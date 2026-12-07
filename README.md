@@ -102,7 +102,7 @@ e-inverted-pendulum-hardware/
 │   ├── visual_diff.py                # PR visual diff     -> diff/<board>/
 │   ├── rf_reference.py               # ST MB1355 files (reference/, gitignored) -> pcb/mb1355_rf.json + MB1355_* footprints
 │   ├── nfc_reference.py              # ST MB1163 Gerbers (reference/, gitignored) -> pcb/mb1163_nfc.json + MB1163_* footprints
-│   └── check_*.py, design_calcs.py, nfc_coil.py, gcpw.py, export_bom.py, jlc_stock.py
+│   └── check_*.py, design_calcs.py, nfc_coil.py, nfc_round_coil.py, nfc_field.py, peec.py, gcpw.py, export_bom.py, jlc_stock.py
 ├── simulation/                       # ngspice suite (S0–S5) + REPORT.md
 ├── pin-data/                         # pin map and the DS11929 package data it is checked against
 ├── bom/                              # part catalogue, BOM, stock check
@@ -180,7 +180,7 @@ The NFC corner is a copy of ST's X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039): the 
 copper and pour, pasted the same way (`docs/nfc.md`). `scripts/nfc_reference.py` re-derives `scripts/pcb/mb1163_nfc.json`
 and the `MB1163_*` footprints from ST's Gerbers in `reference/mb1163/`; `scripts/nfc_coil.py` checks the coil.
 On r2 the coil is ours: round, 26.6 mm, in the right ear (D-079). `scripts/nfc_round_coil.py` calculates it and writes
-its footprint.
+its footprint. `scripts/nfc_field.py` solves it at 13.56 MHz with the copper and the parts round it.
 
 ```bash
 python3 scripts/pcb/nfc_block.py --apply
