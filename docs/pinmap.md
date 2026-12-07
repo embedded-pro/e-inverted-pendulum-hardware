@@ -21,16 +21,20 @@ schematic.
    encoder index) are free since D-073.
 5. Firmware parity (`--firmware`): each pin declared in `targets/platform_implementations/st/*.hpp` sits on the same
    pin. Since D-073 the check reports `leftIndex` (PC5) and `rightIndex` (PC3) as declared pins with no row: r2 does
-   not wire the index lines, and the firmware's target for this board leaves them out (owner, 2026-11-30). CI runs
+   not wire the index lines, and the firmware's target for this board leaves them out (owner, 2026-11-30). Since
+   D-074 it also reports the IMU's `clock`, `miso` and `mosi` (PB13, PB14, PB15): r2 has the IMU on SPI1. CI runs
    the check without `--firmware`.
 
 ## Firmware-visible changes
 
-None to existing pins. New signals for the firmware's board target:
+One change to existing pins (D-074): the IMU's bus moves from SPI2 (PB13 / PB14 / PB15) to SPI1 (PB3 / PB4 / PB5).
+Its chip select (PB12) and data-ready line (PC6) stay. PB13, PB14 and PB15 are free.
+
+New signals for the firmware's board target:
 
 | Signal | Pin | Use |
 |---|---|---|
-| FLASH_CS | PA15 | W25Q16 on SPI1 (shared with the DRV8711; mode 0 suits both) |
+| FLASH_CS | PA15 | W25Q16 on SPI1 (shared with the DRV8711 and the IMU; mode 0 suits all three, D-074) |
 | VBAT_SENSE | PC1 / ADC1_IN2 | battery voltage, 100 k/27 k divider |
 | LED_RGB | PA7 / TIM17_CH1 | 12 × WS2812B-2020-V6 chain through an SN74AHCT1G125 (D-035); green status LED stays on PB0 |
 | I2C3 SCL/SDA | PB10 / PB11 | Qwiic expansion, M24C64 EEPROM (0x50), M24SR64-Y NFC tag (0x56) |
@@ -41,6 +45,8 @@ None to existing pins. New signals for the firmware's board target:
 
 - **No index:** the MG310 encoders are A/B only (D-028). r2 does not wire the index lines: PC5 and PC3 are free (D-073).
 - **No nSTALL:** r2 leaves the DRV8711's nSTALL open; PB2 is free (D-073). The firmware never used it.
+- **One SPI bus (D-074):** the DRV8711, the flash and the IMU share SPI1. The firmware bounds each transfer
+  (`docs/firmware-interface.md`).
 - **No SWO:** PB3 is SPI1_SCK.
 - **No USB:** PA11 is TIM1_CH4 (D-009).
 - **SWD only:** PA15 (JTDI) is FLASH_CS, so firmware must not enable JTAG.

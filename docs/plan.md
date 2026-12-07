@@ -12,7 +12,7 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
 |---|---|---|
 | MCU | **STM32WB55RGV6** (VFQFPN68, LCSC C401505, 225 in stock), replacing the CG | Same die and pins as the Nucleo, so the firmware pin map is reused 1:1. The CG (QFN48) has no PB10–15 or PC0–6: no SPI2, and all 27 GPIOs would be used. |
 | Motors | 2 × 25 mm 12 V gearmotor (JGA25-370 class) with **ABZ encoder** (A, B, index Z) | Motor on a 2-pin XH; encoder on a 5-pin PH (VCC, GND, A, B, Z). Firmware encoder pins kept exactly. |
-| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. |
+| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. On r2 the IMU joins SPI1 (D-074). |
 | Battery | 3S LiPo pack, 9.0–12.6 V, XT30, external balance charger | DRV8711 needs VM ≥ 8 V |
 | IMU | **MPU-6500** (C50278) | Same accel/gyro die and registers as the MPU9250. Only WHO_AM_I changes (0x70). |
 | Chassis | Single vertical plate, about 100 × 160 mm (final size from sizing) | Motors on L-brackets at the bottom edge, battery strapped to the back face, antenna on the top edge |
@@ -28,10 +28,12 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
                                                   ├─ VBAT divider ─ ADC
                                                   └─ TPS62933 buck → 5V0 ─ TLV75533 LDO → 3V3 ─ STM32WB55RG (SMPS on, 10µH+10nH)
                                                                        │                         ├ SPI1 ─ DRV8711 + W25Q16 flash   ├ RF1 ─ MLPF ─ match ─ antenna (MB1355)
-                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500    ├ HSE 32 MHz / LSE 32.768 kHz
+                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz / LSE 32.768 kHz
                                                                          ABZ ×2 ─ ESD ─ LVC3G17 ─┤ (5 V-tolerant Schmitt buffers powered from 3V3)
                                                                                                  └ STDC14, status LED, 12 RGB LEDs (D-035), Qwiic (I2C3)
 ```
+\* On r2 the IMU is on SPI1 with the DRV8711 and the flash (D-074).
+
 Back-to-back PMOS is used rather than an ideal diode: regenerated motor energy must be able to flow back into the battery while the board is on. When the board is off, the TVS and bulk capacitors absorb it.
 
 ### Pin map: the Nucleo map kept 1:1, plus additions (source of truth: `cubemx/*.ioc`)
@@ -41,7 +43,7 @@ Back-to-back PMOS is used rather than an ideal diode: regenerated motor energy m
 | DRV nFAULT | PA6 (TIM1_BKIN) + PC4 (EXTI4), same net | open-drain, 10 kΩ to 3V3 |
 | DRV SPI1 / CS (active-high) / SLEEPn / RESET | PB3/PB4/PB5, PA4, PB8, PB9 | SDATO pull-up if open-drain (check SLVSC40). SCS has an internal pull-down, so the DRV8711 is deselected at reset. |
 | **New:** flash on SPI1, CS (active-low) | PB3/PB4/PB5, PA15 | 10 kΩ pull-up on /CS; /WP and /HOLD pulled up. Mode 0 matches the DRV8711; firmware sets the prescaler per device. |
-| IMU SPI2 / CS / DRDY | PB13/PB14/PB15, PB12, PC6 | |
+| IMU SPI2 / CS / DRDY | PB13/PB14/PB15, PB12, PC6 | On r2 the IMU is on SPI1 (PB3/PB4/PB5) and PB13–PB15 are free (D-074). |
 | Enc L A/B/Z | PC0 (LPTIM1_IN1) / PC2 (LPTIM1_IN2) / PC5 | Exactly as `WheelEncodersStm.hpp:23-25` |
 | Enc R A/B/Z | PA0 (TIM2_CH1) / PA1 (TIM2_CH2) / PC3 | Exactly as `WheelEncodersStm.hpp:27-29`; `invertPhaseA` handles the mirrored mounting |
 | Index as EXTI | PC5 = EXTI5, PC3 = EXTI3 | Wired so the firmware can latch the index later (REQ-ODOM-005); unique against EXTI0/4/6 |
@@ -170,7 +172,7 @@ Rules come from `mcu-circuit-design` §2–§12 and `analog-circuit-design`; the
    - W25Q16JVSSIQ on SPI1 with /CS on PA15 (10 kΩ pull-up) and /WP and /HOLD pulled up to 3V3; 100 nF at VCC.
    - 33 Ω series on SCK at the MCU, because SPI1 now has three loads (DRV8711, flash, test pad).
    - Place it near the MCU, away from the DRV8711 power stage.
-7. **IMU**: MPU-6500 per its datasheet (REGOUT cap, VDDIO, decoupling) and SPI2, with the data-ready line on PC6.
+7. **IMU**: MPU-6500 per its datasheet (REGOUT cap, VDDIO, decoupling) and SPI2 (SPI1 on r2, D-074), with the data-ready line on PC6.
 8. **UI and expansion**:
    - STDC14 pinout per ST UM2448;
    - status LED, BOOT0 pad (D-035 later replaced the user button, buzzer and red LED with a 12-LED RGB chain);

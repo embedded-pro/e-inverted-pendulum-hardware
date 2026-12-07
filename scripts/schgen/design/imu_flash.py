@@ -1,6 +1,6 @@
-"""Sheet 7: MPU-6500 IMU on SPI2 and W25Q16JV flash on SPI1.
+"""Sheet 7: MPU-6500 IMU and W25Q16JV flash, both on SPI1 with the DRV8711 (D-074).
 
-Sources: PS-MPU-6500A-01 Table 10/11 p.19-20; W25Q16JV rev H s4, s6; docs/design-calcs.md.
+Sources: PS-MPU-6500A-01 Table 10/11 p.19-20, s6.5; W25Q16JV rev H s4, s6; docs/design-calcs.md.
 """
 
 from parts import C, R, active, test_points
@@ -9,10 +9,10 @@ from sch import Sheet
 
 def build(project, values):
     sh = Sheet(project, 7, "imu_flash", "IMU and SPI flash")
-    sh.desc = ["MPU-6500 6-axis IMU on SPI2, INT to PC6", "W25Q16JV 16 Mbit flash on SPI1",
-               "(shared with the DRV8711)"]
+    sh.desc = ["MPU-6500 6-axis IMU on SPI1, INT to PC6", "W25Q16JV 16 Mbit flash on SPI1",
+               "(one SPI bus with the DRV8711, D-074)"]
 
-    sh.box(15.24, 20.32, 200.66, 165.1, "IMU: MPU-6500 on SPI2 (D-004)")
+    sh.box(15.24, 20.32, 200.66, 165.1, "IMU: MPU-6500 on SPI1 (D-004, D-074)")
     c701 = C(sh, "C701", "100n_0402_16V_X7R", 30.48, 40.64, "+3V3", "GND", purpose="C2 VDD (Table 11)")
     c702 = C(sh, "C702", "10n_0603_50V_X7R", 45.72, 40.64, "+3V3", "GND", purpose="C3 VDDIO (Table 11)")
     c703 = C(sh, "C703", "100n_0402_16V_X7R", 83.82, 40.64, "IMU_REGOUT", "GND", purpose="C1 REGOUT (Table 11)")
@@ -28,13 +28,12 @@ def build(project, values):
                 Purpose="D-004; rigid, on the centre line ~78 mm above the axle, axis map published (HW-SNS-002, D-043)")
     u.fpos = (-17.78, -24.13, "left")
     sh.vrail("+3V3", 106.68, [u["13"], u["8"]], tap=(81.28, (0, -1)))
-    R(sh, "R705", "33", 60.96, 116.84, "IMU_SCK", "IMU_SCK_BUS", rot=90,
-      purpose="IMU_SCK source termination at the MCU pin (PB13), as R301 on SPI1 (D-068)")
-    sh.nets(u, {"10": "IMU_REGOUT", "22": "IMU_NCS", "23": "IMU_SCK_BUS", "24": "IMU_MOSI", "9": "IMU_MISO", "11": "GND",
-                "12": "IMU_INT", "7": None, "21": None})
+    sh.nets(u, {"10": "IMU_REGOUT", "22": "IMU_NCS", "23": "SPI1_SCK_BUS", "24": "SPI1_MOSI", "9": "SPI1_MISO",
+                "11": "GND", "12": "IMU_INT", "7": None, "21": None})
     sh.vrail("GND", 106.68, [u["18"], u["20"]], tap=(119.38, (0, 1)))
     sh.note(20.32, 132.08, [
-        "SPI2: PB13 SCK (through R705 33 Ohm at the MCU pin), PB15 MOSI, PB14 MISO, PB12 nCS (GPIO); INT to PC6 (EXTI6).",
+        "SPI1, shared with the flash and the DRV8711 (D-074): SCK through R301 on the MCU sheet, PB5 MOSI, PB4 MISO.",
+        "PB12 nCS (GPIO); INT to PC6 (EXTI6).  Mode 0: SDI latched on the rising SCLK edge, SDO high-Z while nCS is high (s6.5).",
         "Decoupling per PS-MPU-6500A-01 Table 11: C1 100 nF REGOUT, C2 100 nF VDD, C3 10 nF VDDIO.",
         "R701 holds nCS high until the MCU drives it: SDO stays high-Z and the part stays in SPI mode.",
         "FSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.",
@@ -57,11 +56,10 @@ def build(project, values):
     sh.rail("+3V3", 68.58, [r704["2"], r703["2"], r702["2"], f["8"], c704["1"]], tap=(337.82, (0, -1)))
     sh.rail("GND", 111.76, [f["4"], c704["2"]], tap=(337.82, (0, 1)))
     sh.note(210.82, 132.08, [
-        "W25Q16JVSSIQ, 16 Mbit: SPI1 shared with the DRV8711 (SCK through R301 on the MCU sheet), /CS on PA15.",
+        "W25Q16JVSSIQ, 16 Mbit: SPI1 shared with the DRV8711 and the IMU (SCK through R301 on the MCU sheet), /CS on PA15.",
         "R702 keeps /CS at VCC through power-up (s10.3).  /WP and /HOLD pulled up so IO2 / IO3 are defined;",
         "the IQ variant ships with QE = 1."])
 
-    sh.box(15.24, 170.18, 205.74, 210.82, "Test points: IMU SPI2 and flash chip select")
-    test_points(sh, 30.48, 198.12, [("TP701", "IMU_SCK"), ("TP702", "IMU_MOSI"), ("TP703", "IMU_MISO"),
-                                    ("TP704", "IMU_NCS"), ("TP705", "IMU_INT"), ("TP706", "FLASH_NCS")], pitch=25.4)
+    sh.box(15.24, 170.18, 205.74, 210.82, "Test points: chip selects and IMU interrupt (the bus: TP513 to TP515)")
+    test_points(sh, 30.48, 198.12, [("TP704", "IMU_NCS"), ("TP705", "IMU_INT"), ("TP706", "FLASH_NCS")], pitch=25.4)
     return sh

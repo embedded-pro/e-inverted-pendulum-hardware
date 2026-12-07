@@ -183,8 +183,8 @@ def interfaces():
     record("Qwiic I2C", "pull-ups", f"2.2k (window {r_min:.0f}-{r_max:.0f} Ohm, Fast mode, C_b 100 pF)", "SLVA689A")
     record("Qwiic I2C", "3V3 out", "F801 SMD0805P010TF 100 mA hold PTC + C824 1 uF at J801: a shorted module can't pull "
            "+3V3 down (D-068)", "same part as F601 (D-016)")
-    record("IMU SPI2", "SCK", "R705 33 Ohm at PB13, source termination as R301 on SPI1 (D-068)",
-           "firmware-interface.md (reads up to 20 MHz)")
+    record("SPI1 bus", "SCK", "R301 33 Ohm at PB3: one source termination for the DRV8711, the flash and the IMU "
+           "(D-074)", "mcu-circuit-design s9 (0-33 Ohm); firmware-interface.md (IMU reads up to 20 MHz)")
     record("Status LED", "series R", "green 470 Ohm on PB0 (V_F 2.45 V at 2 mA -> ~1.8 mA)", "KT-0603G IF-VF curve p.5")
     leds, i_channel = 12, 12e-3
     i_chain = leds * 3 * i_channel

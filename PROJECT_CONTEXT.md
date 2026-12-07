@@ -31,7 +31,8 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 - RF corner copied from ST's NUCLEO-WB55, MB1355 rev D-01 (D-037): RF1 → MLPF-WB55-01E3 → 0R switch → 3.6 nH / 1.2 pF
   → printed meander antenna on ST's ground-free tab at the top-left corner; no SMA (D-038). SMPS, HSE, LSE and
   their copper as ST laid them out, pasted by `scripts/pcb/rf_block.py`; ST's files stay in the gitignored `reference/`.
-- Pin map in `pin-data/pinmap.csv`, kept 1:1 with the firmware's NUCLEO-WB55RG target (`scripts/check_pinmap.py`).
+- Pin map in `pin-data/pinmap.csv`, kept 1:1 with the firmware's NUCLEO-WB55RG target (`scripts/check_pinmap.py`),
+  but for D-073's drops and the IMU's bus (D-074).
 
 ### Motor drive
 
@@ -44,7 +45,8 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 
 - One JST PH 6-pin per motor (MG310 pinout, D-028). Hall A/B → TPD4E05U06 ESD → 100 Ω + 1 nF → SN74LVC3G17 → LPTIM1 /
   TIM2. No index: the third buffer channel is unused (input grounded, output open); PC5 / PC3 are free (D-073).
-- MPU-6500 on SPI2 (INT to PC6); W25Q16JV on SPI1 shared with the DRV8711 (33 Ω SCK termination).
+- One SPI bus (D-074): MPU-6500 (INT to PC6), W25Q16JV and the DRV8711 on SPI1 (33 Ω SCK termination). Rev A has
+  the IMU alone on SPI2.
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
 - 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through an SN74AHCT1G125; green status LED on PB0.
@@ -116,6 +118,8 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
     MCU signals, 16 elsewhere); 6 U301 pins miss an IC or a connector (D-072: 41, 17 / 24, 11).
   - Open at U301's fan-out: SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA, NFC_RF_DIS. IMU_SCK_BUS is open too. The board
     has no programming access and no IMU clock until these close.
+  - D-074 (the IMU on SPI1) is in the schematic only. The board is behind it: it holds R705, TP701 to TP703 and
+    the SPI2 copper, and DRC reports parity errors. The board's layout is the owner's (2026-12-07).
   - Open items for the owner are listed in D-072 and D-073. U201 pin 4 (the buck's ground) is open: no 5 V until the
     owner signs the buck's input loop (`docs/relayout.md` §8.2).
 

@@ -39,7 +39,7 @@ Verification methods:
 
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
-| HW-SNS-001 | The IMU (MPU-6500) shall be on SPI2 (PB13/PB14/PB15, CS PB12), with data-ready on PC6 (EXTI6). | REQ-IMU-001, `InertialSensorStm.hpp:31-38` | R |
+| HW-SNS-001 | The IMU (MPU-6500) shall be on SPI1 (PB3/PB4/PB5), shared with the DRV8711 and the flash, with CS on PB12 and data-ready on PC6 (EXTI6). Rev A has it alone on SPI2 (PB13/PB14/PB15). | REQ-IMU-001, D-074, `InertialSensorStm.hpp:34-35` (CS, data-ready) | R (`check_pinmap.py`) |
 | HW-SNS-002 | The IMU shall be mounted rigidly on the plate, on the centre line about 78 mm above the axle (D-043). Its position and the mounting-to-body axis map (body x, y, z = chip Z, X, Y for forward = the component side) are published for the firmware in `docs/firmware-interface.md`. | REQ-IMU-007, `imu-sensing.md`, D-029 | R |
 | HW-SNS-003 | Left encoder A/B = PC0 (LPTIM1_IN1) / PC2 (LPTIM1_IN2). Right encoder A/B = PA0 (TIM2_CH1) / PA1 (TIM2_CH2). The MG310 has no index (D-028). On r2 the index lines are not wired: the buffers' third outputs are open, PC5 and PC3 are free (D-073). | REQ-ODOM-001, REQ-ODOM-005, `WheelEncodersStm.hpp:23-29`, D-028, D-073 | R (`check_pinmap.py`) |
 | HW-SNS-004 | Encoder inputs shall carry clean edges up to the maximum edge rate from S0 with ≥ 2× margin. They shall not back-power the MCU while 3V3 is off. | REQ-ODOM-001, D-012 | S5, B |

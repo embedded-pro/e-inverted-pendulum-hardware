@@ -128,13 +128,13 @@ def build(project, values):
     r302 = R(sh, "R302", "10k", 58.42, 204.47, "BOOT0", "GND", purpose="BOOT0 must not float: mcu-circuit-design s3")
     sh.rail("BOOT0", 198.12, [r302["1"]], label="left", ext=7.62)
     r301 = R(sh, "R301", "33", 132.08, 198.12, "SPI1_SCK", "SPI1_SCK_BUS", rot=90,
-             purpose="SCK source termination, shared DRV8711 + flash bus (mcu-circuit-design s9)")
+             purpose="SCK source termination, shared DRV8711 + flash + IMU bus (mcu-circuit-design s9, D-074)")
     sh.rail("SPI1_SCK", 198.12, [r301["1"]], label="left", ext=7.62)
     sh.rail("SPI1_SCK_BUS", 198.12, [r301["2"]], label="right", ext=2.54)
     sh.note(20.32, 220.98, [
         "NRST: 100 nF at the pin (DS11929 Fig. 24); the STDC14 probe drives it too.",
         "BOOT0 (PH3): 10k pull-down, no button (D-035): TP302 to +3V3 at reset, or the boot option bytes over SWD.",
-        "R301 33 Ohm at PB3: source termination of the SCK shared by the DRV8711 and the flash (s9)."])
+        "R301 33 Ohm at PB3: source termination of the SCK shared by the DRV8711, the flash and the IMU (s9, D-074)."])
 
     sh.box(289.56, 20.32, 405.13, 106.68, "Debug and virtual COM port: STDC14 (D-009)")
     j = sh.part("Connector:Conn_ST_STDC14", "J301", "STDC14", (325.12, 60.96), fp=v["stdc14_footprint"], lcsc="C5307809",

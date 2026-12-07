@@ -26,7 +26,7 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - **Pin map:** `pin-data/pinmap.csv`, validated by `scripts/check_pinmap.py` against the
   package and alternate-function data extracted from ST DS11929. It must stay
   1:1 with `targets/platform_implementations/st/` in the firmware for every pin the firmware
-  already uses.
+  already uses. The decided exceptions on r2: the index lines and nSTALL (D-073), the IMU on SPI1 (D-074).
 - **Component values:** the KiCad schematic, once it exists. Simulations read values from
   `*.kicad_sch`; proposed changes live in the `PROPOSED` dict until accepted.
 - **Parts:** `bom/parts.csv` carries the LCSC number for every line. `scripts/jlc_stock.py`
@@ -226,6 +226,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `python3 scripts/pcb/r2_shots.py [--board PATH] [--out DIR] [--name NAME]`: two pictures (board, U301 zoom) of the
     pins that reach their parts and those that do not.
   - `python3 scripts/pcb/r2_escape.py --take-up REGEX --board PATH`: scratch only, a what-if before a schematic drop.
+  - `python3 scripts/pcb/r2_escape.py --caps-back --board PATH`: scratch only, U301's seven decoupling capacitors on
+    the back under their pins. The trial stopped with no verdict (`docs/relayout.md` §6).
   - `python3 scripts/pcb/r2_escape.py --dead [--board PATH]`: after a schematic drop and `sync.py`, removes the copper
     of nets with fewer than two pads. Repeatable.
   - `python3 scripts/pcb/r2_fill.py --islands [--board PATH]` (repeatable): one GND via per cut-off piece of any ground

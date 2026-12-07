@@ -39,7 +39,6 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 | HSE_IN/OUT, OSC32_IN/OUT | crystal | µA | 3.3 V | At the pins, short and symmetric, GND guard, no vias | `CLK` |
 | ENC_* (raw, filtered, buffered) | off-board digital input | mA | 5 V | Away from MOT_* on every layer; ESD part at the connector, pass-through | `SIGNAL` |
 | GND | plane | — | — | L2 solid and never cut; L3 GND outside the VBAT corridor (D-056); GND fill on L1/L4; stitching about every 5 mm | `GND` |
-| IMU_SCK_BUS (r2, D-068) | SPI2 clock after R705 | mA | 3.3 V | R705 at PB13 (source termination), then to U701 pin 23 | `SIGNAL` |
 | Everything else | digital | mA | 3.3 V | 0.15 mm, 0.15 mm clearance | `SIGNAL` |
 
 | Class | Track outer / inner (mm) | Clearance (mm) | Via (mm, drill / pad) | Note |

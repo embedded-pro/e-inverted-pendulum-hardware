@@ -236,6 +236,30 @@ Six of the seven are enclosed within 6 mm of U301. Before the local fixes it was
 G0 asks. Now the fan-out at U301 is the cause, so the next step is at the package: other pins (section 8.3) or a rip-up
 of the lines that fence these six.
 
+### U301's decoupling capacitors on the back (stopped, no verdict)
+
+A scratch trial put U301's seven decoupling capacitors on the back, to free its fan-out. The owner stopped it before
+pass 5, so it has no verdict. What it showed up to there:
+
+- Start: r2 without its routing passes (the board of `8e7d0ea`, today's schematic), with the fan-out of 35 pins.
+- `r2_escape.py --caps-back --board PATH` puts the seven on the back: 0 DRC errors, parity 0. Six sit under their
+  pin (0.07 to 0.10 mm off). C304 sits 0.90 mm from pin 1.
+- After `--route mcu`, with the capacitors on top (arm A) and on the back (arm B):
+
+| Arm | Pins short | Open: MCU signals | Open: the rest | Capacitors joined to their pin |
+|---|---|---|---|---|
+| A: on top | 16 | 24 | 213 | 2 of 7 (2.13 and 2.70 mm) |
+| B: on the back | 14 | 20 | 212 | 4 of 7 (1.05 to 2.26 mm, one via each) |
+
+- Three capacitors stay open in arm B. Pin 30 faces ST's RF strip. Pins 68 and 1 end in ST's stubs in U301's
+  corner, and the router allows no via under a body.
+- The passes simple, short and long ran in both arms; pass 5 did not. The figures are mid-chain: they do not compare
+  with r2's 23 open connections and 6 pins short.
+- The cost at JLCPCB, five boards, assembly fees without parts and boards (76 BOM lines, 49 of them extended; help
+  page "PCB Assembly Cost", dated 2026-10-22): Economic, top side only, $160.14; Standard, top side only, $166.97;
+  Standard, both sides, $200.74. Parts on the back need Standard: $40.60 more than Economic.
+- Parts on the back stay the owner's decision (D-048). The step refuses r2 itself.
+
 ## 7. What changed on r2
 
 1. **Three signals dropped through the schematic** (owner, 2026-12-06): ENC_L_Z (PC5), ENC_R_Z (PC3) and DRV_NSTALL
@@ -306,15 +330,14 @@ Three things need a decision. None is applied to r2.
 
 ### 8.1 Test pads to remove
 
-r2 has 45 test pads. The owner allowed some to go (2026-12-06). These seven are proposed, each with its reason:
+r2 had 45 test pads. TP701, TP702 and TP703 left the schematic with the IMU's own bus (D-074), so 42 are left. The
+owner allowed some to go (2026-12-06). These five are proposed, each with its reason:
 
 | Pad | Net | mm from U301 | Why it can go |
 |---|---|---|---|
 | TP501 | SENSE_A | 68 | Open. Its link would cut TI's pour. A stub on a Kelvin node adds error; probe at R509 pad 1. |
 | TP502 | SENSE_B | 63 | As TP501; probe at R512 pad 1. |
 | TP301 | NRST | 13 | NRST is on J301 pin 12 and C317. Its link is one of the open connections. |
-| TP701 | IMU_SCK | 8 | Inside the crowded square round U301. Probe at R705 (33 Ω, in series). |
-| TP702 | IMU_MOSI | 13 | Inside the same square. The net has no other access but U701 pin 24. |
 | TP706 | FLASH_NCS | 16 | Its track fences C306's ground pad. Probe at R702 or U702 pin 1 (SOIC). |
 | TP804 | GND | 47 | Open. Five other ground pads stay (TP105, TP203, TP516, TP517, TP606). |
 
@@ -359,21 +382,17 @@ guard, `r2_place.py` gets the two spots and `r2_power.py` builds the pour from `
 
 ### 8.3 The IMU's pins
 
-Four IMU lines would leave U301 facing their part with this map. Each new pin carries the function (ST DS11929,
+D-074 put the IMU on SPI1 in the schematic: IMU_SCK, IMU_MOSI and IMU_MISO are gone. The board is not changed yet;
+its layout is the owner's (2026-12-07). Two IMU lines still leave U301 on its west side, 142° off their part. This map would turn them to the south side (ST DS11929,
 `pin-data/stm32wb55rgvx_vfqfpn68.csv`):
 
 | Signal | Today | Proposed | Function on the new pin |
 |---|---|---|---|
-| IMU_SCK | PB13 (pin 47, west) | PD1 (pin 62, south) | SPI2_SCK |
-| IMU_MOSI | PB15 (pin 49, west) | PC3 (pin 12, east) | SPI2_MOSI; free since ENC_R_Z went |
 | IMU_NCS | PB12 (pin 46, west) | PD0 (pin 61, south) | GPIO |
 | IMU_INT | PC6 (pin 50, west) | PC12 (pin 60, south) | EXTI12 |
-| IMU_MISO | PB14 (pin 48, west) | stays | SPI2_MISO exists only on PB14 and PC2; PC2 holds ENC_L_B (LPTIM1_IN2) |
 
-On a scratch copy the four lines' off-side angle falls from 142° to 48–56°. Pins on the wrong side fall from 22 to 18
-of 35. The console (USART1 on PB6 / PB7 or PA9 / PA10 only) has no west-side pin, so J301's lines keep their turn.
-
-It is not routed. A map that scored better routed worse once (D-072, e1), so the routed count decides, not the score.
+Both lines are routed today. The map is not routed. A map that scored better routed worse once (D-072, e1), so the
+routed count decides, not the score.
 **Gate:** the owner approves the map before a routed trial. The firmware's new target follows the accepted map.
 
 ### 8.4 A parity gap that was there before
