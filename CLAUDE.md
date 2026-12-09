@@ -48,7 +48,7 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
   The decided exceptions on r2: the tab's outline is an arched ear (D-076); U301's decoupling (D-084) and its SMPS
-  parts and BOOT0 pull-down (D-090) on the back; ST's strip pours, L2 cut-out and keep-outs cut to the RF corridor
+  parts and BOOT0 pull-down (D-090) on the back, except C318, on ST's land with ST's track and via (D-093); ST's strip pours, L2 cut-out and keep-outs cut to the RF corridor
   x −25.0..−10.66 (D-088). The RF line's copper and its references stay ST's.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
   (D-039, `docs/nfc.md`), under the same rule. The decided exception on r2: the coil is ours, round, in the right ear
@@ -72,8 +72,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/check_pinmap.py`: pin map validation.
 - `python3 scripts/gcpw.py`: 50 Ω GCPW width/gap for the stack-up (`docs/rf.md`).
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
-- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2, C318 on the back, against
-  ST's MB1355 with it on top, as a sum of partial inductances (D-090); writes `simulation/results/smps_loop.json`.
+- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2, C318 on ST's land (D-093)
+  and on the back (D-090), against ST's MB1355, as a sum of partial inductances; writes `simulation/results/smps_loop.json`.
 - `python3 scripts/nfc_round_coil.py`: r2's round NFC coil (D-079): inductance by two methods, f0 with ST's capacitors,
   `simulation/results/nfc_round_coil.json` and the footprint `NFC_Coil_Round_26.6mm`. It writes nothing when a check fails.
 - `python3 scripts/nfc_field.py [--tests] [--no-convergence] [--picture]`: r2's round coil at 13.56 MHz, alone and
@@ -213,13 +213,14 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     copy +5 mm and AE801's footprint replaced in place; `--caps-back`: U301's decoupling to the back under its pins
     (`r2_escape.py`'s placer, in passes). It refuses a step that is done or a board it doesn't recognise, and saves with
     every track's and via's own net (stale fills otherwise rename moved vias).
-  - `python3 scripts/pcb/r2_planes.py --back | --mcu-vias | --strip | --planes | --decoupling [--board PATH]` (one shot
-    each, in that order, D-088 to D-092), after the plugin's `sync.py` on the owner's 4376cf2 with D-087's schematic.
+  - `python3 scripts/pcb/r2_planes.py --back | --mcu-vias | --strip | --planes | --decoupling | --c318 [--board PATH]`
+    (one shot each, in that order, D-088 to D-093), after the plugin's `sync.py` on the owner's 4376cf2 with D-087's schematic.
     `--back`: U301's SMPS parts and R302 to the back with their copper taken up, every test pad to the back, the
     BATTERY_BACK rule area restored (pours that carried its name renamed); `--mcu-vias`: GND vias in U301's exposed
     pad; `--strip`: ST's strip pours, L2 cut-out and keep-outs cut to the RF corridor, its sides stitched; `--planes`:
     L2_GND over the board, L3_+3V3 with the L3_VBAT and L3_+5V islands and their feed vias; `--decoupling`: U301's
-    GND / +3V3 pins and back-side pads joined to their planes, sharing a via where a pin and a pad meet. Each step
+    GND / +3V3 pins and back-side pads joined to their planes, sharing a via where a pin and a pad meet; `--c318`: C318
+    back on top on ST's C24 land with ST's VDDSMPS track and via, its back-side copper taken up. Each step
     writes nothing when a check fails and saves as `r2_moves.save` does. Under KiCad 10's SWIG a zone made with
     `pcbnew.ZONE(other)` hangs the zone filler: build new zones from `pcbnew.ZONE(board)`.
 - r2's copper (D-069), in order:
@@ -274,6 +275,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     whether a legal path exists now, or how far the enclosed end's pocket goes and what stands on its border.
   - `python3 scripts/pcb/r2_shots.py [--board PATH] [--out DIR] [--name NAME]`: two pictures (board, U301 zoom) of the
     pins that reach their parts and those that do not.
+  - `python3 scripts/pcb/r2_pinout.py [--board PATH] [--out FILE]`: U301's 68 pins, top view, each with its number, net
+    and port, coloured by block, over the copper round it (`docs/images/r2/u301_pins.png`). Reads only.
   - `python3 scripts/pcb/r2_escape.py --take-up REGEX --board PATH`: scratch only, a what-if before a schematic drop.
   - `python3 scripts/pcb/r2_escape.py --caps-back --board PATH`: scratch only, U301's seven decoupling capacitors on
     the back under their pins. The trial stopped with no verdict (`docs/relayout.md` §6).

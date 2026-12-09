@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""U301's SMPS input loop (VDDSMPS pin 44 -> C318 100 nF -> ground -> VSSSMPS pin 42): r2 with C318 on the back (D-090)
-against ST's MB1355, where the same capacitor (ST's C24) sits on top. AN5165 Rev 11 §5.3.2 asks for ESL <= 2.0 nH.
+"""U301's SMPS input loop (VDDSMPS pin 44 -> C318 100 nF -> ground -> VSSSMPS pin 42) against ST's MB1355, where the
+same capacitor is C24, on top. r2's two cases: C318 on the back (D-090, the record) and C318 back on ST's land with ST's
+copper (D-093, the board). AN5165 Rev 11 §5.3.2 asks for ESL <= 2.0 nH.
 
 Model: the loop's inductance as the sum of its pieces' partial inductances, the same way for both boards.
   - a via:    L = 5.08 h [ln(4h/d) + 1] nH, h (barrel length the current runs) and d (drill) in inches
@@ -8,12 +9,14 @@ Model: the loop's inductance as the sum of its pieces' partial inductances, the 
   - a track:  L = 0.2 nH/mm * len * ln(8h/w + w/(4h)), h the height over the ground plane (L2), w the width
               (microstrip over a plane, w/h <= 1; Wheeler's narrow-strip form);
   - the capacitor: ESL_0402, the same on both boards (ASSUMPTION, it cancels in the comparison).
-The sum ignores the mutual inductance between pieces that carry opposite currents. It lowers both loops; r2's more,
-as its two vias run side by side 0.8 mm apart. Read the result as a comparison, not as an absolute value.
+The sum ignores the mutual inductance between pieces that carry opposite currents. It lowers every loop; r2's back
+case more, as its two vias run side by side 0.8 mm apart. Read the result as a comparison, not as an absolute value.
+Each loop closes through pin 42 (VSSSMPS): on ST's board its 0.2 mm track to a GND via 0.72 mm away, on r2 its 0.15 mm
+stub to a GND via 0.6 mm away (r2_planes.py --decoupling); between the two vias the current runs on L2 (not counted).
 
 Geometry. ST's: from scripts/pcb/mb1355_rf.json (MB1355.PcbDoc), its stack-up L1->L2 18 mil. r2's: the copper that
-scripts/pcb/r2_planes.py --decoupling (D-092) lays, on JLC04161H-7628 (docs/layout.md: L1 0.035 / 0.2104 / L2 0.0152 /
-1.065 / L3 0.0152 / 0.2104 / L4 0.035 mm).
+scripts/pcb/r2_planes.py --decoupling (D-092, back) and --c318 (D-093, top) lay, on JLC04161H-7628 (docs/layout.md:
+L1 0.035 / 0.2104 / L2 0.0152 / 1.065 / L3 0.0152 / 0.2104 / L4 0.035 mm).
 Run: python3 simulation/smps_loop.py -> simulation/results/smps_loop.json
 """
 
@@ -39,15 +42,24 @@ def track(length_mm, width_mm, height_mm):
     return 0.2 * length_mm * math.log(8 * height_mm / width_mm + width_mm / (4 * height_mm))
 
 
-def st_loop():
-    """ST's C24 (our C318): pin 44 -> 0.25 mm track -> C24 pad 1; C24 pad 2 -> GND via 0.3 / 0.2 -> L2."""
+def st_data():
     data = json.loads((ROOT / "scripts/pcb/mb1355_rf.json").read_text())
+    tracks = [t for t in data["tracks"] if t["net"] == "NetC23_1" and t["width"] == 0.25]
+    return data, sum(math.dist(t["start"], t["end"]) for t in tracks)
+
+
+def st_loop():
+    """ST's C24 (our C318): pin 44 -> 0.25 mm track -> C24 pad 1; C24 pad 2 -> GND via 0.3 / 0.2 -> L2; L2 -> pin 42's
+    GND via 0.3 / 0.2 -> 0.2 mm track -> pin 42."""
+    data, length = st_data()
     h12 = 18 * 0.0254                                   # L1 -> L2, 18 mil (MB1355 stack-up)
     pin = tuple(data["mcu"]["pads"]["44"])
+    pin42 = tuple(data["mcu"]["pads"]["42"])
+    ret = next(t for t in data["tracks"] if t["net"] == "GND" and t["layer"] == "F.Cu" and pin42 in
+               (tuple(t["start"]), tuple(t["end"])) and any(v["at"] in (t["start"], t["end"]) for v in data["vias"]))
+    ret_via = next(v for v in data["vias"] if v["at"] in (ret["start"], ret["end"]))
     cap = next(p for p in data["parts"] if p["st"] == "C24")
     pads = {n: (x, y) for n, x, y in cap["pads"]}
-    tracks = [t for t in data["tracks"] if t["net"] == "NetC23_1" and t["width"] == 0.25]
-    length = sum(math.dist(t["start"], t["end"]) for t in tracks)
     gnd = min((v for v in data["vias"] if v["net"] == "GND"), key=lambda v: math.dist(v["at"], pads["2"]))
     pieces = {
         "pin 44 -> C24, 0.25 mm track on L1": track(length, 0.25, h12),
@@ -55,44 +67,75 @@ def st_loop():
         f"C24 pad 2 -> GND via, {math.dist(gnd['at'], pads['2']):.2f} mm on L1": track(math.dist(gnd["at"], pads["2"]),
                                                                                          0.3, h12),
         f"GND via {gnd['size']} / {gnd['drill']} L1 -> L2": via(h12, gnd["drill"]),
+        f"pin 42's GND via {ret_via['size']} / {ret_via['drill']}, L2 -> L1": via(h12, ret_via["drill"]),
+        f"pin 42's {ret['width']} mm track on L1": track(math.dist(ret["start"], ret["end"]), ret["width"], h12),
     }
     return pieces, {"track_mm": round(length, 3), "pin": pin}
 
 
-def r2_loop():
-    """r2's C318 on the back (r2_planes.py --decoupling): pin 44 -> F.Cu stub -> via 0.45 / 0.2 -> B.Cu stub -> C318
-    pad 1; C318 pad 2 -> B.Cu stub -> GND via 0.45 / 0.2 -> L2; L2 -> pin 42's via 0.25 / 0.15 -> F.Cu stub -> pin 42."""
-    pin44, pin42 = (-21.5, 96.83), (-21.5, 97.63)            # U301 pads (board, design frame)
-    joint, c318_1, c318_2 = (-22.649, 96.826), (-22.95, 97.2), (-22.95, 96.0)
-    gnd_via, pin42_via = (-22.65, 96.001), (-22.099, 97.626)
+PIN44, PIN42 = (-21.499, 96.826), (-21.499, 97.626)       # U301's pads on r2 (design frame, mm)
+PIN42_VIA = (-22.099, 97.626)                             # pin 42's GND via 0.25 / 0.15 (r2_planes.py --decoupling)
+
+
+def pin42_return():
+    return {
+        "pin 42's via 0.25 / 0.15, L2 -> L1": via(L2 - L1, 0.15),
+        "pin 42's 0.15 mm stub on L1": track(math.dist(PIN42, PIN42_VIA), 0.15, L2 - L1),
+    }
+
+
+def r2_top():
+    """r2's C318 on ST's land (r2_planes.py --c318, D-093): pin 44 -> ST's 0.25 mm track on L1 -> C318 pad 1; C318 pad 2
+    -> the GND via 0.45 / 0.2 its ring touches (C309's, r2_planes.py --decoupling; ST's own via there has no room
+    beside it) -> L2; L2 -> pin 42's via."""
+    _, length = st_data()                                  # ST's track, copied as it is
+    c318_2, gnd_via = (-23.605, 96.175), (-24.05, 96.001)
     pieces = {
-        "pin 44 -> via, 0.15 mm stub on L1": track(math.dist(pin44, joint), 0.15, L2 - L1),
+        "pin 44 -> C318, ST's 0.25 mm track on L1": track(length, 0.25, L2 - L1),
+        "C318 (ESL, ASSUMPTION)": ESL_0402,
+        f"C318 pad 2 -> GND via, {math.dist(c318_2, gnd_via):.2f} mm on L1": track(math.dist(c318_2, gnd_via), 0.45,
+                                                                                  L2 - L1),
+        "GND via 0.45 / 0.2, L1 -> L2": via(L2 - L1, 0.2),
+    }
+    pieces.update(pin42_return())
+    return pieces
+
+
+def r2_back():
+    """r2's C318 on the back (r2_planes.py --decoupling, D-090; the record): pin 44 -> F.Cu stub -> via 0.45 / 0.2 ->
+    B.Cu stub -> C318 pad 1; C318 pad 2 -> B.Cu stub -> GND via 0.45 / 0.2 -> L2; L2 -> pin 42's via."""
+    joint, c318_1, c318_2 = (-22.649, 96.826), (-22.95, 97.2), (-22.95, 96.0)
+    gnd_via = (-22.65, 96.001)
+    pieces = {
+        "pin 44 -> via, 0.15 mm stub on L1": track(math.dist(PIN44, joint), 0.15, L2 - L1),
         "via 0.45 / 0.2, L1 -> L4": via(L4 - L1, 0.2),
         "via -> C318 pad 1, 0.25 mm stub on L4": track(math.dist(joint, c318_1), 0.25, L4 - L2),
         "C318 (ESL, ASSUMPTION)": ESL_0402,
         "C318 pad 2 -> GND via, 0.25 mm stub on L4": track(math.dist(c318_2, gnd_via), 0.25, L4 - L2),
         "GND via 0.45 / 0.2, L4 -> L2": via(L4 - L2, 0.2),
-        "pin 42's via 0.25 / 0.15, L2 -> L1": via(L2 - L1, 0.15),
-        "pin 42's 0.15 mm stub on L1": track(math.dist(pin42, pin42_via), 0.15, L2 - L1),
     }
+    pieces.update(pin42_return())
     return pieces
 
 
 def main():
     st, st_geo = st_loop()
-    ours = r2_loop()
     out = {"model": "sum of partial inductances (no mutual), nH", "limit_nH": LIMIT, "esl_0402_nH": ESL_0402,
            "st_mb1355": {k: round(v, 3) for k, v in st.items()}, "st_total_nH": round(sum(st.values()), 2),
-           "st_geometry": st_geo,
-           "r2_back": {k: round(v, 3) for k, v in ours.items()}, "r2_total_nH": round(sum(ours.values()), 2)}
-    out["r2_over_st"] = round(out["r2_total_nH"] / out["st_total_nH"], 2)
-    for name, pieces, total in (("ST MB1355, C24 on top", st, out["st_total_nH"]),
-                                ("r2, C318 on the back", ours, out["r2_total_nH"])):
+           "st_geometry": st_geo}
+    cases = [("ST MB1355, C24 on top", "st", st)]
+    for key, name, pieces in (("r2_top", "r2, C318 on ST's land (D-093, the board)", r2_top()),
+                              ("r2_back", "r2, C318 on the back (D-090, the record)", r2_back())):
+        out[key] = {k: round(v, 3) for k, v in pieces.items()}
+        out[f"{key}_total_nH"] = round(sum(pieces.values()), 2)
+        out[f"{key}_over_st"] = round(out[f"{key}_total_nH"] / out["st_total_nH"], 2)
+        cases.append((name, key, pieces))
+    for name, key, pieces in cases:
         print(name)
         for k, v in pieces.items():
             print(f"  {v:5.2f} nH  {k}")
-        print(f"  {total:5.2f} nH  total (AN5165: <= {LIMIT} nH)")
-    print(f"r2 / ST: {out['r2_over_st']}")
+        print(f"  {out[key + '_total_nH']:5.2f} nH  total (AN5165: <= {LIMIT} nH)"
+              + (f", {out[key + '_over_st']} x ST" if key != "st" else ""))
     path = ROOT / "simulation/results/smps_loop.json"
     path.write_text(json.dumps(out, indent=1) + "\n")
     print(f"written {path.relative_to(ROOT)}")

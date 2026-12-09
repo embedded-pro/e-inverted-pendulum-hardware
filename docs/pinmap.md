@@ -54,6 +54,8 @@ the supply (VDD, VDDRF, VSSRF), RF1 and OSC_OUT.
 
 Free since D-087: PA3–PA9, PB10, PB11, PC4. Free before: PB1, PB2, PB15, PC5, PC11, PC14, PC15 (no LSE, D-082), PE4.
 
+Every pin on r2, top view, with its net and port: `docs/images/r2/u301_pins.png` (`scripts/pcb/r2_pinout.py`).
+
 New signals for the firmware's board target:
 
 | Signal | Pin | Use |

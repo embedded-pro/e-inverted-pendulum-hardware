@@ -11,7 +11,7 @@ Raw simulator output goes to `work/`, which is gitignored. Findings are in `REPO
 | S3 | `bus.py` | Bus ripple, battery sag, UVLO margins | done |
 | S4 | `rails.py` | Buck by equations, LDO with the TI model | done (buck dynamics: bench) |
 | S5 | `analog.py` | VBAT ADC settling and accuracy, encoder edges | done |
-| S6 | `smps_loop.py` | U301's SMPS input loop with C318 on the back, against ST's MB1355 (partial-inductance sum, no SPICE, D-090) | done (risk open) |
+| S6 | `smps_loop.py` | U301's SMPS input loop: C318 on ST's land (D-093) and on the back (D-090), against ST's MB1355 (partial-inductance sum, no SPICE) | done (0.74 × ST's) |
 
 Requirements: Python 3 with numpy, scipy and matplotlib; ngspice ≥ 42 for S1–S5. TI models (S4) are not
 committed (TI copyright); fetch them first.

@@ -136,11 +136,14 @@ appropriate pins on the underside of the PCB", and MB1355 has C19, C20, C32, C33
 | C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin |
 | FB301 | VDDA 14 | 6.85 mm | 4.07 mm |
 
-C309, C314 and C318 stayed on top on ST's lands under D-084. Since D-090 they, L301, L302 and R302 are on the back
-too, at the owner's request (`scripts/pcb/r2_planes.py --back`). The SMPS input loop wants ESL ≤ 2.0 nH (AN5165 Rev 11
-§5.3.2); `simulation/smps_loop.py` puts C318's loop on the back at 1.83 × ST's top-side one (4.51 against 2.46 nH, the
-same partial-inductance sum for both; it overestimates both). Measure VDDSMPS ripple and the radio's spectrum on the
-first board; the remedy is C318 back on ST's lands. The board is assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
+C309, C314 and C318 stayed on top on ST's lands under D-084. Since D-090 C309, C314, L301, L302 and R302 are on the
+back, at the owner's request (`scripts/pcb/r2_planes.py --back`). C318 went with them and came back (D-093,
+`r2_planes.py --c318`): it sits on ST's C24 land with ST's 0.25 mm VDDSMPS track from pin 44 and ST's via beside its
++3V3 pad; its ground pad reaches L2 through C309's ground via, which overlaps it (ST's two ground vias there: one has no
+room beside C309's, the other would float without ST's F.Cu ground pour). The SMPS input loop wants ESL ≤ 2.0 nH
+(AN5165 Rev 11 §5.3.2); `simulation/smps_loop.py`, the same partial-inductance sum for every case, closed through pin 42:
+ST's 3.17 nH, r2's 2.35 nH (0.74 × ST's: our L1-to-L2 is thinner), C318 on the back 4.51 nH (1.42 ×). The sum
+overestimates all three. The board is assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
 `docs/relayout.md` §6).
 
 ## Stack-up and the RF line

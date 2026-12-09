@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""r2's planes and back side, after the owner's 4376cf2 (D-088 to D-092): five one-shot steps, in this order.
+"""r2's planes and back side, after the owner's 4376cf2 (D-088 to D-093): six one-shot steps, in this order.
 
     python3 scripts/pcb/r2_planes.py --back       [--board PATH]   D-090, D-091
     python3 scripts/pcb/r2_planes.py --mcu-vias   [--board PATH]   D-092
     python3 scripts/pcb/r2_planes.py --strip      [--board PATH]   D-088
     python3 scripts/pcb/r2_planes.py --planes     [--board PATH]   D-089
     python3 scripts/pcb/r2_planes.py --decoupling [--board PATH]   D-092
+    python3 scripts/pcb/r2_planes.py --c318       [--board PATH]   D-093
 
 Start from the owner's 4376cf2 with the schematic of D-087 (U301's signals off its antenna side) synced by the plugin's
 pcb-placement/sync.py. Nothing is routed here but the plane feeds' own stubs.
@@ -31,6 +32,11 @@ pcb-placement/sync.py. Nothing is routed here but the plane feeds' own stubs.
               of the pin, B.Cu stub into the pad, PAIR_REACH), or gets a via of its own; U301's pins left over get one
               each. Stubs run at multiples of 45°; no via under a paste window, no +3V3 via inside the RF corridor
               (ST's copy, D-037): those pads are reported for the owner.
+  --c318:     C318 back on top on ST's land (MB1355's C24) with ST's copper for it: the 0.25 mm VDDSMPS track from
+              pin 44 and the via beside its +3V3 pad (L3, and C309 on the back through it), at ST's 0.1 mm; ST's ground
+              vias beside its ground pad only where one touches the pad and clears the rest at CLEARANCE (none on r2:
+              C309's ground via, from --decoupling, overlaps the pad and carries it to L2). Its back-side copper from
+              --decoupling goes. The SMPS input loop is ST's again (D-093).
 
 Every step writes nothing when a check fails. Before the board is written, every zone is unfilled, every track and via
 gets its own net back and the zones are filled again (stale fills rename vias, r2_moves.save).
@@ -169,7 +175,7 @@ class Fit:
             self.shrunk[margin] = grown(self.outline, -margin)
         return self.shrunk[margin].Contains(at)
 
-    def via(self, at, net, size, own=(), courts=True):
+    def via(self, at, net, size, own=(), courts=True, clearance=CLEARANCE):
         dia, drill = size
         ring = pcbnew.SHAPE_CIRCLE(at, MM(dia) // 2)
         hole = pcbnew.SHAPE_CIRCLE(at, MM(drill) // 2)
@@ -186,7 +192,7 @@ class Fit:
             for layer in COPPER:
                 if it.IsOnLayer(layer):
                     sh = it.GetEffectiveShape(layer)
-                    if sh.Collide(ring, MM(CLEARANCE)) or sh.Collide(hole, MM(HOLE_TO_COPPER)):
+                    if sh.Collide(ring, MM(clearance)) or sh.Collide(hole, MM(HOLE_TO_COPPER)):
                         return False
         if any(z.Outline().Collide(ring, 0) for z in self.no_via):
             return False
@@ -841,6 +847,132 @@ def decoupling(board):
     print(f"{len(made)} plane vias at U301's decoupling; no room for {len(lost)}: {', '.join(lost) or '-'}")
 
 
+# --c318 -------------------------------------------------------------------------------------------------------------
+
+C318_ST = "C24"           # MB1355's part for our C318 (scripts/pcb/mb1355_rf.json)
+C318_NET = "NetC23_1"     # ST's VDDSMPS net (our +3V3)
+C318_TRACK = 0.25         # mm, ST's VDDSMPS track from pin 44 to C24 (the 0.5 mm one goes on to C23, our C309: back)
+C318_GND_REACH = 0.5      # mm, ST's ground vias beside C24's ground pad
+ST_CLEARANCE = 0.1        # mm, ST's rule, which the DRU grants C318 and the SMPS nets (D-037, D-046); a ground via
+                          # is neither, so it gets the classes' CLEARANCE and must touch C318's ground pad itself
+
+
+def st_frame(mcu):
+    """ST's board coordinates to r2's: rf_block's to_ours plus the offset that puts U301's pads on ST's U1 pads."""
+    import rf_block as RB
+    st = RB.DATA["mcu"]["pads"]
+    pads = {p.GetNumber(): p.GetPosition() for p in mcu.Pads() if p.GetNumber() in st}
+    dx = sum(pads[n].x - RB.to_ours(*st[n]).x for n in pads) / len(pads)
+    dy = sum(pads[n].y - RB.to_ours(*st[n]).y for n in pads) / len(pads)
+
+    def to_r2(x, y):
+        v = RB.to_ours(x, y)
+        return pcbnew.VECTOR2I(int(round(v.x + dx)), int(round(v.y + dy)))
+
+    worst = max((pads[n] - to_r2(*st[n])).EuclideanNorm() for n in pads)
+    if worst > MM(0.02):
+        sys.exit(f"--c318: U301's pads are {mm(worst):.3f} mm off ST's U1 pads; this is not ST's corner")
+    return to_r2, RB.DATA
+
+
+def c318_top(board):
+    """C318 back on ST's land (C24) with ST's copper; its back-side copper of --decoupling goes (D-093)."""
+    fp = board.FindFootprintByReference("C318")
+    if not fp.IsFlipped():
+        sys.exit("--c318: done already (C318 is on top)")
+    mcu = board.FindFootprintByReference("U301")
+    to_r2, data = st_frame(mcu)
+    others = [p for p in mcu.Pads()] + list(fp.Pads())
+
+    def ends_on(point, pads):
+        return any(p.HitTest(point) for p in pads)
+
+    # 1. its copper on the back: each B.Cu stub into its pads, and the via at the stub's far end with every track there
+    #    when all of them are stubs from its pads or U301's (the pin-44 joint)
+    gone = {}
+    for t in list(board.GetTracks()):
+        if t.GetClass() == "PCB_VIA" or t.GetLayer() != pcbnew.B_Cu:
+            continue
+        for a, b in ((t.GetStart(), t.GetEnd()), (t.GetEnd(), t.GetStart())):
+            if not ends_on(a, fp.Pads()) or ends_on(b, fp.Pads()):
+                continue
+            gone[t.m_Uuid.AsString()] = t
+            for v in board.GetTracks():
+                if v.GetClass() != "PCB_VIA" or v.GetNetCode() != t.GetNetCode() or (v.GetPosition() - b).EuclideanNorm() > 1000:
+                    continue
+                at_via = [u for u in board.GetTracks() if u.GetClass() != "PCB_VIA" and u.GetNetCode() == v.GetNetCode()
+                          and (u.GetStart() == v.GetPosition() or u.GetEnd() == v.GetPosition())]
+                far = [u.GetEnd() if u.GetStart() == v.GetPosition() else u.GetStart() for u in at_via]
+                if all(ends_on(e, others) for e in far):
+                    gone[v.m_Uuid.AsString()] = v
+                    gone.update({u.m_Uuid.AsString(): u for u in at_via})
+    for item in gone.values():
+        RM.drop(board, item)
+    print(f"taken up: {len(gone)} tracks and vias of C318 on the back")
+
+    # 2. C318 on ST's C24 land, top, every pad on ST's pad of the same net
+    part = next(p for p in data["parts"] if p["st"] == C318_ST)
+    nets = data["st_parts"][C318_ST]["pads"]
+    want = [(to_r2(x, y), data["net_map"].get(nets[n], nets[n])) for n, x, y in part["pads"]]
+    fp.SetLocked(False)
+    fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    fp.SetPosition(to_r2(*part["at"]))
+    for extra in (0.0, 180.0):
+        fp.SetOrientationDegrees(part["rot"] + extra)
+        if all(any((p.GetPosition() - at).EuclideanNorm() < MM(0.01) and short(p.GetNetname()) == net for p in fp.Pads())
+               for at, net in want):
+            break
+    else:
+        sys.exit("--c318: no orientation puts C318's pads on ST's C24 pads with the same nets")
+    print(f"C318 on top at {D(fp.GetPosition())}, {fp.GetOrientationDegrees():.0f} deg (ST's C24)")
+
+    # 3. ST's copper for C24: the VDDSMPS track from pin 44 and the via beside pad 1 (to L3's +3V3, so C309 on the back
+    #    and the plane join), at ST's clearance; ST's ground vias beside pad 2 (to L2) where one touches the pad and
+    #    clears the rest at the classes' clearance (on ST's board the F.Cu ground pour joins them; r2 has none there)
+    fit = Fit(board)
+    plus, gnd = board.FindNet("+3V3").GetNetCode(), board.FindNet("GND").GetNetCode()
+    pad2 = next(to_r2(x, y) for n, x, y in part["pads"] if nets[n] == "GND")
+    gnd_pad = next(p for p in fp.Pads() if p.GetNetCode() == gnd)
+
+    def on_pad(at, size):
+        return gnd_pad.GetEffectiveShape(pcbnew.F_Cu).Collide(pcbnew.SHAPE_CIRCLE(at, MM(size[0]) // 2), 0)
+    made, skipped = [], []
+    for t in data["tracks"]:
+        if t["net"] != C318_NET or t["width"] != C318_TRACK:
+            continue
+        a, b = to_r2(*t["start"]), to_r2(*t["end"])
+        if not fit.track(a, b, t["width"], pcbnew.F_Cu, plus, ST_CLEARANCE):
+            sys.exit(f"--c318: ST's VDDSMPS track {D(a)} -> {D(b)} no longer fits")
+        made.append(make_track(board, a, b, t["width"], pcbnew.F_Cu, plus))
+    for v in data["vias"]:
+        at = to_r2(*v["at"])
+        if v["net"] == C318_NET:
+            net = plus
+        elif v["net"] == "GND" and (at - pad2).EuclideanNorm() <= MM(C318_GND_REACH):
+            net = gnd
+        else:
+            continue
+        size = (v["size"], v["drill"])
+        if net == gnd and not on_pad(at, size):
+            skipped.append(("GND", D(at), "off the pad"))
+        elif fit.via(at, net, size, own=("C318", "U301"), courts=False,
+                     clearance=ST_CLEARANCE if net == plus else CLEARANCE):
+            made.append(make_via(board, at, net, size))
+        else:
+            skipped.append((short(board.FindNet(net).GetNetname()), D(at), "no room"))
+    for item in made:
+        fit.add(item)
+    print(f"ST's copper for C24: {sum(1 for m in made if m.GetClass() != 'PCB_VIA')} track segments, "
+          f"{sum(1 for m in made if m.GetClass() == 'PCB_VIA')} vias" + (f"; no room for {skipped}" if skipped else ""))
+    if not any(m.GetClass() == "PCB_VIA" and m.GetNetCode() == plus for m in made):
+        sys.exit("--c318: ST's VDDSMPS via doesn't fit; C309 would lose its path to pin 44")
+    grounds = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd
+               and on_pad(t.GetPosition(), (mm(t.GetWidth(pcbnew.F_Cu)),))]
+    if not grounds:
+        sys.exit("--c318: no ground via touches C318's ground pad")
+    print("C318's ground pad on L2 through " + ", ".join(f"the via at {D(t.GetPosition())}" for t in grounds))
+
+
 def report(board):
     for z in board.Zones():
         if z.GetIsRuleArea() or z.GetLayer() not in (pcbnew.In1_Cu, pcbnew.In2_Cu):
@@ -853,7 +985,7 @@ def report(board):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     steps = parser.add_mutually_exclusive_group(required=True)
-    for name in ("back", "mcu-vias", "strip", "planes", "decoupling"):
+    for name in ("back", "mcu-vias", "strip", "planes", "decoupling", "c318"):
         steps.add_argument(f"--{name}", action="store_true")
     parser.add_argument("--board", type=pathlib.Path, default=r2_seed.TARGET, help="a copy of r2's board")
     args = parser.parse_args()
@@ -869,6 +1001,8 @@ def main():
         strip(board)
     elif args.decoupling:
         decoupling(board)
+    elif args.c318:
+        c318_top(board)
     else:
         planes(board, path)
     RM.save(board, path, nets)

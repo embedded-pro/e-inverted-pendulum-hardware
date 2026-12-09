@@ -242,19 +242,20 @@ open-collector encoder needs a 2.2k or 1k pull-up (D-016 default is push-pull).
 
 ## S6: U301's SMPS input loop (`smps_loop.py`)
 
-The owner moved U301's SMPS parts to the back (D-090). VDDSMPS pin 44 now reaches C318 (100 nF) through a via 1.55 mm
-long, and C318's ground reaches L2 through a second via 1.32 mm long. ST's C24, the same part on MB1355, sits on top
-with one 0.46 mm via to L2. The script sums each loop's partial inductances the same way for both boards:
+The owner moved U301's SMPS parts to the back (D-090); C318 (100 nF on VDDSMPS) came back to ST's land on top
+(D-093). The loop runs pin 44 → C318 → ground → L2 → pin 42 (VSSSMPS). The script sums each loop's partial inductances
+the same way for every case, each closed through pin 42's own via:
 
 | Loop | Sum | Pieces |
 |---|---|---|
-| ST's MB1355, C24 on top | 2.46 nH | 3.0 mm of 0.25 mm track 1.63, ESL 0.40, ground via 0.29 nH |
-| r2, C318 on the back | 4.51 nH | the two vias 1.38 + 1.12, stubs 1.47, ESL 0.40, pin 42's via 0.13 nH |
+| ST's MB1355, C24 on top | 3.17 nH | 3.0 mm of 0.25 mm track 1.63, ESL 0.40, ground via 0.29 + stub 0.13, pin 42's via 0.29 + track 0.42 nH |
+| **r2, C318 on ST's land (D-093, the board)** | **2.35 nH** | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ground via 0.12 + 0.48 mm to it 0.15, pin 42's via 0.13 + stub 0.31 nH |
+| r2, C318 on the back (D-090, the record) | 4.51 nH | the two vias 1.38 + 1.12, stubs 1.17, ESL 0.40, pin 42's via 0.13 + stub 0.31 nH |
 
 AN5165 Rev 11 §5.3.2 asks for ≤ 2.0 nH. The sum ignores mutual inductance and puts ST's own layout above the limit, so
-it overestimates. The finding is the ratio: **r2's loop is about 1.8 × ST's.** The capacitor's ESL (0.4 nH) is an
-**ASSUMPTION**, the same on both boards. Open: measure VDDSMPS ripple and the radio's spectrum on the first board; the
-remedy is C318 back on ST's lands.
+it overestimates. The finding is the ratio: **r2's loop is 0.74 × ST's**; the back position was 1.42 × (D-090 quoted
+1.83 × against ST's loop without its pin-42 return). The capacitor's ESL (0.4 nH) is an **ASSUMPTION**, the same on
+every case.
 
 ## Changes made to the schematic in Phase 2
 
