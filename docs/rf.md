@@ -123,10 +123,12 @@ and two more are ST's: C304 on VBAT (AN5165 Fig. 9, C7–C10) and C317 on NRST (
 VDDUSB, in neither figure: it is gone (D-083). DS11929 asks for the caps "as close as possible to (or below) the
 appropriate pins on the underside of the PCB", and MB1355 has C19, C20, C32, C33, C34, L2 and C3 on its bottom. On r2
 (`scripts/pcb/r2_moves.py --caps-back`, D-084) they went to the back; U301's exposed pad was kept clear. Since D-096
-(`scripts/pcb/r2_planes.py --top`, the owner's call) they are on top again, at fixed spots 1.9–8.7 mm out, clear of
+(`scripts/pcb/r2_planes.py --top`, the owner's call) they are on top again, at fixed spots 1.9–10.2 mm out, clear of
 1.2 mm past the tips of the signal pins 1–17 and 35–68 (the lanes of D-048's two fan-out via rows): each on its own
 0.2 mm track from its pin and its own 0.25 / 0.15 mm via to its plane (one ground via per part, rf-layout §5; +3V3 vias
-at C302, C306 and FB301). r2 is assembled on one side. Centre to pin:
+at C302, C306 and FB301). On the right side the owner asked for room to route: there 2 mm or more of F.Cu past
+the tips of pins 5–17 is free of parts (R302 across the unused pins 3 / 4, C317 turned flat, the VDDA row 1.5 mm out).
+r2 is assembled on one side. Centre to pin:
 
 | Ours | Pin | r2, top (D-048) | r2, back (D-084) | r2, top (D-096, the board) |
 |---|---|---|---|---|
@@ -136,12 +138,12 @@ at C302, C306 and FB301). r2 is assembled on one side. Centre to pin:
 | C304 | VBAT 1 | 2.73 mm | 0.90 mm | 1.87 mm |
 | C306 | VDD bulk | 10.20 mm | 1.59 mm | 3.45 mm from pin 68 |
 | C307 / C308 | VDDRF 33 | 2.82 / 3.59 mm | 0.38 / 1.50 mm | 3.71 / 3.14 mm: pin 33 → C308 (100 pF) → C307 |
-| C310 / C311 | VDDA 14 | 3.00 / 7.95 mm | 1.78 / 2.33 mm | 2.41 / 6.41 mm, on a VDDA bus from pins 13 / 14 |
-| C312 / C313 | VREF+ 13 | 1.92 / 4.65 mm | 0.10 / 3.90 mm | 3.66 / 4.97 mm, on the same bus |
-| C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin | 2.03 mm |
-| FB301 | VDDA 14 | 6.85 mm | 4.07 mm | 8.73 mm, the bus's far end |
+| C310 / C311 | VDDA 14 | 3.00 / 7.95 mm | 1.78 / 2.33 mm | 3.84 / 7.90 mm, on a VDDA bus from pins 13 / 14 |
+| C312 / C313 | VREF+ 13 | 1.92 / 4.65 mm | 0.10 / 3.90 mm | 5.11 / 6.43 mm, on the same bus |
+| C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin | 3.40 mm, flat across pin 8's row |
+| FB301 | VDDA 14 | 6.85 mm | 4.07 mm | 10.23 mm, the bus's far end |
 
-R302 (BOOT0 pull-down) is on top too, 3.03 mm from pin 5. VDDRF's supply enters at C307 (power enters the far cap,
+R302 (BOOT0 pull-down) is on top too, 4.04 mm from pin 5, across the rows of the unused pins 3 / 4. VDDRF's supply enters at C307 (power enters the far cap,
 rf-layout §5): a +3V3 via beside C307 and 5.82 mm of B.Cu to the +3V3 via at (−22.557, 99.992), kept 0.5 mm from the
 RF nets (D-059); L3 under the RF box is ST's ground, so no +3V3 via goes down there. Pin 30's track leaves the pin
 straight for 0.27 mm and turns 45° away from RF1: it comes no nearer RF1 than pin 30's pad does (0.16 mm).

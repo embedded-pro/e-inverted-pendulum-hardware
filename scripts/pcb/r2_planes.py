@@ -60,8 +60,9 @@ pcb-placement/sync.py. Nothing is routed here but the plane feeds' own stubs.
               parts (TOP_SMPS) go on ST's lands, nudged off them for D-052's 0.5 mm (SMPS_NUDGE; C318 - L302 keep ST's
               0.333 mm, ST_GAPS), with ST's copper for them: SMPS_LX, SMPS_MID, VFBSMPS, the 0.5 mm +3V3 from C23 to the
               VDDSMPS via, VSSSMPS from C29 to pin 42 and into the exposed pad, and ST's ground vias on that run (ours
-              give way where ST's hole would be too near). The rest go to TOP_SPOTS, 1.9-8.7 mm out, clear of the
-              lanes the signal pins' fan-out needs (TOP_FREE past the tips of pins 1-17 and 35-68), each on its own
+              give way where ST's hole would be too near). The rest go to TOP_SPOTS, 1.9-10.2 mm out, clear of the
+              lanes the signal pins' fan-out needs (TOP_FREE past the tips of pins 1-17 and 35-68; on the right side
+              2 mm or more of F.Cu past the tips of pins 5-17, the owner's ask), each on its own
               0.2 mm track from its pin (TOP_ROUTES, the VDDA bus at BUS_Z) and its own via to its plane. The owner's
               LED_GREEN legs under the SMPS lands go to B.Cu; VDDRF is fed from C307's +3V3 pad by B.Cu to FEED_VIA
               (L3 under the RF box is ST's ground), 0.5 mm off the RF nets.
@@ -1366,13 +1367,15 @@ TOP_SPOTS = {   # ours, design mm: centre, and the net of the pad that faces the
                                                #   the square of U301's pad tips (D-052 counts it whole)
     "C304": (-12.2, 92.95, "+3V3", "+z"),
     "C306": (-11.7, 91.2, "+3V3", "-x"),
-    "R302": (-10.7, 95.53, "BOOT0", "-x"),     # 0.515 mm under C317 (D-052)
-    "C317": (-11.75, 97.3, "NRST", "-z"),
-    "C310": (-11.5, 100.151, "VDDA", "-z"),    # the VDDA row on its bus from pins 13 / 14: 10 nF, 100 nF, 1 uF, 1 uF,
-    "C312": (-10.215, 99.856, "VDDA", "-z"),   #   the ferrite last; the VDDA pads 0.15 mm over the bus so that they
-    "C313": (-8.93, 100.151, "VDDA", "-z"),    #   keep 0.5 mm from C103 (D-052)
-    "C311": (-7.38, 100.151, "VDDA", "-z"),    #   courtyards apart (0.08 mm to FB301)
-    "FB301": (-5.0, 99.376, "VDDA", "-x"),
+    # the right side (the owner, 2026-12-09): 2 mm or more of F.Cu past the tips of pins 5-17 before a part
+    "R302": (-9.7, 95.226, "BOOT0", "-x"),     # across the rows of the unused pins 3 / 4: no signal row behind it
+    "C317": (-10.33, 96.6, "NRST", "-x"),      # flat across pin 8's row, 0.23 mm under pin 9's: only pin 7's row
+                                               #   behind it; 0.505 mm under C103 (D-052)
+    "C310": (-10.0, 100.151, "VDDA", "-z"),    # the VDDA row on its bus from pins 13 / 14: 10 nF, 100 nF, 1 uF, 1 uF,
+    "C312": (-8.715, 99.856, "VDDA", "-z"),    #   the ferrite last; the VDDA pads 0.15 mm over the bus so that they
+    "C313": (-7.43, 100.151, "VDDA", "-z"),    #   keep 0.5 mm from C103 (D-052); C311 and FB301 courtyards apart
+    "C311": (-5.88, 100.151, "VDDA", "-z"),    #   (0.08 mm)
+    "FB301": (-3.5, 99.376, "VDDA", "-x"),
 }
 TOP = tuple(TOP_SPOTS)
 TOP_FREE = 1.2       # mm past each signal-side pin's tip (pins 1-17, 35-68) kept free of the new parts: D-048's two
@@ -1385,8 +1388,8 @@ TOP_ROUTES = (   # F.Cu, TOP_W: U301's pin, the bends, the pad ("REF:NET"); ever
     ("C308:+3V3", (-20.883, 104.441), "C307:+3V3"),
     ("U301.68", (-14.412, 92.85), (-13.642, 92.08), "C303:+3V3"),
     ("U301.1", (-12.796, 94.026), "C304:+3V3"),
-    ("U301.5", (-11.525, 95.626), "R302:BOOT0"),
-    ("U301.8", (-11.75, 96.826), "C317:NRST"),
+    ("U301.5", (-12.6, 95.626), (-12.2, 95.226), "R302:BOOT0"),
+    ("U301.8", (-12.0, 96.826), (-11.774, 96.6), "C317:NRST"),
     ("U301.13", "U301.14"),                             # VREF+ to VDDA across the pins' gap, as ST's 44-45 link
 )
 TOP_W, TOP_FIT = 0.2, 0.15     # mm: ST's VDD stub width (D-059); the classes' clearance below 1 A (D-062)

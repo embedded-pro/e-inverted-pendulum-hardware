@@ -49,9 +49,10 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
   The decided exceptions on r2: the tab's outline is an arched ear (D-076); U301's decoupling and BOOT0 pull-down on
-  top at fixed spots 1.9–8.7 mm out, clear of the signal pins' fan-out lanes, each with its own track and via, and its
-  SMPS parts on ST's lands (C309, C314, L301 nudged 0.05 mm for D-052) with ST's copper and vias (D-096, after D-084 /
-  D-090 / D-093 had them on the back); VDDRF fed by B.Cu from C307; no assembled part on the back; ST's strip
+  top at fixed spots 1.9–10.2 mm out, clear of the signal pins' fan-out lanes (2 mm or more on the right side), each
+  with its own track and via, and its SMPS parts on ST's lands (C309, C314, L301 nudged 0.05 mm for D-052) with ST's
+  copper and vias (D-096, after D-084 / D-090 / D-093 had them on the back); VDDRF fed by B.Cu from C307; no assembled
+  part on the back; ST's strip
   pours, L2 cut-out and keep-outs cut to the RF corridor x −25.0..−10.66 (D-088), then to the RF box x −25.0..−17.35;
   the line from FL401 to the pi is ours: 0.3 mm over L2, 50 Ω, one straight run FL401 → R401 → C401, a 1.2 mm via
   fence, C401 (not fitted) turned across its top (D-094, D-095). RF1's track to FL401, FL401, the pi's fitted parts and
