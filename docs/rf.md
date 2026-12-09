@@ -37,8 +37,8 @@ what the copy doesn't decide; its sections are cited as rf-layout §n.
 | Ours | MB1355 | Part | Role |
 |---|---|---|---|
 | FL401 | U12 | MLPF-WB55-01E3 (C2651048) | IPD: match + low-pass filter (DS12804) |
-| R401 | R5 | 0R 0402, fitted | In the antenna path (ST's switch to the SMA; D-038); on r2 beside FL401's output (D-094) |
-| C401 | C36 | not fitted | antenna-match shunt |
+| R401 | R5 | 0R 0402, fitted | In the antenna path (ST's switch to the SMA; D-038); on r2 in line above FL401's output (D-094, D-095) |
+| C401 | C36 | not fitted | antenna-match shunt; on r2 turned across the RF line's top (D-095) |
 | L401 | L3 | 3.6 nH LQG15HS3N6S02D (C19216) | antenna-match series |
 | C402 | C37 | 1.2 pF GJM1555C1H1R2WB01D (C76899) | antenna-match shunt |
 | AE401 | (copper) | printed meander antenna, ST AN3359 type | `MB1355_Meander_Antenna` |
@@ -50,7 +50,7 @@ what the copy doesn't decide; its sections are cited as rf-layout §n.
 | SC401–SC404 | SC1–SC4 | Harwin S0951-46R clips, not fitted; removed from the board by the owner (D-047) | 17.2 × 17.2 mm shield (custom part) |
 
 **PCB antenna only (D-038):** MB1355's SMA branch (R13, C39, L4, C40, J2) and its copper are left out. R401 stays as
-ST laid it out on rev A; on r2 it sits upright at (−17.4, 107.2), between FL401's output and the pi (D-094). Its RF_50
+ST laid it out on rev A; on r2 it sits upright at (−19.604, 106.5), in line above FL401's output (D-094, D-095). Its RF_50
 pad is where a conducted test attaches (see Tuning and test).
 
 **Deliberate differences from MB1355**, each owner-approved and recorded in D-037:
@@ -158,7 +158,7 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
 | Z0 on MB1355 | 56.3 Ω (corners 51.1–61.5) | `scripts/gcpw.py` |
 | Z0 of ST's line on ours (rev A) | 56.9 Ω (corners 51.9–61.9): +0.6 Ω vs ST | `scripts/gcpw.py` |
 | Same line over an uncut L2 | 33.9 Ω, which is why the cut-out is part of the copy | `scripts/gcpw.py` |
-| **r2's line (D-094)** | **0.3 mm on L1, 0.2 mm gaps, over L2: 49.5 Ω** (corners 43.1–56.4); 6.62 mm, FL401 → R401 → the pi; the L2 cut-out stays under RF1 and FL401 only | `scripts/gcpw.py`, `r2_planes.py --rf` |
+| **r2's line (D-094, D-095)** | **0.3 mm on L1, 0.2 mm gaps, over L2: 49.5 Ω** (corners 43.1–56.4); 4.05 mm plus R401, one straight run FL401 → R401 → C401's pad; the L2 cut-out stays under RF1 and FL401 only | `scripts/gcpw.py`, `r2_planes.py --rf`, `--rf-straight` |
 
 - **Why our stack-up is close enough:** ST references the line to L3, about 1 mm down, so the line is set mostly by its
   0.2 mm coplanar gaps. Our L1→L3 is 1.29 mm and theirs 0.995 mm.
@@ -241,6 +241,11 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
     FL401 only: the chip-side match keeps ST's reference.
   - The pi (C401, L401, C402) and R401 now sit over L2: about +0.05 pF per 0402 pad (parallel plate, εr 4.4, 0.21 mm
     against 1.29 mm, no fringing; derived), +0.15 pF on RF_MATCH and +0.10 pF on RF_ANT. Open item 1 tunes it out.
+  - **Straight since D-095** (`r2_planes.py --rf-straight`, the owner: "like in the photo"): R401 on FL401's output
+    column at (−19.604, 106.5); C401 (not fitted) turned to 0° across the line's top, its pad 1 on ST's pi row where
+    ST's 0.6 mm stub from L401 ends, its ground pad to the right with two vias. The line is 4.05 mm of 0.3 mm plus
+    R401, no bend (D-094's had four 45° bends, 6.65 mm). Vias in the strip 29 → 24; the RF box ends at x −17.35,
+    57 mm² per layer freed beside it.
 - **U301 to the planes (D-092):** 30 GND vias in the exposed pad on D-049's lattice; the back-side decoupling joined to
   its pins and planes through 26 vias (`r2_planes.py --decoupling`). No +3V3 via enters the corridor: pins 30, 32
   and 33 and the +3V3 pads of C301 and C307 stay the owner's (item 11).

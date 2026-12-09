@@ -50,9 +50,10 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
   The decided exceptions on r2: the tab's outline is an arched ear (D-076); U301's decoupling (D-084) and its SMPS
   parts and BOOT0 pull-down (D-090) on the back, except C318, on ST's land with ST's track and via (D-093); ST's strip
-  pours, L2 cut-out and keep-outs cut to the RF corridor x −25.0..−10.66 (D-088), then to the RF box x −25.0..−16.2;
-  the line from FL401 to the pi is ours: 0.3 mm over L2, 50 Ω, R401 beside FL401, a 1.2 mm via fence (D-094). RF1's
-  track to FL401, FL401, the pi and the antenna stay ST's.
+  pours, L2 cut-out and keep-outs cut to the RF corridor x −25.0..−10.66 (D-088), then to the RF box x −25.0..−17.35;
+  the line from FL401 to the pi is ours: 0.3 mm over L2, 50 Ω, one straight run FL401 → R401 → C401, a 1.2 mm via
+  fence, C401 (not fitted) turned across its top (D-094, D-095). RF1's track to FL401, FL401, the pi's fitted parts and
+  the antenna stay ST's.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
   (D-039, `docs/nfc.md`), under the same rule. The decided exception on r2: the coil is ours, round, in the right ear
   (D-079); the tag, its capacitors and its copper stay ST's.
@@ -216,8 +217,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     copy +5 mm and AE801's footprint replaced in place; `--caps-back`: U301's decoupling to the back under its pins
     (`r2_escape.py`'s placer, in passes). It refuses a step that is done or a board it doesn't recognise, and saves with
     every track's and via's own net (stale fills otherwise rename moved vias).
-  - `python3 scripts/pcb/r2_planes.py --back | --mcu-vias | --strip | --planes | --decoupling | --c318 | --rf
-    [--board PATH]` (one shot each, in that order, D-088 to D-094), after the plugin's `sync.py` on the owner's 4376cf2 with D-087's schematic.
+  - `python3 scripts/pcb/r2_planes.py --back | --mcu-vias | --strip | --planes | --decoupling | --c318 | --rf |
+    --rf-straight [--board PATH]` (one shot each, in that order, D-088 to D-095), after the plugin's `sync.py` on the owner's 4376cf2 with D-087's schematic.
     `--back`: U301's SMPS parts and R302 to the back with their copper taken up, every test pad to the back, the
     BATTERY_BACK rule area restored (pours that carried its name renamed); `--mcu-vias`: GND vias in U301's exposed
     pad; `--strip`: ST's strip pours, L2 cut-out and keep-outs cut to the RF corridor, its sides stitched; `--planes`:
@@ -225,7 +226,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     GND / +3V3 pins and back-side pads joined to their planes, sharing a via where a pin and a pad meet; `--c318`: C318
     back on top on ST's C24 land with ST's VDDSMPS track and via, its back-side copper taken up; `--rf`: ST's RF_50
     line and RF_MATCH run replaced by a 0.3 mm line FL401 → R401 (moved beside FL401) → the pi, ST's strip vias thinned
-    to a 1.2 mm fence, the strip's pours, keep-outs and L2 cut-out shrunk to the RF box. Each step
+    to a 1.2 mm fence, the strip's pours, keep-outs and L2 cut-out shrunk to the RF box; `--rf-straight`: that line
+    as one straight run up FL401's column, R401 in it, C401 turned across its top. Each step
     writes nothing when a check fails and saves as `r2_moves.save` does. Under KiCad 10's SWIG a zone made with
     `pcbnew.ZONE(other)` hangs the zone filler: build new zones from `pcbnew.ZONE(board)`.
 - r2's copper (D-069), in order:
