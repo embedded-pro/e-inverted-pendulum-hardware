@@ -115,37 +115,50 @@ MCU fan-out:
   moved C302 (0.45 mm), C303 (1.4), C307 (1.2, turned), C308 (2.0, turned), C301 (+0.05) and C317 (+0.15): each
   cap's nearest pad is now 1.9–3.6 mm from its pin (C306 10.2 mm, the Nucleo's spot).
 
-## MCU decoupling on r2: on the back (D-084, D-083)
+## MCU decoupling on r2: on top, out of the pins' lanes (D-096; D-084, D-083 the record)
 
 Each cap in the table above is required: DS11929 Rev 18 §6.1.6 Fig. 16 lists them (VDD n × 100 nF + 4.7 µF; VDDA
 10 nF + 1 µF behind the ferrite; VREF+ 100 nF + 1 µF; VDDRF 100 nF + 100 pF), AN5165 Rev 11 Fig. 9 shows the same set,
 and two more are ST's: C304 on VBAT (AN5165 Fig. 9, C7–C10) and C317 on NRST (MB1355 C3). The one exception is C305 on
 VDDUSB, in neither figure: it is gone (D-083). DS11929 asks for the caps "as close as possible to (or below) the
 appropriate pins on the underside of the PCB", and MB1355 has C19, C20, C32, C33, C34, L2 and C3 on its bottom. On r2
-(`scripts/pcb/r2_moves.py --caps-back`, D-084) they are on the back; U301's exposed pad is kept clear. Centre to pin:
+(`scripts/pcb/r2_moves.py --caps-back`, D-084) they went to the back; U301's exposed pad was kept clear. Since D-096
+(`scripts/pcb/r2_planes.py --top`, the owner's call) they are on top again, at fixed spots 1.9–8.7 mm out, clear of
+1.2 mm past the tips of the signal pins 1–17 and 35–68 (the lanes of D-048's two fan-out via rows): each on its own
+0.2 mm track from its pin and its own 0.25 / 0.15 mm via to its plane (one ground via per part, rf-layout §5; +3V3 vias
+at C302, C306 and FB301). r2 is assembled on one side. Centre to pin:
 
-| Ours | Pin | r2, top (before) | r2, back |
-|---|---|---|---|
-| C301 | VDD 30 | 2.52 mm | 0.08 mm, under the pin |
-| C302 | VDD 45 | 1.97 mm | 0.07 mm, under the pin |
-| C303 | VDD 68 | 3.73 mm | 0.09 mm, under the pin |
-| C304 | VBAT 1 | 2.73 mm | 0.90 mm |
-| C306 | VDD bulk | 10.20 mm | 1.59 mm |
-| C307 / C308 | VDDRF 33 | 2.82 / 3.59 mm | 0.38 / 1.50 mm |
-| C310 / C311 | VDDA 14 | 3.00 / 7.95 mm | 1.78 / 2.33 mm |
-| C312 / C313 | VREF+ 13 | 1.92 / 4.65 mm | 0.10 / 3.90 mm |
-| C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin |
-| FB301 | VDDA 14 | 6.85 mm | 4.07 mm |
+| Ours | Pin | r2, top (D-048) | r2, back (D-084) | r2, top (D-096, the board) |
+|---|---|---|---|---|
+| C301 | VDD 30 | 2.52 mm | 0.08 mm, under the pin | 3.30 mm, right of the RF box |
+| C302 | VDD 45 (D-096: VDD 30) | 1.97 mm | 0.07 mm, under the pin | 3.97 mm, beside C301 at pin 30, as ST's C19 / C20 (both 1.9–2.0 mm from pin 30 on MB1355) |
+| C303 | VDD 68 | 3.73 mm | 0.09 mm, under the pin | 1.99 mm, in the corner past pins 68 and 1 |
+| C304 | VBAT 1 | 2.73 mm | 0.90 mm | 1.87 mm |
+| C306 | VDD bulk | 10.20 mm | 1.59 mm | 3.45 mm from pin 68 |
+| C307 / C308 | VDDRF 33 | 2.82 / 3.59 mm | 0.38 / 1.50 mm | 3.71 / 3.14 mm: pin 33 → C308 (100 pF) → C307 |
+| C310 / C311 | VDDA 14 | 3.00 / 7.95 mm | 1.78 / 2.33 mm | 2.41 / 6.41 mm, on a VDDA bus from pins 13 / 14 |
+| C312 / C313 | VREF+ 13 | 1.92 / 4.65 mm | 0.10 / 3.90 mm | 3.66 / 4.97 mm, on the same bus |
+| C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin | 2.03 mm |
+| FB301 | VDDA 14 | 6.85 mm | 4.07 mm | 8.73 mm, the bus's far end |
 
-C309, C314 and C318 stayed on top on ST's lands under D-084. Since D-090 C309, C314, L301, L302 and R302 are on the
+R302 (BOOT0 pull-down) is on top too, 3.03 mm from pin 5. VDDRF's supply enters at C307 (power enters the far cap,
+rf-layout §5): a +3V3 via beside C307 and 5.82 mm of B.Cu to the +3V3 via at (−22.557, 99.992), kept 0.5 mm from the
+RF nets (D-059); L3 under the RF box is ST's ground, so no +3V3 via goes down there. Pin 30's track leaves the pin
+straight for 0.27 mm and turns 45° away from RF1: it comes no nearer RF1 than pin 30's pad does (0.16 mm).
+
+C309, C314 and C318 stayed on top on ST's lands under D-084. Under D-090 C309, C314, L301, L302 and R302 went to the
 back, at the owner's request (`scripts/pcb/r2_planes.py --back`). C318 went with them and came back (D-093,
-`r2_planes.py --c318`): it sits on ST's C24 land with ST's 0.25 mm VDDSMPS track from pin 44 and ST's via beside its
-+3V3 pad; its ground pad reaches L2 through C309's ground via, which overlaps it (ST's two ground vias there: one has no
-room beside C309's, the other would float without ST's F.Cu ground pour). The SMPS input loop wants ESL ≤ 2.0 nH
-(AN5165 Rev 11 §5.3.2); `simulation/smps_loop.py`, the same partial-inductance sum for every case, closed through pin 42:
-ST's 3.17 nH, r2's 2.35 nH (0.74 × ST's: our L1-to-L2 is thinner), C318 on the back 4.51 nH (1.42 ×). The sum
-overestimates all three. The board is assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
-`docs/relayout.md` §6).
+`r2_planes.py --c318`) on ST's C24 land with ST's 0.25 mm VDDSMPS track from pin 44 and ST's via beside its +3V3 pad;
+its ground pad reached L2 through C309's ground via. Since D-096 (`r2_planes.py --top`) the whole SMPS cluster is on
+top on ST's lands: C309, C314, L301 and L302 on C23, C29, L1 and L5, C309 and L301 0.05 mm left and C314 0.05 mm up for
+D-052's 0.5 mm; C318 – L302 keep ST's 0.333 mm (lifting L302 puts its SMPS_LX pad on ST's VSSSMPS track). ST's copper
+for them is back at ST's 0.1 mm (SMPS_LX, SMPS_MID, VFBSMPS, the 0.5 mm +3V3 from C23 to the VDDSMPS via, VSSSMPS from
+C29 to pin 42 and into the exposed pad), with ST's two ground vias 0.3 / 0.2 mm: C24's beside C318's ground pad and
+pin 42's, which replaces D-092's via 0.13 mm from it. The SMPS input loop wants ESL ≤ 2.0 nH (AN5165 Rev 11 §5.3.2);
+`simulation/smps_loop.py`, the same partial-inductance sum for every case, closed through pin 42: ST's 3.17 nH, r2's
+2.32 nH (0.73 × ST's: our L1-to-L2 is thinner), D-093's 2.35 nH, C318 on the back 4.51 nH (1.42 ×). The sum
+overestimates all of them. With no part on the back the board takes JLCPCB Economic top-side assembly: $160.14 against
+$200.74 for Standard both sides, 5 boards (−$40.60, `docs/relayout.md` §6).
 
 ## Stack-up and the RF line
 
@@ -246,9 +259,10 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
     ST's 0.6 mm stub from L401 ends, its ground pad to the right with two vias. The line is 4.05 mm of 0.3 mm plus
     R401, no bend (D-094's had four 45° bends, 6.65 mm). Vias in the strip 29 → 24; the RF box ends at x −17.35,
     57 mm² per layer freed beside it.
-- **U301 to the planes (D-092):** 30 GND vias in the exposed pad on D-049's lattice; the back-side decoupling joined to
-  its pins and planes through 26 vias (`r2_planes.py --decoupling`). No +3V3 via enters the corridor: pins 30, 32
-  and 33 and the +3V3 pads of C301 and C307 stay the owner's (item 11).
+- **U301 to the planes (D-092, D-096):** 30 GND vias in the exposed pad on D-049's lattice; the back-side decoupling
+  joined to its pins and planes through 26 vias (`r2_planes.py --decoupling`), replaced since D-096 by the top-side
+  decoupling's own tracks and 17 vias (`r2_planes.py --top`). No +3V3 via enters the RF box: VDDRF is fed by B.Cu
+  from C307 (item 11).
 - **Routing-quality gate:** ST's routing has four short sideways jogs (0.15–0.23 mm, on VFBSMPS, VDDSMPS and
   OSC32_IN, at the MCU pins). They stay as copied, so the gate is run as
   `pcb_rules.py check --allow-unrouted --gate jogs=4`. Shorts, clearance and the fab floor are not relaxed.
@@ -310,11 +324,14 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
     - It does not meet our rules beside pin 29 (QWIIC_SDA): the via hole is 0.187 mm from the pad (JLCPCB's 0.2 mm),
       and the stub is 0.098 mm from it (the class's 0.15 mm). ST built to its own 0.1 mm rules, which our
       `.kicad_dru` grants only to the RF, SMPS and HSE nets.
-    - So pin 30, pin 33, C301 and C302 stay open on r2, for the owner.
+    - So pin 30, pin 33, C301 and C302 stayed open on r2, for the owner.
+    - Since D-096 they are joined on top: pin 30 → C301 → C302 on 0.2 mm F.Cu, no via beside pin 29 (C302's +3V3
+      via is 3.9 mm from pin 30, right of the RF box); pin 33 → C308 → C307, fed from C307 by B.Cu to a +3V3 via
+      outside the box, 0.5 mm off the RF nets.
 12. **r2's ear (D-076).** Measure the antenna's S11 on the first assembled board, before any range test.
     **ASSUMPTION:** the pi network (C401, L401, C402) corrects the shift from the FR-4 above the antenna. If it does
     not, the remedy is ST's outline, as on rev A.
 13. **Since D-075 r2 holds ST's copper only.** The L2 plane (items 4 and 6), the stitching grid (item 7), U301's pad
     vias (item 10) and D-059's VDDRF hops (item 11) are on rev A, not on r2. The owner's layout puts back what it
-    needs. ST's L2 cut-out rule area, the strip's three ground pours and the RF_50 pour are on r2. Since D-088 to D-094
-    r2 has its own planes, pad vias and RF line, and no RF_50 pour.
+    needs. ST's L2 cut-out rule area, the strip's three ground pours and the RF_50 pour are on r2. Since D-088 to D-096
+    r2 has its own planes, pad vias, RF line and decoupling routing, and no RF_50 pour.

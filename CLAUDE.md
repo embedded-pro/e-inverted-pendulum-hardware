@@ -48,8 +48,10 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   Design rules are JLCPCB's (`pcb-design-rules`, D-036).
 - The RF corner (MCU, RF path, antenna tab, SMPS, crystals) is a literal copy of ST's NUCLEO-WB55 MB1355 rev D-01
   (D-037, `docs/rf.md`). Change it only with ST's reference in hand; ST's files stay in the gitignored `reference/`.
-  The decided exceptions on r2: the tab's outline is an arched ear (D-076); U301's decoupling (D-084) and its SMPS
-  parts and BOOT0 pull-down (D-090) on the back, except C318, on ST's land with ST's track and via (D-093); ST's strip
+  The decided exceptions on r2: the tab's outline is an arched ear (D-076); U301's decoupling and BOOT0 pull-down on
+  top at fixed spots 1.9–8.7 mm out, clear of the signal pins' fan-out lanes, each with its own track and via, and its
+  SMPS parts on ST's lands (C309, C314, L301 nudged 0.05 mm for D-052) with ST's copper and vias (D-096, after D-084 /
+  D-090 / D-093 had them on the back); VDDRF fed by B.Cu from C307; no assembled part on the back; ST's strip
   pours, L2 cut-out and keep-outs cut to the RF corridor x −25.0..−10.66 (D-088), then to the RF box x −25.0..−17.35;
   the line from FL401 to the pi is ours: 0.3 mm over L2, 50 Ω, one straight run FL401 → R401 → C401, a 1.2 mm via
   fence, C401 (not fitted) turned across its top (D-094, D-095). RF1's track to FL401, FL401, the pi's fitted parts and
@@ -76,8 +78,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/check_pinmap.py`: pin map validation.
 - `python3 scripts/gcpw.py`: 50 Ω GCPW width/gap for the stack-up, ST's line and r2's 0.3 / 0.2 mm line (`docs/rf.md`).
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
-- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2, C318 on ST's land (D-093)
-  and on the back (D-090), against ST's MB1355, as a sum of partial inductances; writes `simulation/results/smps_loop.json`.
+- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2 (D-096: ST's lands and
+  vias; the records D-093 and D-090, C318 on the back), against ST's MB1355, as a sum of partial inductances; writes
+  `simulation/results/smps_loop.json`.
 - `python3 scripts/nfc_round_coil.py`: r2's round NFC coil (D-079): inductance by two methods, f0 with ST's capacitors,
   `simulation/results/nfc_round_coil.json` and the footprint `NFC_Coil_Round_26.6mm`. It writes nothing when a check fails.
 - `python3 scripts/nfc_field.py [--tests] [--no-convergence] [--picture]`: r2's round coil at 13.56 MHz, alone and
@@ -218,7 +221,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     (`r2_escape.py`'s placer, in passes). It refuses a step that is done or a board it doesn't recognise, and saves with
     every track's and via's own net (stale fills otherwise rename moved vias).
   - `python3 scripts/pcb/r2_planes.py --back | --mcu-vias | --strip | --planes | --decoupling | --c318 | --rf |
-    --rf-straight [--board PATH]` (one shot each, in that order, D-088 to D-095), after the plugin's `sync.py` on the owner's 4376cf2 with D-087's schematic.
+    --rf-straight | --top [--board PATH]` (one shot each, in that order, D-088 to D-096), after the plugin's `sync.py`
+    on the owner's 4376cf2 with D-087's schematic.
     `--back`: U301's SMPS parts and R302 to the back with their copper taken up, every test pad to the back, the
     BATTERY_BACK rule area restored (pours that carried its name renamed); `--mcu-vias`: GND vias in U301's exposed
     pad; `--strip`: ST's strip pours, L2 cut-out and keep-outs cut to the RF corridor, its sides stitched; `--planes`:
@@ -227,7 +231,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     back on top on ST's C24 land with ST's VDDSMPS track and via, its back-side copper taken up; `--rf`: ST's RF_50
     line and RF_MATCH run replaced by a 0.3 mm line FL401 → R401 (moved beside FL401) → the pi, ST's strip vias thinned
     to a 1.2 mm fence, the strip's pours, keep-outs and L2 cut-out shrunk to the RF box; `--rf-straight`: that line
-    as one straight run up FL401's column, R401 in it, C401 turned across its top. Each step
+    as one straight run up FL401's column, R401 in it, C401 turned across its top; `--top`: U301's 18 back-side
+    parts to top, the SMPS parts on ST's lands with ST's copper and vias, the rest at `TOP_SPOTS` on their own 0.2 mm
+    tracks and vias, the owner's LED_GREEN legs under the SMPS lands to B.Cu, VDDRF fed by B.Cu from C307. Each step
     writes nothing when a check fails and saves as `r2_moves.save` does. Under KiCad 10's SWIG a zone made with
     `pcbnew.ZONE(other)` hangs the zone filler: build new zones from `pcbnew.ZONE(board)`.
 - r2's copper (D-069), in order:

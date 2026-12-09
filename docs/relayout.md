@@ -262,6 +262,9 @@ pass 5, so it has no verdict. What it showed up to there:
   page "PCB Assembly Cost", dated 2026-10-22): Economic, top side only, $160.14; Standard, top side only, $166.97;
   Standard, both sides, $200.74. Parts on the back need Standard: $40.60 more than Economic.
 - Parts on the back stay the owner's decision (D-048). The step refuses r2 itself.
+- Since D-096 no assembled part is on the back (`r2_planes.py --top`: U301's 18 back-side parts on top, out of the
+  signal pins' fan-out lanes): r2 takes Economic top-side assembly, $40.60 less than Standard both sides by the
+  figures above. Re-quote before ordering: the figures are from 2026-10-22.
 
 ## 7. What changed on r2
 

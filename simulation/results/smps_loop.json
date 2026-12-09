@@ -21,13 +21,23 @@
  "r2_top": {
   "pin 44 -> C318, ST's 0.25 mm track on L1": 1.244,
   "C318 (ESL, ASSUMPTION)": 0.4,
+  "C318 pad 2 -> ST's GND via, 0.26 mm on L1": 0.098,
+  "ST's GND via 0.3 / 0.2, L1 -> L2": 0.12,
+  "pin 42's ST GND via 0.3 / 0.2, L2 -> L1": 0.12,
+  "pin 42's ST 0.2 mm track on L1": 0.333
+ },
+ "r2_top_total_nH": 2.32,
+ "r2_top_over_st": 0.73,
+ "r2_c318": {
+  "pin 44 -> C318, ST's 0.25 mm track on L1": 1.244,
+  "C318 (ESL, ASSUMPTION)": 0.4,
   "C318 pad 2 -> GND via, 0.48 mm on L1": 0.147,
   "GND via 0.45 / 0.2, L1 -> L2": 0.12,
   "pin 42's via 0.25 / 0.15, L2 -> L1": 0.134,
   "pin 42's 0.15 mm stub on L1": 0.305
  },
- "r2_top_total_nH": 2.35,
- "r2_top_over_st": 0.74,
+ "r2_c318_total_nH": 2.35,
+ "r2_c318_over_st": 0.74,
  "r2_back": {
   "pin 44 -> via, 0.15 mm stub on L1": 0.585,
   "via 0.45 / 0.2, L1 -> L4": 1.376,
