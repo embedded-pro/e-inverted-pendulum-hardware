@@ -35,7 +35,7 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 | +3V3, VDDA, ENC_VCC, DRV_V5, DRV_VINT, DRV_VCP | supply | ≤ 0.2 A | 3.3–24 V | 0.5 mm or a pour on L3; decoupling at each pin with its own via. r2 (D-089): +3V3 is L3's plane over the board, fed at U202 pin 5 by two vias | `PWR_0.2A` |
 | QWIIC_3V3 (r2, D-068) | off-board supply behind F801 (100 mA PTC) | ≤ 0.1 A | 3.3 V | F801 and C824 at J801 pin 2 | `PWR_0.2A` |
 | DRV_CP1, DRV_CP2 | charge-pump switch node | mA | 24 V | Flying cap at the pins, short | `SIGNAL` |
-| RF1, RF_50, RF_MATCH, RF_ANT | RF (MB1355 copy) | — | — | MB1355's 0.6 mm L1 line, 0.2 mm gaps, referenced to L3 (L2 cut out); RF1 fan-out 0.265 mm (`docs/rf.md`, D-037) | `RF_50` |
+| RF1, RF_50, RF_MATCH, RF_ANT | RF (MB1355 copy) | — | — | Rev A: MB1355's 0.6 mm L1 line, 0.2 mm gaps, referenced to L3 (L2 cut out). r2 (D-094): 0.3 mm, 0.2 mm gaps, over L2, 49.5 Ω. RF1 fan-out 0.265 mm (`docs/rf.md`, D-037) | `RF_50` |
 | HSE_IN/OUT (no LSE since D-082) | crystal | µA | 3.3 V | At the pins, short and symmetric, GND guard, no vias | `CLK` |
 | ENC_* (raw, filtered, buffered) | off-board digital input | mA | 5 V | Away from MOT_* on every layer; ESD part at the connector, pass-through | `SIGNAL` |
 | GND | plane | — | — | L2 solid and never cut, over the whole board on r2 (D-088); rev A: L3 GND outside the VBAT corridor (D-056); GND fill on L1/L4; stitching about every 5 mm | `GND` |
@@ -50,7 +50,7 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 | `PWR_0.2A` | 0.15 | 0.15 | 0.30 / 0.60 | |
 | `SENSE` | 0.15 | 0.15 | 0.30 / 0.60 | Kelvin pair, 0.20 / 0.20 diff pair |
 | `ANALOG`, `CLK`, `GND`, `SIGNAL` | 0.15 | 0.15 | 0.30 / 0.60 | the fab's design values |
-| `RF_50` | 0.6 (set by hand, MB1355) | 0.15 (the L1 fill keeps 0.2) | — (no vias on the line) | impedance class |
+| `RF_50` | 0.6 rev A (set by hand, MB1355); 0.3 r2 (D-094) | 0.15 (the L1 fill keeps 0.2) | — (no vias on the line) | impedance class |
 
 The scripts keep 0.2 mm from other copper to `PWR_4.2A`, `PWR_2A` and `RF_50` when they route (`maze.py`
 `WIDE_CLASSES`), as for the old PWR_BUS / MOTOR / RF.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""r2's planes and back side, after the owner's 4376cf2 (D-088 to D-093): six one-shot steps, in this order.
+"""r2's planes and back side, after the owner's 4376cf2 (D-088 to D-094): seven one-shot steps, in this order.
 
     python3 scripts/pcb/r2_planes.py --back       [--board PATH]   D-090, D-091
     python3 scripts/pcb/r2_planes.py --mcu-vias   [--board PATH]   D-092
@@ -7,6 +7,7 @@
     python3 scripts/pcb/r2_planes.py --planes     [--board PATH]   D-089
     python3 scripts/pcb/r2_planes.py --decoupling [--board PATH]   D-092
     python3 scripts/pcb/r2_planes.py --c318       [--board PATH]   D-093
+    python3 scripts/pcb/r2_planes.py --rf         [--board PATH]   D-094
 
 Start from the owner's 4376cf2 with the schematic of D-087 (U301's signals off its antenna side) synced by the plugin's
 pcb-placement/sync.py. Nothing is routed here but the plane feeds' own stubs.
@@ -37,6 +38,15 @@ pcb-placement/sync.py. Nothing is routed here but the plane feeds' own stubs.
               vias beside its ground pad only where one touches the pad and clears the rest at CLEARANCE (none on r2:
               C309's ground via, from --decoupling, overlaps the pad and carries it to L2). Its back-side copper from
               --decoupling goes. The SMPS input loop is ST's again (D-093).
+  --rf:       the RF path from FL401 to the antenna's pi made short and plain (D-094): ST's 0.6 mm RF_50 line (it
+              referenced L3 through ST's L2 cut-out) and the RF_MATCH run to the pi node go, with ST's taper pour; R401
+              (0R, the conducted-test link) moves next to FL401's output (R401_AT), its pad keep-out with it; the new
+              line is RF_W / RF_GAP (0.3 / 0.2 mm, 49.5 ohm over L2, scripts/gcpw.py) on F.Cu at 45° bends. ST's
+              ground vias in the strip are thinned: the corridor's left edge, FL401's and those with tracks stay, each
+              shunt part of the pi keeps its two nearest, the rest of the pi region keeps one per 1.1 mm; a fresh
+              fence (FENCE_*) runs 0.65 mm off the line at 1.2 mm. ST's strip pours, the placement keep-outs and the
+              L2 cut-out shrink to the RF box (the cut-out to RF1 and FL401 only, CUT_KEEP). The antenna, the RF1 ->
+              FL401 track, FL401 and the pi's copper and parts stay ST's.
 
 Every step writes nothing when a check fails. Before the board is written, every zone is unfilled, every track and via
 gets its own net back and the zones are filled again (stale fills rename vias, r2_moves.save).
@@ -973,6 +983,200 @@ def c318_top(board):
     print("C318's ground pad on L2 through " + ", ".join(f"the via at {D(t.GetPosition())}" for t in grounds))
 
 
+# --rf ---------------------------------------------------------------------------------------------------------------
+
+RF_W, RF_GAP = 0.3, 0.2             # mm: 49.5 ohm GCPW over L2 on JLC04161H-7628 (scripts/gcpw.py); the gap is ST's
+                                    # pour clearance, so the strip's F.Cu ground keeps its own setting
+R401_AT = (-17.4, 107.2)            # design mm, vertical: pad 1 (RF_50) down to FL401, pad 2 (RF_MATCH) up to the pi
+RF_NODE = (-19.629, 109.125)        # ST's RF_MATCH track end on C401 pad 1: the line keeps ST's way into the pi
+FENCE_VIA, FENCE_OFFSET, FENCE_PITCH = (0.3, 0.2), 0.65, 1.2   # ST's via; rf-layout s2: 1-1.3 mm along an RF line
+RF_FIT = 0.15                       # mm, the line against pads and tracks: the RF_50 class's clearance (ST's rule
+                                    # allows 0.1); FL401's ground bump beside its output stands 0.2 mm off, as ST's
+RF_STRIP_POUR = "MB1355 F.Cu RF_50"
+PAD_KEEPOUT = "MB1355 pad keep-out"
+CUT_KEEP = (-20.6, -18.45, 101.0, 104.25)   # ST's L2 cut-out kept under RF1 and FL401 only (x0, x1, z0, z1)
+BOX_MARGIN = 0.55                   # from the outermost kept via's centre to the RF box's edge
+
+
+def seg_dist(p, a, b):
+    ax, az = a
+    bx, bz = b
+    dx, dz = bx - ax, bz - az
+    t = 0.0 if dx == dz == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - az) * dz) / (dx * dx + dz * dz)))
+    return math.dist(p, (ax + t * dx, az + t * dz))
+
+
+def line_dist(p, path):
+    return min(seg_dist(p, a, b) for a, b in zip(path, path[1:]))
+
+
+def rf_region(at):
+    """Where ST's ground vias round the pi network and the antenna feed stand (thinned, not removed)."""
+    x, z = at
+    return (x <= -17.9 and z >= 108.2) or (x <= -18.4 and z >= 106.3)
+
+
+def rf_short(board):
+    """The RF line from FL401 to the pi network straight and short, 0.3 mm over L2 (D-094)."""
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    r401, fl401 = fps["R401"], fps["FL401"]
+    if math.dist(D(r401.GetPosition()), R401_AT) < 0.01:
+        sys.exit("--rf: done already (R401 is beside FL401)")
+    a1 = next(p for p in fl401.Pads() if short(p.GetNetname()) == "RF_50")
+    rf50, rfm = a1.GetNetCode(), next(p for p in fps["C401"].Pads() if short(p.GetNetname()) == "RF_MATCH").GetNetCode()
+    gnd = board.FindNet("GND").GetNetCode()
+    fl_gnd = [D(p.GetPosition()) for p in fl401.Pads() if p.GetNetCode() == gnd]
+    x0, x1 = CORRIDOR
+    in_strip = lambda at: x0 <= at[0] <= x1 and 101.0 <= at[1] <= 110.0
+
+    # 1. ST's route: every RF_50 track, the RF_MATCH tracks right of the pi (ST's stub into C401 and L401 stays),
+    #    the RF_50 taper pour at FL401 and the pad keep-out at R401's old pad
+    gone = [t for t in board.GetTracks() if t.GetClass() != "PCB_VIA" and (
+        t.GetNetCode() == rf50 or (t.GetNetCode() == rfm and max(D(t.GetStart())[0], D(t.GetEnd())[0]) > RF_NODE[0] + 0.01))]
+    old_len = sum(mm(t.GetLength()) for t in gone)
+    areas = [z for z in board.Zones() if z.GetZoneName() == RF_STRIP_POUR and not z.GetIsRuleArea()]
+    between = [z for z in board.Zones() if z.GetZoneName() == PAD_KEEPOUT and z.GetIsRuleArea()
+               and z.GetBoundingBox().Contains(r401.GetPosition())]
+    if len(areas) != 1 or len(between) != 1:
+        sys.exit(f"--rf: ST's RF_50 pour ({len(areas)}) or the no-pour area between R401's pads ({len(between)}) "
+                 "not found once")
+    for item in gone + areas:
+        RM.drop(board, item)
+    print(f"taken up: ST's line from FL401 to the pi, {len(gone)} pieces, {old_len:.2f} mm; its taper pour at FL401")
+
+    # 2. R401 vertical beside FL401, pad 1 down
+    r401.SetLocked(False)
+    r401.SetPosition(B(*R401_AT))
+    for rot in (90.0, 270.0):
+        r401.SetOrientationDegrees(rot)
+        pads = {p.GetNetCode(): D(p.GetPosition()) for p in r401.Pads()}
+        if pads[rf50][1] < pads[rfm][1]:
+            break
+    p1, p2 = pads[rf50], pads[rfm]
+    bb = between[0].GetBoundingBox()
+    w, h = mm(bb.GetWidth()), mm(bb.GetHeight())
+    set_outline(between[0], rect(R401_AT[0] - h / 2, R401_AT[0] + h / 2, R401_AT[1] - w / 2, R401_AT[1] + w / 2))
+    print(f"R401 at {R401_AT}, {r401.GetOrientationDegrees():.0f} deg: pad 1 {p1}, pad 2 {p2}; ST's no-pour area "
+          f"between its pads turned with it")
+
+    # 3. the new line: FL401 A1 up 0.4 mm, 45 deg up-right to R401's column, up into pad 1; pad 2 up 0.4 mm, 45 deg
+    #    up-left to ST's row into C401, left to ST's stub
+    s = D(a1.GetPosition())
+    k1 = (s[0], round(s[1] + 0.4, 3))
+    k2 = (p1[0], round(k1[1] + (p1[0] - k1[0]), 3))
+    if not k2[1] < p1[1]:
+        sys.exit(f"--rf: the 45 deg run ends at {k2}, past R401's pad 1 {p1}")
+    q1 = (p2[0], round(p2[1] + 0.4, 3))
+    q2 = (round(q1[0] - (RF_NODE[1] - q1[1]), 3), RF_NODE[1])
+    rf50_path, rfm_path = [s, k1, k2, p1], [p2, q1, q2, RF_NODE]
+    path = rf50_path + rfm_path
+    reach = RF_W / 2 + RF_GAP + FENCE_VIA[0] / 2
+
+    # 4. ST's ground vias in the strip. Kept: those with a track (a pad's own), those at FL401's ground bumps and the
+    #    strip's left edge (D-088, 1.2 mm apart already), and round the pi network thinned to FENCE_PITCH, each shunt
+    #    part's ground pad (C401, C402) keeping its two nearest (rf-layout s3). The old route's fence goes. None may
+    #    stand in the new line's gap.
+    vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd and in_strip(D(t.GetPosition()))]
+    tracked = {D(p) for t in board.GetTracks() if t.GetClass() != "PCB_VIA" for p in (t.GetStart(), t.GetEnd())}
+    shunts = [D(p.GetPosition()) for ref in ("C401", "C402") for p in fps[ref].Pads() if p.GetNetCode() == gnd]
+    keep, pi = [], []
+    for v in vias:
+        at = D(v.GetPosition())
+        if line_dist(at, path) < RF_W / 2 + RF_GAP + mm(v.GetWidth(pcbnew.F_Cu)) / 2:
+            continue
+        if at in tracked or at[0] <= -24.0 or any(math.dist(at, g) <= 0.9 for g in fl_gnd):
+            keep.append(v)
+        elif rf_region(at):
+            pi.append(v)
+    for pad in shunts:
+        for v in sorted(pi, key=lambda v: math.dist(D(v.GetPosition()), pad))[:2]:
+            if v not in keep:
+                keep.append(v)
+    for v in sorted(pi, key=lambda v: min(math.dist(D(v.GetPosition()), g) for g in shunts)):
+        if v not in keep and all(math.dist(D(v.GetPosition()), D(k.GetPosition())) >= FENCE_PITCH - 0.1 for k in keep):
+            keep.append(v)
+    dropped = [v for v in vias if v not in keep]
+    for v in dropped:
+        RM.drop(board, v)
+    print(f"ground vias in ST's strip: {len(vias)}, {len(dropped)} taken out, {len(keep)} kept "
+          f"(round the pi thinned to {FENCE_PITCH} mm)")
+
+    fit = Fit(board)
+    made = []
+    for net, pts in ((rf50, rf50_path), (rfm, rfm_path)):
+        for a, b in zip(pts, pts[1:]):
+            if math.dist(a, b) < 0.001:
+                continue
+            if not fit.track(B(*a), B(*b), RF_W, pcbnew.F_Cu, net, RF_FIT):
+                sys.exit(f"--rf: the line {a} -> {b} does not clear the copper round it by {RF_FIT} mm")
+            made.append(make_track(board, B(*a), B(*b), RF_W, pcbnew.F_Cu, net))
+    for t in made:
+        fit.add(t)
+    new_len = sum(mm(t.GetLength()) for t in made)
+    print(f"the new line: {len(made)} segments, {new_len:.2f} mm of {RF_W} mm (plus R401), was {old_len:.2f} mm")
+
+    # 5. the fence: ground vias FENCE_OFFSET either side of the line, FENCE_PITCH apart, counting the vias kept
+    fence = [D(t.GetPosition()) for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() == gnd
+             and in_strip(D(t.GetPosition()))]
+    added = []
+    walk = [s, k1, k2, p1, p2, q1, q2, RF_NODE]
+    for a, b in zip(walk, walk[1:]):
+        n = max(1, int(math.dist(a, b) / 0.05))
+        ux, uz = (b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)
+        for i in range(n + 1):
+            c = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)
+            for side in (1, -1):
+                at = (round(c[0] - side * uz * FENCE_OFFSET, 3), round(c[1] + side * ux * FENCE_OFFSET, 3))
+                if line_dist(at, path) < reach - 1e-6 or not in_strip(at):
+                    continue
+                if any(math.dist(at, f) < FENCE_PITCH - 0.05 for f in fence):
+                    continue
+                if fit.via(B(*at), gnd, FENCE_VIA, courts=True, clearance=RF_GAP):
+                    v = make_via(board, B(*at), gnd, FENCE_VIA)
+                    fit.add(v)
+                    fence.append(at)
+                    added.append(at)
+    print(f"fence: {len(added)} new ground vias {FENCE_VIA[0]} / {FENCE_VIA[1]} mm, {FENCE_OFFSET} mm off the line")
+
+    # 6. the RF box: ST's strip pours cut to the line, its fence and the kept vias; L2's cut-out under RF1 and FL401
+    #    only; the placement keep-outs cut to the box, R401 out of them
+    right = max([x for x, z in fence] + [x for x, z in path]) + BOX_MARGIN
+    right = math.ceil(right * 20) / 20
+    keep_box = rect(-60.0, right, 90.0, 120.0)
+    for name in STRIP_ZONES:
+        (z,) = zone_named(board, name, rule=False)
+        shape = pcbnew.SHAPE_POLY_SET(z.Outline())
+        a = mm(mm(shape.Area()))
+        shape.BooleanIntersection(keep_box)
+        set_outline(z, shape)
+        print(f"  {name}: {a:.0f} -> {mm(mm(shape.Area())):.0f} mm2")
+    (cut,) = zone_named(board, CUT_OUT, rule=True)
+    shape = pcbnew.SHAPE_POLY_SET(cut.Outline())
+    a = mm(mm(shape.Area()))
+    shape.BooleanIntersection(rect(*CUT_KEEP))
+    set_outline(cut, shape)
+    print(f"  {CUT_OUT}: {a:.1f} -> {mm(mm(shape.Area())):.1f} mm2 (under RF1 and FL401)")
+    r401.BuildCourtyardCaches()
+    court = grown(r401.GetCourtyard(pcbnew.F_CrtYd), 0.3)
+    for name in STRIP_KEEPOUTS:
+        for z in zone_named(board, name, rule=True):
+            shape = pcbnew.SHAPE_POLY_SET(z.Outline())
+            a = mm(mm(shape.Area()))
+            shape.BooleanIntersection(keep_box)
+            shape.BooleanSubtract(court)
+            if shape.OutlineCount() == 0 or mm(mm(shape.Area())) < 0.5:
+                RM.drop(board, z)
+                print(f"  {name}: {a:.1f} mm2 -> gone")
+                continue
+            if any(shape.HoleCount(i) for i in range(shape.OutlineCount())):
+                shape.Fracture()
+            set_outline(z, shape)
+            print(f"  {name}: {a:.1f} -> {mm(mm(shape.Area())):.1f} mm2")
+    left = sum(1 for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and in_strip(D(t.GetPosition())))
+    print(f"RF box x {x0} .. {right}; freed beside it: {(x1 - right) * (109.96 - 101.415):.0f} mm2 on each layer; "
+          f"vias in ST's strip {len(vias)} -> {left}")
+
+
 def report(board):
     for z in board.Zones():
         if z.GetIsRuleArea() or z.GetLayer() not in (pcbnew.In1_Cu, pcbnew.In2_Cu):
@@ -985,7 +1189,7 @@ def report(board):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     steps = parser.add_mutually_exclusive_group(required=True)
-    for name in ("back", "mcu-vias", "strip", "planes", "decoupling", "c318"):
+    for name in ("back", "mcu-vias", "strip", "planes", "decoupling", "c318", "rf"):
         steps.add_argument(f"--{name}", action="store_true")
     parser.add_argument("--board", type=pathlib.Path, default=r2_seed.TARGET, help="a copy of r2's board")
     args = parser.parse_args()
@@ -1003,6 +1207,8 @@ def main():
         decoupling(board)
     elif args.c318:
         c318_top(board)
+    elif args.rf:
+        rf_short(board)
     else:
         planes(board, path)
     RM.save(board, path, nets)

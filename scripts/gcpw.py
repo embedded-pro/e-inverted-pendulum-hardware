@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Grounded coplanar waveguide (GCPW) impedance of the RF line, on MB1355's stack-up and on ours (D-037).
+"""Grounded coplanar waveguide (GCPW) impedance of the RF line, on MB1355's stack-up and on ours (D-037, D-094).
 
 The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1
 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up
 and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table
-for a line referenced to L2.
+for a line referenced to L2, and r2's line since D-094: 0.3 mm with 0.2 mm gaps over L2.
 
 Model: conformal mapping for coplanar waveguide with a lower ground plane (Wadell, Transmission
 Line Design Handbook, 1991, s3.4; Simons, Coplanar Waveguide Circuits, 2001, s2.4), with the
@@ -43,6 +43,10 @@ JLC04161H_7628_L1_L3 = {
     "source": "JLCPCB JLC04161H-7628: 7628 prepreg 0.2104 mm Dk 4.4, L2 0.0152 mm, core 1.065 mm Dk 4.6",
 }
 MB1355_LINE = {"width_mm": 0.6, "gap_mm": 0.2, "source": "scripts/pcb/mb1355_rf.json (MB1355 D-01 RF tracks, L1 pour gap)"}
+R2_LINE = {
+    "width_mm": 0.3, "gap_mm": 0.2,
+    "source": "scripts/pcb/r2_planes.py --rf (D-094): RF_W, RF_GAP; the gap is ST's 0.2 mm pour clearance",
+}
 ST_MLPF_REFERENCE = {
     "name": "DS12804 Fig. 14 reference (2-layer)",
     "h_mm": 1.507, "t_mm": 0.048, "er": 4.4,
@@ -104,7 +108,7 @@ def main():
         rows.append({"gap_mm": gap, "width_mm": w, "e_eff": e_eff, "lambda_g_mm": lam})
         print(f"{gap:7.3f} {w:9.3f} {e_eff:6.2f} {lam:11.1f}")
     results["table"] = rows
-    chosen = {"gap_mm": 0.15, "width_mm": round(width_for(50.0, 0.15, JLC04161H_7628), 2)}
+    chosen = {"gap_mm": R2_LINE["gap_mm"], "width_mm": R2_LINE["width_mm"], "source": R2_LINE["source"]}
     z_chosen, e_chosen = gcpw(chosen["width_mm"], chosen["gap_mm"], JLC04161H_7628["h_mm"],
                               JLC04161H_7628["t_mm"], JLC04161H_7628["er"])
     z_lo, _ = gcpw(chosen["width_mm"] + 0.03, chosen["gap_mm"] - 0.03, JLC04161H_7628["h_mm"] * 0.9,
@@ -115,10 +119,11 @@ def main():
                    "corners": "width +/-0.03 mm, gap -/+0.03 mm, h -/+10 %, er +/-5 % (ASSUMPTION fab tolerances)",
                    "z0_low_corner": z_lo, "z0_high_corner": z_hi,
                    "microstrip_limit_width_mm": microstrip_w(50.0, JLC04161H_7628)})
-    results["l2_reference_50_ohm"] = chosen
+    results["r2_line"] = chosen
     gamma = max(abs(z - 50.0) / (z + 50.0) for z in (z_lo, z_hi))
     chosen["worst_return_loss_db"] = -20.0 * math.log10(gamma)
-    print(f"\nreferenced to L2 (not used since D-037): {chosen['width_mm']} / {chosen['gap_mm']} mm -> {z_chosen:.1f} ohm")
+    print(f"\nr2's line since D-094, over L2: {chosen['width_mm']} / {chosen['gap_mm']} mm -> {z_chosen:.1f} ohm "
+          f"(corners {z_lo:.1f}-{z_hi:.1f}, worst return loss {chosen['worst_return_loss_db']:.1f} dB)")
 
     w, s_gap = MB1355_LINE["width_mm"], MB1355_LINE["gap_mm"]
     line = {"geometry": MB1355_LINE}

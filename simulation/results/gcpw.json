@@ -1,5 +1,5 @@
 {
-  "model": "The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table for a line referenced to L2.",
+  "model": "The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table for a line referenced to L2, and r2's line since D-094: 0.3 mm with 0.2 mm gaps over L2.",
   "stack": {
     "name": "JLC04161H-7628 L1 over L2",
     "h_mm": 0.2104,
@@ -39,16 +39,17 @@
       "lambda_g_mm": 70.52826956505889
     }
   ],
-  "l2_reference_50_ohm": {
-    "gap_mm": 0.15,
-    "width_mm": 0.27,
-    "z0": 49.81136854432084,
-    "e_eff": 2.901635791225308,
+  "r2_line": {
+    "gap_mm": 0.2,
+    "width_mm": 0.3,
+    "source": "scripts/pcb/r2_planes.py --rf (D-094): RF_W, RF_GAP; the gap is ST's 0.2 mm pour clearance",
+    "z0": 49.51414097913795,
+    "e_eff": 3.015615849803144,
     "corners": "width +/-0.03 mm, gap -/+0.03 mm, h -/+10 %, er +/-5 % (ASSUMPTION fab tolerances)",
-    "z0_low_corner": 42.71378716621476,
-    "z0_high_corner": 57.31162787926109,
+    "z0_low_corner": 43.07061860587616,
+    "z0_high_corner": 56.42320610157675,
     "microstrip_limit_width_mm": 0.4022552102549852,
-    "worst_return_loss_db": 22.092849368537635
+    "worst_return_loss_db": 22.56236269792611
   },
   "mb1355_line": {
     "geometry": {

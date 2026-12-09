@@ -37,7 +37,7 @@ what the copy doesn't decide; its sections are cited as rf-layout §n.
 | Ours | MB1355 | Part | Role |
 |---|---|---|---|
 | FL401 | U12 | MLPF-WB55-01E3 (C2651048) | IPD: match + low-pass filter (DS12804) |
-| R401 | R5 | 0R 0402, fitted | In the antenna path, as ST laid it out (ST's switch to the SMA; D-038) |
+| R401 | R5 | 0R 0402, fitted | In the antenna path (ST's switch to the SMA; D-038); on r2 beside FL401's output (D-094) |
 | C401 | C36 | not fitted | antenna-match shunt |
 | L401 | L3 | 3.6 nH LQG15HS3N6S02D (C19216) | antenna-match series |
 | C402 | C37 | 1.2 pF GJM1555C1H1R2WB01D (C76899) | antenna-match shunt |
@@ -50,7 +50,8 @@ what the copy doesn't decide; its sections are cited as rf-layout §n.
 | SC401–SC404 | SC1–SC4 | Harwin S0951-46R clips, not fitted; removed from the board by the owner (D-047) | 17.2 × 17.2 mm shield (custom part) |
 
 **PCB antenna only (D-038):** MB1355's SMA branch (R13, C39, L4, C40, J2) and its copper are left out. R401 stays as
-ST laid it out; its RF_50 pad is where a conducted test attaches (see Tuning and test).
+ST laid it out on rev A; on r2 it sits upright at (−17.4, 107.2), between FL401's output and the pi (D-094). Its RF_50
+pad is where a conducted test attaches (see Tuning and test).
 
 **Deliberate differences from MB1355**, each owner-approved and recorded in D-037:
 - **VDDRF caps on top.**
@@ -152,20 +153,22 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
 |---|---|---|
 | Our stack-up | JLC04161H-7628, 1.6 mm (unchanged, D-008 / D-036) | JLCPCB |
 | MB1355 stack-up | L1 1.6 mil / 18 mil FR-4 Dk 4.2 / L2 1.2 mil / 20 mil Dk 4.4 / L3 / 18 mil / L4 | `MB1355.PcbDoc` |
-| RF line (copied) | 0.6 mm on L1, 0.2 mm gaps to the L1 ground pour | `mb1355_rf.json` |
-| Reference plane | **L3**: ST cuts L2 out under the line and the match (copied as rule area "MB1355 L2 cut-out"); L3 is ground under the RF strip | `MB1355.PcbDoc` |
+| RF line (copied, rev A) | 0.6 mm on L1, 0.2 mm gaps to the L1 ground pour | `mb1355_rf.json` |
+| Reference plane (rev A) | **L3**: ST cuts L2 out under the line and the match (copied as rule area "MB1355 L2 cut-out"); L3 is ground under the RF strip | `MB1355.PcbDoc` |
 | Z0 on MB1355 | 56.3 Ω (corners 51.1–61.5) | `scripts/gcpw.py` |
-| **Z0 on ours** | **56.9 Ω** (corners 51.9–61.9): +0.6 Ω vs ST | `scripts/gcpw.py` |
+| Z0 of ST's line on ours (rev A) | 56.9 Ω (corners 51.9–61.9): +0.6 Ω vs ST | `scripts/gcpw.py` |
 | Same line over an uncut L2 | 33.9 Ω, which is why the cut-out is part of the copy | `scripts/gcpw.py` |
+| **r2's line (D-094)** | **0.3 mm on L1, 0.2 mm gaps, over L2: 49.5 Ω** (corners 43.1–56.4); 6.62 mm, FL401 → R401 → the pi; the L2 cut-out stays under RF1 and FL401 only | `scripts/gcpw.py`, `r2_planes.py --rf` |
 
 - **Why our stack-up is close enough:** ST references the line to L3, about 1 mm down, so the line is set mostly by its
   0.2 mm coplanar gaps. Our L1→L3 is 1.29 mm and theirs 0.995 mm.
   - The owner kept JLC04161H-7628 (no stack-up change) after this was found. JLC04161H-2116A, which matches ST's
     0.457 mm L1→L2, would have given 56.6 Ω.
   - The model ignores the solder mask, which lowers both lines by about 1–2 Ω.
-- **Impedance-control note for the order:** the line is not a textbook 50 Ω on L2.
+- **Impedance-control note for the order:** on rev A the line is not a textbook 50 Ω on L2.
   - Order impedance control only if JLCPCB will hold ST's geometry as drawn (0.6 / 0.2 mm, L1 referenced to L3).
   - Otherwise order without it. The geometry is ST's, and the VNA step covers the residual.
+  - r2's line (D-094) is a plain GCPW over L2, 0.3 / 0.2 mm, which JLCPCB's impedance calculator can hold.
 - **Calculator check:** `gcpw.py` reproduces ST's DS12804 Fig. 13 line (47.9 Ω, against ~50 Ω expected).
 
 ## Antenna and the tab
@@ -218,12 +221,26 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
   - ST's tight placement: Y301 against U301, Y302 against SC403;
   - no DRC exclusions: ST's near-45° bends (1–500 nm off) are exact since D-053 (`scripts/pcb/tidy_copper.py`).
   - The RF1 fan-out from pin 31 keeps 0.104 mm between the 0.4 mm-pitch pins.
-- **Exception to "L2 is solid GND, never cut"** (CLAUDE.md): only the copied cut-out under the RF line and match.
+- **Exception to "L2 is solid GND, never cut"** (CLAUDE.md): only the copied cut-out under the RF line and match; on
+  r2 only under RF1 and FL401 (D-094).
 - **r2's strip, cut to the RF corridor (D-088):** ST's three strip pours, its L2 cut-out and the placement keep-outs
   over the strip end at x −25.0..−10.66 (`r2_planes.py --strip`); the RF line (x −23.17..−11.69) and its match are
   inside, with the same copper above, beside and under them as before, so Z0 stays 56.9 Ω. 12 GND vias 0.45 / 0.2 mm
   stitch the corridor's new sides, 1.2 mm apart. Outside the corridor L2 is the board's GND plane and L3 its +3V3
   plane (D-089); inside, L3 stays ST's ground.
+- **r2's RF path, short and plain (D-094, `r2_planes.py --rf`), the owner's request after a Philips STM32WB55 board with
+  fewer vias and less pour between the pad and the antenna:**
+  - ST's 0.6 mm line from FL401 ran 6.4 mm right to R401 at (−12.92, 106.77) and back to the pi (15.69 mm). It is
+    replaced by 6.62 mm of 0.3 mm line, 0.2 mm gaps, over L2 (49.5 Ω): FL401 → R401, upright at (−17.4, 107.2) → the pi
+    node. ST's RF_50 taper pour goes.
+  - Ground vias in ST's strip 101 → 29. Kept: the corridor's left edge (D-088), FL401's, those with tracks and the two
+    nearest each shunt's ground pad (C401, C402, rf-layout §3). New: a fence of 8 vias 0.3 / 0.2 mm, 0.65 mm off the
+    line, 1.2 mm apart (rf-layout §2: 1–1.3 mm).
+  - ST's strip pours, keep-outs and L3 ground cut to the RF box, x −25.0..−16.2: 123 → 75 mm² per pour layer, 47 mm²
+    freed beside it on each layer (F.Cu and B.Cu free, L2 GND, L3 +3V3). The L2 cut-out 76.8 → 3.5 mm², under RF1 and
+    FL401 only: the chip-side match keeps ST's reference.
+  - The pi (C401, L401, C402) and R401 now sit over L2: about +0.05 pF per 0402 pad (parallel plate, εr 4.4, 0.21 mm
+    against 1.29 mm, no fringing; derived), +0.15 pF on RF_MATCH and +0.10 pF on RF_ANT. Open item 1 tunes it out.
 - **U301 to the planes (D-092):** 30 GND vias in the exposed pad on D-049's lattice; the back-side decoupling joined to
   its pins and planes through 26 vias (`r2_planes.py --decoupling`). No +3V3 via enters the corridor: pins 30, 32
   and 33 and the +3V3 pads of C301 and C307 stay the owner's (item 11).
@@ -246,14 +263,14 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
   2400–2483.5 MHz.
   - Tune with C401 (not fitted) and C402 (1.2 pF): the robot's ground plane, battery and motors differ from MB1355's.
   - The match is ST's starting point, not a guarantee for this chassis.
-- **Conducted test:** remove R401 and solder a 50 Ω pigtail to its FL401-side pad (RF_50), shield to the L1 ground
-  beside it. There is no connector since D-038.
+- **Conducted test:** remove R401 and solder a 50 Ω pigtail to its FL401-side pad (RF_50; on r2 the lower pad, D-094),
+  shield to the L1 ground beside it. There is no connector since D-038.
 
 ## Open items
 
 1. VNA-tune C401 / C402 on the assembled robot (the copy carries ST's match for MB1355, not for this chassis).
-2. Ask JLCPCB whether they hold a non-standard GCPW (0.6 / 0.2 mm referenced to L3) under impedance control; if not,
-   order without it.
+2. Rev A: ask JLCPCB whether they hold a non-standard GCPW (0.6 / 0.2 mm referenced to L3) under impedance control; if
+   not, order without it. r2 (D-094): 0.3 / 0.2 mm over L2, 49.5 Ω; check it with JLCPCB's calculator at order time.
 3. Check AN5165 (RF hardware for STM32WB) and AN2867 against the copy once st.com can be read.
 4. Owner: route the decoupling (C301–C313, C317, FB301) to its pins and +3V3, and keep the bumper screws clear of the
    tab. The board-wide ground (L2) is poured (D-053).
@@ -294,4 +311,5 @@ overestimates all three. The board is assembled on both sides: JLCPCB Standard, 
     not, the remedy is ST's outline, as on rev A.
 13. **Since D-075 r2 holds ST's copper only.** The L2 plane (items 4 and 6), the stitching grid (item 7), U301's pad
     vias (item 10) and D-059's VDDRF hops (item 11) are on rev A, not on r2. The owner's layout puts back what it
-    needs. ST's L2 cut-out rule area, the strip's three ground pours and the RF_50 pour are on r2.
+    needs. ST's L2 cut-out rule area, the strip's three ground pours and the RF_50 pour are on r2. Since D-088 to D-094
+    r2 has its own planes, pad vias and RF line, and no RF_50 pour.
