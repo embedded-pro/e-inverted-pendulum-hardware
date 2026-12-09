@@ -1942,7 +1942,7 @@
 		)
 		(uuid "5d544b27-5a3a-51a8-90b2-5ea98f5640c9")
 	)
-	(text "VBAT sense (ADC PC1)"
+	(text "VBAT sense (ADC PC3)"
 		(exclude_from_sim no)
 		(at 189.23 24.13 0)
 		(effects

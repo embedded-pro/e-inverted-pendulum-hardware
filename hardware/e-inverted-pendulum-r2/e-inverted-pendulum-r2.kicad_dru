@@ -2,7 +2,7 @@
 
 # BEGIN pcb_rules managed block (jlcpcb, 4+ layers). Re-run pcb_rules.py apply to change;
 # rules you add below this block override it.
-# stackup: F.Cu=SIG In1.Cu=GND In2.Cu=GND B.Cu=SIG
+# stackup: F.Cu=SIG In1.Cu=GND In2.Cu=PWR B.Cu=SIG
 # teardrops: on; off for classes DIFF_*,RF_*
 (rule "fab: plated pad annular ring"
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")

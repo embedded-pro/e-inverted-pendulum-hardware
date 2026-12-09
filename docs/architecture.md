@@ -21,7 +21,7 @@ graph LR
     MCU -->|SPI1 + DRDY| IMU[MPU-6500]
     MCU -->|RF1| MLPF[MLPF-WB55-01E3] --> MATCH[0R + 3.6 nH / 1.2 pF, MB1355 copy] --> ANT[meander antenna on the tab]
     MCU --> DBG[STDC14: SWD + VCP]
-    MCU -->|PA7 via AHCT buffer| RGB[18 RGB LEDs on 5V0, two 3 x 3 eyes]
+    MCU -->|PB9 via AHCT buffer| RGB[18 RGB LEDs on 5V0, two 3 x 3 eyes]
     MCU --> UI[Status LED, Qwiic, EEPROM, NFC tag]
 ```
 
@@ -54,6 +54,6 @@ Numbers marked **A** are ASSUMPTIONS to replace with datasheet maxima during the
    - pull-downs on AIN1/AIN2/BIN1/BIN2 hold every bridge input low (tri-state);
    - a pull-down on SLEEPn keeps the DRV8711 asleep;
    - the DRV8711's SCS pull-down keeps SPI1 traffic from reaching it until firmware selects it.
-2. A driver fault (nFAULT, open-drain) reaches TIM1_BKIN (PA6), which tri-states all four inputs in hardware with no firmware involved. It also reaches EXTI4 (PC4) to latch the fault (REQ-DRIVE-004).
+2. A driver fault (nFAULT, open-drain) reaches TIM1_BKIN (PB12, D-087), which tri-states all four inputs in hardware with no firmware involved. It also reaches EXTI10 (PC10) to latch the fault (REQ-DRIVE-004).
 3. Switching off the board while the wheels spin: the bridges' body diodes rectify the motor back-EMF onto VM, where the 220 µF and the SMBJ15A absorb it (HW-PWR-004, verified in S1).
-4. The battery voltage is visible to the MCU (PC1) for the undervoltage fault (HW-PWR-006).
+4. The battery voltage is visible to the MCU (PC3, ADC1_IN4) for the undervoltage fault (HW-PWR-006).

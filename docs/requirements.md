@@ -26,9 +26,9 @@ Verification methods:
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
 | HW-DRV-001 | One DRV8711 shall drive two brushed DC motors, bridge B = left and bridge A = right (D-042), through its xIN inputs with the indexer bypassed. | REQ-DRIVE-002, `motion-actuation.md` Part A | R |
-| HW-DRV-002 | The four bridge inputs shall connect to TIM1: BIN1/BIN2 (bridge B, left motor) to PA8/PA9 (CH1/CH2) and AIN1/AIN2 (bridge A, right motor) to PA10/PA11 (CH3/CH4). | `MotorDriverStm.cpp:19-28`, D-042 | R (`check_pinmap.py`) |
-| HW-DRV-003 | DRV8711 nFAULT shall connect to both PA6 (TIM1_BKIN) and PC4 (EXTI4), so a fault tri-states all four inputs in hardware. | REQ-DRIVE-004, REQ-SAFE-006, `MotorDriverStm.hpp:34-35` | R, B |
-| HW-DRV-004 | The DRV8711 shall be configurable and readable over SPI1 (PB3/PB4/PB5, CS PA4 active-high). SLEEPn = PB8, RESET = PB9. | REQ-DRIVE-001, REQ-SYS-003 | R, B |
+| HW-DRV-002 | The four bridge inputs shall connect to TIM1: BIN1/BIN2 (bridge B, left motor) to PB13/PB14 (CH1N/CH2N, D-087) and AIN1/AIN2 (bridge A, right motor) to PA10/PA11 (CH3/CH4). | `MotorDriverStm.cpp:19-28`, D-042, D-087 | R (`check_pinmap.py`) |
+| HW-DRV-003 | DRV8711 nFAULT shall connect to both PB12 (TIM1_BKIN) and PC10 (EXTI10), so a fault tri-states all four inputs in hardware. | REQ-DRIVE-004, REQ-SAFE-006, `MotorDriverStm.hpp:34-35`, D-087 | R, B |
+| HW-DRV-004 | The DRV8711 shall be configurable and readable over SPI1 (PB3/PB4/PA12, CS PD1 active-high). SLEEPn = PB8, RESET = PD0. | REQ-DRIVE-001, REQ-SYS-003, D-087 | R, B |
 | HW-DRV-005 | With the MCU in reset or unpowered, the bridges shall be tri-stated: every xIN low and SLEEPn asserted, using pull-downs. | REQ-SYS-002, REQ-SAFE-009 | R, B |
 | HW-DRV-006 | Rsense shall let the configured trip current span from below the motor's rated current up to its stall current, with TORQUE ≤ 255 at the chosen ISGAIN (`Drv8711DriverConfiguration.cpp:10-19`). | REQ-DRIVE-005 | S0, S2 |
 | HW-DRV-007 | The bridges shall switch at 25 kHz centre-aligned. Current ripple shall be within the S0 bound for the motor's electrical time constant. | REQ-DRIVE-007, `MotionActuationImpl.hpp:18` | S0, S2 |
@@ -39,9 +39,9 @@ Verification methods:
 
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
-| HW-SNS-001 | The IMU (MPU-6500) shall be on SPI1 (PB3/PB4/PB5), shared with the DRV8711 and the flash, with CS on PB12 and data-ready on PC6 (EXTI6). Rev A has it alone on SPI2 (PB13/PB14/PB15). | REQ-IMU-001, D-074, `InertialSensorStm.hpp:34-35` (CS, data-ready) | R (`check_pinmap.py`) |
+| HW-SNS-001 | The IMU (MPU-6500) shall be on SPI1 (PB3/PB4/PA12), shared with the DRV8711 and the flash, with CS on PC12 and data-ready on PC6 (EXTI6). Rev A has it alone on SPI2 (PB13/PB14/PB15). | REQ-IMU-001, D-074, D-087, `InertialSensorStm.hpp:34-35` (CS, data-ready) | R (`check_pinmap.py`) |
 | HW-SNS-002 | The IMU shall be mounted rigidly on the plate, on the centre line about 78 mm above the axle (D-043). Its position and the mounting-to-body axis map (body x, y, z = chip Z, X, Y for forward = the component side) are published for the firmware in `docs/firmware-interface.md`. | REQ-IMU-007, `imu-sensing.md`, D-029 | R |
-| HW-SNS-003 | Left encoder A/B = PC0 (LPTIM1_IN1) / PC2 (LPTIM1_IN2). Right encoder A/B = PA0 (TIM2_CH1) / PA1 (TIM2_CH2). The MG310 has no index (D-028). On r2 the index lines are not wired: the buffers' third outputs are open, PC5 and PC3 are free (D-073). | REQ-ODOM-001, REQ-ODOM-005, `WheelEncodersStm.hpp:23-29`, D-028, D-073 | R (`check_pinmap.py`) |
+| HW-SNS-003 | Left encoder A/B = PB5 (LPTIM1_IN1, D-087) / PC2 (LPTIM1_IN2). Right encoder A/B = PA0 (TIM2_CH1) / PA1 (TIM2_CH2). The MG310 has no index (D-028). On r2 the index lines are not wired: the buffers' third outputs are open, PC5 is free (D-073). | REQ-ODOM-001, REQ-ODOM-005, `WheelEncodersStm.hpp:23-29`, D-028, D-073, D-087 | R (`check_pinmap.py`) |
 | HW-SNS-004 | Encoder inputs shall carry clean edges up to the maximum edge rate from S0 with ≥ 2× margin. They shall not back-power the MCU while 3V3 is off. | REQ-ODOM-001, D-012 | S5, B |
 | HW-SNS-005 | Not met on r2, by decision: the index (Z) lines are dropped (D-073). The MG310 gives no index (D-028), and a routing trial without them closed four more of the MCU's signals (`docs/relayout.md` §6). REQ-ODOM-005 is reported to the firmware as unsupported by this motor. A motor with an index needs the lines back on EXTI-capable pins with unique line numbers. | REQ-ODOM-005, `imu-sensing.md` (EXTI uniqueness), D-028, D-073 | R (`check_pinmap.py`) |
 
@@ -54,9 +54,9 @@ Verification methods:
 | HW-MEM-001 | Non-volatile storage for parameters and bonds: W25Q16 on SPI1 with CS on PA15. | REQ-TUNE-007, D-005 | R, B |
 | HW-MEM-002 | An I2C EEPROM (M24C64, 64 Kbit) on I2C3 at address 0x50 for calibration and configuration. | D-031 | R, B |
 | HW-IF-001 | USART1 (PB6 TX / PB7 RX) console, SWD and NRST on an STDC14 connector. | `PlatformImpl.hpp:61-65`, D-009 | R, B |
-| HW-IF-002 | Local status for a robot that doubles as a toy: a chain of 18 addressable RGB LEDs (two 3 × 3 eyes, D-081) on PA7 (TIM17_CH1 + DMA, 5 V through a level shifter), the green status LED on PB0, and test pads on the rails and key signals. No buttons, no buzzer, no power LED. | firmware statusLed (PB0); D-035 (supersedes the D-009 review addition), D-081 | R |
+| HW-IF-002 | Local status for a robot that doubles as a toy: a chain of 18 addressable RGB LEDs (two 3 × 3 eyes, D-081) on PB9 (TIM17_CH1 + DMA, 5 V through a level shifter; D-087), the green status LED on PB0, and test pads on the rails and key signals. No buttons, no buzzer, no power LED. | firmware statusLed (PB0); D-035 (supersedes the D-009 review addition), D-081 | R |
 | HW-IF-003 | Every off-board signal shall have ESD protection at its connector, except the STDC14 service port J301 (internal, used with the robot open) and the motor outputs (the bridge FETs' body diodes and the SMBJ15A), waived by D-068; no SS34 clamps since D-080. | `mcu-circuit-design` §6, `interface-layout` §2, D-068, D-080 | R |
-| HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2), RF disable from PA3, and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
+| HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2), RF disable from PC13 (D-087), and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
 
 ## Mechanical
 

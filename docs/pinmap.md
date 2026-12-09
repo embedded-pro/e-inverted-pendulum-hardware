@@ -15,43 +15,68 @@ schematic.
 
 1. Every pin is bonded on VFQFPN68.
 2. Every alternate function or ADC channel exists on its pin.
-3. One signal per pin. The only shared net is `DRV_NFAULT`, which reaches PA6 (TIM1_BKIN) and
-   PC4 (EXTI4), as the firmware expects.
-4. Unique EXTI lines. In use: 0 (button), 2 (NFC GPO), 4 (driver fault), 6 (IMU data-ready). Lines 3 and 5 (the
-   encoder index) are free since D-073.
+3. One signal per pin. The only shared net is `DRV_NFAULT`, which reaches PB12 (TIM1_BKIN) and
+   PC10 (EXTI10, D-087), as the firmware expects (on PA6 / PC4 before D-087).
+4. Unique EXTI lines. In use: 2 (NFC GPO), 6 (IMU data-ready), 10 (driver fault, D-087). Lines 3 and 5 (the
+   encoder index) are free since D-073, line 4 since D-087.
 5. Firmware parity (`--firmware`): each pin declared in `targets/platform_implementations/st/*.hpp` sits on the same
    pin. Since D-073 the check reports `leftIndex` (PC5) and `rightIndex` (PC3) as declared pins with no row: r2 does
    not wire the index lines, and the firmware's target for this board leaves them out (owner, 2026-11-30). Since
    D-074 it also reports the IMU's `clock`, `miso` and `mosi` (PB13, PB14, PB15): r2 has the IMU on SPI1. CI runs
-   the check without `--firmware`.
+   the check without `--firmware`. Since D-087 it also reports the nine symbols the remap moves (`leftInput1/2`,
+   `faultBreak`, `faultInterrupt`, `spiSelect`, `resetPin`, `chipSelect`, `leftPhaseA`, `spiMosi`): the firmware's
+   target for r2 follows the table below.
 
 ## Firmware-visible changes
 
-One change to existing pins (D-074): the IMU's bus moves from SPI2 (PB13 / PB14 / PB15) to SPI1 (PB3 / PB4 / PB5).
-Its chip select (PB12) and data-ready line (PC6) stay. PB13, PB14 and PB15 are free.
+D-074: the IMU's bus moves from SPI2 (PB13 / PB14 / PB15) to SPI1 (PB3 / PB4 / PB5). Its data-ready line (PC6) stays.
+
+D-087: no signal on U301's antenna side. VFQFPN68 pins 18–34 face the RF path and ST's RF-strip ground; the owner
+(2026-12-09): "WE have i2c, nfc, drv and LED pins between pins 34 and 18, but that sucks, because is close to the
+antenna. So move if possible to the rest of pins". Every signal there moved to a pin on the other three sides with the
+peripheral it needs (`scripts/check_pinmap.py`: bonding, alternate function, EXTI lines). Pins 18–34 now carry only
+the supply (VDD, VDDRF, VSSRF), RF1 and OSC_OUT.
+
+| Signal | Before | Since D-087 | Firmware change |
+|---|---|---|---|
+| BRIDGE_B_IN1 / IN2 (`leftInput1/2`) | PA8 / PA9, TIM1_CH1 / CH2 | PB13 / PB14, TIM1_CH1N / CH2N | Channels 1 and 2 on their complementary pins alone: CCxE = 0, CCxNE = 1, so OCxN = OCxREF xor CCxNP (RM0434 Rev 16 Table 177). Same timer, same channels, same break. |
+| DRV_FAULT_BREAK (`faultBreak`) | PA6, TIM1_BKIN | PB12, TIM1_BKIN | Pin and AF only |
+| DRV_FAULT_IRQ (`faultInterrupt`) | PC4, EXTI4 | PC10, EXTI10 | EXTI15_10 interrupt |
+| DRV_CS (`spiSelect`) | PA4 | PD1 | GPIO port |
+| DRV_RESET (`resetPin`) | PB9 | PD0 | GPIO port |
+| IMU_CS (`chipSelect`) | PB12 | PC12 | GPIO port |
+| ENC_L_A (`leftPhaseA`) | PC0, LPTIM1_IN1 | PB5, LPTIM1_IN1 | Pin and AF only |
+| SPI1_MOSI (`spiMosi`) | PB5 | PA12 | Pin and AF only (USB is not used, D-009) |
+| VBAT_SENSE | PC1, ADC1_IN2 | PC3, ADC1_IN4 | ADC channel |
+| LED_RGB | PA7, TIM17_CH1 | PB9, TIM17_CH1 | Pin and AF only; same timer and DMA request |
+| I2C3_SCL / SDA | PB10 / PB11 | PC0 / PC1 | Pin and AF only |
+| NFC_RF_DISABLE | PA3 | PC13 | GPIO port. PC13 is supplied through the backup switch: ≤ 3 mA sink, ≤ 2 MHz, ≤ 30 pF, not a current source (DS11929 Rev 18 Table 16 note 1). A static level into the tag's CMOS input suits it. |
+
+Free since D-087: PA3–PA9, PB10, PB11, PC4. Free before: PB1, PB2, PB15, PC5, PC11, PC14, PC15 (no LSE, D-082), PE4.
 
 New signals for the firmware's board target:
 
 | Signal | Pin | Use |
 |---|---|---|
 | FLASH_CS | PA15 | W25Q16 on SPI1 (shared with the DRV8711 and the IMU; mode 0 suits all three, D-074) |
-| VBAT_SENSE | PC1 / ADC1_IN2 | battery voltage, 100 k/27 k divider |
-| LED_RGB | PA7 / TIM17_CH1 | 18 × WS2812B-2020-V6 chain (two 3 × 3 eyes, D-081) through an SN74AHCT1G125 (D-035); green status LED stays on PB0 |
-| I2C3 SCL/SDA | PB10 / PB11 | Qwiic expansion, M24C64 EEPROM (0x50), M24SR64-Y NFC tag (0x56) |
+| VBAT_SENSE | PC3 / ADC1_IN4 | battery voltage, 100 k/27 k divider |
+| LED_RGB | PB9 / TIM17_CH1 | 18 × WS2812B-2020-V6 chain (two 3 × 3 eyes, D-081) through an SN74AHCT1G125 (D-035); green status LED stays on PB0 |
+| I2C3 SCL/SDA | PC0 / PC1 | Qwiic expansion, M24C64 EEPROM (0x50), M24SR64-Y NFC tag (0x56) |
 | NFC_GPO | PA2 / EXTI2 | M24SR64-Y GPO, open drain with a 20 k pull-up (MB1163 R8, D-039) |
-| NFC_RF_DISABLE | PA3 | M24SR64-Y RF disable, output; high = RF off; 30 k pull-down (MB1163 R9, D-039) |
+| NFC_RF_DISABLE | PC13 | M24SR64-Y RF disable, output; high = RF off; 30 k pull-down (MB1163 R9, D-039) |
 
 ## Consequences
 
-- **No index:** the MG310 encoders are A/B only (D-028). r2 does not wire the index lines: PC5 and PC3 are free (D-073).
+- **No index:** the MG310 encoders are A/B only (D-028). r2 does not wire the index lines: PC5 is free, PC3 is
+  VBAT_SENSE since D-087 (D-073).
 - **No nSTALL:** r2 leaves the DRV8711's nSTALL open; PB2 is free (D-073). The firmware never used it.
 - **One SPI bus (D-074):** the DRV8711, the flash and the IMU share SPI1. The firmware bounds each transfer
   (`docs/firmware-interface.md`).
 - **No SWO:** PB3 is SPI1_SCK.
-- **No USB:** PA11 is TIM1_CH4 (D-009).
+- **No USB:** PA11 is TIM1_CH4 and PA12 is SPI1_MOSI (D-009, D-087).
 - **SWD only:** PA15 (JTDI) is FLASH_CS, so firmware must not enable JTAG.
-- **Bridge inputs (D-042):** PA8/PA9 (`leftInput1/2`, TIM1 CH1/CH2) drive bridge B, which feeds the left motor;
-  PA10/PA11 (`rightInput1/2`, CH3/CH4) drive bridge A, the right motor. Pins and channels are unchanged for the firmware;
-  only the nets (`DRV_BIN1/2`, `DRV_AIN1/2`) and the DRV8711 bridge behind them changed.
-- **Reset-safe bridge:** PA8–PA11 and PB8 get pull-downs so the bridge stays tri-stated and the
+- **Bridge inputs (D-042, D-087):** PB13/PB14 (`leftInput1/2`, TIM1 CH1N/CH2N) drive bridge B, which feeds the left
+  motor; PA10/PA11 (`rightInput1/2`, CH3/CH4) drive bridge A, the right motor. The break (BKIN, PB12) still disables all
+  four: with MOE cleared and OSSI = 0 the outputs float and the pull-downs hold them low (RM0434 Rev 16 Table 177).
+- **Reset-safe bridge:** PB13, PB14, PA10, PA11 and PB8 get pull-downs so the bridge stays tri-stated and the
   driver asleep while the MCU is in reset (HW-DRV-005).

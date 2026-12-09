@@ -1,6 +1,6 @@
 # NFC tag and I2C EEPROM
 
-Both sit on I2C3 (PB10 SCL, PB11 SDA) with the Qwiic connector (D-031, D-039). The existing 2.2 kΩ pull-ups serve the
+Both sit on I2C3 (PC0 SCL, PC1 SDA since D-087) with the Qwiic connector (D-031, D-039). The existing 2.2 kΩ pull-ups serve the
 whole bus.
 
 Since D-039 the **NFC corner is a copy of ST's X-NUCLEO-NFC01A1, board MB1163 rev C-01**. The copy covers:
@@ -18,7 +18,7 @@ See "Coil on r2" below.
 | Device | Part (LCSC) | I2C address (7-bit) | Other pins | Source |
 |---|---|---|---|---|
 | EEPROM 64 Kbit | M24C64-RMN6TP (C79988) | 0x50 (E2..E0 = 0) | WC low: writes enabled | DocID16891 Rev 33, Fig. 2, s2.3–2.4 |
-| NFC tag, NFC Forum Type 4 (ISO 14443-A), 64 Kbit | M24SR64-YMN6T/2 (C222221) | 0x56 (device select 1010110x) | GPO (open drain) → PA2 / EXTI2, 20 kΩ pull-up; RF disable ← PA3, 30 kΩ pull-down | DocID023790 Rev 20, Table 1, s2.6–2.7, Table 80 |
+| NFC tag, NFC Forum Type 4 (ISO 14443-A), 64 Kbit | M24SR64-YMN6T/2 (C222221) | 0x56 (device select 1010110x) | GPO (open drain) → PA2 / EXTI2, 20 kΩ pull-up; RF disable ← PC13 (D-087), 30 kΩ pull-down | DocID023790 Rev 20, Table 1, s2.6–2.7, Table 80 |
 
 External Qwiic devices must avoid 0x50 and 0x56.
 
@@ -74,7 +74,8 @@ External Qwiic devices must avoid 0x50 and 0x56.
 - ST's routing from the cluster out to the headers.
 
 **Host pins:**
-- ST drove RF disable from PA7, our LED data line, so ours is on **PA3** (free, next to PA2).
+- ST drove RF disable from PA7, our LED data line until D-087, so ours was on PA3 and is on **PC13** since D-087 (off
+  U301's antenna side; a static level, within DS11929 Rev 18 Table 16 note 1).
 - GPO stays on PA2.
 
 ## Coil: ANT14 (`scripts/nfc_coil.py`)
@@ -294,7 +295,7 @@ The limit is 1 %.
 
 - **Type 4 command set:** the M24SR64-Y is not a plain I2C memory. The host opens an I2C session and selects the NDEF,
   system or CC file, then reads or updates binary. ST's X-CUBE-NFC1 driver is the reference.
-- **RF disable (PA3):** high turns RF off. The 30 kΩ pull-down keeps RF on while the MCU is in reset.
+- **RF disable (PC13, D-087):** high turns RF off. The 30 kΩ pull-down keeps RF on while the MCU is in reset.
 - **GPO (PA2):** delivered as "session opened" (DocID023790 s2.7). It is configured in the system file.
 
 ## Open items
@@ -302,7 +303,7 @@ The limit is 1 %.
 1. Measure f0 on the assembled robot (loop probe / VNA) and check the read range with an Android and an iOS phone; fit
    C823 or C821 / C822 only if the measurement asks for it.
 2. ST's MB1163 BOM is not in hand. Confirm the 47 pF part (tolerance, dielectric) when it is; ours is C0G ±5%.
-3. Owner: route NFC_GPO (PA2), NFC_RF_DIS (PA3), QWIIC_SDA / SCL and +3V3 into the cluster; pour the cluster's ground
+3. Owner: route NFC_GPO (PA2), NFC_RF_DIS (PC13), QWIIC_SDA / SCL and +3V3 into the cluster; pour the cluster's ground
    to the board-wide ground.
 4. Owner: keep the bumper screws, the battery cradle and any metal out of `NFC_POUR_GAP`.
 5. **ASSUMPTION:** the coil's 2 mm from the board edge. Check the phone read range with the bumper fitted.

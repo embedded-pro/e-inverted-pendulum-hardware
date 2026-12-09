@@ -1487,7 +1487,7 @@
 		)
 		(uuid "2d33d9be-330e-5d14-8724-a978053ae74d")
 	)
-	(text "SPI1, shared with the flash and the DRV8711 (D-074): SCK through R301 on the MCU sheet, PB5 MOSI, PB4 MISO.\nPB12 nCS (GPIO); INT to PC6 (EXTI6).  Mode 0: SDI latched on the rising SCLK edge, SDO high-Z while nCS is high (s6.5).\nDecoupling per PS-MPU-6500A-01 Table 11: C1 100 nF REGOUT, C2 100 nF VDD, C3 10 nF VDDIO.\nR701 holds nCS high until the MCU drives it: SDO stays high-Z and the part stays in SPI mode.\nFSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.\nOn the centre line ~78 mm above the axle, pin 1 top-left; body (x, y, z) = chip (Z, X, Y) (HW-SNS-002, D-043)."
+	(text "SPI1, shared with the flash and the DRV8711 (D-074): SCK through R301 on the MCU sheet, PA12 MOSI, PB4 MISO (D-087).\nPC12 nCS (GPIO); INT to PC6 (EXTI6).  Mode 0: SDI latched on the rising SCLK edge, SDO high-Z while nCS is high (s6.5).\nDecoupling per PS-MPU-6500A-01 Table 11: C1 100 nF REGOUT, C2 100 nF VDD, C3 10 nF VDDIO.\nR701 holds nCS high until the MCU drives it: SDO stays high-Z and the part stays in SPI mode.\nFSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.\nOn the centre line ~78 mm above the axle, pin 1 top-left; body (x, y, z) = chip (Z, X, Y) (HW-SNS-002, D-043)."
 		(exclude_from_sim no)
 		(at 20.32 143.51 0)
 		(effects

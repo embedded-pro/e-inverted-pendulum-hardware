@@ -41,12 +41,12 @@ def status_led(sh):
 
 def rgb_chain(sh):
     sh.box(86.36, 20.32, 405.13, 124.46,
-           f"RGB LEDs: {RGB_COUNT} x WS2812B-2020-V6 on +5V (PA7 TIM17_CH1 + DMA, D-035)")
+           f"RGB LEDs: {RGB_COUNT} x WS2812B-2020-V6 on +5V (PB9 TIM17_CH1 + DMA, D-035, D-087)")
     buf = active(sh, "U804", "SN74AHCT1G125DBVR", "74xGxx:74AHCT1G125", "Package_TO_SOT_SMD:SOT-23-5", 132.08, 50.8,
                  value="SN74AHCT1G125", purpose="3.3 V -> 5 V data level shift for the LED chain (D-035)")
     buf.fpos = (5.08, 7.62, "left")
     pull = R(sh, "R803", "10k", 109.22, 57.15, "LED_DATA", "GND",
-             purpose="keeps the LED data low while PA7 floats in reset (SCLS378L note 3)")
+             purpose="keeps the LED data low while PB9 floats in reset (SCLS378L note 3)")
     term = R(sh, "R802", "33", 157.48, 50.8, "LED_BUF", "LED_D1", rot=90,
              purpose="source termination at the buffer output (mcu-circuit-design s9)")
     sh.rail("LED_DATA", 50.8, [pull["1"], buf["2"]], label="left", ext=7.62)
@@ -101,7 +101,7 @@ def rgb_chain(sh):
 
 
 def qwiic_eeprom(sh):
-    sh.box(15.24, 101.6 + DY, 205.74, 198.12 + DY, "Qwiic I2C3 expansion and EEPROM (PB10 SCL, PB11 SDA)")
+    sh.box(15.24, 101.6 + DY, 205.74, 198.12 + DY, "Qwiic I2C3 expansion and EEPROM (PC0 SCL, PC1 SDA)")
     j = sh.part("Connector_Generic_MountingPin:Conn_01x04_MountingPin", "J801", "Qwiic", (27.94, 129.54 + DY),
                 mirror="y", fp="Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", lcsc="C160404",
                 mpn="SM04B-SRSS-TB(LF)(SN)", Purpose="I2C3 expansion (Qwiic pinout)")
@@ -140,11 +140,11 @@ def qwiic_eeprom(sh):
 
 
 def nfc(sh):
-    """MB1163 rev C-01 (ST X-NUCLEO-NFC01A1) sheet 1, as ST drew it, plus our I2C3 / PA2 / PA3 (D-039)."""
+    """MB1163 rev C-01 (ST X-NUCLEO-NFC01A1) sheet 1, as ST drew it, plus our I2C3 / PA2 / PC13 (D-039, D-087)."""
     sh.box(210.82, 101.6 + DY, 405.13, 198.12 + DY,
            "NFC tag: M24SR64-Y, copy of ST X-NUCLEO-NFC01A1 MB1163 rev C-01 (D-039); round coil, ours (D-079)")
     tag = active(sh, "U803", "M24SR64-YMN6T/2", "e-inverted-pendulum:M24SR64-Y", NFC + "SO8", 325.12, 175.26,
-                 purpose="MB1163 U1: NFC Type 4 tag on I2C3 (0x56); GPO to PA2, RF disable from PA3 (D-039)")
+                 purpose="MB1163 U1: NFC Type 4 tag on I2C3 (0x56); GPO to PA2, RF disable from PC13 (D-039, D-087)")
     tag.fpos = (2.54, -13.97, "left")
     coil = nobom(sh, "AE801", "e-inverted-pendulum:NFC_Coil", "NFC_Coil_26.6mm",
                  "e-inverted-pendulum:NFC_Coil_Round_26.6mm", 233.68, 175.26, 270,
@@ -194,7 +194,7 @@ def nfc(sh):
     sh.note(215.9, 203.2, [
         "Copy of ST X-NUCLEO-NFC01A1 (MB1163 rev C-01): values, lands and copper as ST's (scripts/pcb/mb1163_nfc.json, D-039).",
         "The coil is ours (D-079): round, 26.6 mm, 4 + 4 turns of 0.4 mm, 2.31 uH against 2.30 uH for ST's ANT14.",
-        "M24SR64-Y: NFC Forum Type 4 (ISO 14443-A) on I2C3 at 0x56; GPO open drain -> PA2; RF disable <- PA3 (high = RF off).",
+        "M24SR64-Y: NFC Forum Type 4 (ISO 14443-A) on I2C3 at 0x56; GPO open drain -> PA2; RF disable <- PC13 (high = RF off).",
         "Coil + C_TUN 25 pF + C819 / C820 (47 pF each to GND): f0 about 14.9 MHz by calculation (scripts/nfc_round_coil.py).",
         "C821 / C822 / C823 not fitted, as on MB1163: tuning spares.  R805 / R806 not fitted: I2C3 has its 2.2k pull-ups.",
         "Derived from STMicroelectronics MB1163 rev C-01, Open Platform License (www.st.com/opla).  Keep metal off the coil."])
@@ -209,7 +209,7 @@ def not_fitted(sh, ref, x, y, n1, n2, purpose):
 
 def build(project, values):
     sh = Sheet(project, 8, "ui", "User interface, expansion, test points")
-    sh.desc = ["Status LED (PB0) + 18 RGB LEDs (PA7)", "Qwiic I2C3 + ESD, M24C64 EEPROM",
+    sh.desc = ["Status LED (PB0) + 18 RGB LEDs (PB9)", "Qwiic I2C3 + ESD, M24C64 EEPROM",
                "M24SR64-Y NFC tag (D-039) + round coil (D-079)", "No buttons, no buzzer (D-035)"]
     status_led(sh)
     rgb_chain(sh)

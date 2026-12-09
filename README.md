@@ -29,7 +29,7 @@ ngspice simulation suite. The firmware lives in its own repository and is the so
 - **Battery path:** XT30, 4 A fuse, back-to-back `AO4805` P-FETs for reverse polarity and switching, with a simulated
   Miller soft start; `SMBJ15A` after the FETs.
 - **Rails:** `TPS62933F` buck to 5 V (encoders, RGB LEDs, LDO), `TLV75533P` LDO to 3.3 V, ferrite-filtered VDDA.
-- **18 RGB LEDs** (`WS2812B-2020-V6`), two 3 × 3 eyes for the bear (D-081), on one PA7 timer/DMA pin through a 5 V
+- **18 RGB LEDs** (`WS2812B-2020-V6`), two 3 × 3 eyes for the bear (D-081), on one PB9 timer/DMA pin through a 5 V
   `SN74AHCT1G125`: it is also a toy (D-035).
   No buttons, no buzzer.
 - **Test pads** on every sheet (rails, motor phases and shunts, PWM, SPI, encoders, IMU, I2C), net names on the silk.

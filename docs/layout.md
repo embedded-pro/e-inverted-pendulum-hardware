@@ -33,7 +33,7 @@ anything on the board.
 | Outline | r2 (D-076): 85 mm wide, two arched ears at the top, 134.22 mm tall at their tops, 122.52 mm between them (`docs/mechanical.md`). Rev A: 85 mm wide; 130 mm tall at MB1355's antenna tab (top-left, x −42.5 to −14.0) and right of x +6.1 (MB1163 NFC corner), 122.5 mm between them (top edge z 110.02); 1 mm radii on the other corners | D-024, D-037, D-039 |
 | Coordinates | Grid origin on the wheel axle at the centre line (x = 0, z = 0); the bottom edge is z −12.5, the top edge z 117.5 (r2: z 121.72 at the ears' tops) (KiCad Y = 150 − z) | D-026 |
 | Stack-up | JLC04161H-7628: L1 0.035 / 7628 0.2104 / L2 0.0152 / core 1.065 / L3 0.0152 / 7628 0.2104 / L4 0.035 mm | D-008 |
-| Layers | L1 parts, RF, short power pours · L2 solid GND, never cut except MB1355's cut-out under the RF line · L3 VBAT/5V0/3V3 pours, slow signals, GND under the RF strip · L4 signals + GND fill | `docs/plan.md`, D-037 |
+| Layers | L1 parts, RF, short power pours · L2 solid GND, never cut except MB1355's cut-out under the RF line · L3 (r2, D-089) the +3V3 plane with VBAT and +5V islands, ST's GND under the RF corridor, no signals (rev A: VBAT/5V0/3V3 pours, slow signals, GND under the RF strip) · L4 signals + GND fill | `docs/plan.md`, D-037 |
 | Net classes | The plugin's standard set (D-062): PWR_4.2A 2.174 mm (a pour), PWR_2A 0.781, PWR_1A 0.30, PWR_0.6A / PWR_0.2A, SENSE, ANALOG, CLK, GND and SIGNAL at 0.15; RF_50 0.6 (MB1355); clearance 0.15 | `docs/power-map.md` |
 | Fab rules | JLCPCB: track / space 0.09, via 0.15 / 0.25, via ring 0.05, PTH ring 0.15, hole-to-hole 0.20 (PTH 0.45), hole-to-copper 0.20 (PTH 0.28), edge 0.20, NPTH ≥ 0.50, silk text ≥ 1.0 / 0.15 mm | D-036, `pcb-design-rules` profiles |
 | Silkscreen | Only the test pads' net names: 1.0 mm text, 0.15 mm line (JLCPCB's minimum), clear of every label, outline, pad, via, body and the edge, 0.5 mm from each other so two names never read as one, next to their pad; every other part's reference is on F.Fab (the assembly drawing), sized inside the part; nothing on a net tie. Outlines at 0.15 mm, pin-1 marks and J101's polarity stay | D-035, D-041, D-052, `scripts/pcb/silk.py` |
@@ -95,7 +95,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
     strip and the L2 cut-out under the RF line.
 - **NFC (`docs/nfc.md`):** done by the copy (ungrouped, no pours since D-046). It holds AE801 (ANT14), U803 (M24SR64-Y) and
   ST's cluster (FB801, C803 / C804 / C818–C823, R804–R806, R810) with ST's tracks and vias, turned 90° from ST's
-  board and 8 mm below the corner: the coil at the right edge, the tag to its left, beside the MCU. Still yours (the cluster's GND pour included): route NFC_GPO (PA2), NFC_RF_DIS (PA3),
+  board and 8 mm below the corner: the coil at the right edge, the tag to its left, beside the MCU. Still yours (the cluster's GND pour included): route NFC_GPO (PA2), NFC_RF_DIS (PC13),
   QWIIC_SDA / SCL and +3V3 into the cluster; keep metal (screws, battery cradle) out of `NFC_POUR_GAP`.
 - **Motor drive (`docs/drive.md`):** done by the copy (ungrouped since D-046; TI's 12 pours back since D-053). It holds TI's power stage (U501,
   Q501–Q504, R509 / R512, the net ties NT501–NT504 on B.Cu, C507–C514) with TI's tracks and vias, turned 180°
@@ -134,7 +134,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
       The top motor pin's trace runs down under the housing, outboard of the pads, so no motor copper passes the
       encoder rows.
     - Connector → ESD with no via and no stub, a GND via at the ESD's GND pins (interface-layout §2).
-    - ENC_VCC across to J602; the buffered outputs to PC0 / PC2 (left) and PA0 / PA1 (right).
+    - ENC_VCC across to J602; the buffered outputs to PB5 / PC2 (left) and PA0 / PA1 (right).
 - **Power entry and debug (owner, D-047; `place_block.py power_entry`, D-052): placed.** J101 (XT30) at the left edge,
   pins at x −37.1, z 56.4 / 61.4 (0.9 mm inward for the 2.5 mm edge rule), with F101, Q101, D101 / D102, C101–C103 and
   R101–R105 beside it (x −37…−18, z 50–63); J301 (STDC14) left of the MCU at (−36.2, 97.2), its body 3.2 mm from the edge.
@@ -148,7 +148,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
   - U804 (level shifter) with C801, R803, R802 at its output, C805 (bulk) and TP801 are left of the left ring;
   - D801 (green status) with R801 sits on the centre line between the rings.
   - Still yours, routing: the data chain in order (U804 → R802 → D802 DIN … D813), +5V and GND to every LED through
-    its cap, LED_DATA from PA7's fan-out via. Keep vias out of the NFC pour gap (x ≥ 6.1, z ≥ 72.1): the right ring's
+    its cap, LED_DATA from PB9's fan-out via. Keep vias out of the NFC pour gap (x ≥ 6.1, z ≥ 72.1): the right ring's
     top row sits in it, 1.6 mm below the coil (`docs/nfc.md`).
 - **The rest (D-051, `scripts/pcb/place_block.py rest`): placed.** Edge parts first, then the support parts at their
   pins, then the test pads in rows per block in the room left. Every spot keeps the existing silkscreen labels where

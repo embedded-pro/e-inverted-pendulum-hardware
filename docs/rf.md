@@ -136,8 +136,11 @@ appropriate pins on the underside of the PCB", and MB1355 has C19, C20, C32, C33
 | C317 | NRST 8 | 1.88 mm | 0.10 mm, under the pin |
 | FB301 | VDDA 14 | 6.85 mm | 4.07 mm |
 
-C309, C314 and C318 stay on top on ST's lands: the SMPS loop wants ESL ≤ 2.0 nH (AN5165 Rev 11 §5.3.2). The board is
-now assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
+C309, C314 and C318 stayed on top on ST's lands under D-084. Since D-090 they, L301, L302 and R302 are on the back
+too, at the owner's request (`scripts/pcb/r2_planes.py --back`). The SMPS input loop wants ESL ≤ 2.0 nH (AN5165 Rev 11
+§5.3.2); `simulation/smps_loop.py` puts C318's loop on the back at 1.83 × ST's top-side one (4.51 against 2.46 nH, the
+same partial-inductance sum for both; it overestimates both). Measure VDDSMPS ripple and the radio's spectrum on the
+first board; the remedy is C318 back on ST's lands. The board is assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Economic top-only, 5 boards (+$40.60,
 `docs/relayout.md` §6).
 
 ## Stack-up and the RF line
@@ -213,6 +216,14 @@ now assembled on both sides: JLCPCB Standard, $200.74 against $160.14 for Econom
   - no DRC exclusions: ST's near-45° bends (1–500 nm off) are exact since D-053 (`scripts/pcb/tidy_copper.py`).
   - The RF1 fan-out from pin 31 keeps 0.104 mm between the 0.4 mm-pitch pins.
 - **Exception to "L2 is solid GND, never cut"** (CLAUDE.md): only the copied cut-out under the RF line and match.
+- **r2's strip, cut to the RF corridor (D-088):** ST's three strip pours, its L2 cut-out and the placement keep-outs
+  over the strip end at x −25.0..−10.66 (`r2_planes.py --strip`); the RF line (x −23.17..−11.69) and its match are
+  inside, with the same copper above, beside and under them as before, so Z0 stays 56.9 Ω. 12 GND vias 0.45 / 0.2 mm
+  stitch the corridor's new sides, 1.2 mm apart. Outside the corridor L2 is the board's GND plane and L3 its +3V3
+  plane (D-089); inside, L3 stays ST's ground.
+- **U301 to the planes (D-092):** 30 GND vias in the exposed pad on D-049's lattice; the back-side decoupling joined to
+  its pins and planes through 26 vias (`r2_planes.py --decoupling`). No +3V3 via enters the corridor: pins 30, 32
+  and 33 and the +3V3 pads of C301 and C307 stay the owner's (item 11).
 - **Routing-quality gate:** ST's routing has four short sideways jogs (0.15–0.23 mm, on VFBSMPS, VDDSMPS and
   OSC32_IN, at the MCU pins). They stay as copied, so the gate is run as
   `pcb_rules.py check --allow-unrouted --gate jogs=4`. Shorts, clearance and the fab floor are not relaxed.

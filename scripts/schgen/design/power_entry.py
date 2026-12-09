@@ -68,7 +68,7 @@ def build(project, values):
         "D102 SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (AO4805) and 32 V (TPS62933).",
         "It must never sit before the FETs: a reversed pack would forward-bias it through the fuse."])
 
-    sh.box(187.96, 20.32, 279.4, 129.54, "VBAT sense (ADC PC1)")
+    sh.box(187.96, 20.32, 279.4, 129.54, "VBAT sense (ADC PC3)")
     r104 = R(sh, "R104", "100k", 205.74, 58.42, "VBAT", "VBAT_SENSE", purpose="VBAT divider top (ratio 0.2126)")
     r105 = R(sh, "R105", "27k", 205.74, 73.66, "VBAT_SENSE", "GND", purpose="VBAT divider bottom")
     c103 = C(sh, "C103", "100n_0603_50V_X7R", 218.44, 73.66, "VBAT_SENSE", "GND",

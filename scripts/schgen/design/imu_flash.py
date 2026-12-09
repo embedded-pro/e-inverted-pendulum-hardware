@@ -32,8 +32,8 @@ def build(project, values):
                 "11": "GND", "12": "IMU_INT", "7": None, "21": None})
     sh.vrail("GND", 106.68, [u["18"], u["20"]], tap=(119.38, (0, 1)))
     sh.note(20.32, 132.08, [
-        "SPI1, shared with the flash and the DRV8711 (D-074): SCK through R301 on the MCU sheet, PB5 MOSI, PB4 MISO.",
-        "PB12 nCS (GPIO); INT to PC6 (EXTI6).  Mode 0: SDI latched on the rising SCLK edge, SDO high-Z while nCS is high (s6.5).",
+        "SPI1, shared with the flash and the DRV8711 (D-074): SCK through R301 on the MCU sheet, PA12 MOSI, PB4 MISO (D-087).",
+        "PC12 nCS (GPIO); INT to PC6 (EXTI6).  Mode 0: SDI latched on the rising SCLK edge, SDO high-Z while nCS is high (s6.5).",
         "Decoupling per PS-MPU-6500A-01 Table 11: C1 100 nF REGOUT, C2 100 nF VDD, C3 10 nF VDDIO.",
         "R701 holds nCS high until the MCU drives it: SDO stays high-Z and the part stays in SPI mode.",
         "FSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.",

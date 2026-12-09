@@ -139,7 +139,7 @@ def build(project, values):
         "nFAULT: open drain, 10k to +3V3.  nSTALL (pin 19, unused in PWM mode) is left open (D-073).",
         "SDATO is open drain on the shared MISO: 2.2k (tau ~66 ns, SPI <= 4 MHz).",
         "nSLEEP: 10k pull-down, no internal pull, so the driver sleeps while the MCU is in reset (SLVSC40 p.3).",
-        "PWMMODE 1: TIM1 drives AIN1/AIN2/BIN1/BIN2 directly (indexer bypassed).  Firmware: IDRIVE 00,",
+        "PWMMODE 1: TIM1 drives AIN1/AIN2 (CH3/CH4) and BIN1/BIN2 (CH1N/CH2N, D-087) directly (indexer bypassed).  Firmware: IDRIVE 00,",
         "TBLANK >= 1.2 us, SCLK <= 4 MHz, SCS active high.  Trip 2.0 A: ISGAIN 20, TORQUE 186 (D-027, S0)."])
 
     bridge_box(sh, "A", "right", 20.32, {"h1": ("Q501",), "h2": ("Q502",), "bulk": "C502", "hf": "C503",
