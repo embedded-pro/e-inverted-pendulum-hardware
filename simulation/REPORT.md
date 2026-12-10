@@ -243,19 +243,21 @@ open-collector encoder needs a 2.2k or 1k pull-up (D-016 default is push-pull).
 ## S6: U301's SMPS input loop (`smps_loop.py`)
 
 The owner moved U301's SMPS parts to the back (D-090); C318 (100 nF on VDDSMPS) came back to ST's land on top
-(D-093); then the whole cluster came back to ST's lands with ST's copper and ground vias (D-096). The loop runs pin 44 →
+(D-093); then the whole cluster came back to ST's lands with ST's copper and ground vias (D-096), and those two vias went
+from ST's 0.3 / 0.2 mm to 0.25 / 0.15 mm at the same centres (D-097). The loop runs pin 44 →
 C318 → ground → L2 → pin 42 (VSSSMPS). The script sums each loop's partial inductances the same way for every case,
 each closed through pin 42's own via:
 
 | Loop | Sum | Pieces |
 |---|---|---|
 | ST's MB1355, C24 on top | 3.17 nH | 3.0 mm of 0.25 mm track 1.63, ESL 0.40, ground via 0.29 + stub 0.13, pin 42's via 0.29 + track 0.42 nH |
-| **r2, ST's lands and vias (D-096, the board)** | **2.32 nH** | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ST's ground via 0.12 + 0.26 mm to it 0.10, pin 42's ST via 0.12 + track 0.33 nH |
+| **r2, ST's lands, ST's vias at 0.25 / 0.15 (D-097, the board)** | **2.34 nH** | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ST's ground via 0.13 + 0.26 mm to it 0.10, pin 42's ST via 0.13 + track 0.33 nH |
+| r2, ST's lands and vias at ST's 0.3 / 0.2 (D-096, the record) | 2.32 nH | as above, each via 0.12 nH |
 | r2, C318 on ST's land, our vias (D-093, the record) | 2.35 nH | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ground via 0.12 + 0.48 mm to it 0.15, pin 42's via 0.13 + stub 0.31 nH |
 | r2, C318 on the back (D-090, the record) | 4.51 nH | the two vias 1.38 + 1.12, stubs 1.17, ESL 0.40, pin 42's via 0.13 + stub 0.31 nH |
 
 AN5165 Rev 11 §5.3.2 asks for ≤ 2.0 nH. The sum ignores mutual inductance and puts ST's own layout above the limit, so
-it overestimates. The finding is the ratio: **r2's loop is 0.73 × ST's** (D-093's 0.74 ×); the back position was 1.42 × (D-090 quoted
+it overestimates. The finding is the ratio: **r2's loop is 0.74 × ST's** (D-096's 0.73 ×, D-093's 0.74 ×); the back position was 1.42 × (D-090 quoted
 1.83 × against ST's loop without its pin-42 return). The capacitor's ESL (0.4 nH) is an **ASSUMPTION**, the same on
 every case.
 

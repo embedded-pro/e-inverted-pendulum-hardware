@@ -55,14 +55,16 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   part on the back; ST's strip
   pours, L2 cut-out and keep-outs cut to the RF corridor x −25.0..−10.66 (D-088), then to the RF box x −25.0..−17.35;
   the line from FL401 to the pi is ours: 0.3 mm over L2, 50 Ω, one straight run FL401 → R401 → C401, a 1.2 mm via
-  fence, C401 (not fitted) turned across its top (D-094, D-095). RF1's track to FL401, FL401, the pi's fitted parts and
+  fence, C401 (not fitted) turned across its top (D-094, D-095); ST's ground vias at 0.25 / 0.15 mm, same centres
+  (D-097). RF1's track to FL401, FL401, the pi's fitted parts and
   the antenna stay ST's.
 - The NFC corner (M24SR64-Y, ANT14 coil, tuning caps, copper) is a literal copy of ST's X-NUCLEO-NFC01A1 MB1163 rev C-01
   (D-039, `docs/nfc.md`), under the same rule. The decided exception on r2: the coil is ours, round, in the right ear
   (D-079); the tag, its capacitors and its copper stay ST's.
 - The motor-driver power stage (DRV8711, CSD88537ND bridges, shunts, net ties, support caps, copper) is a copy of TI's
   BOOST-DRV8711 (D-040, `docs/drive.md`), under the same rule; our extras sit beside it. The decided exception on r2:
-  TI's 12 pours are gone (D-077); the stage's power copper comes from the board's pours, drawn by the owner.
+  TI's 12 pours are gone (D-077); the stage's power copper comes from the board's pours, drawn by the owner; TI's GND
+  and signal vias are 0.25 / 0.15 mm, its VBAT, phase and sense vias keep TI's size (D-097).
 - Phases have gates (`docs/plan.md`). Do not start a phase before the previous gate is
   signed off by the user.
 - Layout: the user places the anchors and they are never moved (`power-pcb-layout` §1).
@@ -79,8 +81,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/check_pinmap.py`: pin map validation.
 - `python3 scripts/gcpw.py`: 50 Ω GCPW width/gap for the stack-up, ST's line and r2's 0.3 / 0.2 mm line (`docs/rf.md`).
 - `python3 scripts/nfc_coil.py`: ANT14 inductance and resonance on ST's board and ours (`docs/nfc.md`).
-- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2 (D-096: ST's lands and
-  vias; the records D-093 and D-090, C318 on the back), against ST's MB1355, as a sum of partial inductances; writes
+- `python3 simulation/smps_loop.py`: U301's SMPS input loop (VDDSMPS → C318 → VSSSMPS) on r2 (D-097: ST's lands, ST's
+  vias at 0.25 / 0.15; the records D-096 at ST's 0.3 / 0.2, D-093 and D-090, C318 on the back), against ST's MB1355, as
+  a sum of partial inductances; writes
   `simulation/results/smps_loop.json`.
 - `python3 scripts/nfc_round_coil.py`: r2's round NFC coil (D-079): inductance by two methods, f0 with ST's capacitors,
   `simulation/results/nfc_round_coil.json` and the footprint `NFC_Coil_Round_26.6mm`. It writes nothing when a check fails.
@@ -237,6 +240,12 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     tracks and vias, the owner's LED_GREEN legs under the SMPS lands to B.Cu, VDDRF fed by B.Cu from C307. Each step
     writes nothing when a check fails and saves as `r2_moves.save` does. Under KiCad 10's SWIG a zone made with
     `pcbnew.ZONE(other)` hangs the zone filler: build new zones from `pcbnew.ZONE(board)`.
+  - `python3 scripts/pcb/r2_vias.py --check | --shrink | --defaults [--board PATH] [--project PATH]` (D-097): r2's vias
+    at JLCPCB's smallest, 0.25 / 0.15 mm. `--check` reads only. `--shrink` (one shot) takes each via's net from the
+    schematic through its copper, shrinks it at the same centre unless its net's class is PWR_4.2A, PWR_2A or SENSE or
+    the smaller disc would lose a track end or a pad, takes up its teardrops and saves as `r2_moves.save` does.
+    `--defaults` (repeatable) sets every net class's via and the board's via list to 0.25 / 0.15 in the `.kicad_pro`:
+    run it after the plugin's `netclasses.py apply` or `pcb_rules.py apply --netclasses`, which write 0.3 / 0.6 back.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

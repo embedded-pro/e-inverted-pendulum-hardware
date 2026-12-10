@@ -155,11 +155,13 @@ its ground pad reached L2 through C309's ground via. Since D-096 (`r2_planes.py 
 top on ST's lands: C309, C314, L301 and L302 on C23, C29, L1 and L5, C309 and L301 0.05 mm left and C314 0.05 mm up for
 D-052's 0.5 mm; C318 – L302 keep ST's 0.333 mm (lifting L302 puts its SMPS_LX pad on ST's VSSSMPS track). ST's copper
 for them is back at ST's 0.1 mm (SMPS_LX, SMPS_MID, VFBSMPS, the 0.5 mm +3V3 from C23 to the VDDSMPS via, VSSSMPS from
-C29 to pin 42 and into the exposed pad), with ST's two ground vias 0.3 / 0.2 mm: C24's beside C318's ground pad and
-pin 42's, which replaces D-092's via 0.13 mm from it. The SMPS input loop wants ESL ≤ 2.0 nH (AN5165 Rev 11 §5.3.2);
-`simulation/smps_loop.py`, the same partial-inductance sum for every case, closed through pin 42: ST's 3.17 nH, r2's
-2.32 nH (0.73 × ST's: our L1-to-L2 is thinner), D-093's 2.35 nH, C318 on the back 4.51 nH (1.42 ×). The sum
-overestimates all of them. With no part on the back the board takes JLCPCB Economic top-side assembly: $160.14 against
+C29 to pin 42 and into the exposed pad), with ST's two ground vias: C24's beside C318's ground pad and pin 42's, which
+replaces D-092's via 0.13 mm from it. ST draws them 0.3 / 0.2 mm; since D-097 (`scripts/pcb/r2_vias.py --shrink`, the
+owner's request for the smallest via everywhere but the power nets) they are 0.25 / 0.15 mm, at the same centres. The
+SMPS input loop wants ESL ≤ 2.0 nH (AN5165 Rev 11 §5.3.2); `simulation/smps_loop.py`, the same partial-inductance sum
+for every case, closed through pin 42: ST's 3.17 nH, r2's 2.34 nH (0.74 × ST's: our L1-to-L2 is thinner; each of the
+two vias 0.12 → 0.13 nH for D-097), D-096's 2.32 nH with ST's via size, D-093's 2.35 nH, C318 on the back 4.51 nH
+(1.42 ×). The sum overestimates all of them. With no part on the back the board takes JLCPCB Economic top-side assembly: $160.14 against
 $200.74 for Standard both sides, 5 boards (−$40.60, `docs/relayout.md` §6).
 
 ## Stack-up and the RF line

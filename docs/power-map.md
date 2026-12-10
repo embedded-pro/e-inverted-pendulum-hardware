@@ -16,7 +16,11 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 1 A 0.300 / 0.692 mm, 0.6 A 0.15 (design minimum) / 0.342 mm, 0.2 A 0.15 mm. The L3 VBAT corridor keeps its ≥ 11.3 mm
 (D-056), above both.
 
-**Vias:** about 1 A each (0.3 mm drill), so every layer change needs ≥ I/1 A vias. **Clearance:** everything is ≤ 30 V
+**Vias:** about 1 A each at 0.3 mm drill (`power-pcb-layout` §3.5), so every layer change needs ≥ I/1 A vias. On r2 every
+class's via is 0.25 / 0.15 mm since D-097 (the owner: the smallest via by default); a 0.15 mm barrel has half the
+0.3 mm one's circumference, so count **about 0.5 A each and ≥ I/0.5 A vias** (scaled by circumference from the 1 A
+figure, same 25 µm plating: **ASSUMPTION**). The vias already on r2's PWR_4.2A, PWR_2A and SENSE nets keep their size.
+**Clearance:** everything is ≤ 30 V
 (3S, TVS-clamped), so IPC-2221 B2 needs 0.1 mm. The fab design value of 0.15 mm governs, and every class uses it (D-062; until then the bus and motor classes had 0.2 mm, which the routers still keep from those nets). The switch nodes keep 0.15 mm, because SMPS_LX sits on the MCU's 0.4 mm-pitch pins.
 
 | Net / group | Kind | I cont / peak | V max | Rule | Class |
@@ -40,6 +44,9 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eve
 | ENC_* (raw, filtered, buffered) | off-board digital input | mA | 5 V | Away from MOT_* on every layer; ESD part at the connector, pass-through | `SIGNAL` |
 | GND | plane | — | — | L2 solid and never cut, over the whole board on r2 (D-088); rev A: L3 GND outside the VBAT corridor (D-056); GND fill on L1/L4; stitching about every 5 mm | `GND` |
 | Everything else | digital | mA | 3.3 V | 0.15 mm, 0.15 mm clearance | `SIGNAL` |
+
+Via column: rev A and r2 before D-097. On r2 every class, `Default` included, has 0.15 / 0.25 since D-097
+(`scripts/pcb/r2_vias.py --defaults`), and so does the board's via list: a via placed in KiCad is the smallest one.
 
 | Class | Track outer / inner (mm) | Clearance (mm) | Via (mm, drill / pad) | Note |
 |---|---|---|---|---|
