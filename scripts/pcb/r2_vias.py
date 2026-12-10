@@ -10,9 +10,15 @@
             PWR_4.2A, PWR_2A or SENSE (docs/power-map.md) keep their vias. A via's net is the schematic's net of the pads
             its copper reaches (tracks, vias and pads; pours are not counted). A via whose copper reaches no pad keeps
             its saved name. So a via saved under another net's name is judged by what it connects to, and no net name
-            changes here. A via stays as it is when a track end or a pad that touches it now would not touch it at
-            0.25 mm. The teardrops drawn for a shrunk via go: draw them again in KiCad. Zones are refilled, every track
-            and via keeps its saved net (r2_moves.save), and the board is saved.
+            changes here. A track end or a pad that touches the via now and would not touch it at 0.25 mm must still
+            reach it through its own net's copper within JOIN_REACH (the short segment that ends on the via's centre,
+            the track from a pad to the via), copper that overlaps being joined as KiCad joins it, and each end of a
+            lost track that lies in the via's present disc must lie in other copper of its net (so no end starts to
+            dangle). A via that would lose a contact the larger disc alone made stays as it is (D-098: one on
+            dc7aa90, a B.Cu stub of SPI1_MISO that lies whole inside its via). The board's pad groups (pads joined by tracks, vias and pads; pours not
+            counted) are compared before and after: --shrink writes nothing when one changes. The teardrops drawn for
+            a shrunk via go: draw them again in KiCad. Zones are refilled, every track and via keeps its saved net
+            (r2_moves.save), and the board is saved.
 --defaults: every net class's via and the board's via list at 0.25 / 0.15 mm in r2's .kicad_pro, so that a via placed in
             KiCad is the smallest by default. The plugin's netclasses.py apply and pcb_rules.py apply --netclasses put
             the classes' vias back to 0.6 / 0.3 mm: run --defaults after either.
@@ -47,6 +53,7 @@ COPPER = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
 DIAMETER, DRILL = 0.25, 0.15           # mm, JLCPCB's 4-layer minimum (D-048, D-097)
 KEEP_CLASSES = ("PWR_4.2A", "PWR_2A", "SENSE")
 EPS = 1e-4                             # mm
+JOIN_REACH = 3.0                       # mm, the copper round a via searched for the path to a contact it loses
 
 
 def schematic_nets(board_path):
@@ -104,10 +111,9 @@ def copper_items(board):
     return items
 
 
-def real_nets(board, board_path):
-    """via uuid -> the net its copper connects to (see the module's doc), and the count judged by a name not its own."""
-    sch = schematic_nets(board_path)
-    items = copper_items(board)
+def clusters(items):
+    """Union-find over copper items: two items are joined when they touch on a layer, or are one item on two layers.
+    Returns find(index) -> the index of the item's group."""
     parent = list(range(len(items)))
 
     def find(i):
@@ -134,6 +140,25 @@ def real_nets(board, board_path):
             a, b = find(group[0]), find(i)
             if a != b:
                 parent[a] = b
+    return find
+
+
+def pad_groups(board):
+    """The board's pads in groups joined by copper (tracks, vias, pads; not pours): a set of frozensets."""
+    items = copper_items(board)
+    find = clusters(items)
+    groups = collections.defaultdict(set)
+    for i, (_, _, _, key) in enumerate(items):
+        if key[0] == "pad":
+            groups[find(i)].add(key[:3])
+    return {frozenset(g) for g in groups.values()}
+
+
+def real_nets(board, board_path):
+    """via uuid -> the net its copper connects to (see the module's doc), and the count judged by a name not its own."""
+    sch = schematic_nets(board_path)
+    items = copper_items(board)
+    find = clusters(items)
     pads = collections.defaultdict(set)
     for i, (_, _, it, key) in enumerate(items):
         if key[0] == "pad":
@@ -183,6 +208,38 @@ def touching(board, items, v, radius):
     return found
 
 
+def ends_held(items, v, lost, radius):
+    """Each end of a lost track that lies in the via's present disc lies in other copper of its net on its layer: it
+    would not dangle (KiCad's track_dangling looks at a track's ends, not at its copper)."""
+    c = Point(mm(v.GetPosition().x), mm(v.GetPosition().y))
+    me = ("via", v.m_Uuid.AsString())
+    for key in lost:
+        if key[0] != "track":
+            continue
+        layer, _, t, _ = next(e for e in items if e[3] == key)
+        line = track_line(t)
+        for end in (Point(line.coords[0]), Point(line.coords[-1])):
+            if end.distance(c) > radius + EPS:
+                continue
+            if not any(other[3] not in (key, me) and other[0] == layer and other[2].GetNetCode() == v.GetNetCode()
+                       and other[1].distance(end) <= EPS for other in items):
+                return False
+    return True
+
+
+def joined(items, v, lost, radius):
+    """Every lost contact still reaches via v (at radius mm) through its net's copper within JOIN_REACH: copper that
+    overlaps is joined, as KiCad joins a via or a pad to what its copper touches."""
+    c = Point(mm(v.GetPosition().x), mm(v.GetPosition().y))
+    box = c.buffer(JOIN_REACH)
+    me = ("via", v.m_Uuid.AsString())
+    near = [(layer, c.buffer(radius, 32) if key == me else g, it, key) for layer, g, it, key in items
+            if it.GetNetCode() == v.GetNetCode() and g.intersects(box)]
+    find = clusters(near)
+    root = {key: find(i) for i, (_, _, _, key) in enumerate(near)}
+    return all(root.get(key) == root[me] for key in lost)
+
+
 def plan(board, board_path):
     real, renamed = real_nets(board, board_path)
     items = copper_items(board)
@@ -199,10 +256,12 @@ def plan(board, board_path):
             continue
         before = touching(board, items, v, mm(v.GetWidth(pcbnew.F_Cu)) / 2)
         after = touching(board, items, v, DIAMETER / 2)
-        if before - after:
-            keep_touch.append((v, sorted(k[0] for k in before - after)))
+        lost = before - after
+        if lost and not (joined(items, v, lost, DIAMETER / 2) and
+                         ends_held(items, v, lost, mm(v.GetWidth(pcbnew.F_Cu)) / 2)):
+            keep_touch.append((v, sorted(k[0] for k in lost)))
             continue
-        shrink.append((v, cls))
+        shrink.append((v, cls, bool(lost)))
     return shrink, keep_power, keep_touch, renamed
 
 
@@ -215,7 +274,9 @@ def report(board, shrink, keep_power, keep_touch, renamed):
     print(f"{len(vias)} vias; by size (diameter / drill mm): {sorted(collections.Counter(map(size, vias)).items())}")
     print(f"{renamed} via(s) judged by the net their copper reaches, not the name saved on them")
     print(f"shrink to {DIAMETER} / {DRILL} mm: {len(shrink)}; by class "
-          f"{dict(collections.Counter(c for _, c in shrink))}")
+          f"{dict(collections.Counter(c for _, c, *_ in shrink))}; "
+          f"{sum(1 for *_, rejoin in shrink if rejoin)} of them touch a track end or pad that reaches them "
+          f"through their own copper as well")
     print(f"kept for current ({', '.join(KEEP_CLASSES)}): {len(keep_power)}; by class "
           f"{dict(collections.Counter(c for _, c in keep_power))}")
     print(f"kept, a track end or pad would lose it: {len(keep_touch)}")
@@ -245,13 +306,16 @@ def shrink_vias(path):
     if not shrink:
         sys.exit("--shrink: nothing to shrink (done already)")
     report(board, shrink, keep_power, keep_touch, renamed)
-    vias = [v for v, _ in shrink]
+    vias = [v for v, *_ in shrink]
+    groups = pad_groups(board)
     drops = teardrops_of(board, vias)
     for z in drops:
         board.Remove(z)
     for v in vias:
         v.SetWidth(MM(DIAMETER))
         v.SetDrill(MM(DRILL))
+    if pad_groups(board) != groups:
+        sys.exit("--shrink: a pad group would change; nothing written")
     print(f"{len(vias)} vias at {DIAMETER} / {DRILL} mm; {len(drops)} teardrops drawn for them removed")
     RM.save(board, path, nets)
 

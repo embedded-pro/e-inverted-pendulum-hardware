@@ -243,9 +243,20 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `python3 scripts/pcb/r2_vias.py --check | --shrink | --defaults [--board PATH] [--project PATH]` (D-097): r2's vias
     at JLCPCB's smallest, 0.25 / 0.15 mm. `--check` reads only. `--shrink` (one shot) takes each via's net from the
     schematic through its copper, shrinks it at the same centre unless its net's class is PWR_4.2A, PWR_2A or SENSE or
-    the smaller disc would lose a track end or a pad, takes up its teardrops and saves as `r2_moves.save` does.
+    the smaller disc would lose a track end or a pad that no other copper of its net joins to it (D-098), takes up its
+    teardrops and saves as `r2_moves.save` does; it writes nothing if any pad's connected group would change.
     `--defaults` (repeatable) sets every net class's via and the board's via list to 0.25 / 0.15 in the `.kicad_pro`:
     run it after the plugin's `netclasses.py apply` or `pcb_rules.py apply --netclasses`, which write 0.3 / 0.6 back.
+    The buck's 8 GND vias at 0.6 / 0.45 mm (D-098) are kept for the converter's current: `--check` lists them.
+  - `python3 scripts/pcb/r2_fix.py --spacing | --supplies | --routes [--board PATH]` (D-098, one shot each, in that order,
+    `r2_vias.py --shrink` between `--spacing` and `--supplies`): the owner's review of dc7aa90. `--spacing`: JLCPCB's
+    assembly spacing for U501's capacitors, R518, C306, R601 / R602 (`MOVES`, tracks kept at their angles), and one
+    0.25 / 0.15 mm via per capacitor pad where two shared one (`TAKE_UP`, `OWN_VIAS`). `--supplies`: `L3_VBAT` over
+    U501's VM vias, the buck's input and output copper, U701's GND, ST's pin-32 stub, one plane via per capacitor pad of
+    every GND / +3V3 / +5V / VBAT island off its plane. `--routes`: the supply pads no via reaches (`ROUTES`), by
+    `maze.py` on F.Cu / B.Cu. Before each step, teardrops on no copper of their net are removed; regenerate teardrops
+    in KiCad afterwards. Teardrop fills do not block a new track (they refill round it). Each step writes nothing when
+    a check fails and saves as `r2_moves.save` does.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

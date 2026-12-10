@@ -105,6 +105,9 @@ pull-up is our R517 2.2 kΩ, sized for our shared SPI bus.
 - **Since D-077 r2 has none of TI's pours** (the owner, 2026-12-07). TI's parts, tracks and vias stay. The owner draws
   the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The text below on pours describes
   rev A.
+- **Since D-099 the owner's layout stands** (dc7aa90): the stage 10.4 mm up (U501 at (−3.65, 50.4)), the bulk capacitors
+  C502 / C505 / C506 / C507 at the bridges' outer ends, the phases as F.Cu pours to J601 / J602 (in place of D-060's
+  tracks), VBAT pours over the high-side drains. The sense nodes SENSE_A / SENSE_B do not reach their shunts yet.
 - **Copper:** TI's 2-layer copper went on our F.Cu and B.Cu: 173 tracks, 144 vias and 12 pours (VM, phase, GND_A / B,
   GND). Since D-046 (owner) the group is gone; the parts, tracks and vias stay, unlocked, for the owner to edit.
   **TI's 12 pours are back since D-053** (`scripts/pcb/pours.py`, TI's polygons and settings moved with the stage): they
