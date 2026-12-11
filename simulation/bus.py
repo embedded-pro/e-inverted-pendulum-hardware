@@ -12,8 +12,7 @@ import sys
 import numpy as np
 
 import common
-import spice
-from kicad_values import get
+from common import get
 
 A = common.ASSUMPTIONS
 PERIOD = 40e-6
@@ -26,7 +25,7 @@ def netlist(ocv, r_int, duty, i_motor, step_at=None):
         load = f"PULSE(0 {2 * i_motor} {PERIOD / 2 - on / 2} 100n 100n {on} {PERIOD})"
     else:
         load = f"PWL(0 0 {step_at} 0 {step_at + 1e-6} {2 * i_motor})"
-    return spice.include("devices.lib") + f"""
+    return common.include("devices.lib") + f"""
 VB BSRC 0 {ocv}
 RINT BSRC B1 {r_int}
 LLEAD B1 B2 {A['battery_loop_l']['value']}
@@ -48,7 +47,7 @@ Bbuck VBAT 0 I = {A['logic_power']['value']}/max(V(VBAT),1) * 0.5*(1+tanh((V(VBA
 def main():
     results, traces = {}, {}
     for duty, current in ((0.5, 2.0), (0.59, 2.0), (0.5, 0.5)):
-        r = spice.run(f"s3_ripple_d{int(duty * 100)}_{int(current * 100)}", netlist(12.6, A["battery_r_int"]["nominal"], duty, current),
+        r = common.run(f"s3_ripple_d{int(duty * 100)}_{int(current * 100)}", netlist(12.6, A["battery_r_int"]["nominal"], duty, current),
                       ["v(VBAT)", "@c.xc507.c1[i]", "@c502[i]", "@c201[i]"],
                       "save v(VBAT) @c.xc507.c1[i] @c502[i] @c201[i]\ntran 20n 3m 2m", timeout=600)
         results[f"ripple_D{duty}_I{current}"] = {
@@ -59,7 +58,7 @@ def main():
         }
         traces[f"ripple_D{duty}_I{current}"] = r
     for ocv in (9.9, 9.0):
-        r = spice.run(f"s3_sag_{ocv}", netlist(ocv, A["battery_r_int"]["worst"], 1.0, 2.0, step_at=1e-3),
+        r = common.run(f"s3_sag_{ocv}", netlist(ocv, A["battery_r_int"]["worst"], 1.0, 2.0, step_at=1e-3),
                       ["v(VBAT)"], "tran 1u 6m", timeout=600)
         results[f"sag_ocv_{ocv}V_aged"] = {"vbat_min_V": float(np.min(r["v(VBAT)"])),
                                            "hand_V": ocv - (4.0 + A['logic_power']['value'] / ocv) * (A["battery_r_int"]["worst"] + A["fuse_r"]["value"] + 0.04)}

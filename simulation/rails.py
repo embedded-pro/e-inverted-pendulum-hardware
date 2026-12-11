@@ -21,8 +21,7 @@ The 5V0 input carries:
 import sys
 
 import common
-import kicad_values
-from kicad_values import get
+from common import get
 
 A = common.ASSUMPTIONS
 FSW = 1.2e6
@@ -44,7 +43,7 @@ VDDRF_RIPPLE_MV = 5.0  # AN5165 VDDRF window 5-15 mV p-p (HW-PWR-005); the tight
 
 def buck_out_caps():
     """The 22 uF output caps on the buck sheet (C2xx), fitted: 3 since D-068."""
-    return sum(1 for ref, v in kicad_values.values().items()
+    return sum(1 for ref, v in common.values().items()
                if ref.startswith("C2") and v["raw"].startswith("22uF") and not v["dnp"])
 
 

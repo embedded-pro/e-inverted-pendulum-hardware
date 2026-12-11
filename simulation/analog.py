@@ -16,8 +16,7 @@ import sys
 import numpy as np
 
 import common
-import spice
-from kicad_values import get
+from common import get
 
 LSB = 3.3 / 4096
 SEED = 20261104
@@ -39,7 +38,7 @@ VSMP SMP 0 PULSE(0 1 {period - ts} 1n 1n {ts} {period})
 VRST RST 0 PULSE(0 1 {period - ts - 2e-6} 1n 1n 1e-6 {period})
 .model SW1 SW (Ron=1k Roff=1e12 Vt=0.5 Vh=0.05)
 """
-    r = spice.run(f"s5_adc_{rate_hz}", net, ["v(VS)", "v(VC)", "v(SMP)"], f"tran {ts / 20} {20 * period} {10 * period} {ts / 20}")
+    r = common.run(f"s5_adc_{rate_hz}", net, ["v(VS)", "v(VC)", "v(SMP)"], f"tran {ts / 20} {20 * period} {10 * period} {ts / 20}")
     ideal = 12.6 * get("R105") / (get("R104") + get("R105"))
     sampled = r["v(VC)"][np.where(np.diff((r["v(SMP)"] > 0.5).astype(int)) == -1)[0]]
     return {"ideal_V": ideal, "sampled_V": float(np.mean(sampled)), "error_LSB": float((np.mean(sampled) - ideal) / LSB)}
@@ -90,7 +89,7 @@ R604 CON F {get('R604')}
 C604 F 0 {get('C604')}
 CIN F 0 4p
 """
-    r = spice.run(f"s5_enc_{kind}_{int(freq / 1e3)}k", net, ["v(F)"], f"tran 2n {1e-6 + 4 / freq} 0 2n")
+    r = common.run(f"s5_enc_{kind}_{int(freq / 1e3)}k", net, ["v(F)"], f"tran 2n {1e-6 + 4 / freq} 0 2n")
     t, v = r["x"], r["v(F)"]
     period = 1 / freq
 

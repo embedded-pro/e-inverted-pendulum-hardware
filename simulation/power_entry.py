@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """S1: battery input, back-to-back P-FET switch with Miller soft start, TVS, regeneration at switch-off.
 
-Values come from the schematic (kicad_values.get). Ideal or assumed parts are listed in common.ASSUMPTIONS:
+Values come from the schematic (common.get). Ideal or assumed parts are listed in common.ASSUMPTIONS:
 battery = EMF + R_int + lead inductance; buck = constant-power load (common.py logic_power) enabled above its 9.1 V UVLO;
 switch = 0.1 Ohm when closed (SW101 or Q102 since D-100: the button and the MCU's hold pull SW_ON to GND alike);
 motors = R + L + back-EMF with the bridge FETs off (body diodes only).
@@ -14,9 +14,7 @@ import sys
 import numpy as np
 
 import common
-import kicad_values
-import spice
-from kicad_values import get
+from common import get
 
 PHASE1 = {"R102": 10e3, "C101": 220e-9}
 
@@ -85,16 +83,16 @@ SL{side} M{side}N 0 DRV 0 SWMOD
 
 def run_case(name, battery, switch, r_int, t_end, extra="", uic=False, step=1e-6, phase1=False):
     if phase1:
-        kicad_values.PROPOSED.update(PHASE1)
+        common.PROPOSED.update(PHASE1)
     try:
-        net = spice.include("devices.lib") + entry(battery, switch, r_int, phase1) + bus_caps() + extra
+        net = common.include("devices.lib") + entry(battery, switch, r_int, phase1) + bus_caps() + extra
     finally:
         for ref in PHASE1:
-            kicad_values.PROPOSED.pop(ref, None)
+            common.PROPOSED.pop(ref, None)
     name = f"{name}_{'phase1' if phase1 else 'current'}"
     analysis = f"save all @d102[id]\ntran {step} {t_end}{' uic' if uic else ''}"
     vectors = ["v(VBAT)", "i(VB)", "v(PP_G)", "v(PP_S)", "v(BAT_F)", "@d102[id]"]
-    return spice.run(f"s1_{name}", net, vectors, analysis)
+    return common.run(f"s1_{name}", net, vectors, analysis)
 
 
 def metrics(r, t0=0.0):

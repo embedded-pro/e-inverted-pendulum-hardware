@@ -4,13 +4,12 @@
 The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1
 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up
 and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table
-for a line referenced to L2, and r2's line since D-094: 0.3 mm with 0.2 mm gaps over L2.
+for a line referenced to L2, and the board's line since D-094: 0.3 mm with 0.2 mm gaps over L2.
 
-Model: conformal mapping for coplanar waveguide with a lower ground plane (Wadell, Transmission
-Line Design Handbook, 1991, s3.4; Simons, Coplanar Waveguide Circuits, 2001, s2.4), with the
-conductor-thickness correction of Gupta et al. (Microstrip Lines and Slotlines, 2nd ed., s7.3):
-the strip widens and the gap narrows by delta = (1.25 t / pi) (1 + ln(4 pi w / t)), and the air
-part of the field grows with t / gap. Solder mask is ignored (it lowers Z0 by about 1-2 ohm).
+Model: the kit's gcpw.py (.claude/skills/rf-layout/scripts): conformal mapping for coplanar waveguide with a
+lower ground plane (Wadell, Transmission Line Design Handbook, 1991, s3.4; Simons, Coplanar Waveguide Circuits,
+2001, s2.4), with the conductor-thickness correction of Gupta et al. (Microstrip Lines and Slotlines, 2nd ed.,
+s7.3). Solder mask is ignored (it lowers Z0 by about 1-2 ohm).
 
 Self-check: ST's MLPF-WB55-01E3 output line (DS12804 Fig. 13: 450 um strip, 106.4 um gaps, on
 the Fig. 14 stack-up of 1507 um FR-4 and 48 um copper) must come out near 50 ohm.
@@ -21,11 +20,11 @@ Run: python3 scripts/gcpw.py  -> table on stdout and simulation/results/gcpw.jso
 import json
 import math
 import pathlib
-
-from scipy.optimize import brentq
-from scipy.special import ellipk
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "rf-layout" / "scripts"))
+import gcpw as KIT  # noqa: E402
 
 JLC04161H_7628 = {
     "name": "JLC04161H-7628 L1 over L2",
@@ -43,9 +42,9 @@ JLC04161H_7628_L1_L3 = {
     "source": "JLCPCB JLC04161H-7628: 7628 prepreg 0.2104 mm Dk 4.4, L2 0.0152 mm, core 1.065 mm Dk 4.6",
 }
 MB1355_LINE = {"width_mm": 0.6, "gap_mm": 0.2, "source": "scripts/pcb/mb1355_rf.json (MB1355 D-01 RF tracks, L1 pour gap)"}
-R2_LINE = {
+LINE = {
     "width_mm": 0.3, "gap_mm": 0.2,
-    "source": "scripts/pcb/r2_planes.py --rf (D-094): RF_W, RF_GAP; the gap is ST's 0.2 mm pour clearance",
+    "source": "the board's RF line (D-094, D-095): 0.3 mm track, ST's 0.2 mm pour clearance as the gap",
 }
 ST_MLPF_REFERENCE = {
     "name": "DS12804 Fig. 14 reference (2-layer)",
@@ -54,34 +53,16 @@ ST_MLPF_REFERENCE = {
 }
 
 
-def k_ratio(k):
-    return ellipk(k * k) / ellipk(1.0 - k * k)
-
-
 def gcpw(w_mm, s_mm, h_mm, t_mm, er):
-    if t_mm > 0.0:
-        delta = 1.25 * t_mm / math.pi * (1.0 + math.log(4.0 * math.pi * w_mm / t_mm))
-        w_e, s_e = w_mm + delta, s_mm - delta / 2.0
-    else:
-        w_e, s_e = w_mm, s_mm
-    k1 = w_e / (w_e + 2.0 * s_e)
-    k3 = math.tanh(math.pi * w_e / (4.0 * h_mm)) / math.tanh(math.pi * (w_e + 2.0 * s_e) / (4.0 * h_mm))
-    r1, r3 = k_ratio(k1), k_ratio(k3)
-    e_eff = (r1 + er * r3) / (r1 + r3)
-    if t_mm > 0.0:
-        e_eff -= (e_eff - 1.0) * (0.7 * t_mm / s_mm) / (r1 + r3 + 0.7 * t_mm / s_mm)
-    z0 = 60.0 * math.pi / math.sqrt(e_eff) / (r1 + r3)
-    return z0, e_eff
+    return KIT.gcpw(w_mm, s_mm, h_mm, t_mm, er)
 
 
 def width_for(z_target, s_mm, stack):
-    return brentq(lambda w: gcpw(w, s_mm, stack["h_mm"], stack["t_mm"], stack["er"])[0] - z_target, 0.05, 3.0)
+    return KIT.width_for(z_target, s_mm, stack["h_mm"], stack["t_mm"], stack["er"])
 
 
 def microstrip_w(z_target, stack):
-    h, er = stack["h_mm"], stack["er"]
-    a = z_target / 60.0 * math.sqrt((er + 1) / 2) + (er - 1) / (er + 1) * (0.23 + 0.11 / er)
-    return h * 8.0 * math.exp(a) / (math.exp(2 * a) - 2.0)
+    return KIT.microstrip_width(z_target, stack["h_mm"], stack["er"])
 
 
 def main():
@@ -108,7 +89,7 @@ def main():
         rows.append({"gap_mm": gap, "width_mm": w, "e_eff": e_eff, "lambda_g_mm": lam})
         print(f"{gap:7.3f} {w:9.3f} {e_eff:6.2f} {lam:11.1f}")
     results["table"] = rows
-    chosen = {"gap_mm": R2_LINE["gap_mm"], "width_mm": R2_LINE["width_mm"], "source": R2_LINE["source"]}
+    chosen = {"gap_mm": LINE["gap_mm"], "width_mm": LINE["width_mm"], "source": LINE["source"]}
     z_chosen, e_chosen = gcpw(chosen["width_mm"], chosen["gap_mm"], JLC04161H_7628["h_mm"],
                               JLC04161H_7628["t_mm"], JLC04161H_7628["er"])
     z_lo, _ = gcpw(chosen["width_mm"] + 0.03, chosen["gap_mm"] - 0.03, JLC04161H_7628["h_mm"] * 0.9,
@@ -119,10 +100,10 @@ def main():
                    "corners": "width +/-0.03 mm, gap -/+0.03 mm, h -/+10 %, er +/-5 % (ASSUMPTION fab tolerances)",
                    "z0_low_corner": z_lo, "z0_high_corner": z_hi,
                    "microstrip_limit_width_mm": microstrip_w(50.0, JLC04161H_7628)})
-    results["r2_line"] = chosen
+    results["line"] = chosen
     gamma = max(abs(z - 50.0) / (z + 50.0) for z in (z_lo, z_hi))
     chosen["worst_return_loss_db"] = -20.0 * math.log10(gamma)
-    print(f"\nr2's line since D-094, over L2: {chosen['width_mm']} / {chosen['gap_mm']} mm -> {z_chosen:.1f} ohm "
+    print(f"\nthe board's line since D-094, over L2: {chosen['width_mm']} / {chosen['gap_mm']} mm -> {z_chosen:.1f} ohm "
           f"(corners {z_lo:.1f}-{z_hi:.1f}, worst return loss {chosen['worst_return_loss_db']:.1f} dB)")
 
     w, s_gap = MB1355_LINE["width_mm"], MB1355_LINE["gap_mm"]

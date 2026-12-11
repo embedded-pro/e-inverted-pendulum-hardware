@@ -37,7 +37,7 @@ kicad-bot-output/
 .claude/*.local.json
 .claude/plans/
 
-# Vendor datasheets (copyrighted), fetched by scripts/fetch_datasheet.py
+# Vendor datasheets (copyrighted), fetched by the kit's fetch_datasheet.py
 datasheets/
 
 
@@ -47,6 +47,9 @@ simulation/models/ti-zips/
 
 # ST MB1355 reference material (OPLA): never committed, see docs/rf.md
 reference/
-# hardware-design plugin, pinned checkout (scripts/plugin.py, D-064)
-.hw/
-plugin-gates/
+# Layout gate reports (scripts/gates.py)
+gates/
+# Board renders (scripts/pcb/render.py, D-105); docs/board.gif is committed
+docs/images/
+# KiCad 3D models fetched for the board GIF
+.cache/

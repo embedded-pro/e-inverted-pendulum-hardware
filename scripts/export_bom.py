@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Export the schematic BOM: bom/bom.csv (stock-check format) and bom/bom_jlc.csv (JLCPCB assembly format).
 
-A thin wrapper (D-064): runs the hardware-design plugin's hardware-project/scripts/export_bom.py,
-pinned in scripts/plugin.py, with the same arguments. `python3 scripts/export_bom.py --help` shows them.
+Runs the kit's .claude/skills/hardware-project/scripts/export_bom.py with the same arguments (D-105).
+`python3 scripts/export_bom.py --help` shows them.
 
 Then bom/bom_hand.csv (stock-check format): the parts out of JLCPCB's BOM because they are bought from LCSC and
-soldered by hand, the symbols with an `Assembly` field (D-102). `jlc_stock.py bom/bom_hand.csv` checks them.
+soldered by hand, the symbols with `Assembly` = `hand` (D-102). The kit's jlc_stock.py checks them:
+`python3 .claude/skills/hardware-project/scripts/jlc_stock.py bom/bom_hand.csv`.
 """
 import collections
 import csv
@@ -15,11 +16,9 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import plugin  # noqa: E402
-
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT = ROOT / "hardware" / "e-inverted-pendulum-r2" / "e-inverted-pendulum-r2.kicad_sch"
+KIT = ROOT / ".claude" / "skills" / "hardware-project" / "scripts" / "export_bom.py"
+DEFAULT = ROOT / "hardware" / "e-inverted-pendulum" / "e-inverted-pendulum.kicad_sch"
 
 
 def hand_bom(schematic):
@@ -31,7 +30,7 @@ def hand_bom(schematic):
     lines = collections.defaultdict(list)
     for comp in root.iter("comp"):
         fields = {f.get("name"): (f.text or "") for f in comp.iter("field")}
-        if fields.get("Assembly") and fields.get("LCSC"):
+        if fields.get("Assembly", "").strip().lower() == "hand" and fields.get("LCSC"):
             key = (fields["LCSC"], fields.get("MPN", ""), comp.findtext("footprint", "").split(":")[-1])
             lines[key].append((comp.get("ref"), comp.findtext("value", "")))
     with open(ROOT / "bom" / "bom_hand.csv", "w", newline="", encoding="utf-8") as handle:
@@ -44,7 +43,7 @@ def hand_bom(schematic):
 
 
 if __name__ == "__main__":
-    status = plugin.run("hardware-project", "export_bom.py", sys.argv[1:])
+    status = subprocess.run([sys.executable, str(KIT), *sys.argv[1:]], cwd=ROOT).returncode
     if status == 0 and "--help" not in sys.argv and "-h" not in sys.argv:
         schematics = [a for a in sys.argv[1:] if a.endswith(".kicad_sch")]
         hand_bom(pathlib.Path(schematics[0]) if schematics else DEFAULT)

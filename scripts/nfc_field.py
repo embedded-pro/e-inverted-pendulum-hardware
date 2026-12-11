@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""r2's round NFC coil with the copper and the parts round it, by a filament solver (D-079, docs/nfc.md).
+"""The board's round NFC coil with the copper and the parts round it, by a filament solver (D-079, docs/nfc.md).
 
-scripts/nfc_round_coil.py takes the coil alone and uniform current. This script solves the coil as it is on r2's
-board, at 13.56 MHz, alone and with the copper and parts near it, and ST's ANT14 the same way. It reads r2's board and
+scripts/nfc_round_coil.py takes the coil alone and uniform current. This script solves the coil as it is on the
+board, at 13.56 MHz, alone and with the copper and parts near it, and ST's ANT14 the same way. It reads the board and
 writes nothing to it.
 
-Solver: scripts/peec.py (partial inductances of straight filaments, loop analysis). No case runs before the
-known-answer tests pass (tests).
+Solver: the kit's peec.py (rf-layout §13): partial inductances of straight filaments, loop analysis. No case runs
+before the known-answer tests pass (tests).
 
 Model:
-- Round coil: AE801's arcs and lines on F.Cu and B.Cu from r2's board, arcs as chords STEP long, each track split
+- Round coil: AE801's arcs and lines on F.Cu and B.Cu from the board, arcs as chords STEP long, each track split
   across its width into strips (current crowds at the edges at 13.56 MHz). The two plated holes join the layers. The
   port is at the two SMD pads.
 - ANT14: scripts/pcb/mb1163_nfc.json, walked by scripts/nfc_coil.py, its runs in pieces twice STEP long. Its strips
-  end square at the corners (scripts/peec.py, Network.track).
-- Copper heights and thicknesses: scripts/pcb/board.py STACKUP. Copper 5.8e7 S/m.
+  end square at the corners (peec.py, Network.track).
+- Copper heights and thicknesses: scripts/pcb/common.py STACKUP. Copper 5.8e7 S/m.
 - A copper sheet: a grid of bars one cell wide, on the shape drawn in by half a cell. The layers are not tied.
 - A part: a copper plate of its F.Fab outline at half its height (PARTS).
 - The battery: a copper plate of its outline under the board (BATTERY_GAP).
 
-Cases: R0 the round coil alone; R1 with r2's filled pours as they are; R2 with pours on all four layers as far as
+Cases: R0 the round coil alone; R1 with the board's filled pours as they are; R2 with pours on all four layers as far as
 NFC_POUR_GAP allows; R3 with SW101; R4 with the buck (U201, L201); R5 with the battery; R6 = R2 + R3 + R4 + R5;
 A0 ANT14 alone, on ST's board and on our stack-up; A1 ANT14 with ST's ground pours on MB1163.
 
@@ -28,7 +28,7 @@ at the terminals: the voltage between the layers rises along the winding) and wh
 bound from a body's volume and its demagnetising factor: A. Aharoni, J. Appl. Phys. 83(6), 1998).
 
 What-ifs, beside the cases: SW101's plate lower, higher and with steel's surface resistance (STEEL); the battery's
-foil against the board; a closed track round the coil, which r2 does not have (LOOP).
+foil against the board; a closed track round the coil, which the board does not have (LOOP).
 
 Run: /opt/kicad-python/bin/python3 scripts/nfc_field.py [--tests] [--no-convergence] [--picture]
      -> simulation/results/nfc_field.json; pictures in the gitignored simulation/work/nfc_field/.
@@ -51,15 +51,16 @@ from shapely.ops import unary_union
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "pcb"))
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "rf-layout" / "scripts"))
+import common  # noqa: E402
 import nfc_coil as ANT14  # noqa: E402
 import nfc_round_coil as ROUND  # noqa: E402
-import peec  # noqa: E402
-from board import ORIGIN, STACKUP  # noqa: E402
-from placement import R2_BATTERY as BATTERY  # noqa: E402 (r2's battery, D-101)
+import peec  # noqa: E402 (the kit's filament solver, rf-layout §13)
+from common import BATTERY, ORIGIN, STACKUP  # noqa: E402 (battery: D-101)
 
 RESULT = ROOT / "simulation" / "results" / "nfc_field.json"
 WORK = ROOT / "simulation" / "work" / "nfc_field"
-BOARD = ROOT / "hardware" / "e-inverted-pendulum-r2" / "e-inverted-pendulum-r2.kicad_pcb"
+BOARD = common.BOARD
 FREQUENCY = ANT14.F_CARRIER
 OMEGA = 2 * math.pi * FREQUENCY
 EPS0 = 8.8541878128e-12
@@ -148,7 +149,7 @@ def key(layer, point):
 
 
 def round_coil(net, board, step, strips):
-    """AE801 from r2's board. Returns each layer's copper as a shape, for the picture and the capacitance."""
+    """AE801 from the board. Returns each layer's copper as a shape, for the picture and the capacitance."""
     import pcbnew
     z, thick = heights()
     footprint = board.FindFootprintByReference("AE801")
@@ -233,10 +234,9 @@ def polygon_of(poly_set):
 
 
 def surroundings(board):
-    """What stands round the coil on r2, in board mm: the outline, the pour gap, today's fills, the parts' bodies."""
-    import r2_ears
+    """What stands round the coil on the board, in mm: the outline, the pour gap, today's fills, the parts' bodies."""
     centre = mm(board.FindFootprintByReference("AE801").GetPosition())
-    found = {"centre": centre, "outline": r2_ears.outline(board), "fills": {}, "parts": {}}
+    found = {"centre": centre, "outline": common.outline(board), "fills": {}, "parts": {}}
     for zone in board.Zones():
         if zone.GetZoneName() == "NFC_POUR_GAP":
             found["gap"] = polygon_of(zone.Outline())
@@ -260,7 +260,7 @@ def surroundings(board):
 
 CASES = {
     "R0": ("round coil alone", ()),
-    "R1": ("with r2's filled pours as they are today", ("fills",)),
+    "R1": ("with the board's filled pours as they are today", ("fills",)),
     "R2": ("with pours on all four layers as far as NFC_POUR_GAP allows", ("pours",)),
     "R3": ("with SW101", ("SW101",)),
     "R4": ("with the buck (U201, L201)", ("U201", "L201")),
@@ -617,7 +617,7 @@ def main():
         "SW101's plate at the top of its body": (("SW101",), {"height": 1.0}),
         "SW101's plate with steel's surface resistance": (("SW101",), {"steel": True}),
         "the battery's foil 0.1 mm under B.Cu": (("battery",), {"battery_gap": 0.1}),
-        f"a closed {LOOP[1]} mm track round the coil, {LOOP[0]} mm outside its copper (not on r2)": (("loop",), {}),
+        f"a closed {LOOP[1]} mm track round the coil, {LOOP[0]} mm outside its copper (not on the board)": (("loop",), {}),
     }
     sensitivity = {}
     for label, (parts, options) in what_ifs.items():
@@ -672,7 +672,7 @@ def main():
             row[field_name] = round(row[field_name], 5 if field_name == "L_uH" else 3)
         row["f0_range_MHz"] = [round(v, 3) for v in row["f0_range_MHz"]]
     result = {
-        "solver": "scripts/peec.py: partial inductances of straight filaments, loop analysis, numpy; FastHenry was "
+        "solver": "the kit's peec.py (.claude/skills/rf-layout/scripts): partial inductances of straight filaments, loop analysis, numpy; FastHenry was "
                   "not built (docs/nfc.md)",
         "frequency_MHz": FREQUENCY / 1e6, "settings": BASE, "finer_settings": FINER,
         "tests": [{"test": name, "value_nH": round(value * 1e9, 4), "reference_nH": round(reference * 1e9, 4),
@@ -694,8 +694,8 @@ def main():
                     "rectangle": "E. B. Rosa, Bull. Bureau of Standards 4(2), 1908 (straight filaments)",
                     "greenhouse": "scripts/nfc_coil.py (Greenhouse 1974)",
                     "demagnetising": "A. Aharoni, J. Appl. Phys. 83(6), 1998, eq. 1",
-                    "stack-up": "scripts/pcb/board.py STACKUP (JLC04161H-7628)",
-                    "board": "hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_pcb",
+                    "stack-up": "scripts/pcb/common.py STACKUP (JLC04161H-7628)",
+                    "board": "hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_pcb",
                     "ant14": "scripts/pcb/mb1163_nfc.json (MB1163 rev C-01)"},
     }
     if args.no_convergence:

@@ -11,7 +11,8 @@ Output, derived from STMicroelectronics MB1355 rev D-01:
   their pads (the JLCPCB placement origin), with a courtyard and our text conventions; MB1355_Meander_Antenna is the
   antenna copper (net ANT) as one custom pad.
 
-scripts/pcb/rf_block.py applies the JSON to our board.
+The board's RF corner was pasted from the JSON (D-037); the one-shot paste script is in git history (D-105). The
+kit's reference-block skill does the same for a new block.
 """
 
 import json

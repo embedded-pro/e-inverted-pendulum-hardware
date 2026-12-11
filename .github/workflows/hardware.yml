@@ -30,8 +30,6 @@ jobs:
         run: python3 scripts/schgen/check.py
       - name: ERC
         run: kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_sch
-      - name: ERC, r2 board's copy (D-066)
-        run: kicad-cli sch erc --severity-all --exit-code-violations -o erc-r2.rpt hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_sch
       - name: Netlist checks
         run: python3 scripts/check_netlist.py
       - name: Symbol/footprint checks
@@ -40,27 +38,25 @@ jobs:
         if: always()
         with:
           name: erc-report
-          path: |
-            erc.rpt
-            erc-r2.rpt
+          path: erc.rpt
 
-  plugin-gates:
-    # The hardware-design plugin's gates at the pinned tag (scripts/plugin.py, D-064): net classes, routing geometry,
-    # ground and the scripted design review. Ratchet limits in scripts/plugin_gates.py.
+  gates:
+    # The kit's layout gates (.claude/skills, D-105): net classes, routing geometry, ground and the scripted design
+    # review. Ratchet limits in scripts/gates.py.
     runs-on: ubuntu-24.04
     container:
       image: kicad/kicad:10.0.8
       options: --user root
     steps:
       - uses: actions/checkout@v4
-      - name: Python packages for the plugin's copper checks
+      - name: Python packages for the kit's copper checks
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends git python3-shapely python3-numpy python3-scipy
-      - name: Plugin gates
-        run: python3 scripts/plugin_gates.py
+      - name: Kit gates
+        run: python3 scripts/gates.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: plugin-gates
-          path: plugin-gates/
+          name: gates
+          path: gates/

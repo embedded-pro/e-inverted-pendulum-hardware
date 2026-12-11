@@ -41,7 +41,7 @@ jobs:
       - name: Render visual diff
         run: |
           set -euo pipefail
-          python3 scripts/visual_diff.py \
+          python3 .claude/skills/hardware-project/scripts/visual_diff.py \
             --name "${{ matrix.board }}" \
             --old-root ../base \
             --new-root . \

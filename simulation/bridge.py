@@ -27,10 +27,8 @@ import sys
 import numpy as np
 
 import common
-import kicad_values
 import sizing
-import spice
-from kicad_values import get
+from common import get
 
 A = common.ASSUMPTIONS
 PERIOD, DEAD = 40e-6, 850e-9
@@ -43,7 +41,7 @@ def netlist(duty, emf, i_source, i_sink, loop_l, schottky=False, vbat_clamp=Fals
     hs_delay, hs_width = PERIOD / 2 - on / 2 + DEAD, max(on - 2 * DEAD, 10e-9)
     ls_delay, ls_width = PERIOD / 2 + on / 2 + DEAD, max(PERIOD - on - 2 * DEAD, 10e-9)
     c10 = A["mlcc_10u_bus_at_12v"]["value"]
-    return spice.include("devices.lib") + f"""
+    return common.include("devices.lib") + f"""
 VB BSRC 0 12.6
 RB BSRC VBAT {A['battery_r_int']['nominal'] + A['fuse_r']['value'] + 0.03}
 XC507 VBAT 0 ELCAP220U
@@ -82,7 +80,7 @@ def run(duty, emf, i_source, i_sink, loop_l, tag, schottky=False, vbat_clamp=Fal
     save = "save " + " ".join(["v(OUT1)", "v(VD)", "v(SENSE)", "i(VEMF)", "@mh1[id]", "@ml1[id]", "i(VB)",
                                "v(GH1)", "v(GL1)", "@c.xc507.c1[i]", "@c502[i]", "@c503[i]"])
     analysis = f"{save}\ntran 2n 2.4m 2.0m 4n"
-    return spice.run(f"s2_{tag}", netlist(duty, emf, i_source, i_sink, loop_l, schottky, vbat_clamp), vectors, analysis,
+    return common.run(f"s2_{tag}", netlist(duty, emf, i_source, i_sink, loop_l, schottky, vbat_clamp), vectors, analysis,
                      timeout=1200)
 
 
@@ -175,13 +173,13 @@ def main():
 
 def has_gnd_clamps():
     """D501-D504: SS34 from GND to each phase node in the schematic (D-022; dropped by D-080)."""
-    vals = kicad_values.values()
+    vals = common.values()
     return all(vals.get(f"D50{i}", {}).get("raw") == "SS34" for i in range(1, 5))
 
 
 def has_vbat_clamps():
     """D505-D508: SS34 from each phase node to VBAT in the schematic (D-068)."""
-    vals = kicad_values.values()
+    vals = common.values()
     return all(vals.get(f"D50{i}", {}).get("raw") == "SS34" for i in range(5, 9))
 
 

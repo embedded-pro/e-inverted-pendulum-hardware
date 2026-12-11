@@ -13,7 +13,7 @@ two names, if a pad's net differs from the schematic, or if the coil is not one 
 Writes:
   - scripts/pcb/mb1163_nfc.json, in ST's board frame (Gerber mm, y up);
   - the MB1163_* footprints: ST's lands re-centred on their pads (orientation 0 is ST's part rotated back to 0), and
-    MB1163_ANT14, the coil as footprint copper with net_tie_pad_groups "1,2" (the way nfc_coil.py built our old coil).
+    MB1163_ANT14, the coil as footprint copper with net_tie_pad_groups "1,2" (as nfc_coil.py once built ANT14 on our board).
 Every derived file says "Derived from STMicroelectronics MB1163 rev C-01 (X-NUCLEO-NFC01A1), www.st.com/opla".
 
 Run: python3 scripts/nfc_reference.py

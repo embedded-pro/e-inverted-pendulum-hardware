@@ -1,7 +1,13 @@
-"""Shared helpers: operating assumptions, result writing and plotting."""
+"""Shared helpers: operating assumptions, schematic values, ngspice runs, result writing and plotting.
+
+Values and runs go through the kit's circuit-simulation scripts (.claude/skills/circuit-simulation/scripts):
+kicad_values.Design reads the board's schematic, spice.run drives ngspice. PROPOSED holds candidate changes
+({ref: value}) that get() applies on top of the schematic.
+"""
 
 import json
 import pathlib
+import sys
 
 import matplotlib
 
@@ -11,6 +17,35 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 PLOTS = ROOT / "plots"
+WORK = ROOT / "work"
+MODELS = ROOT / "models"
+BOARD = ROOT.parent / "hardware" / "e-inverted-pendulum"   # the schematic schgen builds (D-105)
+
+sys.path.insert(0, str(ROOT.parent / ".claude" / "skills" / "circuit-simulation" / "scripts"))
+import kicad_values as KV  # noqa: E402
+import spice as SPICE  # noqa: E402
+
+DESIGN = KV.Design(BOARD)
+PROPOSED = DESIGN.proposed
+
+
+def get(ref):
+    """A part's value from the schematic, or from PROPOSED; a DNP part raises."""
+    return DESIGN.get(ref)
+
+
+def values():
+    """{ref: {value, raw, dnp, fields}} as drawn."""
+    return DESIGN.table
+
+
+def run(name, netlist, vectors, analysis, pspice=False, timeout=600):
+    """One ngspice run in work/<name>; {"x": scale, vector: array}."""
+    return SPICE.run(name, netlist, vectors, analysis, work=WORK, pspice=pspice, timeout=timeout)
+
+
+def include(*names):
+    return SPICE.include(MODELS, *names)
 
 ASSUMPTIONS = {
     "battery_r_int": {"nominal": 0.060, "worst": 0.150, "source": "ASSUMPTION 3S 1000 mAh LiPo pack: 60 mOhm new, 150 mOhm cold/aged"},

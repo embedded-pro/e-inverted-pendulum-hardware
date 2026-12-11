@@ -1,5 +1,5 @@
 {
-  "model": "The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table for a line referenced to L2, and r2's line since D-094: 0.3 mm with 0.2 mm gaps over L2.",
+  "model": "The RF corner is copied from ST's NUCLEO-WB55 (MB1355 rev D-01): a 0.6 mm L1 line with 0.2 mm gaps to the L1 ground, and L2 cut out under it, so the line references L3. This script computes that line on MB1355's stack-up and on JLC04161H-7628, and what it would be with L2 kept (why ST cuts it). It also keeps the 50 ohm width table for a line referenced to L2, and the board's line since D-094: 0.3 mm with 0.2 mm gaps over L2.",
   "stack": {
     "name": "JLC04161H-7628 L1 over L2",
     "h_mm": 0.2104,
@@ -16,33 +16,33 @@
   "table": [
     {
       "gap_mm": 0.127,
-      "width_mm": 0.24886055772316104,
-      "e_eff": 2.8335111531281862,
-      "lambda_g_mm": 72.69292685885888
+      "width_mm": 0.24886055772331273,
+      "e_eff": 2.8335111531283337,
+      "lambda_g_mm": 72.69292685885698
     },
     {
       "gap_mm": 0.15,
-      "width_mm": 0.2677428465867149,
+      "width_mm": 0.2677428465867148,
       "e_eff": 2.899490847396965,
       "lambda_g_mm": 71.8610812482815
     },
     {
       "gap_mm": 0.175,
-      "width_mm": 0.2827348180454373,
-      "e_eff": 2.9593704320742438,
-      "lambda_g_mm": 71.13035126607996
+      "width_mm": 0.28273481804541634,
+      "e_eff": 2.959370432074224,
+      "lambda_g_mm": 71.1303512660802
     },
     {
       "gap_mm": 0.2,
-      "width_mm": 0.2939435917834587,
-      "e_eff": 3.010112867850715,
-      "lambda_g_mm": 70.52826956505889
+      "width_mm": 0.293943591783419,
+      "e_eff": 3.0101128678506783,
+      "lambda_g_mm": 70.52826956505932
     }
   ],
-  "r2_line": {
+  "line": {
     "gap_mm": 0.2,
     "width_mm": 0.3,
-    "source": "scripts/pcb/r2_planes.py --rf (D-094): RF_W, RF_GAP; the gap is ST's 0.2 mm pour clearance",
+    "source": "the board's RF line (D-094, D-095): 0.3 mm track, ST's 0.2 mm pour clearance as the gap",
     "z0": 49.51414097913795,
     "e_eff": 3.015615849803144,
     "corners": "width +/-0.03 mm, gap -/+0.03 mm, h -/+10 %, er +/-5 % (ASSUMPTION fab tolerances)",

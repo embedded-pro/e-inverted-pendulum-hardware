@@ -4,19 +4,18 @@
 The coil comes from scripts/pcb/mb1163_nfc.json (scripts/nfc_reference.py): about 4 turns on F.Cu spiralling in, a
 layer change, and 3.5 turns on B.Cu spiralling out, wound the same way, so the two spirals' fields add.
 
-Inductance (Greenhouse, IEEE Trans. Parts, Hybrids and Packaging PHP-10(2), 1974): the coil is walked from pad 1 (AC0)
-to pad 2 (AC1), which gives every segment its current direction. L = sum of segment self-inductances (rectangular bar,
-0.002 l [ln(2l/(w+t)) + 0.50049 + (w+t)/(3l)] uH, l in cm) plus the mutual inductance of every pair of parallel
-segments, B.Cu ones at the copper-to-copper distance, from the Neumann integral for parallel filaments. The short
-diagonal leads only count for their self-inductance.
+Inductance: Greenhouse's sum (IEEE Trans. PHP-10(2), 1974), from the kit's coil.py (rf-layout §13): the coil is walked
+from pad 1 (AC0) to pad 2 (AC1), which gives every segment its current direction; each segment's self-inductance at its
+own width, plus the mutual inductance of every pair of parallel segments, B.Cu ones at the copper-to-copper distance.
+The short diagonal leads only count for their self-inductance.
 
-Method check: the Greenhouse code on a regular 4-turn spiral of ANT14's outline, track and gap, against the modified
-Wheeler formula (Mohan et al., IEEE JSSC 34(10), 1999, K1 2.34, K2 2.75, square of equal area): they must agree within
-5 %. (Wheeler needs a regular spiral; ANT14's own spirals have partial turns and diagonal leads.)
+Method check: Greenhouse on a regular 4-turn spiral of ANT14's outline, track and gap, against the modified Wheeler
+formula (coil.py; Mohan et al., IEEE JSSC 34(10), 1999): they must agree within 5 %. (Wheeler needs a regular spiral;
+ANT14's own spirals have partial turns and diagonal leads.)
 
 Resonance: the tag's internal C_TUN (M24SR64-Y, DocID023790 Rev 20: 25 pF typ, 22.5-27.5 pF in SO8) plus ST's C6 and
 C8 (47 pF from AC1 and AC0 to GND, so 23.5 pF across the coil) plus 1 pF of pads and traces (ASSUMPTION).
-f0 = 1 / (2 pi sqrt(L C)). Computed on ST's board (2-layer 1.6 mm) and on ours (JLC04161H-7628, scripts/pcb/board.py).
+f0 = 1 / (2 pi sqrt(L C)). Computed on ST's board (2-layer 1.6 mm) and on ours (JLC04161H-7628, scripts/pcb/common.py).
 
 Run: python3 scripts/nfc_coil.py -> simulation/results/nfc_coil.json
 """
@@ -28,9 +27,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "pcb"))
-from board import STACKUP  # noqa: E402
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "rf-layout" / "scripts"))
+import coil  # noqa: E402  (hardware-agent-kit, rf-layout)
+from common import STACKUP  # noqa: E402
 
-MU0 = 4e-7 * math.pi
 C_TUN = (22.5e-12, 25.0e-12, 27.5e-12)
 C_EXT = 47e-12 / 2
 C_PAR = 1.0e-12
@@ -78,63 +78,27 @@ def walk(data):
     return path, spare
 
 
-def self_inductance(length_mm, width_mm):
-    l_cm, wt_cm = length_mm / 10.0, (width_mm + COPPER_T) / 10.0
-    return 0.002 * l_cm * (math.log(2 * l_cm / wt_cm) + 0.50049 + wt_cm / (3 * l_cm)) * 1e-6
-
-
-def _g(u, d):
-    return u * math.asinh(u / d) - math.hypot(u, d)
-
-
-def mutual(seg_a, seg_b):
-    (a0, a1, za), (b0, b1, zb) = seg_a, seg_b
-    if abs(a0[1] - a1[1]) < 1e-9 and abs(b0[1] - b1[1]) < 1e-9:
-        axis, fixed = 0, 1
-    elif abs(a0[0] - a1[0]) < 1e-9 and abs(b0[0] - b1[0]) < 1e-9:
-        axis, fixed = 1, 0
-    else:
-        return 0.0
-    d = math.hypot(a0[fixed] - b0[fixed], za - zb) * 1e-3
-    if d == 0.0:
-        return 0.0
-    da, db = math.copysign(1, a1[axis] - a0[axis]), math.copysign(1, b1[axis] - b0[axis])
-    p1, p2 = sorted((a0[axis] * 1e-3, a1[axis] * 1e-3))
-    q1, q2 = sorted((b0[axis] * 1e-3, b1[axis] * 1e-3))
-    m = MU0 / (4 * math.pi) * (_g(p2 - q1, d) - _g(p1 - q1, d) - _g(p2 - q2, d) + _g(p1 - q2, d))
-    return da * db * m
-
-
 def greenhouse(path, dz):
-    segs = [(a, b, dz if layer == "B.Cu" else 0.0) for a, b, layer, _ in path]
-    total = sum(self_inductance(math.dist(a, b), w) for a, b, _, w in path)
+    """Greenhouse's sum over a walked path [(start, end, layer, width)], B.Cu dz mm below F.Cu (coil.py's terms)."""
+    segs = [(a, b, -dz if layer == "B.Cu" else 0.0) for a, b, layer, _ in path]
+    total = sum(coil.bar_self(math.dist(a, b), w, COPPER_T) for a, b, _, w in path)
     for i in range(len(segs)):
         for j in range(i + 1, len(segs)):
-            total += 2.0 * mutual(segs[i], segs[j])
+            total += 2.0 * coil.parallel_mutual(segs[i], segs[j])
     return total
 
 
 def ideal_spiral(turns, width, height, trace, gap):
     """A regular rectangular spiral (copper outline width x height), as a current-ordered single-layer path."""
-    pitch, w, h = trace + gap, width - trace, height - trace
-    points = [(0.0, 0.0)]
-    for i in range(turns):
-        left, right, top, bottom = i * pitch, w - i * pitch, i * pitch, h - i * pitch
-        end = (i + 1) * pitch if i + 1 < turns else h / 2
-        points += [(right, top), (right, bottom), (left, bottom), (left, end)]
-    return [(points[i], points[i + 1], "F.Cu", trace) for i in range(len(points) - 1)]
+    return [(a, b, "F.Cu", trace) for a, b in coil.rect_spiral(turns, width, height, trace, gap)]
 
 
 def wheeler(turns, width, height, trace, gap):
-    """Modified Wheeler for a regular spiral, applied to the square of equal area."""
-    side = math.sqrt(width * height)
-    d_in = side - 2 * (turns * trace + (turns - 1) * gap)
-    d_avg, rho = (side + d_in) / 2, (side - d_in) / (side + d_in)
-    return 2.34 * MU0 * turns ** 2 * d_avg * 1e-3 / (1 + 2.75 * rho)
+    return coil.rect_wheeler(turns, width, height, trace, gap)
 
 
 def f0(inductance, c_tun):
-    return 1.0 / (2 * math.pi * math.sqrt(inductance * (c_tun + C_EXT + C_PAR)))
+    return coil.f0(inductance, c_tun + C_EXT + C_PAR)
 
 
 def main():

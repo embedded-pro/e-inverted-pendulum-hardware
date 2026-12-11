@@ -5,7 +5,7 @@ name: release
 #   1. release-please tracks Conventional Commits on `main`, opens/maintains a
 #      release PR, and on merge creates the GitHub Release + tag + CHANGELOG.
 #   2. When a release is cut, each board is re-verified (ERC/DRC via kicad-bot)
-#      and a per-project bundle is built with scripts/export_release.py
+#      and a per-project bundle is built with the kit's export_release.py
 #      (schematic PDF + board PDFs + Gerbers + BOM + CPL) and attached to the
 #      Release — one zip per board.
 #
@@ -80,7 +80,7 @@ jobs:
         # + gerbers + BOM + CPL  ->  release/<board>-<tag>.zip
         run: |
           set -euo pipefail
-          python3 scripts/export_release.py \
+          python3 .claude/skills/hardware-project/scripts/export_release.py \
             --name "${{ matrix.board }}" \
             --version "${{ needs.release-please.outputs.tag_name }}"
 

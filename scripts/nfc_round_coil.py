@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""r2's round NFC coil (D-079): geometry, inductance, resonance and the footprint NFC_Coil_Round_26.6mm.
+"""The board's round NFC coil (D-079): geometry, inductance, resonance and the footprint NFC_Coil_Round_26.6mm.
 
 The owner asked for a round coil in the right ear (2026-12-07), so the coil is ours and no longer ST's ANT14. The tag
 cluster stays ST's copy (D-039): the coil must give about ANT14's inductance, so ST's capacitors still tune it.
@@ -38,6 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "schgen"))
 import nfc_coil as ANT14  # noqa: E402
+import coil  # noqa: E402  (hardware-agent-kit, rf-layout; on the path through nfc_coil)
 from make_footprints import PRETTY, footprint, uid  # noqa: E402
 from sexpr import Str, Sym, dump  # noqa: E402
 
@@ -60,7 +61,7 @@ COURTYARD = 0.25
 CLEAR = 0.2
 CHECK = 0.05
 MATCH = 0.02
-MU0 = ANT14.MU0
+MU0 = coil.MU0
 GMD = 0.2235 * (TRACK + ANT14.COPPER_T)
 
 
@@ -104,44 +105,24 @@ def geometry():
     return arcs, lines, [at(seam(last) - STUB), rise], pads
 
 
-def elliptic(m):
-    """K(m) and E(m) by the arithmetic-geometric mean (Abramowitz and Stegun 17.6)."""
-    a, b, total, power = 1.0, math.sqrt(1.0 - m), m / 2.0, 1.0
-    while abs(a - b) > 1e-15:
-        a, b, c = (a + b) / 2.0, math.sqrt(a * b), (a - b) / 2.0
-        total += power * c * c
-        power *= 2.0
-    k = math.pi / (2.0 * a)
-    return k, k * (1.0 - total)
-
-
 def mutual(a, b, d):
-    k2 = 4 * a * b / ((a + b) ** 2 + d ** 2)
-    k = math.sqrt(k2)
-    big_k, big_e = elliptic(k2)
-    return MU0 * math.sqrt(a * b) * ((2 / k - k) * big_k - (2 / k) * big_e)
+    """Two coaxial rings, radii a and b, d apart (m): Maxwell, from the kit's coil.py."""
+    return coil.ring_mutual(a, b, d)
 
 
 def radii():
     """Each turn's mean radius, m: a turn is one half circle about the centre and one about the point beside it."""
-    return [(R0 - PITCH / 4 - i * PITCH) * 1e-3 for i in range(TURNS)]
+    return [r * 1e-3 for r in coil.round_radii(OUTER_D, TURNS, TRACK, GAP)]
 
 
 def rings(layers, distance):
-    """Inductance of `layers` stacked spirals (1 or 2), `distance` mm apart, as rings."""
-    loops = [(a, n * distance * 1e-3) for n in range(layers) for a in radii()]
-    total = sum(MU0 * a * (math.log(8 * a / (GMD * 1e-3)) - 2) for a, _ in loops)
-    for i, (a, za) in enumerate(loops):
-        for b, zb in loops[i + 1:]:
-            total += 2 * mutual(a, b, abs(za - zb))
-    return total
+    """Inductance of `layers` stacked spirals (1 or 2), `distance` mm apart, as rings (coil.py)."""
+    return coil.round_rings(OUTER_D, TURNS, TRACK, GAP, layers, distance, ANT14.COPPER_T)
 
 
 def current_sheet():
-    """Mohan's current-sheet formula for one layer, a circular spiral."""
-    outer, inner = 2 * (radii()[0] + TRACK * 5e-4), 2 * (radii()[-1] - TRACK * 5e-4)
-    fill = (outer - inner) / (outer + inner)
-    return MU0 * TURNS ** 2 * (outer + inner) / 4 * (math.log(2.46 / fill) + 0.2 * fill ** 2)
+    """Mohan's current-sheet formula for one layer, a circular spiral (coil.py)."""
+    return coil.round_current_sheet(OUTER_D, TURNS, TRACK, GAP)
 
 
 def feed(lines):
@@ -201,7 +182,7 @@ def write_footprint(arcs, lines, holes, pads):
                       [Sym("remove_unused_layers"), Sym("yes")], [Sym("keep_end_layers"), Sym("yes")],
                       [Sym("uuid"), uid(NAME, "hole", i)]])
     box = (-radius, -radius, radius, radius)
-    node = footprint(NAME, f"13.56 MHz printed coil of the M24SR64-Y on r2 (D-079): round, {OUTER_D} mm, {TURNS} turns on "
+    node = footprint(NAME, f"13.56 MHz printed coil of the M24SR64-Y (D-079): round, {OUTER_D} mm, {TURNS} turns on "
                      f"F.Cu and {TURNS} on B.Cu, {TRACK} / {GAP} mm, two plated layer changes, with its feed to the tag "
                      "cluster. scripts/nfc_round_coil.py, docs/nfc.md", "smd", box, box, nodes, items, silk=False)
     node[:] = [i for i in node if not (isinstance(i, list) and i and i[0] == Sym("fp_rect"))]
