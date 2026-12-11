@@ -43,9 +43,9 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 
 ### Encoders, sensors, I/O
 
-- One JST PH 6-pin per motor (MG310 pinout, D-028). Hall A/B → TPD4E05U06 ESD → 100 Ω + 1 nF → SN74LVC3G17 → LPTIM1 /
+- One JST PH 6-pin per motor (MG310 pinout, D-028). Hall A/B → TPD4E05U06 ESD (not fitted on the first build, D-103) → 100 Ω + 1 nF → SN74LVC3G17 → LPTIM1 /
   TIM2. No index: the third buffer channel is unused (input grounded, output open); PC5 / PC3 are free (D-073).
-- One SPI bus (D-074): MPU-6500 (INT to PC6), W25Q16JV and the DRV8711 on SPI1 (33 Ω SCK termination). Rev A has
+- One SPI bus (D-074): MPU-6500 (INT to PC6), the ZD25WQ80C flash (D-103) and the DRV8711 on SPI1 (33 Ω SCK termination). Rev A has
   the IMU alone on SPI2.
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
@@ -142,6 +142,10 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 - **D-102: the JLCPCB bill cut**: 12 extended part types swapped for basic ones (values and lands kept), the five
   connectors bought from LCSC and soldered by hand (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB flash). Parts +
   PCBA fees $297 for 5 assembled boards (was $409), $228 for 3 (was $320); PCBs and shipping on top.
+- **D-103: more off the bill**: D101 / D102 from JLCPCB's preferred list (no loading fee), FB801 a basic ferrite,
+  U702 the ZD25WQ80CSIGT (1 MB, the W25Q16JV's pins and commands, $0.22), seven more part types hand-soldered, the
+  ESD arrays U601 / U603 / U801 not fitted (study build). JLCPCB $233 for 5 boards, $175 for 3; with the LCSC parts
+  for hand soldering $267 / $196.
 
 ## Still to check or do
 

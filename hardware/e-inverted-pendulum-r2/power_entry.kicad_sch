@@ -4224,7 +4224,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4306,6 +4306,17 @@
 			)
 		)
 		(property "Purpose" "power button: 32 V, 1-50 mA contacts (KMR2 silver: 1 mA minimum)"
+			(at 205.74 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 205.74 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -4585,7 +4596,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C83846"
+		(property "LCSC" "C19077569"
 			(at 152.4 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6102,7 +6113,7 @@
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6184,6 +6195,17 @@
 			)
 		)
 		(property "Purpose" "FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load"
+			(at 119.38 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 119.38 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7287,7 +7309,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7367,6 +7389,17 @@
 			)
 		)
 		(property "Purpose" "300 A @ 24 V breaking capacity"
+			(at 40.64 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 40.64 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -8726,7 +8759,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8808,6 +8841,17 @@
 			)
 		)
 		(property "Purpose" "FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load"
+			(at 60.96 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 60.96 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9403,7 +9447,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2104"
+		(property "LCSC" "C19077412"
 			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9425,7 +9469,7 @@
 				)
 			)
 		)
-		(property "Purpose" "V_GS clamp 13.8-15.6 V < 20 V"
+		(property "Purpose" "V_GS clamp 14.25-15.75 V < 20 V (BZT52C15, C19077412 datasheet)"
 			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)

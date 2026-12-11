@@ -221,7 +221,7 @@ def motor_io():
 # (owner, D-047, 49b38c1); scripts/pcb/place_block.py imu_memory places them, --replace puts them back here.
 # (ref, x, z, rotation): mechanical, at the centre of the footprint's pads. U701 (MPU-6500) at rotation 0, pin 1
 # top-left: chip +X along +x, +Y up, +Z out of the component side (PS-MPU-6500A-01 s9.1); its decoupling at the pins it
-# serves (Table 11: VDDIO pin 8, REGOUT pin 10, VDD pin 13), the nCS pull-up by pin 22. U702 (W25Q16JV) turned 180
+# serves (Table 11: VDDIO pin 8, REGOUT pin 10, VDD pin 13), the nCS pull-up by pin 22. U702 (the SPI flash) turned 180
 # degrees, U802 (M24C64) above it.
 IMU_POSITION = (0.0, 78.0)
 IMU_MEMORY = [

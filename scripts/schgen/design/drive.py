@@ -8,7 +8,7 @@ sense caps (not fitted) and the logic pulls. Sources: TI SLVSC40H (pin table, s6
 BOM, docs/design-calcs.md (DRV8711), S0 sizing (Rsense 50 mOhm, trip 2.0 A, D-027), docs/drive.md.
 """
 
-from parts import C, R, active, nobom, test_points
+from parts import HAND_D103, C, R, active, nobom, test_points
 from sch import Sheet
 
 NFET = "Transistor_FET:Q_Dual_NMOS_S1G1S2G2D2D2D1D1"
@@ -108,7 +108,8 @@ def build(project, values):
     sh.vrail("VBAT", 130.81, [u["4"]], tap=(86.36, (0, -1)))
 
     c507 = active(sh, "C507", "EEEFK1V221P", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_8x10", 33.02, 45.72,
-                  value="220u 35V", purpose="VM bulk at BOOST-DRV8711 C1's spot (TI: 100 uF 100 V THT; SMD here, D-040)")
+                  value="220u 35V", purpose="VM bulk at BOOST-DRV8711 C1's spot (TI: 100 uF 100 V THT; SMD here, D-040)",
+                  **HAND_D103)
     c508 = C(sh, "C508", "10n_0603_50V_X7R", 48.26, 45.72, "VBAT", "GND", fp=TI + "0603L",
              purpose="BOOST-DRV8711 C2: VM 10 nF at the pin (TI: 100 V; 50 V basic part, VM <= 24.4 V, D-102)")
     c509 = C(sh, "C509", "1u_0805_50V_X7R", 63.5, 45.72, "DRV_VCP", "VBAT", rot=180, fp=TI + "0805L",

@@ -62,7 +62,7 @@ External Qwiic devices must avoid 0x50 and 0x56.
 | C820, C819 | C8, C6 | 47 pF C0G 0603 (CL10C470JB8NNNC, C1671) | AC0 / AC1 to GND: 23.5 pF across the coil |
 | C822, C821 | C9, C7 | not fitted | tuning spares, AC0 / AC1 to GND |
 | C823 | C2 | not fitted | tuning spare across the coil |
-| FB801 | L1 | Würth 742792042 (C5374796) | VCC ferrite |
+| FB801 | L1 | Sunlord GZ2012D601TF (C1017, JLCPCB basic) on ST's 0805 land; ST fits Würth 742792042 (D-103) | VCC ferrite |
 | C803, C804, C818 | C3, C4, C5 | 1 µF: a 50 V X7R 1206 ceramic (CL31B105KBHNNNE, C1848, basic) on ST's 293D-A tantalum land (D-102), 100 nF, 100 pF | VCC decoupling (NFC_VCC) |
 | R810 | R8 | 20 kΩ | GPO pull-up (> 4.7 kΩ required, DocID023790 Table 1 note 1) |
 | R804 | R9 | 30 kΩ | RF disable pull-down: RF on while the MCU is in reset (DocID023790 s2.6) |

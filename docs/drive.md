@@ -49,7 +49,7 @@ for the left motor and A for the right (D-042: each bridge feeds the connector o
 | C511 | C5 | 100 nF 50 V 0603 X7R (C14663, basic; TI: 25 V, D-102) | V5 |
 | C512 | C6 | 1 µF 50 V 0603 X5R (C15849, basic; TI: 16 V X7R, D-102) | VINT |
 | C513 | C7 | 1 nF 50 V 0603 X7R (C1588, basic; TI: 16 V, D-102) | BEMF |
-| C507 | C1 | **220 µF 35 V SMD EEEFK1V221P** at the centre of TI's through-hole 100 µF 100 V | VM bulk (owner: SMT only) |
+| C507 | C1 | **220 µF 35 V SMD EEEFK1V221P** at the centre of TI's through-hole 100 µF 100 V | VM bulk (owner: SMT only); hand-soldered (D-103) |
 
 The values follow TI's board, which matches the SLVSC40H pin table. The datasheet's layout section asks for 1 µF on V5;
 the pin table and TI's board use 100 nF, and so do we.

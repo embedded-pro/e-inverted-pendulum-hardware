@@ -1,6 +1,6 @@
-"""Sheet 7: MPU-6500 IMU and W25Q16JV flash, both on SPI1 with the DRV8711 (D-074).
+"""Sheet 7: MPU-6500 IMU and ZD25WQ80C flash, both on SPI1 with the DRV8711 (D-074, D-103).
 
-Sources: PS-MPU-6500A-01 Table 10/11 p.19-20, s6.5; W25Q16JV rev H s4, s6; docs/design-calcs.md.
+Sources: PS-MPU-6500A-01 Table 10/11 p.19-20, s6.5; Zetta ZD25WQ80C Table-1, s5.1, s5.2; docs/design-calcs.md.
 """
 
 from parts import C, R, active, test_points
@@ -9,7 +9,7 @@ from sch import Sheet
 
 def build(project, values):
     sh = Sheet(project, 7, "imu_flash", "IMU and SPI flash")
-    sh.desc = ["MPU-6500 6-axis IMU on SPI1, INT to PC6", "W25Q16JV 16 Mbit flash on SPI1",
+    sh.desc = ["MPU-6500 6-axis IMU on SPI1, INT to PC6", "ZD25WQ80C 8 Mbit flash on SPI1",
                "(one SPI bus with the DRV8711, D-074)"]
 
     sh.box(15.24, 20.32, 200.66, 165.1, "IMU: MPU-6500 on SPI1 (D-004, D-074)")
@@ -39,11 +39,11 @@ def build(project, values):
         "FSYNC unused, tied to GND (Table 10); AUX_DA / AUX_CL unconnected.",
         "On the centre line ~78 mm above the axle, pin 1 top-left; body (x, y, z) = chip (Z, X, Y) (HW-SNS-002, D-043)."])
 
-    sh.box(205.74, 20.32, 405.13, 165.1, "SPI flash: W25Q16JV on SPI1 (D-005)")
-    f = active(sh, "U702", "W25Q16JVSSIQ", "Memory_Flash:W25Q16JVSS", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
-               327.66, 93.98, purpose="D-005; QE = 1 on the IQ variant")
+    sh.box(205.74, 20.32, 405.13, 165.1, "SPI flash: ZD25WQ80C on SPI1 (D-005, D-103)")
+    f = active(sh, "U702", "ZD25WQ80CSIGT", "Memory_Flash:W25Q16JVSS", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+               327.66, 93.98, purpose="D-005, D-103: the W25Q16JV's pins (Table-1); ships with SR = 00h, QE = 0 (s5.2)")
     f.fpos = (5.08, -15.24, "left")
-    r702 = R(sh, "R702", "10k", 303.53, 78.74, "FLASH_NCS", "+3V3", rot=180, purpose="/CS tracks VCC at power-up (s10.3)")
+    r702 = R(sh, "R702", "10k", 303.53, 78.74, "FLASH_NCS", "+3V3", rot=180, purpose="/CS tracks VCC at power-up (s5.1)")
     r703 = R(sh, "R703", "10k", 278.13, 78.74, "FLASH_WP", "+3V3", rot=180, purpose="IO2 defined")
     r704 = R(sh, "R704", "10k", 265.43, 78.74, "FLASH_HOLD", "+3V3", rot=180, purpose="IO3 defined")
     c704 = C(sh, "C704", "100n_0402_16V_X7R", 345.44, 88.9, "+3V3", "GND", purpose="flash bypass")
@@ -56,9 +56,9 @@ def build(project, values):
     sh.rail("+3V3", 68.58, [r704["2"], r703["2"], r702["2"], f["8"], c704["1"]], tap=(337.82, (0, -1)))
     sh.rail("GND", 111.76, [f["4"], c704["2"]], tap=(337.82, (0, 1)))
     sh.note(210.82, 132.08, [
-        "W25Q16JVSSIQ, 16 Mbit: SPI1 shared with the DRV8711 and the IMU (SCK through R301 on the MCU sheet), /CS on PA15.",
-        "R702 keeps /CS at VCC through power-up (s10.3).  /WP and /HOLD pulled up so IO2 / IO3 are defined;",
-        "the IQ variant ships with QE = 1."])
+        "ZD25WQ80CSIGT, 8 Mbit (208 mil SOP8, the W25Q16JV's pins and commands, D-103): SPI1 shared with the DRV8711",
+        "and the IMU (SCK through R301 on the MCU sheet), /CS on PA15.  R702 keeps /CS at VCC through power-up (s5.1).",
+        "/WP and /HOLD pulled up: the part ships with QE = 0 (s5.2), so they act as pins and must not float."])
 
     sh.box(15.24, 170.18, 205.74, 210.82, "Test points: chip selects and IMU interrupt (the bus: TP513 to TP515)")
     test_points(sh, 30.48, 198.12, [("TP704", "IMU_NCS"), ("TP705", "IMU_INT"), ("TP706", "FLASH_NCS")], pitch=25.4)

@@ -33,7 +33,7 @@ ngspice simulation suite. The firmware lives in its own repository and is the so
   `SN74AHCT1G125`: it is also a toy (D-035).
   No buttons, no buzzer.
 - **Test pads** on every sheet (rails, motor phases and shunts, PWM, SPI, encoders, IMU, I2C), net names on the silk.
-- **Sensors and storage:** `MPU-6500` IMU and `W25Q16JV` flash on SPI1 with the DRV8711 (one SPI bus, D-074);
+- **Sensors and storage:** `MPU-6500` IMU and `ZD25WQ80C` flash (D-103) on SPI1 with the DRV8711 (one SPI bus, D-074);
   `M24C64` EEPROM and an `M24SR64-Y` NFC tag with a printed 13.56 MHz coil on I2C3, plus a Qwiic port.
 - **Encoder inputs:** ESD at the connector, 100 Ω + 1 nF, `SN74LVC3G17` Schmitt buffers with 5 V-tolerant inputs.
 
@@ -53,7 +53,7 @@ e-psu-hardware pattern, D-033):
 | `rf` | 2.4 GHz path and printed antenna | `MLPF-WB55-01E3` |
 | `drive` | Gate driver, four half-bridges, current sense | `DRV8711`, `CSD88537ND` |
 | `motors_encoders` | Motor + encoder connectors, encoder conditioning | JST PH 6-pin, `TPD4E05U06`, `SN74LVC3G17` |
-| `imu_flash` | IMU and SPI flash | `MPU-6500`, `W25Q16JV` |
+| `imu_flash` | IMU and SPI flash | `MPU-6500`, `ZD25WQ80C` |
 | `ui` | Status LED, 18 RGB LEDs, Qwiic, EEPROM, NFC tag | `WS2812B-2020-V6`, `SN74AHCT1G125`, `M24C64`, `M24SR64-Y` |
 
 ---

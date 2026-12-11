@@ -8181,7 +8181,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "13998bed-8a9a-532a-9ee4-da027cd5a81c")
 		(property "Reference" "U801"
 			(at 40.64 171.45 0)
@@ -8259,7 +8259,7 @@
 				)
 			)
 		)
-		(property "Purpose" "Qwiic ESD"
+		(property "Purpose" "Qwiic ESD; not fitted on the first build (D-103)"
 			(at 53.34 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -16689,7 +16689,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -16771,6 +16771,17 @@
 			)
 		)
 		(property "Purpose" "3.3 V -> 5 V data level shift for the LED chain (D-035)"
+			(at 132.08 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 132.08 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -18979,7 +18990,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "742792042"
+		(property "Value" "GZ2012D601TF"
 			(at 247.65 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19022,7 +19033,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5374796"
+		(property "LCSC" "C1017"
 			(at 251.46 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -19033,7 +19044,7 @@
 				)
 			)
 		)
-		(property "MPN" "742792042"
+		(property "MPN" "GZ2012D601TF"
 			(at 251.46 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -19044,7 +19055,7 @@
 				)
 			)
 		)
-		(property "Purpose" "MB1163 L1: VCC ferrite"
+		(property "Purpose" "MB1163 L1: VCC ferrite; Wurth 742792042 on MB1163, the basic GZ2012D601TF here (D-103)"
 			(at 251.46 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -21479,7 +21490,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -21559,6 +21570,17 @@
 			)
 		)
 		(property "Purpose" "Qwiic 3V3 current limit: a shorted module can't pull +3V3 down (D-068)"
+			(at 96.52 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 96.52 190.5 0)
 			(hide yes)
 			(show_name no)

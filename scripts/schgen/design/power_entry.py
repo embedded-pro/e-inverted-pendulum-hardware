@@ -5,7 +5,7 @@ Sources: docs/design-calcs.md (Power path, Power button, VBAT sense); Littelfuse
 C&K KMR2 (KMR231NGLFS, C221679; datasheet as C99271); AOS AO3400A (C20917); 1N4148WS (C2128); M24SR64-Y DocID023790 Rev 20.
 """
 
-from parts import HAND, C, R, active, test_points
+from parts import HAND, HAND_D103, C, R, active, test_points
 from sch import Sheet
 
 PFET = "Transistor_FET:Q_Dual_PMOS_S1G1S2G2D2D2D1D1"
@@ -23,16 +23,18 @@ def build(project, values):
                 mpn="XT30UPB-F30.G.Y", Purpose="3S LiPo input, pad 1 = +", **HAND)
     j.fpos = (-5.08, 8.89, "left")
     f = active(sh, "F101", "1206FA-4A", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", 40.64, 50.8, 90,
-               value="4A fast", purpose="300 A @ 24 V breaking capacity")
+               value="4A fast", purpose="300 A @ 24 V breaking capacity", **HAND_D103)
     qa = active(sh, "Q101", "AO4805", PFET, SOIC8, 60.96, 53.34, 90, unit=1,
-                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load")
+                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load",
+                **HAND_D103)
     qb = active(sh, "Q101", "AO4805", PFET, SOIC8, 119.38, 53.34, 90, unit=2, mirror="y",
-                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load")
+                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load",
+                **HAND_D103)
     qa.fpos = (-3.81, -10.16, "left")
     qb.fpos = (-3.81, -10.16, "left")
     r101 = R(sh, "R101", "100k", 73.66, 58.42, "PP_G", "PP_S", rot=180, purpose="gate off while SW_ON is released")
     d101 = active(sh, "D101", "BZT52C15", "Device:D_Zener", "Diode_SMD:D_SOD-123", 83.82, 58.42, 270,
-                  purpose="V_GS clamp 13.8-15.6 V < 20 V")
+                  purpose="V_GS clamp 14.25-15.75 V < 20 V (BZT52C15, C19077412 datasheet)")
     sh.nets(d101, {"1": "PP_S", "2": "PP_G"})
     c102 = C(sh, "C102", "1u_0603_50V_X5R", 99.06, 58.42, "PP_G", "PP_S", rot=180,
              purpose="holds V_GS ~ -0.5 V on hot plug with the switch off (S1)")
@@ -96,7 +98,8 @@ def power_button(sh):
     """SW101 turns the board on, PC11 (PWR_HOLD) keeps it on, an NFC session can turn it on (D-100)."""
     sh.box(187.96, 134.62, 406.4, 248.92, "Power button, MCU hold and NFC power-on (D-100)")
     btn = active(sh, "SW101", "KMR231NGLFS", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2",
-                 205.74, 154.94, purpose="power button: 32 V, 1-50 mA contacts (KMR2 silver: 1 mA minimum)")
+                 205.74, 154.94, purpose="power button: 32 V, 1-50 mA contacts (KMR2 silver: 1 mA minimum)",
+                 **HAND_D103)
     btn.fpos = (-5.08, -10.16, "left")
     r110 = R(sh, "R110", "27k", 220.98, 158.75, "BTN_V", "BTN_SENSE", purpose="button sense top: 0.270 x VBAT")
     r111 = R(sh, "R111", "10k", 220.98, 170.18, "BTN_SENSE", "GND", purpose="button sense bottom")

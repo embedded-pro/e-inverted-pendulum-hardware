@@ -6,7 +6,7 @@ SLVA689A; M24C64 DocID16891 Rev 33 (Fig. 2, s2.3-2.4); M24SR64-Y DocID023790 Rev
 NFC block copied from ST X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039); docs/nfc.md.
 """
 
-from parts import HAND, C, R, active, nobom, test_points
+from parts import HAND, HAND_D103, C, R, active, nobom, test_points
 from sch import Sheet
 
 LED = "LED_SMD:LED_0603_1608Metric"
@@ -44,7 +44,8 @@ def rgb_chain(sh):
     sh.box(86.36, 20.32, 405.13, 124.46,
            f"RGB LEDs: {RGB_COUNT} x WS2812B-2020-V6 on +5V (PB9 TIM17_CH1 + DMA, D-035, D-087)")
     buf = active(sh, "U804", "SN74AHCT1G125DBVR", "74xGxx:74AHCT1G125", "Package_TO_SOT_SMD:SOT-23-5", 132.08, 50.8,
-                 value="SN74AHCT1G125", purpose="3.3 V -> 5 V data level shift for the LED chain (D-035)")
+                 value="SN74AHCT1G125", purpose="3.3 V -> 5 V data level shift for the LED chain (D-035)",
+                 **HAND_D103)
     buf.fpos = (5.08, 7.62, "left")
     pull = R(sh, "R803", "10k", 109.22, 57.15, "LED_DATA", "GND",
              purpose="keeps the LED data low while PB9 floats in reset (SCLS378L note 3)")
@@ -109,7 +110,8 @@ def qwiic_eeprom(sh):
     j.fpos = (-5.08, -7.62, "left")
     sh.nets(j, {"1": "GND", "2": "QWIIC_3V3", "MP": "GND"})
     ptc = active(sh, "F801", "SMD0805P010TF", "Device:Polyfuse_Small", "Fuse:Fuse_0805_2012Metric", 96.52,
-                 162.56 + DY, 90, value="PTC 100mA", purpose="Qwiic 3V3 current limit: a shorted module can't pull +3V3 down (D-068)")
+                 162.56 + DY, 90, value="PTC 100mA", purpose="Qwiic 3V3 current limit: a shorted module can't pull +3V3 down (D-068)",
+                 **HAND_D103)
     c824 = C(sh, "C824", "1u_0603_50V_X5R", 114.3, 166.37 + DY, "QWIIC_3V3", "GND", purpose="Qwiic supply at the connector (D-068)")
     sh.net(ptc["1"], "+3V3")
     sh.rail("QWIIC_3V3", 162.56 + DY, [ptc["2"], c824["1"]], label="right", ext=7.62)
@@ -120,7 +122,7 @@ def qwiic_eeprom(sh):
     sh.rail("QWIIC_SDA", 132.08 + DY, [j["3"], r808["1"]], label="right", ext=25.4)
     sh.rail("QWIIC_SCL", 134.62 + DY, [j["4"], r809["1"]], label="right", ext=12.7)
     esd = active(sh, "U801", "TPD4E05U06QDQARQ1", "Power_Protection:TPD4E05U06DQA", "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
-                 53.34, 157.48 + DY, purpose="Qwiic ESD")
+                 53.34, 157.48 + DY, dnp=True, purpose="Qwiic ESD; not fitted on the first build (D-103)")
     esd.fpos = (-12.7, -13.97, "left")
     sh.nets(esd, {"1": "QWIIC_SDA", "2": "QWIIC_SCL", "4": "QWIIC_3V3", "5": None, "3": "GND", "8": "GND",
                   "6": None, "7": None, "9": None, "10": None})
@@ -151,8 +153,8 @@ def nfc(sh):
                  "e-inverted-pendulum:NFC_Coil_Round_26.6mm", 233.68, 175.26, 270,
                  purpose="Printed round coil in the right ear, 4 turns on F.Cu + 4 on B.Cu (D-079, docs/nfc.md)")
     coil.fpos = (-3.81, -1.27, "right")
-    fb = active(sh, "FB801", "742792042", "Device:FerriteBead_Small", NFC + "L_0805", 251.46, 142.24, 90,
-                purpose="MB1163 L1: VCC ferrite")
+    fb = active(sh, "FB801", "GZ2012D601TF", "Device:FerriteBead_Small", NFC + "L_0805", 251.46, 142.24, 90,
+                purpose="MB1163 L1: VCC ferrite; Wurth 742792042 on MB1163, the basic GZ2012D601TF here (D-103)")
     fb.fpos = (-3.81, -7.62, "left")
     c803 = C(sh, "C803", "1u_1206_50V_X7R", 266.7, 147.32, "NFC_VCC", "GND", fp=NFC + "CP_293D_A",
              purpose="MB1163 C3: VCC 1 uF; ST's 293D-A tantalum is a 1206 X7R on its land here (D-102)")

@@ -54,7 +54,7 @@ def buck():
            "ASSUMPTION) + 100 nF; the third for the RGB off-step (D-068; 648 mA with 18 LEDs, D-081)",
            "Table 10-2: 20 uF typ effective at 1.2 MHz / 5 V; WS2812B-2020-V6 VDD max 5.3 V")
     record("TPS62933F", "C_IN", "2 x 10 uF 50 V 1206 X5R (CL31A106KBHNNNE) + 100 nF 50 V at the VIN pin; 50 V above the "
-           "SMBJ15A's 24.4 V clamp (D-068)", "s10.2.2.9, s11 layout; SMBJ15A V_C (C83846)")
+           "SMBJ15A's 24.4 V clamp (D-068)", "s10.2.2.9, s11 layout; SMBJ15A V_C (C19077569)")
     record("TPS62933F", "C_BST", "100 nF 16 V X7R", "s10.2.2.5")
     tss = 47e-9 * 0.8 / 5.5e-6
     record("TPS62933F", "C_SS", f"47 nF -> t_SS = {tss * 1e3:.1f} ms (>= 6.8 nF minimum)", "Eq. 6, I_SS 5.5 uA")
@@ -136,7 +136,7 @@ def power_path():
     record("Power path", "turn-off", f"tau = 100k x (1 uF + 47 nF) = {r_pullup * (c_gs + c_miller) * 1e3:.0f} ms; "
            "don't switch off while the motors are driven", "S1 regen cases: FET energy <= 7 mJ")
     record("Power path", "TVS", "SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (AO4805), 32 V (TPS62933)",
-           "Littelfuse SMBJ p.2; must not sit before the reverse-polarity FETs")
+           "SMBJ15A (C19077569) electrical table, as Littelfuse's SMBJ p.2 (D-103); must not sit before the reverse-polarity FETs")
 
 
 def power_button():

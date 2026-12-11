@@ -45,7 +45,7 @@
 		)
 		(uuid "0c02e436-149d-512a-baf2-57f360f35b9a")
 	)
-	(text "MPU-6500 6-axis IMU on SPI1, INT to PC6\nW25Q16JV 16 Mbit flash on SPI1\n(one SPI bus with the DRV8711, D-074)"
+	(text "MPU-6500 6-axis IMU on SPI1, INT to PC6\nZD25WQ80C 8 Mbit flash on SPI1\n(one SPI bus with the DRV8711, D-074)"
 		(exclude_from_sim no)
 		(at 226.06 128.27 0)
 		(effects

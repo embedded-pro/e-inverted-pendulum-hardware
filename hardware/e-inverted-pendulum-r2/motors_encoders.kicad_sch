@@ -2425,9 +2425,9 @@
 		)
 		(uuid "e7d80a57-710b-52ab-ae07-fe7c9d1a9a0e")
 	)
-	(text "J601: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  C603 DNP: fit at the motor if needed.\nU601 at the connector, pass-through routing.  The third buffer channel is unused: input grounded, output open."
+	(text "J601: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  C603 DNP: fit at the motor if needed.\nU601 at the connector, pass-through routing; not fitted on the first build (D-103).\nThe third buffer channel is unused: input grounded, output open."
 		(exclude_from_sim no)
-		(at 20.32 204.47 0)
+		(at 20.32 205.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2471,9 +2471,9 @@
 		)
 		(uuid "185a8c74-ba92-53d8-a509-226f4ba9dbe6")
 	)
-	(text "J602: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  C607 DNP: fit at the motor if needed.\nU603 at the connector, pass-through routing.  The third buffer channel is unused: input grounded, output open."
+	(text "J602: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  C607 DNP: fit at the motor if needed.\nU603 at the connector, pass-through routing; not fitted on the first build (D-103).\nThe third buffer channel is unused: input grounded, output open."
 		(exclude_from_sim no)
-		(at 219.71 204.47 0)
+		(at 219.71 205.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6775,7 +6775,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6855,6 +6855,17 @@
 			)
 		)
 		(property "Purpose" "shorted cable can't drop the rail"
+			(at 71.12 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 71.12 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -8312,7 +8323,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9b81e692-fa49-56ee-9a91-97c2897849ba")
 		(property "Reference" "U603"
 			(at 247.65 156.21 0)
@@ -8390,7 +8401,7 @@
 				)
 			)
 		)
-		(property "Purpose" "ESD at the connector, pass-through routing"
+		(property "Purpose" "ESD at the connector, pass-through routing; not fitted on the first build (D-103)"
 			(at 260.35 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -8866,7 +8877,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c0dede8d-313b-57ef-8787-ada3863c7468")
 		(property "Reference" "U601"
 			(at 48.26 156.21 0)
@@ -8944,7 +8955,7 @@
 				)
 			)
 		)
-		(property "Purpose" "ESD at the connector, pass-through routing"
+		(property "Purpose" "ESD at the connector, pass-through routing; not fitted on the first build (D-103)"
 			(at 60.96 170.18 0)
 			(hide yes)
 			(show_name no)

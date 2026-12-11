@@ -1543,7 +1543,7 @@
 		)
 		(uuid "f1da334a-01b9-5665-8b48-e2c241089a47")
 	)
-	(text "SPI flash: W25Q16JV on SPI1 (D-005)"
+	(text "SPI flash: ZD25WQ80C on SPI1 (D-005, D-103)"
 		(exclude_from_sim no)
 		(at 207.01 24.13 0)
 		(effects
@@ -1555,7 +1555,7 @@
 		)
 		(uuid "f4b25cf4-bed4-5e95-94ab-7305444b44cd")
 	)
-	(text "W25Q16JVSSIQ, 16 Mbit: SPI1 shared with the DRV8711 and the IMU (SCK through R301 on the MCU sheet), /CS on PA15.\nR702 keeps /CS at VCC through power-up (s10.3).  /WP and /HOLD pulled up so IO2 / IO3 are defined;\nthe IQ variant ships with QE = 1."
+	(text "ZD25WQ80CSIGT, 8 Mbit (208 mil SOP8, the W25Q16JV's pins and commands, D-103): SPI1 shared with the DRV8711\nand the IMU (SCK through R301 on the MCU sheet), /CS on PA15.  R702 keeps /CS at VCC through power-up (s5.1).\n/WP and /HOLD pulled up: the part ships with QE = 0 (s5.2), so they act as pins and must not float."
 		(exclude_from_sim no)
 		(at 210.82 137.16 0)
 		(effects
@@ -3590,7 +3590,7 @@
 				)
 			)
 		)
-		(property "Purpose" "/CS tracks VCC at power-up (s10.3)"
+		(property "Purpose" "/CS tracks VCC at power-up (s5.1)"
 			(at 303.53 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4043,7 +4043,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "W25Q16JVSSIQ"
+		(property "Value" "ZD25WQ80CSIGT"
 			(at 332.74 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4086,7 +4086,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C131025"
+		(property "LCSC" "C45350866"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4097,7 +4097,7 @@
 				)
 			)
 		)
-		(property "MPN" "W25Q16JVSSIQ"
+		(property "MPN" "ZD25WQ80CSIGT"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4108,7 +4108,7 @@
 				)
 			)
 		)
-		(property "Purpose" "D-005; QE = 1 on the IQ variant"
+		(property "Purpose" "D-005, D-103: the W25Q16JV's pins (Table-1); ships with SR = 00h, QE = 0 (s5.2)"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(show_name no)

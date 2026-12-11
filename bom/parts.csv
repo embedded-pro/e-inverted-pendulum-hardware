@@ -9,24 +9,24 @@ rf,Antenna match series 3.6 nH,LQG15HS3N6S02D,C19216,1,MB1355 L3 (D-037)
 drive,Motor pre-driver,DRV8711DCPR,C60013,1,BOOST-DRV8711 U1 (D-040); stock is thin, reserve before ordering
 drive,Dual N-MOSFET 60 V (one half-bridge),CSD88537ND,C117439,4,BOOST-DRV8711 Q1-Q4 (D-040)
 drive,Sense resistor 50 mOhm 2512 3 W 50 ppm,CRA2512-FZ-R050ELF,C840617,2,BOOST-DRV8711 R1 / R2 (D-040); I_trip 2.0 A -> 0.2 W
-drive,Bulk capacitor 220 uF 35 V,EEEFK1V221P,C178562,1,size confirmed in S1/S2
+drive,Bulk capacitor 220 uF 35 V,EEEFK1V221P,C178562,1,size confirmed in S1/S2; hand-soldered: from LCSC (D-103)
 sensing,IMU,MPU-6500,C50278,1,D-004
 sensing,Encoder Schmitt buffer x3,SN74LVC3G17DCTR,C18213,2,D-012
-sensing,Connector ESD (encoders + Qwiic),TPD4E05U06QDQARQ1,C81353,3,one per encoder connector and one for Qwiic; alternate TPD4E05U06DQAR C138714 (same pinout and footprint)
-memory,SPI NOR flash 2 MB,W25Q16JVSSIQ,C131025,1,D-005
+sensing,Connector ESD (encoders + Qwiic),TPD4E05U06QDQARQ1,C81353,3,one per encoder connector and one for Qwiic; alternate TPD4E05U06DQAR C138714 (same pinout and footprint); not fitted on the first build (D-103)
+memory,SPI NOR flash 1 MB (208 mil SOP8),ZD25WQ80CSIGT,C45350866,1,D-005 and D-103: the W25Q16JV's pinout and command set (ZD25WQ80C datasheet Table-1 and Table-9); JEDEC ID BAh 40h 14h
 memory,I2C EEPROM 64 Kbit,M24C64-RMN6TP,C79988,1,D-031; I2C3 at 0x50
 rf,NFC Type 4 tag with I2C,M24SR64-YMN6T/2,C222221,1,MB1163 U1 (D-039); I2C3 at 0x56; GPO on PA2; RF disable on PA3
-rf,NFC tag VCC ferrite,742792042,C5374796,1,MB1163 L1 (D-039)
+rf,NFC tag VCC ferrite 600 Ohm at 100 MHz (500 mA),GZ2012D601TF,C1017,1,MB1163 L1 (D-039) on ST's 0805 land; JLCPCB basic part (D-103)
 power,Buck 5 V (forced PWM),TPS62933FDRLR,C5219272,1,F = FCCM: fixed frequency near the radio
 power,Buck inductor 4.7 uH,SWPA4030S4R7MT,C57269,1,design-calcs TPS62933F L
 mcu,VDDA ferrite 600 Ohm at 100 MHz (200 mA),GZ1608D601TF,C1002,1,mcu-circuit-design s2; JLCPCB basic part (D-102)
-sensing,PTC 100 mA (encoder supply F601; Qwiic 3V3 F801),SMD0805P010TF,C20975,2,a shorted encoder cable cannot drop +5V; a shorted Qwiic module cannot drop +3V3 (D-068)
-power,LDO 3.3 V,TLV75533PDBVR,C404027,1,
-power,Dual P-MOSFET power path,AO4805,C3040596,1,D-011
-power,TVS 15 V,SMBJ15A,C83846,1,HW-PWR-004
-power,Zener 15 V gate clamp,BZT52C15,C2104,1,
-power,Fuse 4 A 1206 (300 A @ 24 V breaking),1206FA-4A,C2937379,1,
-power,Power push button (SPST 32 V 50 mA; silver: 1 mA minimum; no ground pin: 4 pads),KMR231NGLFS,C221679,1,D-100; SW101 soft latch
+sensing,PTC 100 mA (encoder supply F601; Qwiic 3V3 F801),SMD0805P010TF,C20975,2,a shorted encoder cable cannot drop +5V; a shorted Qwiic module cannot drop +3V3 (D-068); hand-soldered: from LCSC (D-103)
+power,LDO 3.3 V,TLV75533PDBVR,C404027,1,hand-soldered: from LCSC (D-103)
+power,Dual P-MOSFET power path,AO4805,C3040596,1,D-011; hand-soldered: from LCSC (D-103)
+power,TVS 15 V,SMBJ15A,C19077569,1,HW-PWR-004; JLCPCB preferred extended part: no loading fee (D-103)
+power,Zener 15 V gate clamp,BZT52C15,C19077412,1,JLCPCB preferred extended part: no loading fee (D-103)
+power,Fuse 4 A 1206 (300 A @ 24 V breaking),1206FA-4A,C2937379,1,hand-soldered: from LCSC (D-103)
+power,Power push button (SPST 32 V 50 mA; silver: 1 mA minimum; no ground pin: 4 pads),KMR231NGLFS,C221679,1,D-100; SW101 soft latch; hand-soldered: from LCSC (D-103)
 power,N-MOSFET 30 V SOT-23 (hold switch; NFC power-on cascode),AO3400A,C20917,2,D-100; Q102 / Q103
 power,Switching diode SOD-323,1N4148WS,C2128,4,D-100; D103-D105 and D820 (GPO pull-up)
 connector,Battery XT30 female PCB,XT30UPB-F,C108769,1,hand-soldered: from LCSC (D-102)
@@ -35,7 +35,7 @@ connector,Debug STDC14,FTSH-107-01-L-DV-K,C5307809,1,D-009; Samtec SMT land patt
 connector,Qwiic I2C,SM04B-SRSS-TB(LF)(SN),C160404,1,hand-soldered: from LCSC (D-102)
 ui,LED red 0603,KT-0603R,C2286,1,status LED (PB0); red: the basic 0603 LED (D-102)
 ui,Addressable RGB LED 2020 (WS2812B protocol),WS2812B-2020-V6,C52917434,18,D-035 and D-081; chain on +5V in two 3 x 3 eyes
-ui,Single buffer 5 V TTL-input (LED data level shift),SN74AHCT1G125DBVR,C7484,1,D-035; PA7 -> LED chain
+ui,Single buffer 5 V TTL-input (LED data level shift),SN74AHCT1G125DBVR,C7484,1,D-035; PA7 -> LED chain; hand-soldered: from LCSC (D-103)
 passive,10 k 0603 1 %,0603WAF1002T5E,C25804,20,pull-ups/pull-downs
 passive,100 k 0603 1 %,0603WAF1003T5E,C25803,4,
 passive,27 k 0603 1 %,0603WAF2702T5E,C22967,1,VBAT divider

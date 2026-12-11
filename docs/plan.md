@@ -12,7 +12,7 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
 |---|---|---|
 | MCU | **STM32WB55RGV6** (VFQFPN68, LCSC C401505, 225 in stock), replacing the CG | Same die and pins as the Nucleo, so the firmware pin map is reused 1:1. The CG (QFN48) has no PB10–15 or PC0–6: no SPI2, and all 27 GPIOs would be used. |
 | Motors | 2 × 25 mm 12 V gearmotor (JGA25-370 class) with **ABZ encoder** (A, B, index Z) | Motor on a 2-pin XH; encoder on a 5-pin PH (VCC, GND, A, B, Z). Firmware encoder pins kept exactly. |
-| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. On r2 the IMU joins SPI1 (D-074). |
+| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711; the ZD25WQ80CSIGT (1 MB, C45350866) since D-103 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. On r2 the IMU joins SPI1 (D-074). |
 | Battery | 3S LiPo pack, 9.0–12.6 V, XT30, external balance charger | DRV8711 needs VM ≥ 8 V |
 | IMU | **MPU-6500** (C50278) | Same accel/gyro die and registers as the MPU9250. Only WHO_AM_I changes (0x70). |
 | Chassis | Single vertical plate, about 100 × 160 mm (final size from sizing) | Motors on L-brackets at the bottom edge, battery strapped to the back face, antenna on the top edge |
@@ -27,7 +27,7 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
   (rev-pol + on/off + soft-start, slide switch)   │                                     Rsense 2×50 mΩ ───────────────┴─ Motor R (bridge B) + enc R
                                                   ├─ VBAT divider ─ ADC
                                                   └─ TPS62933 buck → 5V0 ─ TLV75533 LDO → 3V3 ─ STM32WB55RG (SMPS on, 10µH+10nH)
-                                                                       │                         ├ SPI1 ─ DRV8711 + W25Q16 flash   ├ RF1 ─ MLPF ─ match ─ antenna (MB1355)
+                                                                       │                         ├ SPI1 ─ DRV8711 + SPI flash      ├ RF1 ─ MLPF ─ match ─ antenna (MB1355)
                                                                        └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz (r2: no LSE, D-082)
                                                                          ABZ ×2 ─ ESD ─ LVC3G17 ─┤ (5 V-tolerant Schmitt buffers powered from 3V3)
                                                                                                  └ STDC14, status LED, 18 RGB LEDs (D-035, D-081), Qwiic (I2C3)
@@ -71,14 +71,14 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 | Buck 5 V | TPS62933DRLR (3.8–30 V) | C3200405 | 22k |
 | LDO 3V3 | TLV75533PDBVR | C404027 | 95k |
 | Power-path FET | AO4805 (dual P, 30 V) | C3040596 | 12k |
-| TVS VBAT / Vgs clamp | SMBJ15A / BZT52C15 | C83846 / C2104 | 18k / 137k |
+| TVS VBAT / Vgs clamp | SMBJ15A / BZT52C15 | C19077569 / C19077412 (JLCPCB preferred, D-103; C83846 / C2104 before) | 18k / 137k |
 | Bulk cap | 220 µF 25–35 V polymer/electrolytic (EEEFK1V221P) | C178562 | 6.6k |
 | Battery connector | XT30UPB-F | C108769 | 36k |
 | Motor connectors ×2 | JST S2B-XH-A (side entry, 3 A) | C157931 | 70k |
 | Encoder connectors ×2 | JST S5B-PH-K-S (side entry) | C157923 | 59k |
 | Encoder buffers ×2 (A/B/Z each) | SN74LVC3G17DCTR (Schmitt, 5 V-tolerant inputs, I_off) | C18213 | 8.9k |
-| Encoder ESD | TPD4E05U06QDQARQ1 (SLVSCO7A; alternate TPD4E05U06DQAR C138714, same pinout and footprint) | C81353 | 2.4k (2026-11-14) |
-| SPI flash | W25Q16JVSSIQ, 2 MB, SOIC-8 208 mil (alternative: W25Q80DVSSIG, 1 MB, C98163, 29.7k, same footprint) | C131025 | 8.4k |
+| Encoder ESD | TPD4E05U06QDQARQ1 (SLVSCO7A; alternate TPD4E05U06DQAR C138714, same pinout and footprint); not fitted on the first build (D-103) | C81353 | 2.4k (2026-11-14) |
+| SPI flash | ZD25WQ80CSIGT, 1 MB, SOP-8 208 mil, the W25Q16JV's pins and commands (D-103; W25Q16JVSSIQ C131025 before) | C45350866 | 2.0k (2026-12-11) |
 | Debug | FTSH-107-01-L-DV-K (STDC14) | C5307809 | 616 |
 | RGB LED / LED buffer / switch / Qwiic | WS2812B-2020-V6 / SN74AHCT1G125DBVR / SS-12D10L5 / SM04B-SRSS-TB | C52917434 / C7484 / C319012 / C160404 | ok (2026-11-14) |
 
@@ -169,7 +169,7 @@ Rules come from `mcu-circuit-design` §2–§12 and `analog-circuit-design`; the
      4. SN74LVC3G17 powered from 3V3, then the MCU pin.
    - Why the buffer: during power-up, 5V0 comes up before 3V3, and FT pins take ≤ 3.6 V while VDD = 0 (AN4899). The LVC3G17's I_off and 5 V-tolerant inputs remove that back-powering path and add Schmitt hysteresis on long motor cables.
 6b. **SPI flash**:
-   - W25Q16JVSSIQ on SPI1 with /CS on PA15 (10 kΩ pull-up) and /WP and /HOLD pulled up to 3V3; 100 nF at VCC.
+   - ZD25WQ80CSIGT (D-103; W25Q16JVSSIQ before) on SPI1 with /CS on PA15 (10 kΩ pull-up) and /WP and /HOLD pulled up to 3V3; 100 nF at VCC.
    - 33 Ω series on SCK at the MCU, because SPI1 now has three loads (DRV8711, flash, test pad).
    - Place it near the MCU, away from the DRV8711 power stage.
 7. **IMU**: MPU-6500 per its datasheet (REGOUT cap, VDDIO, decoupling) and SPI2 (SPI1 on r2, D-074), with the data-ready line on PC6.
@@ -281,6 +281,8 @@ is frozen as committed.
 - **D-101:** everything above the bracket strip 12 mm down (`scripts/pcb/r2_height.py`); the board is 85 × 122.22 mm.
 - **D-102:** the JLCPCB bill cut: 12 extended types to basic, J101 / J301 / J601 / J602 / J801 hand-soldered
   (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB). 5 PCBs, 3 assembled first.
+- **D-103:** D101 / D102 from JLCPCB's preferred list, FB801 the basic GZ2012D601TF, U702 the ZD25WQ80CSIGT (1 MB),
+  C507 / F101 / F601 / F801 / Q101 / SW101 / U202 / U804 hand-soldered, U601 / U603 / U801 not fitted (study build).
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.

@@ -5,7 +5,7 @@ One JST PH 6-pin per motor carries the motor and its Hall encoder (MG310 pinout:
 Sources: docs/design-calcs.md (Encoders), SCES470D (SN74LVC3G17), SLVSCO7A (TPD4E05U06-Q1), interface-layout s2.
 """
 
-from parts import HAND, C, R, active, test_points
+from parts import HAND, HAND_D103, C, R, active, test_points
 from sch import Sheet
 
 BUFFER = "74xGxx:74LVC3G17"
@@ -45,8 +45,8 @@ def side_box(sh, side, name, x0, y0, refs):
     snub = C(sh, refs["snub"], "100n_0603_50V_X7R", x0 + 12.7, y0 + 58.42, f"MOT_{side}_N", f"MOT_{side}_P", dnp=True,
              purpose="optional motor-terminal suppression (fit at the motor preferably)")
     esd = active(sh, refs["esd"], "TPD4E05U06QDQARQ1", "Power_Protection:TPD4E05U06DQA",
-                 "Package_SON:USON-10_2.5x1.0mm_P0.5mm", x0 + 45.72, y0 + 88.9,
-                 purpose="ESD at the connector, pass-through routing")
+                 "Package_SON:USON-10_2.5x1.0mm_P0.5mm", x0 + 45.72, y0 + 88.9, dnp=True,
+                 purpose="ESD at the connector, pass-through routing; not fitted on the first build (D-103)")
     esd.fpos = (-12.7, -13.97, "left")
     sh.nets(esd, {"1": f"ENC_{side}_A_RAW", "2": f"ENC_{side}_B_RAW", "4": None, "5": "ENC_VCC", "3": "GND",
                   "8": "GND", "6": None, "7": None, "9": None, "10": None})
@@ -63,7 +63,8 @@ def side_box(sh, side, name, x0, y0, refs):
     sh.rail("GND", y0 + 111.76, [byp["2"], pwr["4"]], tap=(x0 + 154.94, (0, 1)))
     sh.note(x0 + 5.08, y0 + 119.38, [
         f"{refs['j']}: 1 M-, 2 encoder VCC, 3 A, 4 B, 5 GND, 6 M+ (MG310, D-028).  {refs['snub']} DNP: fit at the motor if needed.",
-        f"{refs['esd']} at the connector, pass-through routing.  The third buffer channel is unused: input grounded, output open."])
+        f"{refs['esd']} at the connector, pass-through routing; not fitted on the first build (D-103).",
+        "The third buffer channel is unused: input grounded, output open."])
 
 
 def build(project, values):
@@ -75,7 +76,7 @@ def build(project, values):
     r601 = R(sh, "R601", "0", 33.02, 43.18, "+5V", "ENC_SRC", purpose="encoder supply 5V0 (default, D-016)")
     r602 = R(sh, "R602", "0", 50.8, 43.18, "+3V3", "ENC_SRC", dnp=True, purpose="encoder supply 3V3 option")
     ptc = active(sh, "F601", "SMD0805P010TF", "Device:Polyfuse_Small", "Fuse:Fuse_0805_2012Metric", 71.12, 50.8, 90,
-                 value="PTC 100mA", purpose="shorted cable can't drop the rail")
+                 value="PTC 100mA", purpose="shorted cable can't drop the rail", **HAND_D103)
     c601 = C(sh, "C601", "10u_0603_10V_X5R", 88.9, 54.61, "ENC_VCC", "GND", purpose="encoder supply bulk")
     c602 = C(sh, "C602", "100n_0603_50V_X7R", 104.14, 54.61, "ENC_VCC", "GND", purpose="encoder supply HF")
     sh.rail("ENC_SRC", 50.8, [r601["2"], r602["2"], ptc["1"]])

@@ -32,6 +32,8 @@ def _passive(key):
 # Bought from LCSC and soldered by hand after JLCPCB's assembly (D-102): out of the BOM JLCPCB builds from; export_bom.py
 # lists them in bom/bom_hand.csv.
 HAND = {"in_bom": False, "Assembly": "hand-soldered (D-102)"}
+# D-103: seven more part types, each saving JLCPCB's $3.07 extended-part loading fee.
+HAND_D103 = {"in_bom": False, "Assembly": "hand-soldered (D-103)"}
 
 
 def _purpose(purpose):
@@ -63,11 +65,13 @@ def C(sh, ref, key, x, y, n1, n2="GND", rot=0, dnp=False, purpose="", fp=None):
     return p
 
 
-def active(sh, ref, mpn, lib_id, fp, x, y, rot=0, value=None, dnp=False, purpose="", unit=1, mirror=None):
-    """Part from bom/parts.csv (LCSC and MPN from the catalog); nets are added by the caller."""
+def active(sh, ref, mpn, lib_id, fp, x, y, rot=0, value=None, dnp=False, purpose="", unit=1, mirror=None, **fields):
+    """Part from bom/parts.csv (LCSC and MPN from the catalog); nets are added by the caller.
+
+    `fields` go to the symbol as they are (e.g. `**HAND_D103`: out of JLCPCB's BOM, soldered by hand)."""
     row = ACTIVE[mpn]
     return sh.part(lib_id, ref, value or mpn, (x, y), rot, unit=unit, fp=fp, lcsc=row["lcsc"], mpn=row["mpn"],
-                   dnp=dnp, mirror=mirror, **_purpose(purpose))
+                   dnp=dnp, mirror=mirror, **_purpose(purpose), **fields)
 
 
 def nobom(sh, ref, lib_id, value, fp, x, y, rot=0, purpose=""):

@@ -3,7 +3,7 @@
 Sources: docs/design-calcs.md (TPS62933F, TLV75533P) from TI SLUSEA4 / SBVS320A.
 """
 
-from parts import C, R, active, test_points
+from parts import HAND_D103, C, R, active, test_points
 from sch import Sheet
 
 
@@ -55,7 +55,7 @@ def build(project, values):
 
     sh.box(238.76, 20.32, 340.36, 129.54, "3V3 LDO (TLV75533P)")
     ldo = active(sh, "U202", "TLV75533PDBVR", "Regulator_Linear:TLV75533PDBV", "Package_TO_SOT_SMD:SOT-23-5",
-                 279.4, 68.58, value="TLV75533P", purpose="3V3, 500 mA")
+                 279.4, 68.58, value="TLV75533P", purpose="3V3, 500 mA", **HAND_D103)
     sh.nc(ldo["4"])
     c209 = C(sh, "C209", "1u_0603_50V_X5R", 259.08, 72.39, "+5V", "GND", purpose="LDO C_IN")
     c210 = C(sh, "C210", "2.2u_0603_16V_X5R", 302.26, 72.39, "+3V3", "GND", purpose="LDO C_OUT")

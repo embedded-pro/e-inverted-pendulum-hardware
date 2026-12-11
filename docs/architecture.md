@@ -17,7 +17,7 @@ graph LR
     LDO --> MCU[STM32WB55REV6<br/>SMPS 10 uH + 10 nH]
     MCU -->|TIM1 CH1-4, BKIN| DRV
     MCU -->|SPI1| DRV
-    MCU -->|SPI1| FLASH[W25Q16]
+    MCU -->|SPI1| FLASH[ZD25WQ80C flash]
     MCU -->|SPI1 + DRDY| IMU[MPU-6500]
     MCU -->|RF1| MLPF[MLPF-WB55-01E3] --> MATCH[0R + 3.6 nH / 1.2 pF, MB1355 copy] --> ANT[meander antenna on the tab]
     MCU --> DBG[STDC14: SWD + VCP]
@@ -35,7 +35,7 @@ Numbers marked **A** are ASSUMPTIONS to replace with datasheet maxima during the
 |---|---|---|---|
 | 3V3 | STM32WB55, CPU + radio (TX 0 dBm 8.8 mA, SMPS bypass) | 30 mA | DS11929 radio current table; CPU allowance **A** |
 | 3V3 | MPU-6500 accel + gyro | 3.5 mA | **A**, check the MPU-6500 datasheet |
-| 3V3 | W25Q16 program/erase peak | 25 mA | **A**, check the W25Q16JV datasheet |
+| 3V3 | SPI flash program/erase peak | 25 mA | allowance kept from the W25Q16JV; the ZD25WQ80C (D-103) draws 7 mA max (Table-20, I_CC3 / I_CC4) |
 | 3V3 | Status LED at 2 mA, 2 × LVC3G17 | 5 mA | design choice |
 | 3V3 | Qwiic allowance | 50 mA | design choice |
 | **3V3 total** | | **≈ 115 mA** | TLV75533 (500 mA): (5.0 − 3.3) × 0.115 ≈ 0.20 W |

@@ -52,11 +52,11 @@ Verification methods:
 |---|---|---|---|
 | HW-RF-001 | The BLE link shall work through an on-board antenna with the battery and motors fitted. | REQ-LINK-001 | B (VNA, RSSI) |
 | HW-RF-002 | HSE 32 MHz with total error ≤ ±50 ppm after trim. The BLE sleep clock (±500 ppm) is HSE / 1024: no LSE (D-082). | `rf-layout` §6, `PlatformImpl.cpp:3`, `PlatformImpl.hpp:88`, AN5289 Rev 18 p. 47, D-082 | R, B |
-| HW-MEM-001 | Non-volatile storage for parameters and bonds: W25Q16 on SPI1 with CS on PA15. | REQ-TUNE-007, D-005 | R, B |
+| HW-MEM-001 | Non-volatile storage for parameters and bonds: the ZD25WQ80C SPI NOR flash (1 MB; the W25Q16JV before D-103) on SPI1 with CS on PA15. | REQ-TUNE-007, D-005, D-103 | R, B |
 | HW-MEM-002 | An I2C EEPROM (M24C64, 64 Kbit) on I2C3 at address 0x50 for calibration and configuration. | D-031 | R, B |
 | HW-IF-001 | USART1 (PB6 TX / PB7 RX) console, SWD and NRST on an STDC14 connector. | `PlatformImpl.hpp:61-65`, D-009 | R, B |
 | HW-IF-002 | Local status for a robot that doubles as a toy: a chain of 18 addressable RGB LEDs (two 3 × 3 eyes, D-081) on PB9 (TIM17_CH1 + DMA, 5 V through a level shifter; D-087), the status LED on PB0 (red since D-102), and test pads on the rails and key signals. No buttons but the power button (D-100), no buzzer, no power LED. | firmware statusLed (PB0); D-035 (supersedes the D-009 review addition), D-081, D-102 | R |
-| HW-IF-003 | Every off-board signal shall have ESD protection at its connector, except the STDC14 service port J301 (internal, used with the robot open) and the motor outputs (the bridge FETs' body diodes and the SMBJ15A), waived by D-068; no SS34 clamps since D-080. | `mcu-circuit-design` §6, `interface-layout` §2, D-068, D-080 | R |
+| HW-IF-003 | Every off-board signal shall have ESD protection at its connector, except the STDC14 service port J301 (internal, used with the robot open) and the motor outputs (the bridge FETs' body diodes and the SMBJ15A), waived by D-068; no SS34 clamps since D-080. The first build leaves the arrays U601 / U603 / U801 off (D-103, a study build): J601, J602 and J801 have no ESD until they are fitted. | `mcu-circuit-design` §6, `interface-layout` §2, D-068, D-080, D-103 | R |
 | HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2; it also turns the board on, HW-PWR-008), RF disable from PC13 (D-087), and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
 
 ## Mechanical

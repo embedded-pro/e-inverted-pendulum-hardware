@@ -7840,7 +7840,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7922,6 +7922,17 @@
 			)
 		)
 		(property "Purpose" "VM bulk at BOOST-DRV8711 C1's spot (TI: 100 uF 100 V THT; SMD here, D-040)"
+			(at 33.02 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-103)"
 			(at 33.02 45.72 0)
 			(hide yes)
 			(show_name no)

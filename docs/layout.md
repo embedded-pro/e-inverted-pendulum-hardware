@@ -84,7 +84,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
 - **IMU, flash and EEPROM (D-043, D-047, `scripts/pcb/place_block.py imu_memory`): placed by the owner.**
   - U701 (MPU-6500) on the centre line at (0, 78), rotation 0: its position and axes are published
     (`docs/firmware-interface.md`). C701 / C702 / C703 at VDD / VDDIO / REGOUT, R701 (nCS pull-up) above it.
-  - U702 (W25Q16JV) left of the MCU at (−26.2, 82.9), turned 180°; U802 (M24C64) above it in the same column at
+  - U702 (the SPI flash) left of the MCU at (−26.2, 82.9), turned 180°; U802 (M24C64) above it in the same column at
     (−26.3, 89.0) (D-047).
   - Their support parts and test pads are placed with the rest (D-051, below): C704 and R702–R704 at U702's pins, R301
     (SPI1 SCK 33 Ω) on the SCK route, C802 at U802, the I2C3 pull-ups R808 / R809 at the Qwiic port, TP701–TP706 in one
@@ -295,7 +295,7 @@ For reference only; the owner rejected it. Mechanical coordinates (mm, front vie
 | U803 | +11.00 | +101.00 | 180 | ST25DV04KC: AC0/AC1 toward the coil, I2C and GPO toward the MCU |
 | U802 | +11.00 | +89.00 | 180 | M24C64 EEPROM on I2C3 |
 | AE801 | +29.00 | +95.50 | 0 | NFC coil 25 x 21 mm, top-right, above the battery outline |
-| U702 | -2.00 | +86.00 | 0 | W25Q16 flash below the MCU's SPI1 pins |
+| U702 | -2.00 | +86.00 | 0 | SPI flash below the MCU's SPI1 pins |
 | SW101 | -37.70 | +103.00 | 0 | power switch at the top-left (it only switches the SW_ON gate line) |
 | D801 | -20.00 | +107.50 | 0 | green LED at the top |
 | D802 | -16.00 | +107.50 | 0 | red LED at the top |
