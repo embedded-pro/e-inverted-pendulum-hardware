@@ -79,7 +79,7 @@ ST_ER = 4.5  # ASSUMPTION: MB1163's FR-4; ST gives no value
 STEEL = (100.0, 6.0e6)  # ASSUMPTION: SW101's shell as low-carbon steel: relative permeability, conductivity S/m
 LOOP = (1.0, 0.2)  # the what-if closed track: mm outside the coil's copper, mm wide
 PARTS = {  # body height above the board, mm
-    "SW101": (5.0, "ASSUMPTION: SS-12D10L5's shell, from the part family (docs/mechanical.md)"),
+    "SW101": (1.9, "C&K KMR2 push button, 1.9 mm high (D-100, docs/mechanical.md)"),
     "U201": (0.6, "TPS62933F, SOT-583 (DRL): 0.6 mm max"),
     "L201": (3.0, "SWPA4030S: 3.0 mm max"),
 }
