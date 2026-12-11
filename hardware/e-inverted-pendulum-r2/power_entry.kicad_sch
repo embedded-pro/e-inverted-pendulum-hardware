@@ -7510,7 +7510,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7592,6 +7592,17 @@
 			)
 		)
 		(property "Purpose" "3S LiPo input, pad 1 = +"
+			(at 25.4 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-102)"
 			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)

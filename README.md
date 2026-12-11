@@ -19,7 +19,7 @@ ngspice simulation suite. The firmware lives in its own repository and is the so
 
 ## Highlights
 
-- **STM32WB55RGV6** with BLE 5. The whole RF corner is a copy of ST's NUCLEO-WB55 (MB1355 rev D-01, D-037): internal
+- **STM32WB55REV6** (512 KB flash, D-102) with BLE 5. The whole RF corner is a copy of ST's NUCLEO-WB55 (MB1355 rev D-01, D-037): internal
   SMPS, 32 MHz HSE without external caps and no LSE (the BLE wake-up clock is HSE / 1024, D-082), `MLPF-WB55-01E3`
   → 3.6 nH / 1.2 pF match → printed meander antenna on ST's ground-free tab at the top-left corner (PCB antenna only,
   D-038). On r2 the MCU decoupling sits on the back, under its pins, as DS11929 Fig. 16 asks (D-084).
@@ -49,7 +49,7 @@ e-psu-hardware pattern, D-033):
 | `e-inverted-pendulum.kicad_sch` | Root: sheet descriptions, power flow, grounding | — |
 | `power_entry` | Battery input, fuse, power path with soft start, push button with MCU hold and NFC power-on (D-100), TVS, VBAT sense | `AO4805`, `SMBJ15A`, XT30 |
 | `logic_power` | 5V0 buck and 3V3 LDO | `TPS62933F`, `TLV75533P` |
-| `mcu` | MCU pin map, decoupling, SMPS, clocks, reset/boot, STDC14 debug | `STM32WB55RGV6` |
+| `mcu` | MCU pin map, decoupling, SMPS, clocks, reset/boot, STDC14 debug | `STM32WB55REV6` |
 | `rf` | 2.4 GHz path and printed antenna | `MLPF-WB55-01E3` |
 | `drive` | Gate driver, four half-bridges, current sense | `DRV8711`, `CSD88537ND` |
 | `motors_encoders` | Motor + encoder connectors, encoder conditioning | JST PH 6-pin, `TPD4E05U06`, `SN74LVC3G17` |

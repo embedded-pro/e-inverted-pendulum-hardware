@@ -351,7 +351,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   scripts below are thin wrappers around the plugin's (D-064).
 - `python3 scripts/plugin_gates.py`: the plugin's gates as CI runs them (net classes, routing geometry, ground, the
   scripted design review), with ratchet limits at today's counts; reports in `plugin-gates/` (D-064).
-- `python3 scripts/export_bom.py hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_sch` then
+- `python3 scripts/export_bom.py hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_sch` (also writes
+  `bom/bom_hand.csv`: the connectors with an `Assembly` field, bought from LCSC and soldered by hand, outside JLCPCB's BOM
+  and CPL, D-102) then
   `python3 scripts/jlc_stock.py bom/bom.csv --boards 5 --json bom/stock_check.json`: BOM and stock (r2, D-067).
 - `python3 scripts/passive_catalog.py`: resistors and capacitors resolved to JLCPCB parts in `bom/passives.json`;
   `bom/parts.csv` lists the other parts by MPN (read by `scripts/schgen/parts.py`).

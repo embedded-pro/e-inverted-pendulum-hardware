@@ -5,7 +5,7 @@ One JST PH 6-pin per motor carries the motor and its Hall encoder (MG310 pinout:
 Sources: docs/design-calcs.md (Encoders), SCES470D (SN74LVC3G17), SLVSCO7A (TPD4E05U06-Q1), interface-layout s2.
 """
 
-from parts import C, R, active, test_points
+from parts import HAND, C, R, active, test_points
 from sch import Sheet
 
 BUFFER = "74xGxx:74LVC3G17"
@@ -36,7 +36,8 @@ def side_box(sh, side, name, x0, y0, refs):
     sh.box(x0, y0, x0 + 190.5, y0 + 137.16, f"{name.capitalize()} MG310: motor + Hall encoder ({refs['j']})")
     j = sh.part("Connector_Generic:Conn_01x06", refs["j"], f"Motor {name}", (x0 + 12.7, y0 + 27.94), mirror="y",
                 fp="Connector_JST:JST_PH_S6B-PH-K_1x06_P2.00mm_Horizontal", lcsc="C157920", mpn="S6B-PH-K-S(LF)(SN)",
-                Purpose=f"{name} MG310: 1 M+, 2 enc VCC, 3 A, 4 B, 5 GND, 6 M- (D-028; leads swapped on r2, D-099); 2 A contacts")
+                Purpose=f"{name} MG310: 1 M+, 2 enc VCC, 3 A, 4 B, 5 GND, 6 M- (D-028; leads swapped on r2, D-099); 2 A contacts",
+                **HAND)
     j.fpos = (-5.08, -10.16, "left")
     # Motor leads swapped at the connector on r2 (the owner, a22acae; D-099): pin 1 MOT_P, pin 6 MOT_N.
     sh.nets(j, {"1": f"MOT_{side}_P", "2": "ENC_VCC", "3": f"ENC_{side}_A_RAW", "4": f"ENC_{side}_B_RAW", "5": "GND",

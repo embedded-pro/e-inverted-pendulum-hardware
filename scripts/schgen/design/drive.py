@@ -109,26 +109,27 @@ def build(project, values):
 
     c507 = active(sh, "C507", "EEEFK1V221P", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_8x10", 33.02, 45.72,
                   value="220u 35V", purpose="VM bulk at BOOST-DRV8711 C1's spot (TI: 100 uF 100 V THT; SMD here, D-040)")
-    c508 = C(sh, "C508", "10n_0603_100V_X7R", 48.26, 45.72, "VBAT", "GND", fp=TI + "0603L",
-             purpose="BOOST-DRV8711 C2: VM 10 nF at the pin")
+    c508 = C(sh, "C508", "10n_0603_50V_X7R", 48.26, 45.72, "VBAT", "GND", fp=TI + "0603L",
+             purpose="BOOST-DRV8711 C2: VM 10 nF at the pin (TI: 100 V; 50 V basic part, VM <= 24.4 V, D-102)")
     c509 = C(sh, "C509", "1u_0805_50V_X7R", 63.5, 45.72, "DRV_VCP", "VBAT", rot=180, fp=TI + "0805L",
              purpose="BOOST-DRV8711 C4: VCP to VM 1 uF")
-    c514 = C(sh, "C514", "1u_1206_100V_X7R", 76.2, 45.72, "VBAT", "GND", fp=TI + "1206L",
-             purpose="BOOST-DRV8711 C8: VM 1 uF (TI's HMK316B7105KL-T not stocked; same 100 V X7R 1206)")
-    c510 = C(sh, "C510", "100n_0603_100V_X7R", 88.9, 45.72, "DRV_CP1", "DRV_CP2", fp=TI + "0603L",
-             purpose="BOOST-DRV8711 C3: charge pump flying cap 100 nF 100 V")
-    c511 = C(sh, "C511", "100n_0603_25V_X7R", 116.84, 45.72, "DRV_V5", "GND", fp=TI + "0603L",
-             purpose="BOOST-DRV8711 C5: V5 bypass 100 nF")
-    c512 = C(sh, "C512", "1u_0603_16V_X7R", 142.24, 45.72, "DRV_VINT", "GND", fp=TI + "0603L",
-             purpose="BOOST-DRV8711 C6: VINT bypass 1 uF")
-    c513 = C(sh, "C513", "1n_0603_16V_X7R", 167.64, 45.72, "DRV_BEMF", "GND", fp=TI + "0603L",
-             purpose="BOOST-DRV8711 C7: BEMF 1 nF")
+    c514 = C(sh, "C514", "1u_1206_50V_X7R", 76.2, 45.72, "VBAT", "GND", fp=TI + "1206L",
+             purpose="BOOST-DRV8711 C8: VM 1 uF X7R 1206 (TI: 100 V; 50 V basic part, VM <= 24.4 V, D-102)")
+    c510 = C(sh, "C510", "100n_0603_50V_X7R", 88.9, 45.72, "DRV_CP1", "DRV_CP2", fp=TI + "0603L",
+             purpose="BOOST-DRV8711 C3: charge pump flying cap 100 nF (TI: 100 V; >= VM + 12 V = 36.4 V at the clamp, D-102)")
+    c511 = C(sh, "C511", "100n_0603_50V_X7R", 116.84, 45.72, "DRV_V5", "GND", fp=TI + "0603L",
+             purpose="BOOST-DRV8711 C5: V5 bypass 100 nF (TI: 25 V; basic 50 V part, D-102)")
+    c512 = C(sh, "C512", "1u_0603_50V_X5R", 142.24, 45.72, "DRV_VINT", "GND", fp=TI + "0603L",
+             purpose="BOOST-DRV8711 C6: VINT bypass 1 uF (TI: 16 V X7R; basic 50 V X5R, D-102)")
+    c513 = C(sh, "C513", "1n_0603_50V_X7R", 167.64, 45.72, "DRV_BEMF", "GND", fp=TI + "0603L",
+             purpose="BOOST-DRV8711 C7: BEMF 1 nF (TI: 16 V; basic 50 V part, D-102)")
     sh.nets(c507, {"1": "VBAT", "2": "GND"})
     sh.rail("VBAT", 38.1, [c507["1"], c508["1"], c509["2"], c514["1"]], tap=(22.86, (0, -1)))
     sh.rail("GND", 55.88, [c507["2"], c508["2"]], tap=(40.64, (0, 1)))
     sh.note(20.32, 63.5, [
         "BOOST-DRV8711 values and lands (D-040): VM C507 220 uF bulk at TI's C1 spot + C508 10 nF + C514 1 uF;",
-        "VCP C509 1 uF to VM; CP1-CP2 C510 100 nF 100 V; V5 C511 100 nF; VINT C512 1 uF; BEMF C513 1 nF (SLVSC40H pin table)."])
+        "VCP C509 1 uF to VM; CP1-CP2 C510 100 nF; V5 C511 100 nF; VINT C512 1 uF; BEMF C513 1 nF (SLVSC40H pin table).",
+        "TI's 100 V / 25 V / 16 V parts are JLCPCB basic 50 V parts here: VM <= 24.4 V at the clamp (D-102)."])
 
     pulls = [R(sh, "R515", "10k", 33.02, 177.8, "DRV_NFAULT", "+3V3", rot=180, purpose="nFAULT open-drain pull-up"),
              R(sh, "R517", "2.2k", 78.74, 177.8, "SPI1_MISO", "+3V3", rot=180,

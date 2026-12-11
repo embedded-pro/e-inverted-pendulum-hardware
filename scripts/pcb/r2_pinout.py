@@ -146,7 +146,7 @@ def picture(board, out):
                 (("F.Cu", "#d9534f"), ("L3 (In2.Cu)", "#3c9d4a"), ("B.Cu", "#3b6fd4"))]
     handles.append(Line2D([], [], color=SH.BACK_COLOUR, linestyle="--", linewidth=1, label="part on the back"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=5, fontsize=7, frameon=False)
-    ax.set_title("U301 (STM32WB55RGV6) on r2, top view: pin, net, port", fontsize=10)
+    ax.set_title("U301 (STM32WB55REV6) on r2, top view: pin, net, port", fontsize=10)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)

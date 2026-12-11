@@ -59,7 +59,7 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 ## BOM: key parts (JLCPCB stock checked 2026-11-04)
 | Function | Part | LCSC | Stock |
 |---|---|---|---|
-| MCU | STM32WB55RGV6 | C401505 | 225 |
+| MCU | STM32WB55RGV6 (the REV6, C1558409, since D-102) | C401505 | 225 |
 | RF IPD | MLPF-WB55-01E3 | C2651048 | 3.3k |
 | HSE 32 MHz (ST-recommended, no load caps, HSETUNE) | NX2016SA-32M-EXS00A-CS06465 | C1986260 | 49.7k |
 | ~~LSE 32.768 kHz~~ | none on r2 (D-082); rev A: NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF) on MB1355's X2 land (D-037) | C889705 | — |
@@ -279,6 +279,8 @@ is frozen as committed.
   (TI's 12 pours went with D-077); 248 parts in place; DRC 0 errors, parity 0, 499 unconnected.
 - **D-076:** r2's top edge is two arched ears; the board is 85 × 134.22 mm.
 - **D-101:** everything above the bracket strip 12 mm down (`scripts/pcb/r2_height.py`); the board is 85 × 122.22 mm.
+- **D-102:** the JLCPCB bill cut: 12 extended types to basic, J101 / J301 / J601 / J602 / J801 hand-soldered
+  (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB). 5 PCBs, 3 assembled first.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.

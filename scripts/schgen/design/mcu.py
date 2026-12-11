@@ -8,7 +8,7 @@ Pin nets come from pin-data/pinmap.csv so the schematic can't drift from the val
 import csv
 import pathlib
 
-from parts import C, R, active, test_points
+from parts import HAND, C, R, active, test_points
 from sch import Sheet
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -57,9 +57,9 @@ def build(project, values):
         source = "MB1355 D-01 copy (D-037)" if ref in RF_CORNER_FP else "DS11929 Fig. 16"
         caps.append(C(sh, ref, key, x, 40.64, "+3V3", "GND", purpose=f"{purpose}: {source}", fp=RF_CORNER_FP.get(ref)))
         sh.text(tag, (x - 2.54, 55.88))
-    fb = sh.part("Device:FerriteBead_Small", "FB301", "BLM18PG221SN1D", (182.88, 33.02), 90,
-                 fp="Inductor_SMD:L_0603_1608Metric", lcsc=v["vdda_ferrite"]["lcsc"], mpn="BLM18PG221SN1D",
-                 Purpose="VDDA filter: mcu-circuit-design s2")
+    fb = sh.part("Device:FerriteBead_Small", "FB301", "600R@100MHz", (182.88, 33.02), 90,
+                 fp="Inductor_SMD:L_0603_1608Metric", lcsc=v["vdda_ferrite"]["lcsc"], mpn=v["vdda_ferrite"]["mpn"],
+                 Purpose="VDDA filter: mcu-circuit-design s2; JLCPCB basic part (D-102)")
     fb.fpos = (-3.81, -3.81, "left")
     analog = [C(sh, "C310", "10n_0603_50V_X7R", 198.12, 40.64, "VDDA", "GND", purpose="VDDA: DS11929 Fig. 16"),
               C(sh, "C311", "1u_0603_50V_X5R", 213.36, 40.64, "VDDA", "GND", purpose="VDDA: DS11929 Fig. 16"),
@@ -78,8 +78,9 @@ def build(project, values):
         "VDDUSB to VDD: USB unused (DS11929 s3.7), no cap of its own (D-083: not in DS11929 Fig. 16 or AN5165 Fig. 9).",
         "VBAT to VDD: no backup domain battery; C304 as AN5165 Fig. 9 (C7-C10 on VDD / VBAT)."])
 
-    sh.box(157.48, 81.28, 284.48, 200.66, "STM32WB55RGV6 (VFQFPN68)")
-    u = active(sh, "U301", "STM32WB55RGV6", "MCU_ST_STM32WB:STM32WB55RGVx", QFN68, 220.98, 139.7, purpose="D-001")
+    sh.box(157.48, 81.28, 284.48, 200.66, "STM32WB55REV6 (VFQFPN68)")
+    u = active(sh, "U301", "STM32WB55REV6", "MCU_ST_STM32WB:STM32WB55REVx", QFN68, 220.98, 139.7,
+               purpose="D-001, D-102: 512 KB flash")
     u.fpos = (-22.86, -53.34, "left")
     sh.nets(u, pin_nets())
 
@@ -129,7 +130,7 @@ def build(project, values):
 
     sh.box(289.56, 20.32, 405.13, 106.68, "Debug and virtual COM port: STDC14 (D-009)")
     j = sh.part("Connector:Conn_ST_STDC14", "J301", "STDC14", (325.12, 60.96), fp=v["stdc14_footprint"], lcsc="C5307809",
-                mpn="FTSH-107-01-L-DV-K", Purpose="D-009; SWO (pin 8) unused because PB3 is SPI1_SCK")
+                mpn="FTSH-107-01-L-DV-K", Purpose="D-009; SWO (pin 8) unused because PB3 is SPI1_SCK", **HAND)
     sh.nets(j, {"1": None, "2": None, "3": "+3V3", "4": "SWDIO", "5": "GND", "6": "SWCLK", "7": "GND", "8": None,
                 "9": None, "10": None, "11": "GND", "12": "NRST", "13": "VCP_RX", "14": "VCP_TX"})
     sh.note(294.64, 88.9, [

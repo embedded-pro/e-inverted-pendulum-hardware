@@ -29,6 +29,11 @@ def _passive(key):
     return PASSIVES[key]
 
 
+# Bought from LCSC and soldered by hand after JLCPCB's assembly (D-102): out of the BOM JLCPCB builds from; export_bom.py
+# lists them in bom/bom_hand.csv.
+HAND = {"in_bom": False, "Assembly": "hand-soldered (D-102)"}
+
+
 def _purpose(purpose):
     return {"Purpose": purpose} if purpose else {}
 

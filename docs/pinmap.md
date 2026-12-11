@@ -1,4 +1,4 @@
-# Pin map: STM32WB55RGV6 (VFQFPN68)
+# Pin map: STM32WB55REV6 (VFQFPN68)
 
 - **Source of truth:** `pin-data/pinmap.csv`.
 - **Validation:** `scripts/check_pinmap.py --firmware ../e-inverted-pendulum`.
@@ -62,7 +62,7 @@ New signals for the firmware's board target:
 |---|---|---|
 | FLASH_CS | PA15 | W25Q16 on SPI1 (shared with the DRV8711 and the IMU; mode 0 suits all three, D-074) |
 | VBAT_SENSE | PC3 / ADC1_IN4 | battery voltage, 100 k/27 k divider |
-| LED_RGB | PB9 / TIM17_CH1 | 18 × WS2812B-2020-V6 chain (two 3 × 3 eyes, D-081) through an SN74AHCT1G125 (D-035); green status LED stays on PB0 |
+| LED_RGB | PB9 / TIM17_CH1 | 18 × WS2812B-2020-V6 chain (two 3 × 3 eyes, D-081) through an SN74AHCT1G125 (D-035); the status LED stays on PB0 (red since D-102) |
 | I2C3 SCL/SDA | PC0 / PC1 | Qwiic expansion, M24C64 EEPROM (0x50), M24SR64-Y NFC tag (0x56) |
 | NFC_GPO | PA2 / EXTI2 | M24SR64-Y GPO, open drain with a 20 k pull-up (MB1163 R8, D-039) |
 | NFC_RF_DISABLE | PC13 | M24SR64-Y RF disable, output; high = RF off; 30 k pull-down (MB1163 R9, D-039) |

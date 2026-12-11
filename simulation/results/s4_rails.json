@@ -2,34 +2,34 @@
   "buck_equations": {
     "vin_12.6V": {
       "vin_V": 12.6,
-      "vout_V": 4.984000000000001,
-      "inductor_ripple_pp_A": 0.5341402679275021,
-      "output_ripple_pp_mV": 2.2278671004155646,
+      "vout_V": 4.984615384615385,
+      "inductor_ripple_pp_A": 0.5341630546213197,
+      "output_ripple_pp_mV": 2.227962142352171,
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
-      "ccm_above_load_A": 0.26707013396375107
+      "ccm_above_load_A": 0.26708152731065987
     },
     "vin_9.3V": {
       "vin_V": 9.3,
-      "vout_V": 4.984000000000001,
-      "inductor_ripple_pp_A": 0.4101072218409213,
-      "output_ripple_pp_mV": 1.710532685968971,
+      "vout_V": 4.984615384615385,
+      "inductor_ripple_pp_A": 0.4100993774189488,
+      "output_ripple_pp_mV": 1.710499967354248,
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
-      "ccm_above_load_A": 0.20505361092046065
+      "ccm_above_load_A": 0.2050496887094744
     }
   },
   "ldo_simulation": {
-    "v3_mean_V": 3.3124288500000003,
+    "v3_mean_V": 3.3124291562499995,
     "v3_ripple_pp_mV": 0.00109999999997612,
-    "v3_startup_overshoot_mV": 0.2807499999994967,
-    "v3_in_regulation_ms": 4.575411,
-    "v3_dip_on_5v0_dip_mV": 10.494650000000494,
-    "v3_step_dip_mV": 6.070850000000405,
+    "v3_startup_overshoot_mV": 0.2807437500007559,
+    "v3_in_regulation_ms": 4.575231,
+    "v3_dip_on_5v0_dip_mV": 10.494656249999235,
+    "v3_step_dip_mV": 6.07085624999959,
     "v3_ripple_with_25kHz_line_pp_mV": 0.5950999999999596,
-    "v5_line_ripple_pp_mV": 52.16900000000013
+    "v5_line_ripple_pp_mV": 52.168999999999244
   },
   "checks": {
     "v5_setpoint_within_2pct": true,

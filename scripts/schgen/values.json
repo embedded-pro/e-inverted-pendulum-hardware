@@ -1,12 +1,13 @@
 {
   "buck": {
-    "rfbt": "52.3k",
-    "rfbb": "10k",
+    "rfbt": "68k",
+    "rfbb": "13k",
     "en_r1": "240k",
     "en_r2": "36k"
   },
   "vdda_ferrite": {
-    "lcsc": "C80165"
+    "lcsc": "C1002",
+    "mpn": "GZ1608D601TF"
   },
   "stdc14_footprint": "e-inverted-pendulum:Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD"
 }

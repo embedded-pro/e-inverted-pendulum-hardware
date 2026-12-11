@@ -5,7 +5,7 @@ Sources: docs/design-calcs.md (Power path, Power button, VBAT sense); Littelfuse
 C&K KMR2 (KMR231NGLFS, C221679; datasheet as C99271); AOS AO3400A (C20917); 1N4148WS (C2128); M24SR64-Y DocID023790 Rev 20.
 """
 
-from parts import C, R, active, test_points
+from parts import HAND, C, R, active, test_points
 from sch import Sheet
 
 PFET = "Transistor_FET:Q_Dual_PMOS_S1G1S2G2D2D2D1D1"
@@ -20,7 +20,7 @@ def build(project, values):
     sh.box(15.24, 20.32, 182.88, 129.54, "Input, fuse and power path (D-011, D-021)")
     j = sh.part("Connector_Generic:Conn_01x02", "J101", "XT30 battery", (25.4, 50.8), mirror="y",
                 fp="e-inverted-pendulum:AMASS_XT30UPB-F_1x02_P5.00mm_Vertical", lcsc="C108769",
-                mpn="XT30UPB-F30.G.Y", Purpose="3S LiPo input, pad 1 = +")
+                mpn="XT30UPB-F30.G.Y", Purpose="3S LiPo input, pad 1 = +", **HAND)
     j.fpos = (-5.08, 8.89, "left")
     f = active(sh, "F101", "1206FA-4A", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", 40.64, 50.8, 90,
                value="4A fast", purpose="300 A @ 24 V breaking capacity")

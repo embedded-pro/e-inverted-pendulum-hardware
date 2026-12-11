@@ -1,0 +1,5 @@
+group,function,mpn,lcsc,qty,notes,footprint
+hand,XT30 battery,XT30UPB-F30.G.Y,C108769,1,J101,AMASS_XT30UPB-F_1x02_P5.00mm_Vertical
+hand,STDC14,FTSH-107-01-L-DV-K,C5307809,1,J301,Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD
+hand,Motor left / Motor right,S6B-PH-K-S(LF)(SN),C157920,2,"J601,J602",JST_PH_S6B-PH-K_1x06_P2.00mm_Horizontal
+hand,Qwiic,SM04B-SRSS-TB(LF)(SN),C160404,1,J801,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal

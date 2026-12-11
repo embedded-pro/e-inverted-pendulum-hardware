@@ -26,7 +26,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 
 ### MCU and radio
 
-- STM32WB55RGV6: internal SMPS (10 µH + 10 nH), HSE 32 MHz without external caps (HSETUNE), LSE 32.768 kHz,
+- STM32WB55REV6 (512 KB flash, D-102; the RGV6 before): internal SMPS (10 µH + 10 nH), HSE 32 MHz without external caps (HSETUNE), LSE 32.768 kHz,
   STDC14 (SWD + virtual COM on USART1), BOOT0 pull-down + test pad (no button).
 - RF corner copied from ST's NUCLEO-WB55, MB1355 rev D-01 (D-037): RF1 → MLPF-WB55-01E3 → 0R switch → 3.6 nH / 1.2 pF
   → printed meander antenna on ST's ground-free tab at the top-left corner; no SMA (D-038). SMPS, HSE, LSE and
@@ -50,7 +50,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
   On r2 the coil is ours: round, 26.6 mm, in the right ear (D-079).
-- 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through an SN74AHCT1G125; green status LED on PB0.
+- 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through an SN74AHCT1G125; status LED on PB0 (red since D-102).
   No buttons, no buzzer: the robot doubles as a toy (D-035).
 - Test pads with net names on the silkscreen on every sheet: rails, motor phases and shunts, PWM, SPI, encoders,
   IMU, I2C, LED data (D-035).
@@ -139,6 +139,9 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
   - It is not ST's proven coil: measure f0 and the read range at bring-up (`docs/nfc.md` open items 9 to 13).
 - **D-101: r2 is 12 mm shorter**, 85 × 122.22 mm (`scripts/pcb/r2_height.py`): everything above the bracket strip moved
   down as one piece, the battery with it. S0: ℓ 23.6 mm, τ 77 ms, static lean ≈ 21.5°; the IMU 66 mm above the axle.
+- **D-102: the JLCPCB bill cut**: 12 extended part types swapped for basic ones (values and lands kept), the five
+  connectors bought from LCSC and soldered by hand (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB flash). Parts +
+  PCBA fees $297 for 5 assembled boards (was $409), $228 for 3 (was $320); PCBs and shipping on top.
 
 ## Still to check or do
 

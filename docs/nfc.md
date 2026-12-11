@@ -63,7 +63,7 @@ External Qwiic devices must avoid 0x50 and 0x56.
 | C822, C821 | C9, C7 | not fitted | tuning spares, AC0 / AC1 to GND |
 | C823 | C2 | not fitted | tuning spare across the coil |
 | FB801 | L1 | Würth 742792042 (C5374796) | VCC ferrite |
-| C803, C804, C818 | C3, C4, C5 | 1 µF tantalum 293D105X9016A2TE3 (C162327), 100 nF, 100 pF | VCC decoupling (NFC_VCC) |
+| C803, C804, C818 | C3, C4, C5 | 1 µF: a 50 V X7R 1206 ceramic (CL31B105KBHNNNE, C1848, basic) on ST's 293D-A tantalum land (D-102), 100 nF, 100 pF | VCC decoupling (NFC_VCC) |
 | R810 | R8 | 20 kΩ | GPO pull-up (> 4.7 kΩ required, DocID023790 Table 1 note 1) |
 | R804 | R9 | 30 kΩ | RF disable pull-down: RF on while the MCU is in reset (DocID023790 s2.6) |
 | R805, R806 | R6, R7 | 4.7 kΩ, not fitted | ST's I2C pull-ups |

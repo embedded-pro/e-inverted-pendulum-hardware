@@ -9190,7 +9190,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -9272,6 +9272,17 @@
 			)
 		)
 		(property "Purpose" "right MG310: 1 M+, 2 enc VCC, 3 A, 4 B, 5 GND, 6 M- (D-028; leads swapped on r2, D-099); 2 A contacts"
+			(at 227.33 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-102)"
 			(at 227.33 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9429,7 +9440,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -9511,6 +9522,17 @@
 			)
 		)
 		(property "Purpose" "left MG310: 1 M+, 2 enc VCC, 3 A, 4 B, 5 GND, 6 M- (D-028; leads swapped on r2, D-099); 2 A contacts"
+			(at 27.94 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Assembly" "hand-soldered (D-102)"
 			(at 27.94 109.22 0)
 			(hide yes)
 			(show_name no)

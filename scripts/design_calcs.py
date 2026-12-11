@@ -25,10 +25,6 @@ EN_DIVIDER = ("240k", "36k")
 RESISTORS = sorted((ohms(k.split("_")[1]), k.split("_")[1]) for k in PASSIVES if k.startswith("R_") and k.endswith("0603"))
 
 
-def nearest(value):
-    return min(RESISTORS, key=lambda r: abs(math.log(r[0] / value)) if r[0] > 0 else 1e9)
-
-
 rows, values = [], {}
 
 
@@ -38,14 +34,17 @@ def record(block, item, value, source):
 
 def buck():
     vfb, vin_min, vin_max, vout, fsw = 0.8, 8.5, 13.5, 5.0, 1.2e6
-    rfbb = 10e3
-    rfbt_ideal = (vout - vfb) / vfb * rfbb
-    rfbt, rfbt_name = nearest(rfbt_ideal)
+    # D-102: both divider resistors JLCPCB basic parts (no loading fee); R_FBB 10-15 k round TI's recommended 10 k
+    basic = [(ohms(k.split("_")[1]), k.split("_")[1]) for k, e in PASSIVES.items()
+             if k.startswith("R_") and k.endswith("0603") and e["library"] == "basic" and ohms(k.split("_")[1]) > 0]
+    rfbt, rfbt_name, rfbb, rfbb_name = min(((t, tn, b, bn) for t, tn in basic for b, bn in basic if 10e3 <= b <= 15e3),
+                                           key=lambda pair: abs(vfb * (1 + pair[0] / pair[2]) - vout))
     vout_real = vfb * (1 + rfbt / rfbb)
     record("TPS62933F", "f_sw", "1.2 MHz (RT pin to GND)", "TPS62933 Table 7-1 / s9.3.5 (RT < 1 kOhm -> 1.2 MHz)")
-    record("TPS62933F", "R_FBB / R_FBT", f"10k / {rfbt_name} -> V_OUT {vout_real:.3f} V "
-           f"({0.784 * (1 + rfbt / rfbb):.2f}-{0.816 * (1 + rfbt / rfbb):.2f} V over V_FB tolerance)",
-           "Eq. 1, R_FBB = 10 k recommended (s9.3.4); V_FB 784-816 mV (s8.5)")
+    record("TPS62933F", "R_FBB / R_FBT", f"{rfbb_name} / {rfbt_name} -> V_OUT {vout_real:.3f} V "
+           f"({0.784 * (1 + rfbt / rfbb):.2f}-{0.816 * (1 + rfbt / rfbb):.2f} V over V_FB tolerance); FB divider "
+           f"{vfb / rfbb * 1e6:.0f} uA", "Eq. 1, R_FBB = 10 k recommended (s9.3.4); V_FB 784-816 mV (s8.5); the pair of "
+           "JLCPCB basic parts with R_FBB 10-15 k closest to 5.0 V (D-102)")
     inductance = 4.7e-6
     ripple = {v: (v - vout) / (fsw * inductance) * vout / v for v in (9.0, 12.6)}
     record("TPS62933F", "L", f"4.7 uH Sunlord SWPA4030S4R7MT (I_sat 3.2 A, I_rms 2 A); ripple {ripple[9.0]:.2f} A at 9 V, "
@@ -85,7 +84,7 @@ def buck():
            f"V_EN at {vin_max} V = {ven_max:.2f} V (< 5.5 V)",
            f"Eq. 3-5 (ideal R1 {r1_ideal / 1e3:.0f}k, R2 {r2_ideal / 1e3:.1f}k); stop at ~2.8 V/cell protects the "
            "LiPo, hysteresis >= 0.5 V (s9.3.6)")
-    values["buck"] = {"rfbt": rfbt_name, "rfbb": "10k", "en_r1": n1, "en_r2": n2}
+    values["buck"] = {"rfbt": rfbt_name, "rfbb": rfbb_name, "en_r1": n1, "en_r2": n2}
 
 
 def ldo():
@@ -214,12 +213,15 @@ def power_button():
 
 
 def drive():
-    record("DRV8711", "VM", "10 nF 100 V + 1 uF 100 V + 220 uF 35 V bulk (TI's C2 / C8 / C1 values, D-040); per bridge "
+    record("DRV8711", "VM", "10 nF 50 V + 1 uF 50 V + 220 uF 35 V bulk (TI's C2 / C8 / C1 values, D-040; TI's 100 V "
+           "parts as JLCPCB basic 50 V parts, VM <= 24.4 V at the clamp, D-102); per bridge "
            "10 uF 50 V 1206 X5R + 100 nF 50 V at the half-bridges (50 V above the 24.4 V clamp, D-068)",
            "SLVSC40 Critical Components p.4; BOOST-DRV8711 SLVC575B BOM (D-040); power-pcb-layout s3.1 hot loop")
-    record("DRV8711", "VCP / CP1-CP2", "1 uF 50 V X7R VCP-to-VM / 100 nF 100 V X7R (TI's C4 / C3 values, D-040; "
-           ">= VM + 12 V = 25.5 V)", "SLVSC40 p.3-4; BOOST-DRV8711 SLVC575B BOM (D-040)")
-    record("DRV8711", "V5 / VINT / BEMF", "100 nF / 1 uF / 1 nF C0G to GND", "SLVSC40 p.3-4")
+    record("DRV8711", "VCP / CP1-CP2", "1 uF 50 V X7R VCP-to-VM / 100 nF 50 V X7R (TI's C4 / C3 values, D-040; TI's "
+           "100 V C3 as a basic 50 V part, D-102; >= VM + 12 V = 25.5 V at 13.5 V, 36.4 V at the 24.4 V clamp)",
+           "SLVSC40 p.3-4; BOOST-DRV8711 SLVC575B BOM (D-040)")
+    record("DRV8711", "V5 / VINT / BEMF", "100 nF 50 V X7R / 1 uF 50 V X5R / 1 nF 50 V X7R to GND (TI's values; "
+           "TI's 25 V / 16 V parts as JLCPCB basic parts, D-102)", "SLVSC40 p.3-4; BOOST-DRV8711 SLVC575B BOM")
     record("DRV8711", "pull-ups", "nFAULT, nSTALL 10k; SDATO (open-drain, shared MISO) 2.2k -> tau ~66 ns with 30 pF",
            "SLVSC40 p.3; SPI <= 4 MHz (p.8)")
     record("DRV8711", "SLEEPn", "10k pull-down: no internal pull, keeps the driver asleep while the MCU is in reset",
@@ -252,7 +254,9 @@ def interfaces():
            "+3V3 down (D-068)", "same part as F601 (D-016)")
     record("SPI1 bus", "SCK", "R301 33 Ohm at PB3: one source termination for the DRV8711, the flash and the IMU "
            "(D-074)", "mcu-circuit-design s9 (0-33 Ohm); firmware-interface.md (IMU reads up to 20 MHz)")
-    record("Status LED", "series R", "green 470 Ohm on PB0 (V_F 2.45 V at 2 mA -> ~1.8 mA)", "KT-0603G IF-VF curve p.5")
+    record("Status LED", "series R", "red KT-0603R, 1k on PB0: (3.3 - 1.8) V / 1k = ~1.5 mA (D-102: the basic 0603 "
+           "LED; the net keeps the firmware's name LED_GREEN)", "KT-0603R (C2286) V_F 1.8-2.4 V at 20 mA; V_F 1.8 V at "
+           "1.5 mA ASSUMPTION")
     leds, i_channel = 18, 12e-3  # D-081: two 3 x 3 eyes
     i_chain = leds * 3 * i_channel
     record("RGB LEDs", "chain", f"{leds} x WS2812B-2020-V6 on +5V, 12 mA per colour, 36 mA per LED at full white -> "
@@ -281,7 +285,7 @@ def main():
     power_button()
     drive()
     interfaces()
-    values["vdda_ferrite"] = {"lcsc": "C80165"}
+    values["vdda_ferrite"] = {"lcsc": "C1002", "mpn": "GZ1608D601TF"}  # D-102: basic part
     values["stdc14_footprint"] = "e-inverted-pendulum:Samtec_FTSH-107-01-L-DV-K_2x07_P1.27mm_Vertical_SMD"  # D-068
     (ROOT / "scripts" / "schgen" / "values.json").write_text(json.dumps(values, indent=2) + "\n", encoding="utf-8")
     lines = ["# Design calculations (Phase 1)", "",

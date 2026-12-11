@@ -1776,7 +1776,7 @@
 		)
 		(uuid "c75cf93b-a03c-58f3-88fb-59eaebf2460e")
 	)
-	(text "VOUT = 0.8 V x (1 + 52.3k / 10k) = 4.98 V (4.88-5.08 V over the V_FB tolerance); RT to GND sets 1.2 MHz.\nL201 4.7 uH (I_sat 3.2 A): ripple 0.39 A at 9 V, 0.53 A at 12.6 V.  C_OUT 3 x 22 uF + 100 nF (~39 uF at 5 V).\nEN UVLO R201 / R202: start 9.11 V, stop 8.47 V (~2.8 V per cell protects the pack).  C205 47 nF: t_SS 6.8 ms.\nLayout: C203 at the VIN pin; minimal BUCK_SW copper, nothing under it on L3/L4; FB divider at the IC,\nsensing at the output caps (docs/power-map.md)."
+	(text "VOUT = 0.8 V x (1 + 68k / 13k) = 4.98 V (4.88-5.08 V over the V_FB tolerance; basic parts, D-102); RT to GND: 1.2 MHz.\nL201 4.7 uH (I_sat 3.2 A): ripple 0.39 A at 9 V, 0.53 A at 12.6 V.  C_OUT 3 x 22 uF + 100 nF (~39 uF at 5 V).\nEN UVLO R201 / R202: start 9.11 V, stop 8.47 V (~2.8 V per cell protects the pack).  C205 47 nF: t_SS 6.8 ms.\nLayout: C203 at the VIN pin; minimal BUCK_SW copper, nothing under it on L3/L4; FB divider at the IC,\nsensing at the output caps (docs/power-map.md)."
 		(exclude_from_sim no)
 		(at 20.32 114.3 0)
 		(effects
@@ -3736,7 +3736,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "13k"
 			(at 165.1 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3779,7 +3779,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C22797"
 			(at 162.56 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3790,7 +3790,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0603WAF1302T5E"
 			(at 162.56 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3962,7 +3962,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "52.3k"
+		(property "Value" "68k"
 			(at 165.1 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4005,7 +4005,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23198"
+		(property "LCSC" "C23231"
 			(at 162.56 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4016,7 +4016,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF5232T5E"
+		(property "MPN" "0603WAF6802T5E"
 			(at 162.56 72.39 0)
 			(hide yes)
 			(show_name no)

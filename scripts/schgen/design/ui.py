@@ -6,7 +6,7 @@ SLVA689A; M24C64 DocID16891 Rev 33 (Fig. 2, s2.3-2.4); M24SR64-Y DocID023790 Rev
 NFC block copied from ST X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039); docs/nfc.md.
 """
 
-from parts import PASSIVES, C, R, active, nobom, test_points
+from parts import HAND, C, R, active, nobom, test_points
 from sch import Sheet
 
 LED = "LED_SMD:LED_0603_1608Metric"
@@ -22,8 +22,9 @@ DY = 27.94
 
 def status_led(sh):
     sh.box(15.24, 20.32, 81.28, 124.46, "Status LED (PB0)")
-    r = R(sh, "R801", "470", 43.18, 45.72, "LED_GREEN", "LED_G_A", rot=90, purpose="green ~1.8 mA")
-    d = active(sh, "D801", "KT-0603G", "Device:LED", LED, 63.5, 45.72, 180, value="green", purpose="status (PB0)")
+    r = R(sh, "R801", "1k", 43.18, 45.72, "LED_GREEN", "LED_G_A", rot=90, purpose="red ~1.5 mA (D-102)")
+    d = active(sh, "D801", "KT-0603R", "Device:LED", LED, 63.5, 45.72, 180, value="red",
+               purpose="status (PB0); red: the basic 0603 LED (D-102)")
     sh.nets(d, {"1": "GND", "2": "LED_G_A"})
     sh.rail("LED_GREEN", 45.72, [r["1"]], label="left", ext=2.54)
     sh.link(r["2"], d["2"], "LED_G_A")
@@ -34,9 +35,9 @@ def status_led(sh):
         "it stays 1:1 with the",
         "NUCLEO pin map.",
         "",
-        "Green 470 Ohm: ~1.8 mA",
-        "(V_F 2.45 V at 2 mA,",
-        "KT-0603G p.5)."])
+        "Red, 1k: ~1.5 mA",
+        "(V_F ~1.8 V, KT-0603R;",
+        "net name kept, D-102)."])
 
 
 def rgb_chain(sh):
@@ -104,7 +105,7 @@ def qwiic_eeprom(sh):
     sh.box(15.24, 101.6 + DY, 205.74, 198.12 + DY, "Qwiic I2C3 expansion and EEPROM (PC0 SCL, PC1 SDA)")
     j = sh.part("Connector_Generic_MountingPin:Conn_01x04_MountingPin", "J801", "Qwiic", (27.94, 129.54 + DY),
                 mirror="y", fp="Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", lcsc="C160404",
-                mpn="SM04B-SRSS-TB(LF)(SN)", Purpose="I2C3 expansion (Qwiic pinout)")
+                mpn="SM04B-SRSS-TB(LF)(SN)", Purpose="I2C3 expansion (Qwiic pinout)", **HAND)
     j.fpos = (-5.08, -7.62, "left")
     sh.nets(j, {"1": "GND", "2": "QWIIC_3V3", "MP": "GND"})
     ptc = active(sh, "F801", "SMD0805P010TF", "Device:Polyfuse_Small", "Fuse:Fuse_0805_2012Metric", 96.52,
@@ -153,9 +154,8 @@ def nfc(sh):
     fb = active(sh, "FB801", "742792042", "Device:FerriteBead_Small", NFC + "L_0805", 251.46, 142.24, 90,
                 purpose="MB1163 L1: VCC ferrite")
     fb.fpos = (-3.81, -7.62, "left")
-    tant = PASSIVES["C_1u_3216_16V_TANT"]
-    c803 = sh.part("Device:C_Polarized", "C803", "1uF 16V", (266.7, 147.32), fp=NFC + "CP_293D_A",
-                   lcsc=tant["lcsc"], mpn=tant["mpn"], Purpose="MB1163 C3: VCC 1 uF tantalum (293D-A)")
+    c803 = C(sh, "C803", "1u_1206_50V_X7R", 266.7, 147.32, "NFC_VCC", "GND", fp=NFC + "CP_293D_A",
+             purpose="MB1163 C3: VCC 1 uF; ST's 293D-A tantalum is a 1206 X7R on its land here (D-102)")
     c804 = C(sh, "C804", "100n_0603_50V_X7R", 279.4, 147.32, "NFC_VCC", "GND", fp=NFC + "C_0603",
              purpose="MB1163 C4: VCC 100 nF")
     c818 = C(sh, "C818", "100p_0603_50V_C0G", 292.1, 147.32, "NFC_VCC", "GND", fp=NFC + "C_0603",
@@ -185,7 +185,6 @@ def nfc(sh):
     sh.rail("+3V3", 142.24, [fb["1"]], label="left", ext=5.08)
     sh.rail("NFC_VCC", 142.24, [fb["2"], c803["1"], c804["1"], c818["1"], flag["1"], (307.34, 142.24)])
     sh.path("NFC_VCC", [tag["8"], (307.34, 167.64), (307.34, 142.24)])
-    sh.net(c803["2"], "GND")
     sh.rail("NFC_AC0", 162.56, [coil["1"], c820["1"], c822["1"], c823["1"], (302.26, 162.56)])
     sh.path("NFC_AC0", [tag["2"], (302.26, 175.26), (302.26, 162.56)])
     sh.rail("NFC_AC1", 187.96, [coil["2"], c823["2"], c819["1"], c821["1"], (299.72, 187.96)])

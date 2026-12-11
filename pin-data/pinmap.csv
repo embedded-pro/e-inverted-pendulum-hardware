@@ -19,7 +19,7 @@ ENC_R_A,PA0,af,TIM2_CH1,rightPhaseA,ENC_R_A,via SN74LVC3G17 buffer
 ENC_R_B,PA1,af,TIM2_CH2,rightPhaseB,ENC_R_B,via SN74LVC3G17 buffer
 CONSOLE_TX,PB6,af,USART1_TX,consoleTx,VCP_TX,to STDC14 T_VCP_RX
 CONSOLE_RX,PB7,af,USART1_RX,consoleRx,VCP_RX,from STDC14 T_VCP_TX
-LED_STATUS,PB0,gpio_out,GPIO,statusLed,LED_GREEN,green
+LED_STATUS,PB0,gpio_out,GPIO,statusLed,LED_GREEN,red LED since D-102 (the net keeps the firmware's name)
 SWDIO,PA13,af,SYS_JTMS-SWDIO,,SWDIO,STDC14
 SWCLK,PA14,af,SYS_JTCK-SWCLK,,SWCLK,STDC14
 FLASH_CS,PA15,gpio_out,GPIO,,FLASH_NCS,new; 10k pull-up; JTDI must be released (SWD-only debug)

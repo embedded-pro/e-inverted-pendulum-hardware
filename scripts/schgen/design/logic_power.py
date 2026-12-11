@@ -47,7 +47,7 @@ def build(project, values):
     sh.rail("GND", 96.52, [r202["2"], c205["2"], (104.14, 96.52), u["4"], r204["2"]] + [c["2"] for c in cout],
             tap=(149.86, (0, 1)))
     sh.note(20.32, 104.14, [
-        "VOUT = 0.8 V x (1 + 52.3k / 10k) = 4.98 V (4.88-5.08 V over the V_FB tolerance); RT to GND sets 1.2 MHz.",
+        "VOUT = 0.8 V x (1 + 68k / 13k) = 4.98 V (4.88-5.08 V over the V_FB tolerance; basic parts, D-102); RT to GND: 1.2 MHz.",
         "L201 4.7 uH (I_sat 3.2 A): ripple 0.39 A at 9 V, 0.53 A at 12.6 V.  C_OUT 3 x 22 uF + 100 nF (~39 uF at 5 V).",
         "EN UVLO R201 / R202: start 9.11 V, stop 8.47 V (~2.8 V per cell protects the pack).  C205 47 nF: t_SS 6.8 ms.",
         "Layout: C203 at the VIN pin; minimal BUCK_SW copper, nothing under it on L3/L4; FB divider at the IC,",

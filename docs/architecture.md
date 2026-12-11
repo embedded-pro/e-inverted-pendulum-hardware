@@ -14,7 +14,7 @@ graph LR
     BUCK --> ENCP[Encoder VCC]
     ML -->|A B Z| BUF[ESD + SN74LVC3G17] --> MCU
     MR -->|A B Z| BUF
-    LDO --> MCU[STM32WB55RGV6<br/>SMPS 10 uH + 10 nH]
+    LDO --> MCU[STM32WB55REV6<br/>SMPS 10 uH + 10 nH]
     MCU -->|TIM1 CH1-4, BKIN| DRV
     MCU -->|SPI1| DRV
     MCU -->|SPI1| FLASH[W25Q16]

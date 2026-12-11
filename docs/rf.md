@@ -96,7 +96,7 @@ underside". This board is assembled on top only, so `scripts/pcb/rf_block.py` pu
 | C313 | 1 µF | VREF+ 13 | — | top, 4.35 mm |
 | C310 | 10 nF | VDDA 14 | — | top, 2.90 mm |
 | C311 | 1 µF | VDDA 14 | — | top, 4.75 mm |
-| FB301 | BLM18PG221SN1D | VDDA 14 | L2 ferrite, bottom | top, 6.00 mm |
+| FB301 | GZ1608D601TF (BLM18PG221SN1D before D-102) | VDDA 14 | L2 ferrite, bottom | top, 6.00 mm |
 | C317 | 100 nF | NRST 8 | C3, bottom | top, 1.95 mm, beside the right-hand fan-out vias (D-048) |
 
 The crystals need nothing added: Y301 (HSE) has no external caps (HSETUNE), and Y302 with C315 / C316 sits on ST's lands

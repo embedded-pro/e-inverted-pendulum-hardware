@@ -212,7 +212,7 @@ to full white (+648 mA for 18 LEDs, D-081; the earlier 150 mV buzzer-step assump
 
 | Item | Result | Target |
 |---|---|---|
-| 5V0 set point (R203/R204) | 4.984 V (4.88–5.08 V over V_FB tolerance) | ±2 % |
+| 5V0 set point (R203/R204) | 4.985 V, 68k / 13k (52.3k / 10k gave 4.984 V before D-102; 4.88–5.08 V over V_FB tolerance) | ±2 % |
 | Inductor ripple at 12.6 / 9.3 V | 0.53 / 0.41 A p-p (CCM above 0.27 A) | ≥ 10 % of 3 A (slope compensation) |
 | 5V0 switching ripple (3 × 22 µF derated to 13 µF each, C211 since D-068) | 2.2 mV p-p | < 10 mV |
 | Soft start (C205 47 nF) | 6.8 ms | ≥ 1 ms |

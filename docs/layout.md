@@ -146,7 +146,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
     to D813;
   - each LED's 100 nF cap sits inside its ring at the VDD pad (bottom row at 0°, top row at 180°);
   - U804 (level shifter) with C801, R803, R802 at its output, C805 (bulk) and TP801 are left of the left ring;
-  - D801 (green status) with R801 sits on the centre line between the rings.
+  - D801 (status, red since D-102) with R801 sits on the centre line between the rings.
   - Still yours, routing: the data chain in order (U804 → R802 → D802 DIN … D813), +5V and GND to every LED through
     its cap, LED_DATA from PB9's fan-out via. Keep vias out of the NFC pour gap (x ≥ 6.1, z ≥ 72.1): the right ring's
     top row sits in it, 1.6 mm below the coil (`docs/nfc.md`).

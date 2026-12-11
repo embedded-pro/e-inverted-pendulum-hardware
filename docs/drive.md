@@ -42,13 +42,13 @@ for the left motor and A for the right (D-042: each bridge feeds the connector o
 | R509 / R512 | R1 / R2 | CRA2512-FZ-R050ELF, 50 mΩ 2512 3 W (C840617) | Rsense, bridge A / B |
 | NT501 / NT502 | NT1 / NT2 | TI's 10 mil net tie, **on B.Cu** | xISENP Kelvin tap at the shunt's SENSE pad |
 | NT503 / NT504 | NT3 / NT4 | TI's 10 mil net tie, **on B.Cu** | xISENN Kelvin tap at the shunt's GND pad |
-| C508 | C2 | 10 nF 100 V 0603 (C342523) | VM at the pin |
-| C514 | C8 | 1 µF 100 V 1206: CL31B105KCHNNNE (C13832), for TI's HMK316B7105KL-T (not stocked) | VM |
-| C510 | C3 | 100 nF 100 V 0603 (C77058) | CP1–CP2 flying cap |
+| C508 | C2 | 10 nF 50 V 0603 X7R (C57112, basic; TI: 100 V, D-102) | VM at the pin |
+| C514 | C8 | 1 µF 50 V 1206 X7R: CL31B105KBHNNNE (C1848, basic), for TI's 100 V HMK316B7105KL-T (D-102) | VM |
+| C510 | C3 | 100 nF 50 V 0603 X7R (C14663, basic; TI: 100 V, D-102) | CP1–CP2 flying cap |
 | C509 | C4 | 1 µF 50 V 0805 (C28323) | VCP to VM |
-| C511 | C5 | 100 nF 25 V 0603 (C338036) | V5 |
-| C512 | C6 | 1 µF 16 V 0603 (C76617) | VINT |
-| C513 | C7 | 1 nF 0603 (C22402015) | BEMF |
+| C511 | C5 | 100 nF 50 V 0603 X7R (C14663, basic; TI: 25 V, D-102) | V5 |
+| C512 | C6 | 1 µF 50 V 0603 X5R (C15849, basic; TI: 16 V X7R, D-102) | VINT |
+| C513 | C7 | 1 nF 50 V 0603 X7R (C1588, basic; TI: 16 V, D-102) | BEMF |
 | C507 | C1 | **220 µF 35 V SMD EEEFK1V221P** at the centre of TI's through-hole 100 µF 100 V | VM bulk (owner: SMT only) |
 
 The values follow TI's board, which matches the SLVSC40H pin table. The datasheet's layout section asks for 1 µF on V5;
