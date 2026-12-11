@@ -257,6 +257,9 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
     `maze.py` on F.Cu / B.Cu. Before each step, teardrops on no copper of their net are removed; regenerate teardrops
     in KiCad afterwards. Teardrop fills do not block a new track (they refill round it). Each step writes nothing when
     a check fails and saves as `r2_moves.save` does.
+- `python3 scripts/pcb/r2_d100.py --apply [--board PATH]` (one shot, D-100), after the plugin's `sync.py`: SW101 and
+  the 21 parts of D-100 at the pins they serve (`r2_place.py`'s rules), the test pads on the back; takes up ST's NFC_GPO
+  tracks on R810 pad 1. It refuses once SW101 is on the board.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.
