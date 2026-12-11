@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""U301's pins on r2, top view: each pin's number, net and port, coloured by the block it serves, over the copper
+"""U301's pins on the board, top view: each pin's number, net and port, coloured by the block it serves, over the copper
 round the package. Reads only.
 
-    python3 scripts/pcb/r2_pinout.py [--board PATH] [--out FILE]
+    python3 scripts/pcb/pinout.py [--board PATH] [--out FILE]
 
-Default output: docs/images/r2/u301_pins.png. Inside the frame, r2_shots.py's drawing (courtyards, pads, tracks by
+Default output: docs/images/u301_pins.png (gitignored). Inside the frame, common.py's drawing (courtyards, pads, tracks by
 layer: F.Cu red, L3 green, B.Cu blue; parts on the back dashed dark blue, seen through the board); C318 outlined.
 Outside it, one label per pin on a leader line. The antenna side (pins 18-34, no signal since D-087) is marked.
 """
@@ -22,9 +22,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import board as B  # noqa: E402
-import r2_seed  # noqa: E402
-import r2_shots as SH  # noqa: E402
+import common as SH  # noqa: E402
 
 MCU = "U301"
 WINDOW = 7.0            # mm from U301's centre: the copper shown
@@ -146,7 +144,7 @@ def picture(board, out):
                 (("F.Cu", "#d9534f"), ("L3 (In2.Cu)", "#3c9d4a"), ("B.Cu", "#3b6fd4"))]
     handles.append(Line2D([], [], color=SH.BACK_COLOUR, linestyle="--", linewidth=1, label="part on the back"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=5, fontsize=7, frameon=False)
-    ax.set_title("U301 (STM32WB55REV6) on r2, top view: pin, net, port", fontsize=10)
+    ax.set_title("U301 (STM32WB55REV6), top view: pin, net, port", fontsize=10)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
@@ -155,8 +153,8 @@ def picture(board, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--board", type=pathlib.Path, default=r2_seed.TARGET, help="a scratch copy of r2's board")
-    parser.add_argument("--out", type=pathlib.Path, default=B.ROOT / "docs" / "images" / "r2" / "u301_pins.png")
+    parser.add_argument("--board", type=pathlib.Path, default=SH.BOARD, help="the board, or a copy of it")
+    parser.add_argument("--out", type=pathlib.Path, default=SH.ROOT / "docs" / "images" / "u301_pins.png")
     args = parser.parse_args()
     picture(pcbnew.LoadBoard(str(args.board.resolve())), args.out)
 
