@@ -169,8 +169,12 @@ def nfc(sh):
     c819 = C(sh, "C819", "47p_0603_50V_C0G", 271.78, 193.04, "NFC_AC1", "GND", fp=NFC + "C_0603",
              purpose="MB1163 C6: AC1 tuning 47 pF")
     c821 = not_fitted(sh, "C821", 292.1, 193.04, "NFC_AC1", "GND", "MB1163 C7: AC1 tuning, not fitted (as on MB1163)")
-    gpo = R(sh, "R810", "20k", 365.76, 167.64, "NFC_GPO", "+3V3", rot=180, fp=NFC + "R_0603",
-            purpose="MB1163 R8: GPO pull-up (open drain, > 4.7k: DocID023790 Table 1)")
+    gpo = R(sh, "R810", "20k", 365.76, 160.02, "NFC_GPO_PU", "+3V3", rot=180, fp=NFC + "R_0603",
+            purpose="MB1163 R8: GPO pull-up (open drain, > 4.7k: DocID023790 Table 1), through D820 (D-100)")
+    gpo_d = active(sh, "D820", "1N4148WS", "Diode:1N4148WS", "Diode_SMD:D_SOD-323", 360.68, 171.45, 90,
+                   purpose="GPO pull-up diode (D-100): with +3V3 off, R810 can't pull NFC_GPO low")
+    gpo_link = R(sh, "R811", "0", 370.84, 167.64, "NFC_GPO_PU", "NFC_GPO", dnp=True,
+                 purpose="not fitted: fit to bypass D820 (ST's direct pull-up) without the NFC power-on")
     rf_off = R(sh, "R804", "30k", 355.6, 185.42, "NFC_RF_DIS", "GND", fp=NFC + "R_0603",
                purpose="MB1163 R9: RF disable pull-down (DocID023790 s2.6)")
     R(sh, "R805", "4.7k", 381.0, 152.4, "QWIIC_SDA", "+3V3", rot=180, dnp=True, fp=NFC + "R_0603",
@@ -189,12 +193,15 @@ def nfc(sh):
     sh.path("GND", [tag["4"], (309.88, 182.88), (309.88, 193.04)])
     sh.rail("GND", 193.04, [(309.88, 193.04)], tap=(309.88, (0, 1)))
     sh.nets(tag, {"5": "QWIIC_SDA", "6": "QWIIC_SCL"})
-    sh.rail("NFC_GPO", 175.26, [tag["7"], gpo["1"]], label="right", ext=5.08)
+    sh.rail("NFC_GPO_PU", 163.83, [(345.44, 163.83), gpo_d["2"], gpo["1"], gpo_link["1"]])
+    sh.rail("NFC_GPO", 175.26, [tag["7"], gpo_d["1"], gpo_link["2"]], label="right", ext=5.08)
     sh.rail("NFC_RF_DIS", 180.34, [tag["1"], rf_off["1"]], label="right", ext=5.08)
     sh.note(215.9, 203.2, [
         "Copy of ST X-NUCLEO-NFC01A1 (MB1163 rev C-01): values, lands and copper as ST's (scripts/pcb/mb1163_nfc.json, D-039).",
         "The coil is ours (D-079): round, 26.6 mm, 4 + 4 turns of 0.4 mm, 2.31 uH against 2.30 uH for ST's ANT14.",
         "M24SR64-Y: NFC Forum Type 4 (ISO 14443-A) on I2C3 at 0x56; GPO open drain -> PA2; RF disable <- PC13 (high = RF off).",
+        "GPO also turns the board on (D-100, power sheet): R810 pulls up through D820, so the dead +3V3 can't hold NFC_GPO",
+        "low while the board is off; R811 (not fitted) restores ST's direct pull-up.",
         "Coil + C_TUN 25 pF + C819 / C820 (47 pF each to GND): f0 about 14.9 MHz by calculation (scripts/nfc_round_coil.py).",
         "C821 / C822 / C823 not fitted, as on MB1163: tuning spares.  R805 / R806 not fitted: I2C3 has its 2.2k pull-ups.",
         "Derived from STMicroelectronics MB1163 rev C-01, Open Platform License (www.st.com/opla).  Keep metal off the coil."])

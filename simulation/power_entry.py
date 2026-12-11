@@ -3,7 +3,8 @@
 
 Values come from the schematic (kicad_values.get). Ideal or assumed parts are listed in common.ASSUMPTIONS:
 battery = EMF + R_int + lead inductance; buck = constant-power load (common.py logic_power) enabled above its 9.1 V UVLO;
-switch = 0.1 Ohm when closed; motors = R + L + back-EMF with the bridge FETs off (body diodes only).
+switch = 0.1 Ohm when closed (SW101 or Q102 since D-100: the button and the MCU's hold pull SW_ON to GND alike);
+motors = R + L + back-EMF with the bridge FETs off (body diodes only).
 """
 
 import sys
@@ -111,9 +112,15 @@ def metrics(r, t0=0.0):
 
 def cases(phase1):
     results, traces = {}, {}
-    for corner, r_int in (("new", A["battery_r_int"]["nominal"]), ("aged", A["battery_r_int"]["worst"])):
-        r = run_case(f"switch_on_{corner}", "12.6", "PWL(0 0 1m 0 1.001m 1)", r_int, "120m", phase1=phase1)
-        results[f"switch_on_{corner}"] = metrics(r, 1e-3)
+    # D-100: how long SW101 must stay pressed: switch closed at 1 ms -> VBAT at 90 % of its final value (the buck's EN
+    # sees the battery); "low" is the worst-case start voltage of HW-PWR-001 (9.8 V) with the aged pack.
+    for corner, battery, r_int in (("new", "12.6", A["battery_r_int"]["nominal"]), ("aged", "12.6", A["battery_r_int"]["worst"]),
+                                   ("low", "9.8", A["battery_r_int"]["worst"])):
+        r = run_case(f"switch_on_{corner}", battery, "PWL(0 0 1m 0 1.001m 1)", r_int, "120m", phase1=phase1)
+        m = metrics(r, 1e-3)
+        v, t = r["v(VBAT)"], r["x"]
+        m["t_vbat_90_ms"] = float((t[v >= 0.9 * v[-1]][0] - 1e-3) * 1e3)
+        results[f"switch_on_{corner}"] = m
         traces[f"switch_on_{corner}"] = r
     r = run_case("hot_plug_on", "PWL(0 0 1m 0 1.001m 12.6)", "1", A["battery_r_int"]["nominal"], "120m", phase1=phase1)
     results["hot_plug_switch_on"] = metrics(r, 1e-3)
@@ -139,7 +146,8 @@ def cases(phase1):
         results[f"regen_{label}"] = m
         traces[f"regen_{label}"] = r
     checks = {
-        "inrush_switch_on_below_4A": max(results[k]["i_peak_A"] for k in ("switch_on_new", "switch_on_aged")) < 4.0,
+        "inrush_switch_on_below_4A": max(results[k]["i_peak_A"] for k in ("switch_on_new", "switch_on_aged", "switch_on_low")) < 4.0,
+        "switch_on_vbat_90_within_50ms": max(results[k]["t_vbat_90_ms"] for k in ("switch_on_new", "switch_on_aged", "switch_on_low")) < 50.0,
         "hot_plug_switch_on_below_10A": results["hot_plug_switch_on"]["i_peak_A"] < 10.0,
         "hot_plug_switch_off_vbat_stays_below_1V": results["hot_plug_switch_off"]["vbat_peak_V"] < 1.0,
         "inrush_i2t_below_fuse_melt": max(v["i2t_A2s"] for k, v in results.items() if "switch_on" in k or "hot_plug" in k) < 1.745,
@@ -160,7 +168,7 @@ def main():
     plot(drawn_traces, proposed_traces)
     print(f"{'case':28} {'metric':24} {'phase 1':>10} {'current':>10}")
     for case in drawn:
-        for key in ("i_peak_A", "vbat_peak_V", "rise_10_90_ms", "vgs_min_V", "fet2_peak_power_W", "vbat_peak_after_off_V", "fet2_energy_after_off_mJ"):
+        for key in ("i_peak_A", "vbat_peak_V", "rise_10_90_ms", "t_vbat_90_ms", "vgs_min_V", "fet2_peak_power_W", "vbat_peak_after_off_V", "fet2_energy_after_off_mJ"):
             if key in drawn[case] and drawn[case][key] is not None:
                 p = proposed[case].get(key)
                 shown = "-" if p is None else f"{p:.3f}"

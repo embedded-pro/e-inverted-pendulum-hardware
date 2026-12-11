@@ -115,6 +115,7 @@ buck is a 4.61 W constant-power load above its 9.1 V UVLO (18 RGB LEDs at full w
 |---|---|---|
 | Switch-on inrush (new / aged pack) | 1.52 / 1.50 A | **0.81 / 0.81 A** |
 | Switch-on 10–90 % rise | 2.2 ms | 7.6 ms (hand: 0.08 mA / 47 nF ≈ 1.7 V/ms → ~7 ms) |
+| Switch closed → VBAT at 90 % (12.6 V new / 12.6 V aged / 9.8 V aged) | 2.8 / 2.8 / 3.0 ms | 27.7 / 27.8 / 34.4 ms: SW101's press time (D-100) |
 | Hot plug, switch on: peak current | **44.6 A** | **0.81 A** |
 | Hot plug, switch off: VBAT peak | **10.4 V** | **0.002 V** |
 | On-state V_GS at 12.6 V | −11.4 V | −5.5 V (R_DS(on) ≈ 20 mΩ) |
@@ -132,6 +133,8 @@ Re-run 2026-11-13 with the MG310 (D-027), 2026-11-14 with the 3.34 W logic load 
 0.69 to 0.81 A, still far below the 4 A fuse.
 
 **Constraint:** turn-off is now slow (τ = 100k × 1.05 µF ≈ 105 ms); don't switch off while the motors are driven.
+
+**Since D-100** the ideal switch S1 stands for SW101 (the push button), Q102 (the MCU's hold) and the NFC path, which all pull SW_ON to GND. The `switch_on_low` case (9.8 V, the worst-case start of HW-PWR-001, aged pack) gives the press time: VBAT at 90 % 34.4 ms after the press; with the buck's soft start, the LDO, the reset and 5 ms of firmware (**ASSUMPTION**) the MCU sets PWR_HOLD ≈ 47 ms after the press (`docs/design-calcs.md`). Re-run 2026-12-11; the other cases are unchanged.
 
 ## S2: H-bridge switching (`bridge.py`)
 

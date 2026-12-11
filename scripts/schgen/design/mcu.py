@@ -31,7 +31,7 @@ def pin_nets():
         "VBAT": "+3V3", "NRST": "NRST", "VREF+": "VDDA", "VDDA": "VDDA", "VDD": "+3V3", "RF1": "RF1",
         "VSSRF": "GND", "VDDRF": "+3V3", "OSC_OUT": "HSE_OUT", "OSC_IN": "HSE_IN", "AT0": None, "AT1": None,
         "VFBSMPS": "VFBSMPS", "VSSSMPS": "GND", "VLXSMPS": "SMPS_LX", "VDDSMPS": "+3V3", "VDDUSB": "+3V3",
-        "VSS": "GND", "PC14": None, "PC15": None,
+        "VSS": "GND", "PC15": None,
     }
     return {row["number"]: fixed[row["name"]] if row["name"] in fixed else by_name.get(row["name"])
             for row in package}
@@ -109,7 +109,7 @@ def build(project, values):
     sh.nets(hse, {"1": "HSE_IN", "3": "HSE_OUT", "2": "GND", "4": "GND"})
     sh.note(20.32, 165.1, [
         "HSE NX2016SA (as MB1355 X1): no external caps, load trimmed by HSETUNE (DS11929 Table 5 note 1).",
-        "No LSE (D-082): the RF wake-up clock is HSE / 1024 (AN5289 Rev 18 p. 47); PC14 / PC15 are free.",
+        "No LSE (D-082): the RF wake-up clock is HSE / 1024 (AN5289 Rev 18 p. 47); PC14 is BTN_SENSE (D-100), PC15 free.",
         "Firmware: RfWakeupClock::highSpeedExternal and a clock init without the LSE; no Stop modes with the radio on."])
 
     sh.box(15.24, 185.42, 152.4, 243.84, "Reset, boot and SPI1 clock termination")

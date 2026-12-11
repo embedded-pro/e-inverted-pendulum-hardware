@@ -47,7 +47,7 @@ e-psu-hardware pattern, D-033):
 | Sheet | Function | Key parts |
 |-------|----------|-----------|
 | `e-inverted-pendulum.kicad_sch` | Root: sheet descriptions, power flow, grounding | — |
-| `power_entry` | Battery input, fuse, power switch with soft start, TVS, VBAT sense | `AO4805`, `SMBJ15A`, XT30 |
+| `power_entry` | Battery input, fuse, power path with soft start, push button with MCU hold and NFC power-on (D-100), TVS, VBAT sense | `AO4805`, `SMBJ15A`, XT30 |
 | `logic_power` | 5V0 buck and 3V3 LDO | `TPS62933F`, `TLV75533P` |
 | `mcu` | MCU pin map, decoupling, SMPS, clocks, reset/boot, STDC14 debug | `STM32WB55RGV6` |
 | `rf` | 2.4 GHz path and printed antenna | `MLPF-WB55-01E3` |

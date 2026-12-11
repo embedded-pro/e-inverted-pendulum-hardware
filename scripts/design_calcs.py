@@ -122,7 +122,7 @@ def power_path():
     for vbat in (9.0, 13.5):
         vgs = vbat * r_pullup / (r_pullup + r_switch)
         record("Power path", f"V_GS at {vbat} V", f"-{vgs:.1f} V (AO4805 R_DS(on) <= 26 mOhm at -4.5 V; limit +/-20 V; "
-               "BZT52C15 clamps transients)", "100k gate-source / 100k to GND through the switch (S1)")
+               "BZT52C15 clamps transients)", "100k gate-source / 100k to GND through SW101 or Q102 (S1 models them as one switch; D-100)")
     plateau = 2.3
     i_gate = (12.6 - plateau) / r_switch - plateau / r_pullup
     slew = i_gate / c_miller
@@ -138,6 +138,79 @@ def power_path():
            "don't switch off while the motors are driven", "S1 regen cases: FET energy <= 7 mJ")
     record("Power path", "TVS", "SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (AO4805), 32 V (TPS62933)",
            "Littelfuse SMBJ p.2; must not sit before the reverse-polarity FETs")
+
+
+def power_button():
+    """D-100: SW101 push button + MCU hold (Q102) + NFC power-on (Q103 cascode on the M24SR64-Y GPO)."""
+    body_diode = 0.7  # ASSUMPTION: Q101's first body diode feeds PP_S until the pair turns on
+    r_gate, r_sense = (5.1e3, 5.1e3), (27e3, 10e3)
+    for vbat in (9.0, 12.6):
+        v = vbat - body_diode
+        i = v / sum(r_gate) + v / sum(r_sense)
+        record("Power button", f"SW101 current at {vbat} V", f"{i * 1e3:.2f} mA through the contacts at the press "
+               f"(PP_S = {v:.1f} V before Q101 turns on): >= 1 mA minimum (silver), <= 50 mA, <= 32 V",
+               "C&K KMR2 (KMR231NGLFS, C221679) electrical table: LFS = silver, NG = no ground pin; R108 / R109 5.1k + R110 / R111 27k / 10k")
+    vf_max, vth_max, vth_min = 0.715, 1.45, 0.65  # 1N4148WS VF at 1 mA; AO3400A V_GS(th)
+    v_btn = (9.0 - body_diode) / 2 - vf_max
+    v_mcu = 3.3 - 0.4 - vf_max
+    record("Power button", "hold gate (Q102)", f"from SW101: BTN_G = PP_S / 2 -> HOLD_G >= {v_btn:.2f} V at 9.0 V, "
+           f"<= {12.6 / 2:.1f} V at 12.6 V (V_GS max 12 V); from PWR_HOLD (PC11): >= {v_mcu:.2f} V; both > V_th max "
+           f"{vth_max} V; R107 100k holds Q102 off while PC11 floats in reset",
+           "AO3400A (C20917) V_GS(th) 0.65-1.45 V, V_GS +/-12 V; 1N4148WS (C2128) VF1 0.715 V at 1 mA; DS11929 V_OH >= "
+           "VDD - 0.4 V")
+    lo = 10e3 * 0.99 / (27e3 * 1.01 + 10e3 * 0.99)
+    hi = 10e3 * 1.01 / (27e3 * 0.99 + 10e3 * 1.01)
+    vih, vih_design, ft_off = 0.7 * 3.3, 0.49 * 3.3 + 0.26, 3.6
+    record("Power button", "BTN_SENSE (PC14)", f"27k / 10k: {lo:.4f}-{hi:.4f} with 1 % parts -> {9.0 * lo:.2f} V at 9.0 V, "
+           f"{12.6 * hi:.2f} V at 12.6 V; V_IH {vih:.2f} V (tested) reached above {vih / lo:.2f} V, {vih_design:.2f} V (by "
+           f"design) above {vih_design / lo:.2f} V; with VDD off the pin stays < {ft_off} V up to {ft_off / hi:.1f} V of "
+           "battery; no internal pull on PC14; input only (backup-domain pin)",
+           "DS11929 Rev 18 Table 72 (V_IH notes 1 / 2, V_IN < VDD + 3.6 V note 5, pulls off above VDD + 0.3 V note 7), "
+           "Table 16 note 1 (PC13-PC15 not current sources)")
+    tau = 27e3 * 10e3 / 37e3 * 100e-9
+    record("Power button", "debounce", f"(27k || 10k) x 100 nF = {tau * 1e3:.2f} ms RC; contact bounce <= 3 ms -> the "
+           "firmware debounces >= 5 ms", "KMR2 bounce time <= 3 ms")
+    ratio = 4.7 / 14.7
+    ratio_hi = 4.7 * 1.01 / (10 * 0.99 + 4.7 * 1.01)
+    gpo_max = 12.6 * ratio_hi - vth_min
+    record("NFC power-on", "cascode bias (Q103)", f"10M / 4.7M from PP_S: V_G = {ratio:.3f} x PP_S = {9.0 * ratio:.2f} V at "
+           f"9.0 V, {12.6 * ratio:.2f} V at 12.6 V (> V_th max {vth_max} V); NFC_GPO <= V_G - V_th min = {gpo_max:.2f} V "
+           "while off: < 3.6 V (PA2, VDD off) and < 6.5 V (GPO abs max)",
+           "AO3400A (C20917); DS11929 Table 72 note 5; M24SR64-Y DocID023790 Rev 20 Table 73")
+    for vbat in (9.0, 12.6):
+        i_gpo = (vbat - vf_max - 0.4) / 200e3
+        vgs = (vbat - vf_max - 0.4) / 2
+        record("NFC power-on", f"GPO sink at {vbat} V", f"~{i_gpo * 1e6:.0f} uA (R101 + R102 through D103 and Q103); Q101 V_GS "
+               f"~-{vgs:.2f} V until PWR_HOLD takes over (AO4805 V_th 1-3 V)",
+               "M24SR64-Y Table 77: V_OL 0.4 V at 1 mA, given for VCC 2.7-5.5 V only; GPO without VCC (RF field only, "
+               "Table 2, s2.7) is UNVERIFIED: bench test (D-100)")
+    record("NFC power-on", "D103 / D820", "D103 stops NFC_GPO (pulled up while on) reaching SW_ON through Q103's body diode; "
+           f"D820 stops the dead +3V3 holding NFC_GPO low while off; on: NFC_GPO high >= {3.3 - vf_max:.2f} V > V_IH "
+           f"{vih:.2f} V", "1N4148WS (C2128) VF1; DS11929 Table 72")
+    leak = {"Q101 (AO4805) I_DSS": 1.0, "Q102 (AO3400A) I_DSS": 1.0, "R112 + R113": 12.6 / 14.7, "M24SR GPO I_LO": 2.0,
+            "PA2 (FT, VDD off)": 0.2, "D820 I_R": 0.025}
+    total = sum(leak.values())
+    record("Power button", "off-state drain", f"<= {total:.1f} uA at 25 C, max values ("
+           + ", ".join(f"{k} {v:.2f}" for k, v in leak.items()) + " uA); HW-PWR-007 limit 10 uA",
+           "AO4805 (C3040596) I_DSS 1 uA at 30 V; AO3400A I_DSS 1 uA at 30 V (5 uA at 55 C); M24SR64-Y Table 77 I_LO; "
+           "DS11929 Table 72 (FT_xx above VDD + 1 V); 1N4148WS I_R2 25 nA at 20 V")
+    leak_sw_on = {25: (1.0 + 2.2) * 1e-6, 55: (5.0 + 2.2) * 1e-6}  # Q102 I_DSS + the cascode path's sinks
+    record("Power button", "leakage on Q101's gate", f"SW_ON's leakage through R101 100k: -{leak_sw_on[25] * 100e3:.2f} V "
+           f"at 25 C, -{leak_sw_on[55] * 100e3:.2f} V at 55 C (Q102 5 uA) < |V_th,min| 1.0 V: Q101 stays off",
+           "AO3400A I_DSS (C20917); AO4805 V_th 1-3 V (C3040596)")
+    s1 = json.loads((ROOT / "simulation" / "results" / "s1_power_entry.json").read_text(encoding="utf-8"))
+    t_on = max(s1["current"]["results"][k]["t_vbat_90_ms"] for k in ("switch_on_new", "switch_on_aged", "switch_on_low"))
+    tss = 47e-9 * 0.8 / 5.5e-6 * 1e3
+    t_total = t_on + tss + 0.55 + 0.4 + 5.0
+    tau_off = 100e3 * (1e-6 + 47e-9)
+    vgs = [abs(s1["current"]["results"][k]["vgs_min_V"]) for k in ("switch_on_low", "switch_on_new")]
+    t_hold = [tau_off * math.log(v / 3.0) * 1e3 for v in vgs]
+    record("Power button", "press time", f"VBAT at 90 % {t_on:.1f} ms after the press (worst of 12.6 V new / aged, 9.8 V aged) "
+           f"+ t_SS {tss:.1f} ms + LDO 0.55 ms + reset 0.4 ms + firmware 5 ms = {t_total:.0f} ms: hold SW101 >= 100 ms; "
+           f"if the MCU never holds, Q101's |V_GS| falls below 3 V {t_hold[0]:.0f}-{t_hold[1]:.0f} ms after the release "
+           f"(tau {tau_off * 1e3:.0f} ms from -{vgs[0]:.2f} / -{vgs[1]:.2f} V)",
+           "S1 (simulation/power_entry.py, switch_on_*); TPS62933 Eq. 6; TLV75533P t_STR 550 us; DS11929 Table 35 "
+           "t_RSTTEMPO 400 us; firmware 5 ms ASSUMPTION")
 
 
 def drive():
@@ -205,6 +278,7 @@ def main():
     lse()
     vbat_divider()
     power_path()
+    power_button()
     drive()
     interfaces()
     values["vdda_ferrite"] = {"lcsc": "C80165"}

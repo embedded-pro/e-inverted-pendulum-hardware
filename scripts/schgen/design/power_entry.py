@@ -1,6 +1,8 @@
-"""Sheet 1: battery input, fuse, back-to-back P-FET switch with soft start (D-011, D-021), TVS, VBAT sense.
+"""Sheet 1: battery input, fuse, back-to-back P-FET switch with soft start (D-011, D-021), TVS, VBAT sense, and the
+push button that turns the board on, the MCU's hold and the NFC power-on (D-100).
 
-Sources: docs/design-calcs.md (Power path, VBAT sense); Littelfuse SMBJ p.2; AO4805 datasheet p.1-2; S1.
+Sources: docs/design-calcs.md (Power path, Power button, VBAT sense); Littelfuse SMBJ p.2; AO4805 datasheet p.1-2; S1;
+C&K KMR2 (KMR231NGLFS, C221679; datasheet as C99271); AOS AO3400A (C20917); 1N4148WS (C2128); M24SR64-Y DocID023790 Rev 20.
 """
 
 from parts import C, R, active, test_points
@@ -12,10 +14,10 @@ SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 
 def build(project, values):
     sh = Sheet(project, 1, "power_entry", "Battery input and protection")
-    sh.desc = ["XT30 3S LiPo input, 4 A fuse", "AO4805 back-to-back P-FET switch:", "reverse polarity, soft start, SW101",
-               "SMBJ15A clamp, VBAT sense divider"]
+    sh.desc = ["XT30 3S LiPo input, 4 A fuse", "AO4805 back-to-back P-FET switch:", "reverse polarity, soft start",
+               "SMBJ15A clamp, VBAT sense divider", "SW101 push button + MCU hold, NFC power-on (D-100)"]
 
-    sh.box(15.24, 20.32, 182.88, 129.54, "Input, fuse and power switch (D-011, D-021)")
+    sh.box(15.24, 20.32, 182.88, 129.54, "Input, fuse and power path (D-011, D-021)")
     j = sh.part("Connector_Generic:Conn_01x02", "J101", "XT30 battery", (25.4, 50.8), mirror="y",
                 fp="e-inverted-pendulum:AMASS_XT30UPB-F_1x02_P5.00mm_Vertical", lcsc="C108769",
                 mpn="XT30UPB-F30.G.Y", Purpose="3S LiPo input, pad 1 = +")
@@ -28,17 +30,14 @@ def build(project, values):
                 purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load")
     qa.fpos = (-3.81, -10.16, "left")
     qb.fpos = (-3.81, -10.16, "left")
-    r101 = R(sh, "R101", "100k", 73.66, 58.42, "PP_G", "PP_S", rot=180, purpose="gate off when the switch is open")
+    r101 = R(sh, "R101", "100k", 73.66, 58.42, "PP_G", "PP_S", rot=180, purpose="gate off while SW_ON is released")
     d101 = active(sh, "D101", "BZT52C15", "Device:D_Zener", "Diode_SMD:D_SOD-123", 83.82, 58.42, 270,
                   purpose="V_GS clamp 13.8-15.6 V < 20 V")
     sh.nets(d101, {"1": "PP_S", "2": "PP_G"})
     c102 = C(sh, "C102", "1u_0603_50V_X5R", 99.06, 58.42, "PP_G", "PP_S", rot=180,
              purpose="holds V_GS ~ -0.5 V on hot plug with the switch off (S1)")
     r102 = R(sh, "R102", "100k", 68.58, 73.66, "PP_G", "SW_ON",
-             purpose="switch on: V_GS = -VBAT/2 (-4.5 V at 9 V); 0.08 mA Miller current (S1)")
-    sw = active(sh, "SW101", "SS-12D10L5", "Switch:SW_SPDT", "e-inverted-pendulum:SW_Slide_SPDT_SS-12D10L5_P4.70mm",
-                83.82, 85.09, purpose="power switch (gate current only)")
-    sh.nc(sw["3"])
+             purpose="SW_ON low: V_GS = -VBAT/2 (-4.5 V at 9 V); 0.08 mA Miller current (S1)")
     r103 = R(sh, "R103", "1k", 129.54, 66.04, "PP_G", "PP_SS", rot=90, purpose="Miller soft start series R")
     c101 = C(sh, "C101", "47n_0603_50V_X7R", 137.16, 58.42, "PP_SS", "VBAT", rot=180,
              purpose="Miller soft start: ~1.7 V/ms, ~0.7 A inrush (S1)")
@@ -52,18 +51,18 @@ def build(project, values):
     sh.link(qa["8"], qa["7"], "BAT_F")
     sh.rail("PP_S", 50.8, [qa["1"], r101["2"], d101["1"], c102["2"], qb["3"]])
     sh.rail("PP_G", 66.04, [qa["2"], r101["1"], r102["1"], d101["2"], c102["1"], qb["4"], r103["1"]])
-    sh.link(r102["2"], sw["2"], "SW_ON")
+    sh.net(r102["2"], "SW_ON")
     sh.link(r103["2"], c101["1"], "PP_SS")
     sh.link(qb["6"], qb["5"], "VBAT")
     sh.rail("VBAT", 50.8, [qb["5"], c101["2"], d102["1"], fv["1"]], tap=(172.72, (0, -1)))
     sh.path("GND", [j["2"], (33.02, 53.34), (33.02, 99.06)])
-    sh.path("GND", [sw["1"], (96.52, 82.55), (96.52, 99.06)])
-    sh.rail("GND", 99.06, [(33.02, 99.06), (96.52, 99.06), d102["2"], fg["1"]], tap=(172.72, (0, 1)))
+    sh.rail("GND", 99.06, [(33.02, 99.06), d102["2"], fg["1"]], tap=(172.72, (0, 1)))
     sh.note(20.32, 104.14, [
         "J101 XT30: 3S LiPo, 9.0-12.6 V, pad 1 = +.  F101 4 A fast, 300 A at 24 V breaking capacity.",
         "Q101 AO4805 (D-011): FET A (drain to the battery) blocks a reversed pack; FET B switches the load.",
-        "SW101 on: R102 pulls PP_G low, V_GS = -VBAT/2 (-4.5 V at 9.0 V, -6.8 V at 13.5 V); D101 keeps |V_GS| < 20 V.",
-        "SW101 off: R101 holds the gates off; C102 limits the hot-plug V_GS step to -0.57 V (< |V_th| 1.0 V) (S1).",
+        "SW_ON low (Q102 or the NFC power-on, box right): R102 pulls PP_G low, V_GS = -VBAT/2 (-4.5 V at 9.0 V,",
+        "-6.8 V at 13.5 V); D101 keeps |V_GS| < 20 V.  SW_ON released: R101 holds the gates off; C102 limits the",
+        "hot-plug V_GS step to -0.57 V (< |V_th| 1.0 V) (S1).",
         "Soft start (D-021): R103 + C101 Miller integrator, ~1.7 V/ms, inrush ~0.7 A for ~7 ms (S1); turn-off tau 105 ms.",
         "D102 SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (AO4805) and 32 V (TPS62933).",
         "It must never sit before the FETs: a reversed pack would forward-bias it through the fuse."])
@@ -84,7 +83,76 @@ def build(project, values):
         "+/-1.57 % ratio error with 1 % parts:",
         "calibrate per board against VREFINT."])
 
+    power_button(sh)
+
     sh.box(15.24, 134.62, 182.88, 175.26, "Test points")
-    test_points(sh, 30.48, 162.56, [("TP101", "VBAT"), ("TP102", "BAT_F"), ("TP103", "PP_G"),
-                                    ("TP104", "VBAT_SENSE"), ("TP105", "GND")], pitch=25.4)
+    test_points(sh, 25.4, 162.56, [("TP101", "VBAT"), ("TP102", "BAT_F"), ("TP103", "PP_G"), ("TP104", "VBAT_SENSE"),
+                                   ("TP106", "SW_ON"), ("TP107", "PWR_HOLD"), ("TP108", "BTN_SENSE"),
+                                   ("TP109", "NFC_ON_G"), ("TP105", "GND")], pitch=17.78)
     return sh
+
+
+def power_button(sh):
+    """SW101 turns the board on, PC11 (PWR_HOLD) keeps it on, an NFC session can turn it on (D-100)."""
+    sh.box(187.96, 134.62, 406.4, 248.92, "Power button, MCU hold and NFC power-on (D-100)")
+    btn = active(sh, "SW101", "KMR231NGLFS", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2",
+                 205.74, 154.94, purpose="power button: 32 V, 1-50 mA contacts (KMR2 silver: 1 mA minimum)")
+    btn.fpos = (-5.08, -10.16, "left")
+    r110 = R(sh, "R110", "27k", 220.98, 158.75, "BTN_V", "BTN_SENSE", purpose="button sense top: 0.270 x VBAT")
+    r111 = R(sh, "R111", "10k", 220.98, 170.18, "BTN_SENSE", "GND", purpose="button sense bottom")
+    c104 = C(sh, "C104", "100n_0603_50V_X7R", 231.14, 170.18, "BTN_SENSE", "GND",
+             purpose="debounce, tau 0.73 ms with 27k || 10k")
+    r108 = R(sh, "R108", "5.1k", 246.38, 158.75, "BTN_V", "BTN_G",
+             purpose="button gate divider top: VBAT / 2; with R110 / R111 >= 1.1 mA through the contacts at 9 V")
+    r109 = R(sh, "R109", "5.1k", 246.38, 170.18, "BTN_G", "GND", purpose="button gate divider bottom")
+    d104 = active(sh, "D104", "1N4148WS", "Diode:1N4148WS", "Diode_SMD:D_SOD-323", 261.62, 149.86, 180,
+                  purpose="PWR_HOLD into the hold gate; blocks BTN_G (up to 6.3 V) from PC11")
+    d105 = active(sh, "D105", "1N4148WS", "Diode:1N4148WS", "Diode_SMD:D_SOD-323", 261.62, 165.1, 180,
+                  purpose="button into the hold gate; blocks PWR_HOLD")
+    r107 = R(sh, "R107", "100k", 269.24, 175.26, "HOLD_G", "GND",
+             purpose="hold gate pull-down: a reset or an unpowered MCU releases the board")
+    q102 = active(sh, "Q102", "AO3400A", "Transistor_FET:AO3400A", "Package_TO_SOT_SMD:SOT-23", 281.94, 165.1,
+                  purpose="hold switch: pulls SW_ON low (V_th 0.65-1.45 V, I_DSS <= 1 uA at 30 V)")
+    r115 = R(sh, "R115", "0", 294.64, 158.75, "SW_ON", "GND", dnp=True,
+             purpose="not fitted: fit for always on (SW_ON tied low, as a closed switch)")
+    r114 = R(sh, "R114", "0", 307.34, 152.4, "SW_ON", "NFC_ON_A", rot=90,
+             purpose="NFC power-on link: take it off if the tag's GPO can't do this from the field alone")
+    d103 = active(sh, "D103", "1N4148WS", "Diode:1N4148WS", "Diode_SMD:D_SOD-323", 322.58, 152.4, 180,
+                  purpose="NFC power-on: blocks NFC_GPO from SW_ON while the hold is on")
+    q103 = active(sh, "Q103", "AO3400A", "Transistor_FET:AO3400A", "Package_TO_SOT_SMD:SOT-23", 330.2, 172.72,
+                  purpose="cascode: GPO pulls its source low and SW_ON follows; keeps NFC_GPO <= 3.4 V")
+    r112 = R(sh, "R112", "10M", 314.96, 166.37, "PP_S", "NFC_ON_G", purpose="cascode gate bias top: 0.320 x VBAT")
+    r113 = R(sh, "R113", "4.7M", 314.96, 177.8, "NFC_ON_G", "GND", purpose="cascode gate bias bottom")
+
+    sh.rail("PP_S", 154.94, [btn["1"]], label="left", ext=5.08)
+    sh.rail("BTN_V", 154.94, [btn["2"], r110["1"], r108["1"]])
+    sh.rail("BTN_SENSE", 165.1, [r110["2"], r111["1"], c104["1"]], label="left", ext=5.08)
+    sh.rail("BTN_G", 165.1, [r108["2"], r109["1"], d105["2"]])
+    sh.rail("GND", 177.8, [r111["2"], c104["2"], r109["2"]], tap=(238.76, (0, 1)))
+    sh.rail("PWR_HOLD", 149.86, [d104["2"]], label="left", ext=5.08)
+    sh.vrail("HOLD_G", 269.24, [d104["1"], d105["1"], q102["1"], r107["1"]])
+    sh.net(r107["2"], "GND")
+    sh.net(q102["2"], "GND")
+    sh.rail("SW_ON", 147.32, [q102["3"], r115["1"], r114["1"]], label="left", ext=5.08)
+    sh.net(r115["2"], "GND")
+    sh.link(r114["2"], d103["2"], "NFC_ON_A")
+    sh.path("NFC_ON_D", [d103["1"], (332.74, 152.4), q103["3"]])
+    sh.rail("NFC_ON_G", 172.72, [r112["2"], r113["1"], q103["1"]])
+    sh.net(r112["1"], "PP_S")
+    sh.net(r113["2"], "GND")
+    sh.rail("NFC_GPO", 182.88, [q103["2"]], label="right", ext=7.62)
+    sh.note(193.04, 190.5, [
+        "On: SW101 drives BTN_G = VBAT / 2 into Q102 (D105), SW_ON goes low and Q101 turns on with the soft start.",
+        "The MCU sets PWR_HOLD (PC11) first thing after reset; Q102 then holds SW_ON low (D104) once the button is let go.",
+        "Off: the firmware drops PWR_HOLD (long press, low battery); R107 releases the gate, R101 turns Q101 off (tau 105 ms).",
+        "A reset releases PWR_HOLD too: the 105 ms turn-off rides through a normal reset, not a long hold in reset.",
+        "Button: BTN_SENSE = 0.270 x VBAT, 2.40-3.46 V over 9.0-12.6 V with 1 % parts (V_IH 2.31 V; < 3.6 V with VDD",
+        "off up to 13.1 V: DS11929 Table 72); PC14, EXTI14.  The contacts carry 1.0-1.5 mA (KMR2 silver: >= 1 mA).",
+        "NFC power-on: an RF session drives the M24SR64-Y's GPO low (Session open, DocID023790 s2.7.1); with +3V3 off",
+        "the tag runs from the phone's field (Table 2).  Q103's source follows GPO, SW_ON follows through D103 and R114.",
+        "R112 / R113 bias its gate at 0.320 x VBAT (2.9-4.0 V): NFC_GPO stays <= 3.43 V (GPO 6.5 V, PA2 3.6 V, VDD off).",
+        "UNVERIFIED: the datasheet gives GPO's V_OL only with VCC 2.7-5.5 V.  If the tag can't pull GPO low from the",
+        "field alone, or the board turns itself on, take R114 off: the button and the hold still work.",
+        "R115 (not fitted): fit to tie SW_ON low, always on as a closed switch.  D820 / R811 on the UI sheet: GPO's",
+        "pull-up through a diode so the dead +3V3 can't pull NFC_GPO low; fit R811 to restore ST's direct pull-up.",
+        "Off-state drain <= 5.1 uA at 25 C (docs/design-calcs.md; HW-PWR-007 <= 10 uA).  Press >= 100 ms (S1: VBAT up in 34 ms)."])

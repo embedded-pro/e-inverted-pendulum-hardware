@@ -272,6 +272,13 @@
     "mpn": "0603WAF1003T5E",
     "stock": 14708543
   },
+  "R_10M_0603": {
+    "description": "-55\u2103~+155\u2103 100mW 10M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+    "lcsc": "C7250",
+    "library": "basic",
+    "mpn": "0603WAF1005T5E",
+    "stock": 552002
+  },
   "R_10k_0603": {
     "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
     "lcsc": "C25804",
@@ -439,6 +446,13 @@
     "library": "basic",
     "mpn": "0603WAF3902T5E",
     "stock": 605542
+  },
+  "R_4.7M_0603": {
+    "description": "-55\u2103~+155\u2103 100mW 4.7M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+    "lcsc": "C23163",
+    "library": "extended",
+    "mpn": "0603WAF4704T5E",
+    "stock": 139302
   },
   "R_4.7k_0603": {
     "description": "-55\u2103~+155\u2103 100mW 4.7k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",

@@ -37,7 +37,8 @@ ROOT_NOTES = [
      "motors through external half-bridges, MPU-6500 IMU, 3S LiPo. Firmware: github.com/embedded-pro/e-inverted-pendulum",
      30.48, 38.1, 1.5, False),
     ("Power flow:  3S LiPo (9.0-12.6 V) -> XT30 J101 -> 4 A fuse F101 -> back-to-back P-FET switch Q101 (reverse polarity,\n"
-     "soft start, SW101) -> VBAT -> SMBJ15A clamp -> DRV8711 + four CSD88537ND half-bridges -> MG310 motors\n"
+     "soft start; on by push button SW101 or an NFC session, held by the MCU on PC11, D-100) -> VBAT -> SMBJ15A clamp\n"
+     "-> DRV8711 + four CSD88537ND half-bridges -> MG310 motors\n"
      "VBAT -> TPS62933F buck -> +5V (encoders, RGB LEDs, LDO) -> TLV75533P LDO -> +3V3 (MCU, IMU, flash, I2C devices)\n"
      "MCU core: +3V3 -> internal SMPS (L301 + L302) -> VFBSMPS;  VDDA through ferrite FB301",
      30.48, 190.5, 1.5, False),

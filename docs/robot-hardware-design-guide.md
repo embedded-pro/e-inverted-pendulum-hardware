@@ -120,7 +120,7 @@ Gates and their criteria are in `docs/plan.md`; the user signs off each one. Thi
   - At $V_{bat,min}$ the gate drive must reach the $R_{DS(on)}$ specification point.
   - At $V_{abs}$ it must stay inside $V_{GS}$ abs max, with a gate-source Zener as the transient backstop.
   - E.g. a 100 k/100 k divider gives −4.5 V at 9.0 V (AO4805 ≤ 26 mΩ at −4.5 V) and −6.8 V at 13.5 V against ±20 V (`docs/design-calcs.md`).
-- **Switch the gate, not the current.** A slide switch on the gate line needs no contact rating for motor current (e.g. SW101).
+- **Switch the gate, not the current.** A switch or button on the gate line needs no contact rating for motor current (e.g. SW101, a push button with an MCU hold since D-100); a small contact needs its minimum wetting current (KMR2 silver: 1 mA).
 - **Off-state drain** = FET $I_{DSS}$ + Zener $I_R$ + everything ahead of the switch. Compare it with the budget (e.g. ≤ 1.1 µA vs 10 µA, `docs/checklists/phase1.md`, HW-PWR-007).
 
 ### 2.3 Soft start and hot plug

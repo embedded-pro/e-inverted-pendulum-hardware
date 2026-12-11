@@ -217,6 +217,8 @@ The limit is 1 %.
   - SW101's plate on the board: −0.003 %. At the top of its body: −0.002 %. With steel's surface resistance: −0.002 %
     and +0.002 Ω.
   - The battery's foil 0.1 mm under B.Cu, not 1.0 mm: −0.003 %. The battery's edge is 17.7 mm from the coil.
+- **Since D-100 SW101 is a KMR2 push button, not the slide switch: the SW101 cases above and below are a record of the
+  slide switch. The button's spot is the owner's; re-run `scripts/nfc_field.py` once it is placed.**
 - **SW101's steel shell as a magnetic body can only raise L.**
   - Upper bound: ΔL ≤ µ0 (V / N) (H / I)², with the body's volume V, its smallest demagnetising factor N (Aharoni,
     J. Appl. Phys. 83(6), 1998) and the coil's largest field H in the body.

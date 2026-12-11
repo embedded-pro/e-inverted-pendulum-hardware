@@ -26,11 +26,13 @@ power,Dual P-MOSFET power path,AO4805,C3040596,1,D-011
 power,TVS 15 V,SMBJ15A,C83846,1,HW-PWR-004
 power,Zener 15 V gate clamp,BZT52C15,C2104,1,
 power,Fuse 4 A 1206 (300 A @ 24 V breaking),1206FA-4A,C2937379,1,
+power,Power push button (SPST 32 V 50 mA; silver: 1 mA minimum; no ground pin: 4 pads),KMR231NGLFS,C221679,1,D-100; SW101 soft latch
+power,N-MOSFET 30 V SOT-23 (hold switch; NFC power-on cascode),AO3400A,C20917,2,D-100; Q102 / Q103
+power,Switching diode SOD-323,1N4148WS,C2128,4,D-100; D103-D105 and D820 (GPO pull-up)
 connector,Battery XT30 female PCB,XT30UPB-F,C108769,1,
 connector,Motor + encoder 6-pin PH side entry,S6B-PH-K-S(LF)(SN),C157920,2,MG310 pinout 1 M- 2 VCC 3 A 4 B 5 GND 6 M+ (D-028); confirm against the cable
 connector,Debug STDC14,FTSH-107-01-L-DV-K,C5307809,1,D-009; Samtec SMT land pattern FTSH-1XX-XX-XXX-DV-XXX rev G (D-068)
 connector,Qwiic I2C,SM04B-SRSS-TB(LF)(SN),C160404,1,
-ui,Power slide switch (gate control only),SS-12D10L5,C319012,1,
 ui,LED green 0603,KT-0603G,C12624,1,status LED (PB0)
 ui,Addressable RGB LED 2020 (WS2812B protocol),WS2812B-2020-V6,C52917434,18,D-035 and D-081; chain on +5V in two 3 x 3 eyes
 ui,Single buffer 5 V TTL-input (LED data level shift),SN74AHCT1G125DBVR,C7484,1,D-035; PA7 -> LED chain

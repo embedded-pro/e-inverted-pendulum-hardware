@@ -14,9 +14,10 @@
         "vgs_min_V": -11.4184813,
         "vgs_max_V": -0.001233999999998403,
         "fet2_peak_power_W": 11.5181270558046,
-        "fet2_energy_mJ": 18.688742988431212,
-        "i2t_A2s": 0.019648096193242398,
-        "tvs_peak_A": 4.6039765e-06
+        "fet2_energy_mJ": 18.68874298843121,
+        "i2t_A2s": 0.019648096193242395,
+        "tvs_peak_A": 4.6039765e-06,
+        "t_vbat_90_ms": 2.752304
       },
       "switch_on_aged": {
         "i_peak_A": 1.4955437,
@@ -26,9 +27,23 @@
         "vgs_min_V": -11.388242199999999,
         "vgs_max_V": -0.0012340000000001794,
         "fet2_peak_power_W": 11.116933218551578,
-        "fet2_energy_mJ": 18.383833229090367,
-        "i2t_A2s": 0.019651248593763392,
-        "tvs_peak_A": 4.4100391e-06
+        "fet2_energy_mJ": 18.383833229090357,
+        "i2t_A2s": 0.019651248593763396,
+        "tvs_peak_A": 4.4100391e-06,
+        "t_vbat_90_ms": 2.8020472
+      },
+      "switch_on_low": {
+        "i_peak_A": 1.0236019,
+        "vbat_end_V": 9.6979727,
+        "vbat_peak_V": 9.6979727,
+        "rise_10_90_ms": 2.364,
+        "vgs_min_V": -8.82272063,
+        "vgs_max_V": -0.0009548000000005885,
+        "fet2_peak_power_W": 6.309081373329923,
+        "fet2_energy_mJ": 11.137997111580601,
+        "i2t_A2s": 0.02808469145319305,
+        "tvs_peak_A": 3.3772783e-06,
+        "t_vbat_90_ms": 3.0293268999999996
       },
       "hot_plug_switch_on": {
         "i_peak_A": 44.592982,
@@ -38,8 +53,8 @@
         "vgs_min_V": -11.418481499999999,
         "vgs_max_V": -1.0658612999999998e-13,
         "fet2_peak_power_W": 188.72232198991432,
-        "fet2_energy_mJ": 6.5658178730568615,
-        "i2t_A2s": 0.06678813389162502,
+        "fet2_energy_mJ": 6.565817873056861,
+        "i2t_A2s": 0.066788133891625,
         "tvs_peak_A": 0.0013723352
       },
       "hot_plug_switch_off": {
@@ -50,7 +65,7 @@
         "vgs_min_V": -4.0092584,
         "vgs_max_V": 4.528999999997803e-12,
         "fet2_peak_power_W": 192.35389965746282,
-        "fet2_energy_mJ": 28.32892853072701,
+        "fet2_energy_mJ": 28.328928530727005,
         "i2t_A2s": 0.0450523081995048,
         "tvs_peak_A": 0.0013390538
       },
@@ -62,8 +77,8 @@
         "vgs_min_V": -0.6527143599999999,
         "vgs_max_V": 8.303040000000013e-05,
         "fet2_peak_power_W": 0.005970406398619994,
-        "fet2_energy_mJ": 3.0564008069195307e-06,
-        "i2t_A2s": 2.8234991235246012e-11,
+        "fet2_energy_mJ": 3.0564008069195303e-06,
+        "i2t_A2s": 2.8234991235246002e-11,
         "tvs_peak_A": 7.0674356e-07,
         "vbat_min_V": -0.00020596107
       },
@@ -76,7 +91,7 @@
         "vgs_max_V": 4.5699999999995744e-05,
         "fet2_peak_power_W": 0.005888688229665929,
         "fet2_energy_mJ": 3.066947861687393e-06,
-        "i2t_A2s": 2.817781800431154e-11,
+        "i2t_A2s": 2.8177818004311544e-11,
         "tvs_peak_A": 7.016644e-07,
         "vbat_min_V": -0.00020971065
       },
@@ -89,11 +104,11 @@
         "vgs_max_V": -0.016799999999999926,
         "fet2_peak_power_W": 1.5408129567087618,
         "fet2_energy_mJ": 112.79061052476827,
-        "i2t_A2s": 6.251801658805932,
+        "i2t_A2s": 6.25180165880593,
         "tvs_peak_A": 0.00024691196,
         "emf_V": 0.0,
         "vbat_peak_after_off_V": 12.805724,
-        "fet2_energy_after_off_mJ": 29.7707670940375
+        "fet2_energy_after_off_mJ": 29.770767094037502
       },
       "regen_pushed_20V_emf": {
         "i_peak_A": 2.6685085,
@@ -103,16 +118,17 @@
         "vgs_min_V": -11.7160838,
         "vgs_max_V": -0.007702999999999349,
         "fet2_peak_power_W": 0.4930033305103989,
-        "fet2_energy_mJ": 21.349626698178422,
+        "fet2_energy_mJ": 21.349626698178426,
         "i2t_A2s": 1.3202576879310919,
         "tvs_peak_A": 0.20063507,
         "emf_V": 20.0,
         "vbat_peak_after_off_V": 17.791294,
-        "fet2_energy_after_off_mJ": 7.6834028182502
+        "fet2_energy_after_off_mJ": 7.683402818250198
       }
     },
     "checks": {
       "inrush_switch_on_below_4A": true,
+      "switch_on_vbat_90_within_50ms": true,
       "hot_plug_switch_on_below_10A": false,
       "hot_plug_switch_off_vbat_stays_below_1V": false,
       "inrush_i2t_below_fuse_melt": true,
@@ -131,9 +147,10 @@
         "vgs_min_V": -5.5295436,
         "vgs_max_V": -0.0012329999999991514,
         "fet2_peak_power_W": 3.174400345875374,
-        "fet2_energy_mJ": 21.95725062009156,
+        "fet2_energy_mJ": 21.957250620091564,
         "i2t_A2s": 0.014561227989216795,
-        "tvs_peak_A": 1.0475595e-06
+        "tvs_peak_A": 1.0475595e-06,
+        "t_vbat_90_ms": 27.700294
       },
       "switch_on_aged": {
         "i_peak_A": 0.80758998,
@@ -143,9 +160,23 @@
         "vgs_min_V": -5.5152196,
         "vgs_max_V": -0.0012329999999991514,
         "fet2_peak_power_W": 3.146453307314268,
-        "fet2_energy_mJ": 21.80786915486964,
-        "i2t_A2s": 0.014606900289883349,
-        "tvs_peak_A": 1.0417293e-06
+        "fet2_energy_mJ": 21.807869154869646,
+        "i2t_A2s": 0.014606900289883346,
+        "tvs_peak_A": 1.0417293e-06,
+        "t_vbat_90_ms": 27.752686999999998
+      },
+      "switch_on_low": {
+        "i_peak_A": 0.6046792,
+        "vbat_end_V": 9.6858593,
+        "vbat_peak_V": 9.6858593,
+        "rise_10_90_ms": 7.5710000000000015,
+        "vgs_min_V": -4.2582504,
+        "vgs_max_V": -0.0009546999999994199,
+        "fet2_peak_power_W": 1.593391127742425,
+        "fet2_energy_mJ": 12.524819328822336,
+        "i2t_A2s": 0.01974328654079511,
+        "tvs_peak_A": 7.4220883e-07,
+        "t_vbat_90_ms": 34.395821
       },
       "hot_plug_switch_on": {
         "i_peak_A": 0.81145728,
@@ -156,7 +187,7 @@
         "vgs_max_V": -4.822812499999999e-12,
         "fet2_peak_power_W": 3.173566879408302,
         "fet2_energy_mJ": 21.96566012429672,
-        "i2t_A2s": 0.015241222454698434,
+        "i2t_A2s": 0.015241222454698436,
         "tvs_peak_A": 1.0472338e-06
       },
       "hot_plug_switch_off": {
@@ -167,8 +198,8 @@
         "vgs_min_V": -0.5448850000000007,
         "vgs_max_V": 4.529000000004421e-12,
         "fet2_peak_power_W": 0.18472259318542433,
-        "fet2_energy_mJ": 0.011678951972056508,
-        "i2t_A2s": 3.4129356470083175e-09,
+        "fet2_energy_mJ": 0.01167895197205651,
+        "i2t_A2s": 3.4129356470083188e-09,
         "tvs_peak_A": 9.6828663e-07
       },
       "reverse_switch_on": {
@@ -179,8 +210,8 @@
         "vgs_min_V": -0.0019390999999999714,
         "vgs_max_V": 8.499999999689312e-08,
         "fet2_peak_power_W": 0.00635935232612897,
-        "fet2_energy_mJ": 3.1978443884637855e-06,
-        "i2t_A2s": 2.9307276994403954e-11,
+        "fet2_energy_mJ": 3.1978443884637863e-06,
+        "i2t_A2s": 2.930727699440396e-11,
         "tvs_peak_A": 7.5237204e-07,
         "vbat_min_V": -0.00021462805
       },
@@ -220,8 +251,8 @@
         "vgs_min_V": -6.450383099999999,
         "vgs_max_V": -0.5893090000000001,
         "fet2_peak_power_W": 0.5008683694199996,
-        "fet2_energy_mJ": 49.142931301142156,
-        "i2t_A2s": 1.8215662794085805,
+        "fet2_energy_mJ": 49.14293130114216,
+        "i2t_A2s": 1.8215662794085803,
         "tvs_peak_A": 0.20063489,
         "emf_V": 20.0,
         "vbat_peak_after_off_V": 17.791294,
@@ -230,6 +261,7 @@
     },
     "checks": {
       "inrush_switch_on_below_4A": true,
+      "switch_on_vbat_90_within_50ms": true,
       "hot_plug_switch_on_below_10A": true,
       "hot_plug_switch_off_vbat_stays_below_1V": true,
       "inrush_i2t_below_fuse_melt": true,

@@ -30,3 +30,5 @@ I2C3_SDA,PC1,af,I2C3_SDA,,QWIIC_SDA,"new; Qwiic expansion, EEPROM and NFC tag; P
 BOOT0,PH3,boot,BOOT0,,BOOT0,10k pull-down + test pad
 NFC_GPO,PA2,exti,EXTI2,,NFC_GPO,"new; M24SR64-Y GPO (open drain, 20k pull-up to 3V3 as MB1163 R8), D-039"
 NFC_RF_DISABLE,PC13,gpio_out,GPIO,,NFC_RF_DIS,"new; M24SR64-Y RF disable (high = RF off; 30k pull-down as MB1163 R9), D-039; PC13 since D-087: a static level, within DS11929 Rev 18 Table 16 note 1 (2 MHz, 30 pF, no current source)"
+PWR_HOLD,PC11,gpio_out,GPIO,,PWR_HOLD,"new (D-100); high keeps the board on (D104 into Q102); set it first thing after reset; R107 100k at the gate releases the board while the MCU is in reset or unpowered"
+BUTTON,PC14,exti,EXTI14,,BTN_SENSE,"new (D-100); high while SW101 is pressed: 27k / 10k from the button, 2.40-3.46 V; input only (DS11929 Rev 18 Table 16 note 1); FT, 4.0 V max with VDD off (Table 18)"

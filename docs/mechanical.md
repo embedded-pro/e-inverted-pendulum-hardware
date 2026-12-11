@@ -168,3 +168,6 @@ Result (S0, `simulation/results/sizing_summary.json`):
    **r2 since D-078:** SW101 is at the right edge, turned 180°, pins at x +36.5, z 79.0 / 83.7 / 88.4. Its tails stay
    above the battery. Read "right side" for the fall. Its pins are 4.86 mm from the NFC coil's outer turn
    (`docs/nfc.md` open item 12).
+   **Since D-100:** SW101 is a C&K KMR231NGLFS SMD push button (KMR2, 1.9 mm high), not the slide switch: no lever and no
+   tails above the battery. The PCB isn't synced yet; its spot, and the hole or plunger a cover needs over it, are the
+   owner's.

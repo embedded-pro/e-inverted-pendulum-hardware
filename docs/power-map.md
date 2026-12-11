@@ -31,6 +31,7 @@ figure, same 25 µm plating: **ASSUMPTION**). The vias already on r2's PWR_4.2A,
 | SENSE_A, SENSE_B (LS sources → Rsense) | hot-loop member | 0.5 A / 2.0 A | < 0.1 V | TI's GND_A / GND_B pours; the current flows straight through R509/R512 (D-040) | `PWR_2A` |
 | A1HS … B2LS (8 nets), PP_G | gate drive | mA / ~100 mA pulses | VBAT + 12 V | TI's gate traces, straight from the DRV8711 (no series R, D-040); PP_G 0.3 mm | `SIGNAL` |
 | DRV_xISENP/N | sense / Kelvin | µA | < 0.1 V | TI's net ties at the shunt pads (NT501 / NT502 SENSE side, NT503 / NT504 GND side, on B.Cu, D-040) | `SENSE` |
+| SW_ON, BTN_V, BTN_G, HOLD_G, BTN_SENSE, PWR_HOLD, NFC_ON_A / D / G, NFC_GPO_PU (D-100) | on/off control, high impedance | ≤ 1.5 mA (SW101's contacts) | 12.6 V (BTN_*, HOLD_G, SW_ON, NFC_ON_*); 3.5 V (BTN_SENSE, PWR_HOLD, NFC_GPO_PU) | 0.15 mm; R110 / R111 / C104 at PC14; NFC_ON_G (3.2 MΩ source) short, away from switch nodes | `SIGNAL` |
 | VBAT_SENSE | analog, high impedance | µA | 2.7 V | Divider and 100 nF at the ADC pin (PC3, D-087); away from switch nodes | `ANALOG` |
 | BUCK_SW | switch node (1.2 MHz) | 0.5 A / 1 A | 12.6 V | Minimal copper U201 → L201; nothing under it on L3/L4; FB away from it | `PWR_1A` |
 | BUCK_BST, BUCK_FB, BUCK_SS, BUCK_EN | bootstrap / feedback | µA–mA | 12.6 V | BST cap at the pins; FB divider at the IC, sensing at the output cap | `SIGNAL` |

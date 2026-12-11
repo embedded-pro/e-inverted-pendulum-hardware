@@ -907,6 +907,42 @@
       },
       {
         "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/BTN_V"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/BTN_G"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/HOLD_G"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/NFC_ON_A"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/NFC_ON_D"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/1 Battery input and protection/NFC_ON_G"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "/8 User interface, expansion, test points/NFC_GPO_PU"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "BTN_SENSE"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "PWR_HOLD"
+      },
+      {
+        "netclass": "SIGNAL",
         "pattern": "/2 5V0 buck and 3V3 LDO/BUCK_BST"
       },
       {

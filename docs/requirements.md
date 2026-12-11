@@ -19,7 +19,8 @@ Verification methods:
 | HW-PWR-004 | When the board is switched off while the wheels turn, regenerated energy shall not raise VM above 24 V. The TVS clamp must stay under the lowest absolute maximum on the bus: 30 V (AO4805 V_DS); the TPS62933 VIN is 32 V abs max, 30 V recommended (SLUSEA4 s8.1, s8.3). | D-011 | S1 |
 | HW-PWR-005 | 3V3 ripple at VDDRF shall stay within ST AN5165 limits. | `rf-layout` §5 | S4, B |
 | HW-PWR-006 | Battery voltage shall be measurable by the MCU ADC with ±50 mV/cell accuracy (3σ). This closes the open undervoltage item in the firmware's `safety-supervisor.md`. | firmware `safety-supervisor.md` "Open items" | S5, B |
-| HW-PWR-007 | A single switch shall disconnect every load from the battery. Off-state drain ≤ 10 µA. | D-011 | R, B |
+| HW-PWR-007 | A push button shall turn the board on with a press of ≤ 100 ms, the MCU shall hold it on, and releasing the hold shall disconnect every load from the battery (one back-to-back P-FET pair). Off-state drain ≤ 10 µA. | D-011, D-100 | R, S1, B |
+| HW-PWR-008 | An open NFC session (the M24SR64-Y's GPO low) shall turn the board on, as a fitted option (R114) that can be taken off without other rework. Unverified until D-100's bench test. | D-100 | B |
 
 ## Motor drive
 
@@ -56,7 +57,7 @@ Verification methods:
 | HW-IF-001 | USART1 (PB6 TX / PB7 RX) console, SWD and NRST on an STDC14 connector. | `PlatformImpl.hpp:61-65`, D-009 | R, B |
 | HW-IF-002 | Local status for a robot that doubles as a toy: a chain of 18 addressable RGB LEDs (two 3 × 3 eyes, D-081) on PB9 (TIM17_CH1 + DMA, 5 V through a level shifter; D-087), the green status LED on PB0, and test pads on the rails and key signals. No buttons, no buzzer, no power LED. | firmware statusLed (PB0); D-035 (supersedes the D-009 review addition), D-081 | R |
 | HW-IF-003 | Every off-board signal shall have ESD protection at its connector, except the STDC14 service port J301 (internal, used with the robot open) and the motor outputs (the bridge FETs' body diodes and the SMBJ15A), waived by D-068; no SS34 clamps since D-080. | `mcu-circuit-design` §6, `interface-layout` §2, D-068, D-080 | R |
-| HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2), RF disable from PC13 (D-087), and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
+| HW-IF-004 | An NFC Forum Type 4 tag (M24SR64-Y) on I2C3 (0x56), with its GPO interrupt on PA2 (EXTI2; it also turns the board on, HW-PWR-008), RF disable from PC13 (D-087), and ST's ANT14 PCB coil (X-NUCLEO-NFC01A1 copy) readable by a phone at the top-right corner of the front. | D-030, D-039 | R, B (phone read) |
 
 ## Mechanical
 
