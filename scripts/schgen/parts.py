@@ -25,15 +25,14 @@ FOOTPRINT = {
 
 def _passive(key):
     if key not in PASSIVES:
-        raise KeyError(f"{key} missing from bom/passives.json; add it to scripts/passive_catalog.py")
+        raise KeyError(f"{key} missing from bom/passives.json; add it to bom/passives_wanted.csv and run the kit's "
+                       "hardware-project passive_catalog.py")
     return PASSIVES[key]
 
 
-# Bought from LCSC and soldered by hand after JLCPCB's assembly (D-102): out of the BOM JLCPCB builds from; export_bom.py
-# lists them in bom/bom_hand.csv.
-HAND = {"in_bom": False, "Assembly": "hand-soldered (D-102)"}
-# D-103: seven more part types, each saving JLCPCB's $3.07 extended-part loading fee.
-HAND_D103 = {"in_bom": False, "Assembly": "hand-soldered (D-103)"}
+# Bought from LCSC and soldered by hand after JLCPCB's assembly (D-102, D-103, D-104): out of the BOM JLCPCB builds
+# from. `Assembly` = `hand` is the kit's convention (hardware-project assembly.py, D37), so its exports leave them out.
+HAND = {"in_bom": False, "Assembly": "hand"}
 
 
 def _purpose(purpose):
@@ -68,7 +67,7 @@ def C(sh, ref, key, x, y, n1, n2="GND", rot=0, dnp=False, purpose="", fp=None):
 def active(sh, ref, mpn, lib_id, fp, x, y, rot=0, value=None, dnp=False, purpose="", unit=1, mirror=None, **fields):
     """Part from bom/parts.csv (LCSC and MPN from the catalog); nets are added by the caller.
 
-    `fields` go to the symbol as they are (e.g. `**HAND_D103`: out of JLCPCB's BOM, soldered by hand)."""
+    `fields` go to the symbol as they are (e.g. `**HAND`: out of JLCPCB's BOM, soldered by hand)."""
     row = ACTIVE[mpn]
     return sh.part(lib_id, ref, value or mpn, (x, y), rot, unit=unit, fp=fp, lcsc=row["lcsc"], mpn=row["mpn"],
                    dnp=dnp, mirror=mirror, **_purpose(purpose), **fields)

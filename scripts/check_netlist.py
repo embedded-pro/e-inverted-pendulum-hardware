@@ -8,7 +8,7 @@ Checks:
   4. every BOM part (in_bom, not DNP) has a footprint, an LCSC number and an MPN;
   5. every footprint referenced exists in the KiCad or project libraries.
 
-Usage: check_netlist.py [hardware/e-inverted-pendulum-r2/e-inverted-pendulum-r2.kicad_sch]  (default: r2, D-067)
+Usage: check_netlist.py [hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_sch]  (default: the board's, D-105)
 """
 
 import csv
@@ -43,7 +43,7 @@ def netlist(schematic):
 
 
 def main():
-    schematic = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "hardware" / "e-inverted-pendulum-r2" / "e-inverted-pendulum-r2.kicad_sch"
+    schematic = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "hardware" / "e-inverted-pendulum" / "e-inverted-pendulum.kicad_sch"
     tree = netlist(schematic)
     errors = []
     pin_net, net_nodes = {}, {}

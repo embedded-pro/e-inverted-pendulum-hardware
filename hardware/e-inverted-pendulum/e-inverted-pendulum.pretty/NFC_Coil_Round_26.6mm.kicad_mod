@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "13.56 MHz printed coil of the M24SR64-Y on r2 (D-079): round, 26.6 mm, 4 turns on F.Cu and 4 on B.Cu, 0.4 / 0.4 mm, two plated layer changes, with its feed to the tag cluster. scripts/nfc_round_coil.py, docs/nfc.md")
+	(descr "13.56 MHz printed coil of the M24SR64-Y (D-079): round, 26.6 mm, 4 turns on F.Cu and 4 on B.Cu, 0.4 / 0.4 mm, two plated layer changes, with its feed to the tag cluster. scripts/nfc_round_coil.py, docs/nfc.md")
 	(property "Reference" "REF**"
 		(at 0 -14.3 0)
 		(layer "F.SilkS")

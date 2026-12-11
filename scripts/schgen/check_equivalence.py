@@ -8,8 +8,8 @@ net classes key on them).
 
 Usage:
   python3 scripts/schgen/check_equivalence.py <reference.net | git-rev> [--allow-renames] [--project NAME]
---project: the KiCad project under hardware/ (default e-inverted-pendulum-r2, the board schgen builds since D-067;
-e-inverted-pendulum is the frozen rev A board).
+--project: the KiCad project under hardware/ (default e-inverted-pendulum). A git revision from before D-105 is read
+from the folder the board had then (OLD_FOLDERS): before D-105, hardware/e-inverted-pendulum/ held an earlier layout.
 Exit 0 when equivalent, 1 otherwise.
 """
 
@@ -27,7 +27,8 @@ sys.path.insert(0, str(HERE))
 
 from sexpr import find, find_all, parse  # noqa: E402
 
-PROJECT = "e-inverted-pendulum-r2"
+PROJECT = "e-inverted-pendulum"
+OLD_FOLDERS = ("e-inverted-pendulum-r2",)   # the board's folder and project name before D-105, newest first
 SCHEMATIC = ROOT / "hardware" / PROJECT / f"{PROJECT}.kicad_sch"
 IGNORED_FIELDS = {"Footprint", "Datasheet", "Description"}
 FLAGS = {"dnp", "exclude_from_bom", "exclude_from_board"}
@@ -40,12 +41,13 @@ def export_netlist(schematic, out):
 
 
 def netlist_from_rev(rev, workdir, project=PROJECT):
-    for folder in (f"hardware/{project}", "kicad"):
+    names = (*OLD_FOLDERS, project) if project == PROJECT else (project,)
+    for folder, name in [(f"hardware/{n}", n) for n in names] + [("kicad", project)]:
         result = subprocess.run(["git", "-C", str(ROOT), "archive", rev, folder], capture_output=True)
         if result.returncode == 0:
             with tarfile.open(fileobj=io.BytesIO(result.stdout)) as archive:
                 archive.extractall(workdir, filter="data")
-            return export_netlist(workdir / folder / f"{project}.kicad_sch", workdir / "reference.net")
+            return export_netlist(workdir / folder / f"{name}.kicad_sch", workdir / "reference.net")
     raise SystemExit(f"no schematic found at {rev}")
 
 

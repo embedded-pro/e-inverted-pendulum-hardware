@@ -6,7 +6,7 @@ SLVA689A; M24C64 DocID16891 Rev 33 (Fig. 2, s2.3-2.4); M24SR64-Y DocID023790 Rev
 NFC block copied from ST X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039); docs/nfc.md.
 """
 
-from parts import HAND, HAND_D103, C, R, active, nobom, test_points
+from parts import HAND, C, R, active, nobom, test_points
 from sch import Sheet
 
 LED = "LED_SMD:LED_0603_1608Metric"
@@ -110,7 +110,7 @@ def qwiic_eeprom(sh):
     sh.nets(j, {"1": "GND", "2": "QWIIC_3V3", "MP": "GND"})
     ptc = active(sh, "F801", "SMD0805P010TF", "Device:Polyfuse_Small", "Fuse:Fuse_0805_2012Metric", 96.52,
                  162.56 + DY, 90, value="PTC 100mA", purpose="Qwiic 3V3 current limit: a shorted module can't pull +3V3 down (D-068)",
-                 **HAND_D103)
+                 **HAND)
     c824 = C(sh, "C824", "1u_0603_50V_X5R", 114.3, 166.37 + DY, "QWIIC_3V3", "GND", purpose="Qwiic supply at the connector (D-068)")
     sh.net(ptc["1"], "+3V3")
     sh.rail("QWIIC_3V3", 162.56 + DY, [ptc["2"], c824["1"]], label="right", ext=7.62)
@@ -193,7 +193,7 @@ def nfc(sh):
     sh.path("GND", [tag["4"], (309.88, 182.88), (309.88, 193.04)])
     sh.rail("GND", 193.04, [(309.88, 193.04)], tap=(309.88, (0, 1)))
     sh.nets(tag, {"5": "QWIIC_SDA", "6": "QWIIC_SCL"})
-    sh.rail("NFC_GPO_PU", 163.83, [(345.44, 163.83), gpo_d["2"], gpo["1"], gpo_link["1"]])
+    sh.rail("NFC_GPO_PU", 163.83, [gpo_d["2"], gpo["1"], gpo_link["1"]])
     sh.rail("NFC_GPO", 175.26, [tag["7"], gpo_d["1"], gpo_link["2"]], label="right", ext=5.08)
     sh.rail("NFC_RF_DIS", 180.34, [tag["1"], rf_off["1"]], label="right", ext=5.08)
     sh.note(215.9, 203.2, [

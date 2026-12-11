@@ -6,7 +6,7 @@ Hongjiacheng Rev 2.0) p.1-2; S1;
 C&K KMR2 (KMR231NGLFS, C221679; datasheet as C99271); AOS AO3400A (C20917); 1N4148WS (C2128); M24SR64-Y DocID023790 Rev 20.
 """
 
-from parts import HAND, HAND_D103, C, R, active, test_points
+from parts import HAND, C, R, active, test_points
 from sch import Sheet
 
 PFET = "Transistor_FET:AO3401A"  # P-MOSFET, SOT-23 1 G, 2 S, 3 D: the HL3407A's pinout (datasheet p.1)
@@ -24,7 +24,7 @@ def build(project, values):
                 mpn="XT30UPB-F30.G.Y", Purpose="3S LiPo input, pad 1 = +", **HAND)
     j.fpos = (-5.08, 8.89, "left")
     f = active(sh, "F101", "1206FA-4A", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", 40.64, 50.8, 90,
-               value="4A fast", purpose="300 A @ 24 V breaking capacity", **HAND_D103)
+               value="4A fast", purpose="300 A @ 24 V breaking capacity", **HAND)
     qa = active(sh, "Q101", "HL3407A", PFET, SOT23, 60.96, 53.34, 90,
                 purpose="drain to the battery: blocks a reversed pack (D-011, D-104)")
     qb = active(sh, "Q104", "HL3407A", PFET, SOT23, 119.38, 53.34, 90, mirror="y",
@@ -106,7 +106,7 @@ def power_button(sh):
     sh.box(187.96, 134.62, 406.4, 248.92, "Power button, MCU hold and NFC power-on (D-100)")
     btn = active(sh, "SW101", "KMR231NGLFS", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2",
                  205.74, 154.94, purpose="power button: 32 V, 1-50 mA contacts (KMR2 silver: 1 mA minimum)",
-                 **HAND_D103)
+                 **HAND)
     btn.fpos = (-5.08, -10.16, "left")
     r110 = R(sh, "R110", "27k", 220.98, 158.75, "BTN_V", "BTN_SENSE", purpose="button sense top: 0.270 x VBAT")
     r111 = R(sh, "R111", "10k", 220.98, 170.18, "BTN_SENSE", "GND", purpose="button sense bottom")
