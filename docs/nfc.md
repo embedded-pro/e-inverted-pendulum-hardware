@@ -174,7 +174,7 @@ The last two also prove the winding sense. A B.Cu spiral wound against the F.Cu 
 - ANT14: `scripts/pcb/mb1163_nfc.json`, its runs in 3 mm pieces.
 - Copper heights and thicknesses: `scripts/pcb/common.py`, `STACKUP`. Copper 5.8e7 S/m.
 - Sheets: cell 1.5 mm, inside a window 40 mm each way from the coil's centre. The layers are not tied to each other.
-- Parts: a copper plate of the body's F.Fab outline at half the body's height. SW101 5.0 mm (**ASSUMPTION**),
+- Parts: a copper plate of the body's F.Fab outline at half the body's height. SW101 1.9 mm (KMR2, D-100),
   U201 0.6 mm, L201 3.0 mm (datasheets).
 - Battery: a copper plate of its outline, 1.0 mm under B.Cu (**ASSUMPTION**).
 - The script reads the board. It writes nothing to it.
@@ -184,9 +184,9 @@ The last two also prove the winding sense. A B.Cu spiral wound against the F.Cu 
 | Case | Coil | Round it | L (µH) | L against the coil alone | R (Ω) | Q | f0 (MHz) |
 |---|---|---|---|---|---|---|---|
 | R0 | round | nothing | 2.2703 | | 1.28 | 151 | 15.01 |
-| R1 | round | the board's filled pours as they are today (ST's four in the RF strip; the owner's six of 594f2ef, the L2 ground among them) | 2.2628 | −0.33 % | 1.29 | 150 | 15.04 |
+| R1 | round | the board's filled pours as they are today (rev A, D-105; the L2 ground among them) | 2.2621 | −0.36 % | 1.29 | 150 | 15.04 |
 | R2 | round | copper on all four layers, everywhere outside `NFC_POUR_GAP` | 2.2597 | −0.47 % | 1.28 | 150 | 15.05 |
-| R3 | round | SW101 | 2.2702 | −0.003 % | 1.28 | 151 | 15.01 |
+| R3 | round | SW101 (KMR2) | 2.2702 | −0.001 % | 1.28 | 151 | 15.01 |
 | R4 | round | the buck (U201, L201) | 2.2703 | −0.000 % | 1.28 | 151 | 15.01 |
 | R5 | round | the battery | 2.2702 | −0.003 % | 1.28 | 151 | 15.01 |
 | **R6** | round | R2 + R3 + R4 + R5 | **2.2597** | −0.47 % | 1.28 | 150 | **15.05** |
@@ -197,7 +197,7 @@ The last two also prove the winding sense. A B.Cu spiral wound against the F.Cu 
 Over C_TUN's range f0 is 14.68 to 15.44 MHz for R6 and 14.54 to 15.29 MHz for A1.
 
 **Convergence.** Each case ran again with one setting finer at a time: chords 0.75 mm, 7 strips, cell 1.0 mm, part
-cell 0.35 mm, window 55 mm, twice the integration points. The largest change of L is 0.105 % (R2 and R6, cell).
+cell 0.35 mm, window 55 mm, twice the integration points. The largest change of L is 0.106 % (R6, cell).
 The limit is 1 %.
 
 **What the numbers say:**
@@ -211,24 +211,23 @@ The limit is 1 %.
     nothing before the measurement (open item 9).
 - **The round coil's inductance is under ANT14's, not over it.** Alone: 2.270 µH against 2.304 µH, −1.5 %. The
   formulas gave +0.4 %. Each formula is within 1.6 % of the solver, with opposite signs (the tests' last two rows).
-- **Today's copper takes 0.33 % off L** (f0 +0.17 %): the owner's pours of 594f2ef, the L2 ground plane among them,
+- **Today's copper takes 0.36 % off L** (f0 +0.19 %): the board's pours (rev A), the L2 ground plane among them,
   reach `NFC_POUR_GAP` (−0.002 % with ST's five pours alone, before).
 - **Pours up to `NFC_POUR_GAP` on all four layers take 0.47 % off L** (f0 +0.23 %). This is the most the rule areas
   allow. The pours make a C, open at the right edge and at the arch, not a ring.
 - **A closed ring would not be harmless.** A closed 0.2 mm track 1 mm outside the coil's copper takes 20.2 % off L and
   adds 1.0 Ω (what-if, not on the board). The rule areas do not forbid such a track (open item 15).
-- **SW101, the buck and the battery, as conductors: under 0.01 % each** (since 594f2ef SW101's pins are 10.96 mm from
-  the coil's copper, the buck's U201 37.6 mm and L201 31.7 mm).
-  - SW101's plate on the board: −0.003 %. At the top of its body: −0.002 %. With steel's surface resistance: −0.002 %
-    and +0.002 Ω.
+- **SW101, the buck and the battery, as conductors: under 0.01 % each** (SW101's pads are 7.05 mm from the coil's
+  copper since D-100, the buck's U201 37.6 mm and L201 31.7 mm).
+  - SW101 is the KMR2 push button (D-100): 4.2 × 2.8 mm, 1.9 mm high.
+  - SW101's plate on the board: −0.001 %. At the top of its body: −0.001 %. With steel's surface resistance: −0.000 %
+    and +0.001 Ω.
   - The battery's foil 0.1 mm under B.Cu, not 1.0 mm: −0.003 %. The battery's edge is 17.7 mm from the coil.
-- **Since D-100 SW101 is a KMR2 push button, not the slide switch: the SW101 cases above and below are a record of the
-  slide switch. The button's spot is the owner's; re-run `scripts/nfc_field.py` once it is placed.**
 - **SW101's steel shell as a magnetic body can only raise L.**
   - Upper bound: ΔL ≤ µ0 (V / N) (H / I)², with the body's volume V, its smallest demagnetising factor N (Aharoni,
     J. Appl. Phys. 83(6), 1998) and the coil's largest field H in the body.
-  - SW101: at most +2.9 nH (+0.13 %); with the rms field in the body, +0.7 nH. L201's ferrite: under 0.01 nH.
-  - With the whole bound, f0 of R6 against A1 is +0.91 % (+1.92 % with the stacked spirals' capacitance).
+  - SW101: at most +0.35 nH (+0.015 %); with the rms field in the body, +0.19 nH. L201's ferrite: under 0.01 nH.
+  - With the whole bound, f0 of R6 against A1 is +0.97 % (+1.98 % with the stacked spirals' capacitance).
 - **By this method too, the calculated f0 is about 10 % above the carrier.** R6 at 13.56 MHz would take +11.46 pF
   across the coil. The reasons under "Coil: ANT14" hold: measure first.
 
@@ -246,16 +245,16 @@ The limit is 1 %.
 ## Layout
 
 - **The coil and the cluster (D-078, D-079, D-086):**
-  - AE801 is the round coil, centred at (+27.195, 106.0) on the right ear's axis. Its ring spans x +13.9 to +40.5
-    and z 92.7 to 119.3: 2.0 mm from the right edge (**ASSUMPTION**, as ANT14's 2 mm) and 2.4 mm from the ear's arch.
+  - AE801 is the round coil, centred at (+27.195, 94.0) on the right ear's axis (106.0 before D-101). Its ring spans
+    x +13.9 to +40.5 and z 80.7 to 107.3: 2.0 mm from the right edge (**ASSUMPTION**, as ANT14's 2 mm) and 2.4 mm from the ear's arch.
   - Since D-086 ST's tag cluster (14 parts and their copper) stands 5.0 mm to the right, as one piece: its tuning
-    capacitors touch `NFC_POUR_GAP`. The feed ends on ST's two antenna tracks at (+12.8, 91.1) and (+12.8, 92.4)
-    ((+7.8, …) before).
+    capacitors touch `NFC_POUR_GAP`. The feed ends on ST's two antenna tracks at (+12.8, 79.1) and (+12.8, 80.4)
+    ((+7.8, …) before D-086; z 12 mm higher before D-101).
   - `NFC_COIL`: the coil's circle plus 0.5 mm, and the feed from x +13.4 to the ring. No tracks, vias or pour.
   - `NFC_POUR_GAP`: a circle of radius 17.7 mm round the coil's centre (the coil plus ST's 4.4 mm). No pour or vias.
-  - The battery's top edge (z 75) is 17.7 mm below the coil (ANT14: 1.5 mm). The right LED ring is out of the gap.
-  - Nearest metal, pad copper to the outer turn: SW101's pins 10.96 mm, the buck IC U201 37.6 mm, its inductor L201
-    31.7 mm, since the owner's 594f2ef (4.86, 7.4 and 12.4 mm at D-078); ST's C821 4.48 mm (D-086). The 2.4 GHz
+  - The battery's top edge (z 63, D-101) is 17.7 mm below the coil (ANT14: 1.5 mm). The right LED ring is out of the gap.
+  - Nearest metal, pad copper to the outer turn: SW101's pads 7.05 mm (D-100), the buck IC U201 37.6 mm, its inductor
+    L201 31.7 mm (594f2ef; 4.86, 7.4 and 12.4 mm at D-078); ST's C821 4.48 mm (D-086). The 2.4 GHz
     antenna's copper is 30.6 mm away.
   - Both layer changes are plated, as ANT14's were (see "Deviation" below).
 - **What is left of the copy (D-046, owner):** at D-046, AE801 (then ANT14), the 14 cluster parts, ST's 58 tracks and 13
@@ -326,9 +325,9 @@ The limit is 1 %.
 10. **ASSUMPTION:** the read range with 60 % of ANT14's outline area is enough for a phone. Check it with an Android
     and an iOS phone, with the bumper fitted.
 11. **ASSUMPTION:** the coil's copper 2.0 mm from the board edge (2.4 mm from the ear's arch).
-12. **The buck stands 37.6 mm (U201) and 31.7 mm (L201) from the coil; SW101's pins 10.96 mm** (594f2ef). As
+12. **The buck stands 37.6 mm (U201) and 31.7 mm (L201) from the coil; SW101's pads 7.05 mm** (D-100). As
     conductors they move the coil's inductance by under 0.01 % ("Field-solver check"). Two effects stay open: SW101's
-    steel as a magnetic body (bound: at most +0.13 % of L) and the buck's switching noise in the tag. Read the tag with the robot
+    steel as a magnetic body (bound: at most +0.015 % of L) and the buck's switching noise in the tag. Read the tag with the robot
     powered and the motors driven, and compare with the robot off.
 13. **The feed pair (6.8 mm since D-086) is unshielded.** Keep other tracks out of `NFC_COIL`; route nothing along the pair.
 14. **No independent solver confirms the field check.** FastHenry was not built: the session's permission check
@@ -340,6 +339,6 @@ The limit is 1 %.
     - plated holes with 0.02 mm of copper (1 mΩ of the coil's resistance);
     - the battery's foil 1.0 mm under B.Cu (the cradle's floor is not drawn yet);
     - MB1163's FR-4 with εr 4.5 (ST gives no value);
-    - SW101's shell 5.0 mm high, of low-carbon steel: µr 100, 6e6 S/m;
+    - SW101's shell (KMR2) of low-carbon steel: µr 100, 6e6 S/m;
     - the stacked spirals' capacitance as parallel plates, a third of it at the terminals;
     - A1 without the Nucleo board.
