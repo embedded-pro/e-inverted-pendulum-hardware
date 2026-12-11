@@ -93,7 +93,7 @@ docs/ requirements.md decisions.md plan.md design-calcs.md power-map.md pinmap.m
 hardware/e-inverted-pendulum/    # KiCad 10 project: root + 8 sheets, .kicad_pcb, .kicad_dru, project .kicad_sym / .pretty
 scripts/schgen/                  # schematic generator (design/*.py), config.py (REV), check.py, check_equivalence.py, render.sh
 scripts/pcb/                     # pcbnew tools: render.py, silk.py, vias.py, pinout.py
-scripts/ gates.py, check_*.py, design_calcs.py, export_bom.py, gcpw.py, nfc_*.py, *_reference.py
+scripts/ gates.py, title_block.py, check_*.py, design_calcs.py, export_bom.py, gcpw.py, nfc_*.py, *_reference.py
 pin-data/ bom/ simulation/ mechanical/
 review_exports/ manufacturing/ release/ diff/ gates/ docs/images/   # generated, gitignored
 .github/workflows/               # hardware.yml, kicad-bot.yml, kicad-diff.yml, release.yml, agents.yml

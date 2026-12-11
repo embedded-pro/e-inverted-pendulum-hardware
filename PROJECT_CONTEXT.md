@@ -21,7 +21,6 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
   - 30 parts and test pads sit outside the outline (D-104), with MC1–MC4 and MH1–MH2.
   - One +5V F.Cu track at (142.71, 83.30) is 0.06 mm from the edge.
   - 9 references are not on F.Fab yet (`scripts/pcb/silk.py --check`).
-  - No silkscreen revision text, so the kit's `revision.py check` fails (AGENTS.md *Exceptions*).
 - `scripts/gates.py` holds the kit's gates at the D-105 counts (ratchet). The review is report-only until every part is
   inside the outline.
 - Other open items: `docs/plan.md` and each doc's open-items section.
@@ -83,7 +82,8 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
 - Vias 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097, `scripts/pcb/vias.py`).
 - Assembled on one side (D-096). Hand-soldered parts have `Assembly` = `hand` and go in `bom/bom_hand.csv`
   (D-102, D-103, D-104). JLCPCB, 2026-12-11: $195.03 for 3 boards, $266.24 for 5 (D-104).
-- Silkscreen: only test-pad net names; references on F.Fab (D-052, `scripts/pcb/silk.py`).
+- Silkscreen: test-pad net names and the title block (logo, name, revision, date; D-106, `scripts/title_block.py`);
+  references on F.Fab (D-052, `scripts/pcb/silk.py`).
 
 ## Still to check
 
@@ -98,7 +98,8 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
 - `docs/requirements.md` (contract), `docs/decisions.md` (intent), `docs/plan.md` (phases, gates),
   `docs/design-guide.md` (review rubric), `simulation/REPORT.md` (evidence).
 - `scripts/schgen/` (schematic; `config.py` holds REV), `hardware/e-inverted-pendulum/` (KiCad project).
-- `scripts/pcb/` (renders, silkscreen, vias), `scripts/gates.py` (the kit's gates, CI).
+- `scripts/pcb/` (renders, silkscreen, vias), `scripts/title_block.py` (title block), `scripts/gates.py` (the kit's
+  gates, CI).
 - `pin-data/` (pin map), `bom/` (BOMs, passive catalogue, stock check).
 - `.claude/skills/`, `.claude/agents/board-reviewer.md`: hardware-agent-kit (D-105). AGENTS.md has the rules and the
   build commands.

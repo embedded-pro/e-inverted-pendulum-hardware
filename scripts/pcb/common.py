@@ -61,8 +61,8 @@ def silk_label(fp):
 
 def fab_label(fp):
     """The field a part shows on the assembly drawing (F.Fab, D-052): its reference; none on a test pad (its net name is
-    on the silkscreen) or a net tie (copper only, nothing to assemble)."""
-    if is_net_tie(fp) or silk_label(fp) is not None:
+    on the silkscreen), a net tie (copper only, nothing to assemble) or the title block's logo (no pads, D-106)."""
+    if is_net_tie(fp) or silk_label(fp) is not None or not len(fp.Pads()):
         return None
     return fp.Reference()
 

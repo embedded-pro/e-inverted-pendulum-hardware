@@ -38,6 +38,7 @@ has its own repository and is the requirement source.
   (D-039) with our round 26.6 mm coil in the right ear (D-079).
 - **Encoder inputs:** ESD at the connector (not fitted on the first build, D-103), 100 Ω + 1 nF, `SN74LVC3G17`.
 - **Test pads** on the back for each block, with net names on the silkscreen (D-035, D-091).
+- **Title block** on the front: the app's logo, the name, the revision and the date (D-106).
 
 ---
 
@@ -89,6 +90,7 @@ e-inverted-pendulum-hardware/
 │   ├── schgen/                       # schematic generator: design/*.py -> hardware/; config.py holds REV
 │   ├── pcb/                          # pcbnew tools: render.py (renders, board.gif), silk.py, vias.py, pinout.py
 │   ├── gates.py                      # the kit's net-class, rules and review checks with ratchet limits (CI)
+│   ├── title_block.py                # the silkscreen title block: app logo, name, rev, date (D-106)
 │   ├── rf_reference.py, nfc_reference.py, drv_reference.py   # vendor files in reference/ (gitignored) -> layout data
 │   └── check_*.py, design_calcs.py, export_bom.py, gcpw.py, nfc_coil.py, nfc_round_coil.py, nfc_field.py
 ├── simulation/                       # ngspice suite S0–S5, smps_loop.py, REPORT.md

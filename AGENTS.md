@@ -141,8 +141,8 @@ Load the skill before the work, when it is installed:
     right ear (D-079).
   - Motor-driver stage: TI BOOST-DRV8711 (D-040, `docs/drive.md`). Decided exceptions: the board's pours replace TI's
     (D-077); TI's GND and signal vias at 0.25 / 0.15 mm (D-097).
-- Silkscreen: only the test pads' net names. Every other reference is on F.Fab (D-035, D-052). `scripts/pcb/silk.py`
-  lays them out.
+- Silkscreen: the test pads' net names and the title block (D-106). Every other reference is on F.Fab (D-035, D-052).
+  `scripts/pcb/silk.py` lays the names out. `scripts/title_block.py` makes the block.
 - Vias: 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097). Run `scripts/pcb/vias.py --defaults` after
   `netclasses.py apply` or `pcb_rules.py apply --netclasses`.
 - A part soldered by hand has `Assembly` = `hand`. It stays out of JLCPCB's BOM (D-102, D-103, D-104).
@@ -166,6 +166,7 @@ python3 scripts/gates.py                           # net classes, rules, review;
 python3 $HW/pcb-design-rules/scripts/pcb_rules.py check $B --report pcb-quality.md
 python3 scripts/pcb/silk.py --check && python3 scripts/pcb/vias.py --check
 python3 $HW/hardware-project/scripts/revision.py check
+python3 scripts/title_block.py check              # logo, name, rev, date on the silkscreen (D-106)
 python3 $HW/hardware-project/scripts/trace.py      # add --firmware <firmware checkout>
 python3 simulation/run_all.py                      # S0-S5; also simulation/smps_loop.py
 python3 scripts/gcpw.py && python3 scripts/nfc_coil.py && python3 scripts/nfc_round_coil.py
@@ -186,7 +187,5 @@ python3 scripts/pcb/render.py                      # renders to docs/images/ (gi
 - Changes and errata: `docs/decisions.md`, no `docs/changes.md`. Every change is a D-row (D-105).
 - pcbnew (SWIG) code: `scripts/pcb/*.py` and `scripts/nfc_field.py`. They read the board's geometry; only `silk.py`
   writes it.
-- Silkscreen revision text: none (D-052: only test-pad names on the silkscreen). `revision.py check` fails until the
-  owner places one. Proposed, owner to confirm.
 - Gates: `scripts/gates.py` runs the kit's net-class, rules and review checks with ratchet limits at the D-105
   counts. The board still has parts outside the outline (D-104), so the review is report-only there.
