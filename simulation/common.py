@@ -23,7 +23,8 @@ ASSUMPTIONS = {
     "motor_r": {"value": 3.7, "source": "S0: 7.4 V / 2.0 A stall (MG310, D-027; stall current ASSUMPTION)"},
     "motor_l": {"value": 1.0e-3, "source": "ASSUMPTION 1 mH (S0); measure at bring-up"},
     "motor_ke": {"value": 0.00609, "source": "S0 motor constant (MG310)"},
-    "logic_power": {"value": 4.61, "source": "docs/architecture.md: 5 V x 0.783 A / 0.85 (18 RGB LEDs at full white, D-035, D-081)"},
+    "logic_power": {"value": 4.74, "source": "docs/architecture.md: 5 V x 0.806 A / 0.85 (18 RGB LEDs at full white, D-035, "
+                    "D-081; the AMS1117's I_Q and minimum load and the LED shifter's pull-up, D-104)"},
 }
 
 

@@ -27,7 +27,7 @@ Status legend: ✅ done · ⚠️ open (reason given) · ➖ not applicable.
 | USB | ➖ | No USB (D-009) |
 | I2C pull-ups per SLVA689A | ✅ | 2.2 k inside the 967–3541 Ω window |
 | Coils suppressed | ✅ | Buzzer: 1N4148WS across the coil. Motors: optional DNP RC at the connector. |
-| Reverse polarity on the board input | ✅ | AO4805 back-to-back P-FETs (D-011); off-state leakage limited to FET I_DSS + zener I_R (≤ 1.1 µA by datasheet) |
+| Reverse polarity on the board input | ✅ | AO4805 back-to-back P-FETs (D-011; four HL3407A since D-104, I_DSS ≤ 1 µA each); off-state leakage limited to FET I_DSS + zener I_R (≤ 1.1 µA by datasheet) |
 
 ## analog-circuit-design §10
 

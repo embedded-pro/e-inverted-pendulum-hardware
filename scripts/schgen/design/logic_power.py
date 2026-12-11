@@ -1,16 +1,16 @@
-"""Sheet 2: 5V0 buck (TPS62933F) and 3V3 LDO (TLV75533P).
+"""Sheet 2: 5V0 buck (TPS62933F) and 3V3 LDO (AMS1117-3.3, D-104).
 
-Sources: docs/design-calcs.md (TPS62933F, TLV75533P) from TI SLUSEA4 / SBVS320A.
+Sources: docs/design-calcs.md (TPS62933F) from TI SLUSEA4; AMS1117 (Advanced Monolithic Systems, C6186) p.3-5.
 """
 
-from parts import HAND_D103, C, R, active, test_points
+from parts import C, R, active, test_points
 from sch import Sheet
 
 
 def build(project, values):
     b = values["buck"]
     sh = Sheet(project, 2, "logic_power", "5V0 buck and 3V3 LDO")
-    sh.desc = ["TPS62933F buck VBAT -> +5V, 1.2 MHz", "EN UVLO: start 9.1 V, stop 8.5 V", "TLV75533P LDO +5V -> +3V3, 500 mA"]
+    sh.desc = ["TPS62933F buck VBAT -> +5V, 1.2 MHz", "EN UVLO: start 9.1 V, stop 8.5 V", "AMS1117-3.3 LDO +5V -> +3V3 (D-104)"]
 
     sh.box(15.24, 20.32, 233.68, 129.54, "5V0 buck (TPS62933F, 1.2 MHz, forced PWM)")
     u = active(sh, "U201", "TPS62933FDRLR", "Regulator_Switching:TPS62933", "Package_TO_SOT_SMD:SOT-583-8",
@@ -53,21 +53,26 @@ def build(project, values):
         "Layout: C203 at the VIN pin; minimal BUCK_SW copper, nothing under it on L3/L4; FB divider at the IC,",
         "sensing at the output caps (docs/power-map.md)."])
 
-    sh.box(238.76, 20.32, 340.36, 129.54, "3V3 LDO (TLV75533P)")
-    ldo = active(sh, "U202", "TLV75533PDBVR", "Regulator_Linear:TLV75533PDBV", "Package_TO_SOT_SMD:SOT-23-5",
-                 279.4, 68.58, value="TLV75533P", purpose="3V3, 500 mA", **HAND_D103)
-    sh.nc(ldo["4"])
+    sh.box(238.76, 20.32, 340.36, 129.54, "3V3 LDO (AMS1117-3.3, D-104)")
+    ldo = active(sh, "U202", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+                 279.4, 68.58, purpose="3V3, 1 A; dropout <= 1.3 V at 0.8 A (AMS1117 datasheet p.3, D-104)")
     c209 = C(sh, "C209", "1u_0603_50V_X5R", 259.08, 72.39, "+5V", "GND", purpose="LDO C_IN")
-    c210 = C(sh, "C210", "2.2u_0603_16V_X5R", 302.26, 72.39, "+3V3", "GND", purpose="LDO C_OUT")
-    sh.rail("+5V", 66.04, [c209["1"], ldo["1"]], tap=(248.92, (0, -1)))
-    sh.link(ldo["3"], ldo["1"], "+5V")
-    sh.rail("+3V3", 66.04, [ldo["5"], c210["1"]], tap=(314.96, (0, -1)))
-    sh.rail("GND", 83.82, [c209["2"], ldo["2"], c210["2"]], tap=(289.56, (0, 1)))
+    c210 = active(sh, "C210", "TAJA106K016RNJ", "Device:C_Polarized", "Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A",
+                  302.26, 72.39, value="10u 16V tant",
+                  purpose="LDO C_OUT: solid tantalum for the AMS1117's stability (datasheet p.4), ESR 3 Ohm")
+    sh.rail("+5V", 66.04, [c209["1"], ldo["3"]], tap=(248.92, (0, -1)))
+    r205 = R(sh, "R205", "330", 327.66, 72.39, "+3V3", "GND",
+             purpose="AMS1117 minimum load: 10 mA at 3.3 V (datasheet p.3, Note 5)")
+    sh.rail("+3V3", 66.04, [ldo["2"], c210["1"], r205["1"]], tap=(314.96, (0, -1)))
+    sh.rail("GND", 83.82, [c209["2"], ldo["1"], c210["2"], r205["2"]], tap=(289.56, (0, 1)))
     sh.note(243.84, 104.14, [
-        "TLV75533P: 3.3 V, 500 mA, EN tied to IN.",
-        "C_IN 1 uF, C_OUT 2.2 uF (>= 0.47 uF effective,",
-        "SBVS320A s6.3, s8.1.1).",
-        "0.20 W at 115 mA -> +45 C (R_thJA 231 C/W)."])
+        "AMS1117-3.3 (D-104): no EN; dropout <= 1.3 V,",
+        "+5V >= 4.88 V leaves 1.58 V; I_Q 5-11 mA (p.3).",
+        "C_OUT 10 uF solid tantalum (p.4: tantalum for",
+        "stability; 22 uF covers ADJ bypass, smaller without).",
+        "R205 330R: the 10 mA minimum load (p.3, Note 5).",
+        "0.29 W at 125 mA + 11 mA I_Q (5.08 V in) -> +23 C",
+        "(80 C/W, 100 mm2 tab copper, Table 1 p.5)."])
 
     sh.box(15.24, 134.62, 233.68, 175.26, "Test points")
     test_points(sh, 30.48, 162.56, [("TP201", "+5V"), ("TP202", "+3V3"), ("TP203", "GND")], pitch=25.4)

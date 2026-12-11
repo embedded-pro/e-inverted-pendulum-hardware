@@ -12,9 +12,9 @@
     },
     "monte_carlo": {
       "raw": {
-        "sigma_mV_per_cell": 36.243361782248634,
-        "three_sigma_mV_per_cell": 108.73008534674591,
-        "worst_mV_per_cell": 105.14665537328227
+        "sigma_mV_per_cell": 61.47717056679753,
+        "three_sigma_mV_per_cell": 184.4315117003926,
+        "worst_mV_per_cell": 156.2769934875116
       },
       "vrefint": {
         "sigma_mV_per_cell": 24.930484527938543,

@@ -39,7 +39,7 @@ ROOT_NOTES = [
     ("Power flow:  3S LiPo (9.0-12.6 V) -> XT30 J101 -> 4 A fuse F101 -> back-to-back P-FET switch Q101 (reverse polarity,\n"
      "soft start; on by push button SW101 or an NFC session, held by the MCU on PC11, D-100) -> VBAT -> SMBJ15A clamp\n"
      "-> DRV8711 + four CSD88537ND half-bridges -> MG310 motors\n"
-     "VBAT -> TPS62933F buck -> +5V (encoders, RGB LEDs, LDO) -> TLV75533P LDO -> +3V3 (MCU, IMU, flash, I2C devices)\n"
+     "VBAT -> TPS62933F buck -> +5V (encoders, RGB LEDs, LDO) -> AMS1117-3.3 LDO -> +3V3 (MCU, IMU, flash, I2C devices)\n"
      "MCU core: +3V3 -> internal SMPS (L301 + L302) -> VFBSMPS;  VDDA through ferrite FB301",
      30.48, 190.5, 1.5, False),
     ("Ground: one GND, L2 solid and never cut. The motor current returns through Rsense R509 / R512 at the bridges;\n"

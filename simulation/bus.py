@@ -3,7 +3,8 @@
 
 Bridges are reduced to their bus current: in slow decay the bus carries the motor current only during the
 drive phase (S2), so each bridge draws I_motor x square(duty) at 25 kHz, both in phase (one timer, TIM1).
-Battery = OCV + R_int + lead L; fuse and the two AO4805 FETs (~20 mOhm each at -6 V) in series; buck = the logic load in common.py (3.34 W with the RGB chain at full white).
+Battery = OCV + R_int + lead L; fuse and the two sides of the switch in series, each two HL3407A in parallel (~46 mOhm
+each at -6.3 V, devices.lib fit to the datasheet's typical points: ~23 mOhm per side; D-104); buck = the logic load in common.py (4.74 W with the RGB chain at full white, D-104).
 """
 
 import sys
@@ -29,7 +30,7 @@ def netlist(ocv, r_int, duty, i_motor, step_at=None):
 VB BSRC 0 {ocv}
 RINT BSRC B1 {r_int}
 LLEAD B1 B2 {A['battery_loop_l']['value']}
-RPATH B2 VBAT {A['fuse_r']['value'] + 2 * 0.020}
+RPATH B2 VBAT {A['fuse_r']['value'] + 2 * 0.046 / 2}
 XC507 VBAT 0 ELCAP220U
 C508 VBAT 0 {get('C508')}
 C502 VBAT 0 {c10}

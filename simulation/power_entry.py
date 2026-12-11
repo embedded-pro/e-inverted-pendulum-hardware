@@ -5,6 +5,8 @@ Values come from the schematic (kicad_values.get). Ideal or assumed parts are li
 battery = EMF + R_int + lead inductance; buck = constant-power load (common.py logic_power) enabled above its 9.1 V UVLO;
 switch = 0.1 Ohm when closed (SW101 or Q102 since D-100: the button and the MCU's hold pull SW_ON to GND alike);
 motors = R + L + back-EMF with the bridge FETs off (body diodes only).
+FETs: Q101 / Q105 (M1 / M3, battery side) and Q104 / Q106 (M2 / M4, load side), two HL3407A in parallel per side
+(D-104). The fet2_* metrics are the load-side pair's total; each FET takes half.
 """
 
 import sys
@@ -47,8 +49,10 @@ VB BSRC 0 {battery}
 RINT BSRC B1 {r_int}
 LLEAD B1 BAT_P {A['battery_loop_l']['value']}
 RFUSE BAT_P BAT_F {A['fuse_r']['value']}
-M1 BAT_F PP_G PP_S AO4805
-M2 VBAT PP_G PP_S AO4805
+M1 BAT_F PP_G PP_S HL3407A
+M3 BAT_F PP_G PP_S HL3407A
+M2 VBAT PP_G PP_S HL3407A
+M4 VBAT PP_G PP_S HL3407A
 R101 PP_G PP_S {get('R101')}
 D101 PP_G PP_S BZT52C15
 R102 PP_G SW_ON {get('R102')}

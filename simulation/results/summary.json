@@ -30,10 +30,11 @@
       "v5_setpoint_within_2pct": true,
       "v5_switching_ripple_below_10mVpp": true,
       "buck_uvlo_hysteresis_ge_0V5": true,
-      "v3_within_1p5pct": true,
-      "v3_ripple_below_5mVpp": true,
-      "v3_startup_overshoot_below_3pct": true,
-      "v3_step_dip_below_3pct": true
+      "v3_range_inside_every_3v3_part": true,
+      "ldo_in_regulation_at_v5_min": true,
+      "ldo_in_regulation_through_led_step": true,
+      "v3_switching_ripple_below_5mVpp_at_0dB": true,
+      "ldo_junction_rise_below_60C": true
     },
     "s5_analog": {
       "adc_sampling_error_below_half_lsb_at_100Hz": true,

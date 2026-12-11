@@ -24,7 +24,7 @@ SWDIO,PA13,af,SYS_JTMS-SWDIO,,SWDIO,STDC14
 SWCLK,PA14,af,SYS_JTCK-SWCLK,,SWCLK,STDC14
 FLASH_CS,PA15,gpio_out,GPIO,,FLASH_NCS,new; 10k pull-up; JTDI must be released (SWD-only debug)
 VBAT_SENSE,PC3,adc,ADC1_IN4,,VBAT_SENSE,new; 100k/27k divider with charge-bucket capacitor; PC3 / ADC1_IN4 since D-087 (was PC1 / ADC1_IN2)
-LED_RGB,PB9,af,TIM17_CH1,,LED_DATA,new (D-035); WS2812B chain through an AHCT buffer; TIM17 PWM + DMA; PB9 since D-087
+LED_RGB,PB9,af,TIM17_CH1,,LED_DATA,new (D-035); WS2812B chain through a BSS138 level shifter (D-104); TIM17 PWM + DMA; PB9 since D-087
 I2C3_SCL,PC0,af,I2C3_SCL,,QWIIC_SCL,"new; Qwiic expansion, EEPROM and NFC tag; PC0 since D-087"
 I2C3_SDA,PC1,af,I2C3_SDA,,QWIIC_SDA,"new; Qwiic expansion, EEPROM and NFC tag; PC1 since D-087"
 BOOT0,PH3,boot,BOOT0,,BOOT0,10k pull-down + test pad

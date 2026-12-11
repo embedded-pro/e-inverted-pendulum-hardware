@@ -2,7 +2,8 @@
 """S5: VBAT measurement (ADC sampling + Monte Carlo accuracy) and encoder input edge timing.
 
 Sources: DS11929 Rev 11 Table 73 (C_ADC 5 pF, R_AIN max), Table 79 (TUE 5 LSB, offset 2.5, gain 4.5 LSB),
-VREFINT spread 7.5 mV over temperature; TLV755P accuracy +/-1.5 %; SN74LVC3G17 V_T+ 1.5-1.87 V,
+VREFINT spread 7.5 mV over temperature; VDDA from the AMS1117-3.3, 3.201-3.399 V = +/-3 % over load, line and
+temperature (datasheet p.3, D-104); SN74LVC3G17 V_T+ 1.5-1.87 V,
 V_T- 0.84-1.14 V at 3 V (SCES470D p.4); TPD4E05U06-Q1 0.5 pF (SLVSCO7A s7.5); design values from the schematic.
 Ideal: ADC switch 1 kOhm; encoder cable lumped (0.5 uH, 100 pF per metre); encoder driver 50 Ohm (push-pull)
 or a 10 Ohm open-collector transistor; the board's pull-up (R603, fitted since D-068) to the 5 V encoder supply
@@ -60,7 +61,7 @@ def monte_carlo(trials=20000):
     drift1 = 1 + rng.uniform(-tcr_dt, tcr_dt, trials)
     drift2 = 1 + rng.uniform(-tcr_dt, tcr_dt, trials)
     tue = rng.uniform(-5, 5, trials)
-    raw = measure(r1 * drift1, r2 * drift2, rng.uniform(-0.015, 0.015, trials), tue)
+    raw = measure(r1 * drift1, r2 * drift2, rng.uniform(-0.03, 0.03, trials), tue)  # AMS1117-3.3 +/-3 % (D-104)
     vrefint = measure(r1 * drift1, r2 * drift2, rng.uniform(-0.0075 / 1.212, 0.0075 / 1.212, trials), tue)
     calibrated = measure(r1n * drift1, r2n * drift2, rng.uniform(-0.0075 / 1.212, 0.0075 / 1.212, trials),
                          rng.uniform(-2.5, 2.5, trials))

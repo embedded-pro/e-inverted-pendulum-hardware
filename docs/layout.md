@@ -110,7 +110,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
   - C204 (BST) between BST and SW; L201 right of U201, its SW pad facing pin 5; the SW node is about 2 mm of copper,
     17 mm from the IMU.
   - C208 / C206 / C207 (output) under L201, +5V pads up; U202 (TLV75533P) beside them, IN / EN toward C209, OUT toward
-    C210.
+    C210. Since D-104 U202 is an AMS1117-3.3 (SOT-223) with C210 a tantalum and R205 its minimum load: parked below r2 for the owner.
   - R201 / R202 (EN), C205 (SS), R204 / R203 (FB) in a row above U201, the FB pair over FB (pin 8), away from SW;
     TP201 (+5V), TP203 (GND) and TP202 (+3V3) right of L201 (moved there by D-050 so the LED rings leave their labels room).
   - Still yours, routing: VBAT and GND wide to C201–C203 and U201 with vias to L2; the SW node short and minimal,
@@ -146,6 +146,7 @@ MB1355's L2 cut-out under the RF line, which the owner had deleted until the pou
     to D813;
   - each LED's 100 nF cap sits inside its ring at the VDD pad (bottom row at 0°, top row at 180°);
   - U804 (level shifter) with C801, R803, R802 at its output, C805 (bulk) and TP801 are left of the left ring;
+    since D-104 U804 and C801 are a BSS138 (Q801) and its pull-up R812, parked below r2 for the owner;
   - D801 (status, red since D-102) with R801 sits on the centre line between the rings.
   - Still yours, routing: the data chain in order (U804 → R802 → D802 DIN … D813), +5V and GND to every LED through
     its cap, LED_DATA from PB9's fan-out via. Keep vias out of the NFC pour gap (x ≥ 6.1, z ≥ 72.1): the right ring's
@@ -308,7 +309,7 @@ For reference only; the owner rejected it. Mechanical coordinates (mm, front vie
 | L201 | -15.50 | +60.00 | 0 | buck inductor at SW |
 | J101 | -37.50 | +33.50 | 0 | XT30 battery socket on the left edge, below the battery band (THT) |
 | F101 | -37.00 | +41.00 | 0 | battery fuse after the XT30 |
-| Q101 | -29.50 | +43.00 | 0 | AO4805 back-to-back power switch |
+| Q101 | -29.50 | +43.00 | 0 | AO4805 back-to-back power switch (four HL3407A on r2 since D-104) |
 | D102 | -20.00 | +44.00 | 0 | SMBJ15A TVS after the power switch |
 | J601 | -35.50 | +26.00 | 270 | left MG310 (PH 6-pin), entry from the left edge, just above the strip |
 | J602 | +35.50 | +15.50 | 90 | right MG310 (PH 6-pin), entry from the right edge, just above the strip |

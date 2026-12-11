@@ -26,11 +26,12 @@ ngspice simulation suite. The firmware lives in its own repository and is the so
 - **DRV8711 gate driver with four external half-bridges** (`CSD88537ND`) for two MG310 gear motors: indexer bypassed
   (PWMMODE 1), 50 mΩ low-side shunts with Kelvin taps, 2.0 A trip; no phase clamps on r2, as on TI's board (D-080). The
   power stage is a copy of TI's BOOST-DRV8711 (D-040, `docs/drive.md`).
-- **Battery path:** XT30, 4 A fuse, back-to-back `AO4805` P-FETs for reverse polarity and switching, with a simulated
+- **Battery path:** XT30, 4 A fuse, back-to-back `HL3407A` P-FETs (two in parallel per side, D-104) for reverse
+  polarity and switching, with a simulated
   Miller soft start; `SMBJ15A` after the FETs.
-- **Rails:** `TPS62933F` buck to 5 V (encoders, RGB LEDs, LDO), `TLV75533P` LDO to 3.3 V, ferrite-filtered VDDA.
-- **18 RGB LEDs** (`WS2812B-2020-V6`), two 3 × 3 eyes for the bear (D-081), on one PB9 timer/DMA pin through a 5 V
-  `SN74AHCT1G125`: it is also a toy (D-035).
+- **Rails:** `TPS62933F` buck to 5 V (encoders, RGB LEDs, LDO), `AMS1117-3.3` LDO to 3.3 V (D-104), ferrite-filtered VDDA.
+- **18 RGB LEDs** (`WS2812B-2020-V6`), two 3 × 3 eyes for the bear (D-081), on one PB9 timer/DMA pin through a `BSS138`
+  level shifter to 5 V (D-104): it is also a toy (D-035).
   No buttons, no buzzer.
 - **Test pads** on every sheet (rails, motor phases and shunts, PWM, SPI, encoders, IMU, I2C), net names on the silk.
 - **Sensors and storage:** `MPU-6500` IMU and `ZD25WQ80C` flash (D-103) on SPI1 with the DRV8711 (one SPI bus, D-074);
@@ -47,14 +48,14 @@ e-psu-hardware pattern, D-033):
 | Sheet | Function | Key parts |
 |-------|----------|-----------|
 | `e-inverted-pendulum.kicad_sch` | Root: sheet descriptions, power flow, grounding | — |
-| `power_entry` | Battery input, fuse, power path with soft start, push button with MCU hold and NFC power-on (D-100), TVS, VBAT sense | `AO4805`, `SMBJ15A`, XT30 |
-| `logic_power` | 5V0 buck and 3V3 LDO | `TPS62933F`, `TLV75533P` |
+| `power_entry` | Battery input, fuse, power path with soft start, push button with MCU hold and NFC power-on (D-100), TVS, VBAT sense | 4 × `HL3407A`, `SMBJ15A`, XT30 |
+| `logic_power` | 5V0 buck and 3V3 LDO | `TPS62933F`, `AMS1117-3.3` |
 | `mcu` | MCU pin map, decoupling, SMPS, clocks, reset/boot, STDC14 debug | `STM32WB55REV6` |
 | `rf` | 2.4 GHz path and printed antenna | `MLPF-WB55-01E3` |
 | `drive` | Gate driver, four half-bridges, current sense | `DRV8711`, `CSD88537ND` |
 | `motors_encoders` | Motor + encoder connectors, encoder conditioning | JST PH 6-pin, `TPD4E05U06`, `SN74LVC3G17` |
 | `imu_flash` | IMU and SPI flash | `MPU-6500`, `ZD25WQ80C` |
-| `ui` | Status LED, 18 RGB LEDs, Qwiic, EEPROM, NFC tag | `WS2812B-2020-V6`, `SN74AHCT1G125`, `M24C64`, `M24SR64-Y` |
+| `ui` | Status LED, 18 RGB LEDs, Qwiic, EEPROM, NFC tag | `WS2812B-2020-V6`, `BSS138`, `M24C64`, `M24SR64-Y` |
 
 ---
 

@@ -8,7 +8,8 @@
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
-      "ccm_above_load_A": 0.26708152731065987
+      "ccm_above_load_A": 0.26708152731065987,
+      "led_step_dip_mV": 55.69817331350258
     },
     "vin_9.3V": {
       "vin_V": 9.3,
@@ -18,34 +19,65 @@
       "soft_start_ms": 6.836363636363638,
       "uvlo_start_V": 9.108666666666666,
       "uvlo_stop_V": 8.466,
-      "ccm_above_load_A": 0.2050496887094744
+      "ccm_above_load_A": 0.2050496887094744,
+      "led_step_dip_mV": 53.655810872950155
     }
   },
-  "ldo_simulation": {
-    "v3_mean_V": 3.3124291562499995,
-    "v3_ripple_pp_mV": 0.00109999999997612,
-    "v3_startup_overshoot_mV": 0.2807437500007559,
-    "v3_in_regulation_ms": 4.575231,
-    "v3_dip_on_5v0_dip_mV": 10.494656249999235,
-    "v3_step_dip_mV": 6.07085624999959,
-    "v3_ripple_with_25kHz_line_pp_mV": 0.5950999999999596,
-    "v5_line_ripple_pp_mV": 52.168999999999244
+  "ldo_equations": {
+    "v3_range_V": [
+      3.201,
+      3.399
+    ],
+    "v5_min_V": 4.884923076923077,
+    "v5_max_V": 5.084307692307692,
+    "dropout_headroom_static_V": 0.18592307692307752,
+    "dropout_headroom_led_step_V": 0.13022490360957495,
+    "largest_5v0_dip_tolerated_mV": 185.92307692307753,
+    "v3_ripple_1p2MHz_bound_pp_mV": 2.227962142352171,
+    "v3_ripple_25kHz_bound_pp_mV": 50.0,
+    "dissipation_W": 0.2913408461538461,
+    "dissipation_rise_C_at_80CW": 23.307267692307686,
+    "v3_in_regulation_ms_after_5v0_starts": 6.444644219977555
   },
   "checks": {
     "v5_setpoint_within_2pct": true,
     "v5_switching_ripple_below_10mVpp": true,
     "buck_uvlo_hysteresis_ge_0V5": true,
-    "v3_within_1p5pct": true,
-    "v3_ripple_below_5mVpp": true,
-    "v3_startup_overshoot_below_3pct": true,
-    "v3_step_dip_below_3pct": true
+    "v3_range_inside_every_3v3_part": true,
+    "ldo_in_regulation_at_v5_min": true,
+    "ldo_in_regulation_through_led_step": true,
+    "v3_switching_ripple_below_5mVpp_at_0dB": true,
+    "ldo_junction_rise_below_60C": true
   },
+  "bench_items": [
+    "3V3 ripple at 25 kHz (motor bus) and at the LED PWM rate: AMS1117 rejection given only at 120 Hz, >= 60 dB (HW-PWR-005, 5 mV p-p)",
+    "5V0 dip on the RGB off-to-white step (Eq. 21 estimate) and 3V3 staying in regulation through it",
+    "AMS1117 stability with the tantalum C210 and the ceramic decoupling on +3V3 (datasheet p.4 covers tantalum only)"
+  ],
   "assumptions": {
     "5v0_line_ripple": "25 kHz, 50 mV p-p (ASSUMPTION)",
-    "5v0_step_dip": "1012 mV on the +648 mA RGB-chain step (ASSUMPTION, 150 mV / 96 mA scaled)",
+    "led_step": "+648 mA, TPS62933 Eq. 21 with K = ripple / 3 A",
     "c_out": {
       "value": 1.3e-05,
       "source": "ASSUMPTION CL21A226MAQNNNE DC-bias ~-40 % at 5 V"
+    },
+    "v3_supply_limits": {
+      "U301 STM32WB55 VDD / VDDA": [
+        1.71,
+        3.6
+      ],
+      "U701 MPU-6500 VDD / VDDIO": [
+        1.71,
+        3.45
+      ],
+      "U803 M24SR64-Y VCC": [
+        2.7,
+        5.5
+      ],
+      "U702 ZD25WQ80C VCC": [
+        1.65,
+        3.6
+      ]
     }
   }
 }

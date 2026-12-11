@@ -17,11 +17,12 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 ### Power
 
 - **Battery:** 3S LiPo (9.0–12.6 V), XT30, 4 A fuse.
-- **Power switch (D-011, D-021):** back-to-back AO4805 P-FETs. FET A blocks a reversed pack, FET B switches the load
+- **Power switch (D-011, D-021, D-104):** back-to-back P-FETs, four HL3407A, two in parallel per side (the AO4805
+  before D-104). Side A blocks a reversed pack, side B switches the load
   from a slide switch. Gate network: 100k / 100k divider, BZT52C15 V_GS clamp, Miller soft start (1k + 47 nF, ~0.7 A
   inrush), 1 µF gate-source cap against hot-plug turn-on.
 - **Clamp and bulk:** SMBJ15A after the FETs; 220 µF + per-bridge 10 µF / 100 nF on VBAT.
-- **Rails:** TPS62933F buck VBAT → +5V at 1.2 MHz (EN UVLO start 9.1 V, stop 8.5 V); TLV75533P LDO +5V → +3V3.
+- **Rails:** TPS62933F buck VBAT → +5V at 1.2 MHz (EN UVLO start 9.1 V, stop 8.5 V); AMS1117-3.3 LDO +5V → +3V3 (D-104; 10 µF tantalum, 330 Ω minimum load).
 - **VBAT sense:** 100k / 27k to PC1, 100 nF bucket; per-board calibration.
 
 ### MCU and radio
@@ -50,7 +51,7 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 - I2C3: Qwiic + ESD, M24C64 EEPROM at 0x50, M24SR64-Y NFC tag (Type 4) at 0x56: the NFC corner (tag, ST's ANT14 coil,
   tuning caps, pour) is copied from ST's X-NUCLEO-NFC01A1, MB1163 rev C-01 (D-039); GPO on PA2, RF disable on PA3.
   On r2 the coil is ours: round, 26.6 mm, in the right ear (D-079).
-- 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through an SN74AHCT1G125; status LED on PB0 (red since D-102).
+- 12 × WS2812B-2020-V6 RGB LEDs on +5V from PA7 (TIM17 + DMA) through a BSS138 level shifter (D-104; the firmware sets T0H ≥ 250 ns); status LED on PB0 (red since D-102).
   No buttons, no buzzer: the robot doubles as a toy (D-035).
 - Test pads with net names on the silkscreen on every sheet: rails, motor phases and shunts, PWM, SPI, encoders,
   IMU, I2C, LED data (D-035).

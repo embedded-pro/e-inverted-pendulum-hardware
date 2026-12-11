@@ -78,7 +78,7 @@
 		)
 		(uuid "708ff89b-58db-5acf-b3ae-c915d62228b3")
 	)
-	(text "XT30 3S LiPo input, 4 A fuse\nAO4805 back-to-back P-FET switch:\nreverse polarity, soft start\nSMBJ15A clamp, VBAT sense divider\nSW101 push button + MCU hold, NFC power-on (D-100)"
+	(text "XT30 3S LiPo input, 4 A fuse\n4 x HL3407A back-to-back P-FET switch (2 per side):\nreverse polarity, soft start\nSMBJ15A clamp, VBAT sense divider\nSW101 push button + MCU hold, NFC power-on (D-100)"
 		(exclude_from_sim no)
 		(at 33.02 77.47 0)
 		(effects
@@ -101,7 +101,7 @@
 		)
 		(uuid "9a4513fe-4201-53bb-b59e-931b5f0e3b0b")
 	)
-	(text "TPS62933F buck VBAT -> +5V, 1.2 MHz\nEN UVLO: start 9.1 V, stop 8.5 V\nTLV75533P LDO +5V -> +3V3, 500 mA"
+	(text "TPS62933F buck VBAT -> +5V, 1.2 MHz\nEN UVLO: start 9.1 V, stop 8.5 V\nAMS1117-3.3 LDO +5V -> +3V3 (D-104)"
 		(exclude_from_sim no)
 		(at 129.54 72.39 0)
 		(effects
@@ -134,7 +134,7 @@
 		)
 		(uuid "d4c3477d-7f76-5929-9cbe-328e5bb97d93")
 	)
-	(text "Power flow:  3S LiPo (9.0-12.6 V) -> XT30 J101 -> 4 A fuse F101 -> back-to-back P-FET switch Q101 (reverse polarity,\nsoft start; on by push button SW101 or an NFC session, held by the MCU on PC11, D-100) -> VBAT -> SMBJ15A clamp\n-> DRV8711 + four CSD88537ND half-bridges -> MG310 motors\nVBAT -> TPS62933F buck -> +5V (encoders, RGB LEDs, LDO) -> TLV75533P LDO -> +3V3 (MCU, IMU, flash, I2C devices)\nMCU core: +3V3 -> internal SMPS (L301 + L302) -> VFBSMPS;  VDDA through ferrite FB301"
+	(text "Power flow:  3S LiPo (9.0-12.6 V) -> XT30 J101 -> 4 A fuse F101 -> back-to-back P-FET switch Q101 (reverse polarity,\nsoft start; on by push button SW101 or an NFC session, held by the MCU on PC11, D-100) -> VBAT -> SMBJ15A clamp\n-> DRV8711 + four CSD88537ND half-bridges -> MG310 motors\nVBAT -> TPS62933F buck -> +5V (encoders, RGB LEDs, LDO) -> AMS1117-3.3 LDO -> +3V3 (MCU, IMU, flash, I2C devices)\nMCU core: +3V3 -> internal SMPS (L301 + L302) -> VFBSMPS;  VDDA through ferrite FB301"
 		(exclude_from_sim no)
 		(at 30.48 190.5 0)
 		(effects

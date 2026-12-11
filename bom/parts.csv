@@ -21,8 +21,9 @@ power,Buck 5 V (forced PWM),TPS62933FDRLR,C5219272,1,F = FCCM: fixed frequency n
 power,Buck inductor 4.7 uH,SWPA4030S4R7MT,C57269,1,design-calcs TPS62933F L
 mcu,VDDA ferrite 600 Ohm at 100 MHz (200 mA),GZ1608D601TF,C1002,1,mcu-circuit-design s2; JLCPCB basic part (D-102)
 sensing,PTC 100 mA (encoder supply F601; Qwiic 3V3 F801),SMD0805P010TF,C20975,2,a shorted encoder cable cannot drop +5V; a shorted Qwiic module cannot drop +3V3 (D-068); hand-soldered: from LCSC (D-103)
-power,LDO 3.3 V,TLV75533PDBVR,C404027,1,hand-soldered: from LCSC (D-103)
-power,Dual P-MOSFET power path,AO4805,C3040596,1,D-011; hand-soldered: from LCSC (D-103)
+power,LDO 3.3 V 1 A (SOT-223),AMS1117-3.3,C6186,1,D-104: basic part; replaces the TLV75533P
+power,LDO output capacitor 10 uF 16 V tantalum (case A),TAJA106K016RNJ,C7171,1,D-104: basic part; AMS1117 stability
+power,P-MOSFET power path (back-to-back; two in parallel per side),HL3407A,C28646269,4,D-011; D-104: JLCPCB preferred part; replaces the AO4805
 power,TVS 15 V,SMBJ15A,C19077569,1,HW-PWR-004; JLCPCB preferred extended part: no loading fee (D-103)
 power,Zener 15 V gate clamp,BZT52C15,C19077412,1,JLCPCB preferred extended part: no loading fee (D-103)
 power,Fuse 4 A 1206 (300 A @ 24 V breaking),1206FA-4A,C2937379,1,hand-soldered: from LCSC (D-103)
@@ -35,7 +36,7 @@ connector,Debug STDC14,FTSH-107-01-L-DV-K,C5307809,1,D-009; Samtec SMT land patt
 connector,Qwiic I2C,SM04B-SRSS-TB(LF)(SN),C160404,1,hand-soldered: from LCSC (D-102)
 ui,LED red 0603,KT-0603R,C2286,1,status LED (PB0); red: the basic 0603 LED (D-102)
 ui,Addressable RGB LED 2020 (WS2812B protocol),WS2812B-2020-V6,C52917434,18,D-035 and D-081; chain on +5V in two 3 x 3 eyes
-ui,Single buffer 5 V TTL-input (LED data level shift),SN74AHCT1G125DBVR,C7484,1,D-035; PA7 -> LED chain; hand-soldered: from LCSC (D-103)
+ui,N-MOSFET LED data level shift (3.3 V -> 5 V),BSS138,C7420339,1,D-035; D-104: JLCPCB preferred part; replaces the SN74AHCT1G125
 passive,10 k 0603 1 %,0603WAF1002T5E,C25804,20,pull-ups/pull-downs
 passive,100 k 0603 1 %,0603WAF1003T5E,C25803,4,
 passive,27 k 0603 1 %,0603WAF2702T5E,C22967,1,VBAT divider

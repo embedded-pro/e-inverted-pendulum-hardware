@@ -1,7 +1,7 @@
 """Sheet 8: status LED, addressable RGB LED chain, Qwiic I2C, I2C EEPROM, NFC tag, test points.
 
 No buttons and no buzzer (D-035): the robot doubles as a toy and the RGB chain is its display.
-Sources: docs/design-calcs.md (Status LED, RGB LEDs, Qwiic); WS2812B-2020-V6 datasheet; SCLS378L (SN74AHCT1G125);
+Sources: docs/design-calcs.md (Status LED, RGB LEDs, Qwiic); WS2812B-2020-V6 datasheet; BSS138 (C7420339) level shifter (D-104);
 SLVA689A; M24C64 DocID16891 Rev 33 (Fig. 2, s2.3-2.4); M24SR64-Y DocID023790 Rev 20 (Table 1, s2.6, Table 80);
 NFC block copied from ST X-NUCLEO-NFC01A1 (MB1163 rev C-01, D-039); docs/nfc.md.
 """
@@ -43,19 +43,19 @@ def status_led(sh):
 def rgb_chain(sh):
     sh.box(86.36, 20.32, 405.13, 124.46,
            f"RGB LEDs: {RGB_COUNT} x WS2812B-2020-V6 on +5V (PB9 TIM17_CH1 + DMA, D-035, D-087)")
-    buf = active(sh, "U804", "SN74AHCT1G125DBVR", "74xGxx:74AHCT1G125", "Package_TO_SOT_SMD:SOT-23-5", 132.08, 50.8,
-                 value="SN74AHCT1G125", purpose="3.3 V -> 5 V data level shift for the LED chain (D-035)",
-                 **HAND_D103)
-    buf.fpos = (5.08, 7.62, "left")
-    pull = R(sh, "R803", "10k", 109.22, 57.15, "LED_DATA", "GND",
-             purpose="keeps the LED data low while PB9 floats in reset (SCLS378L note 3)")
+    shift = active(sh, "Q801", "BSS138", "Transistor_FET:BSS138", "Package_TO_SOT_SMD:SOT-23", 132.08, 48.26, 270,
+                   purpose="3.3 V -> 5 V LED data shift: gate +3V3, source PB9, drain pulled to +5V (D-104)")
+    shift.fpos = (5.08, -5.08, "left")
+    pull = R(sh, "R812", "2.2k", 144.78, 40.64, "+5V", "LED_BUF",
+             purpose="drain pull-up: 2.3 mA when low; tau 77 ns with 35 pF, V_IH reached <= 30 ns late (D-104)")
     term = R(sh, "R802", "33", 157.48, 50.8, "LED_BUF", "LED_D1", rot=90,
-             purpose="source termination at the buffer output (mcu-circuit-design s9)")
-    sh.rail("LED_DATA", 50.8, [pull["1"], buf["2"]], label="left", ext=7.62)
-    sh.rail("GND", 38.1, [buf["1"]], tap=(137.16, (0, 1)))
-    sh.net(buf["5"], "+5V")
-    sh.net(buf["3"], "GND")
-    sh.link(buf["4"], term["1"], "LED_BUF")
+             purpose="series damping at the shifter output (mcu-circuit-design s9)")
+    low = R(sh, "R803", "10k", 109.22, 57.15, "LED_DATA", "GND",
+            purpose="holds PB9 low while it floats in reset: Q801 conducts and the LED data stays low (D-104)")
+    sh.rail("LED_DATA", 50.8, [low["1"], shift["2"]], label="left", ext=7.62)
+    sh.net(low["2"], "GND")
+    sh.net(shift["1"], "+3V3")
+    sh.rail("LED_BUF", 50.8, [shift["3"], pull["2"], term["1"]])
 
     leds = []
     for i in range(RGB_COUNT):
@@ -87,16 +87,15 @@ def rgb_chain(sh):
         group = caps[4 * row:4 * row + 4]
         sh.rail("+5V", y - 5.08, [c["1"] for c in group], tap=(337.82, (0, -1)))
         sh.rail("GND", y + 5.08, [c["2"] for c in group], tap=(397.51, (0, 1)))
-    c801 = C(sh, "C801", "100n_0402_16V_X7R", 101.6, 88.9, "+5V", "GND", purpose="buffer VCC bypass")
     c805 = C(sh, "C805", "10u_0805_25V_X5R", 116.84, 88.9, "+5V", "GND", purpose="LED chain local bulk (ASSUMPTION)")
-    sh.rail("+5V", 81.28, [c801["1"], c805["1"]], tap=(93.98, (0, -1)))
-    sh.rail("GND", 96.52, [c801["2"], c805["2"]], tap=(93.98, (0, 1)))
+    sh.rail("+5V", 81.28, [c805["1"]], tap=(106.68, (0, -1)))
+    sh.rail("GND", 96.52, [c805["2"]], tap=(106.68, (0, 1)))
     sh.note(91.44, 104.14, [
         "12 mA per colour, 36 mA per LED at full white:",
-        "648 mA for 18 (D-081); +5V budget ~783 mA, inside",
+        "648 mA for 18 (D-081); +5V budget ~806 mA, inside",
         "the TPS62933F (3 A) and L201 (I_sat 3.2 A).",
-        "LED V_IH 0.55 VDD = 2.75 V at 5 V: U804 (TTL in,",
-        "5 V out) drives the chain (3.3 V GPIO: 0.15 V margin).",
+        "LED V_IH 0.55 VDD = 2.79 V at 5.08 V, V_IL 0.7 V: Q801",
+        "lifts PB9 to 5 V (D-104); R803 keeps it low in reset.",
         "WS2812, GRB, 800 kHz from TIM17 + DMA, reset >= 280 us.",
         "100 nF per LED at its VDD pin (C806-C817, C825-C830).",
         "Two 3 x 3 eyes (D-081).  Brightness: firmware."])

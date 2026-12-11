@@ -1,20 +1,21 @@
 """Sheet 1: battery input, fuse, back-to-back P-FET switch with soft start (D-011, D-021), TVS, VBAT sense, and the
 push button that turns the board on, the MCU's hold and the NFC power-on (D-100).
 
-Sources: docs/design-calcs.md (Power path, Power button, VBAT sense); Littelfuse SMBJ p.2; AO4805 datasheet p.1-2; S1;
+Sources: docs/design-calcs.md (Power path, Power button, VBAT sense); Littelfuse SMBJ p.2; HL3407A datasheet (C28646269,
+Hongjiacheng Rev 2.0) p.1-2; S1;
 C&K KMR2 (KMR231NGLFS, C221679; datasheet as C99271); AOS AO3400A (C20917); 1N4148WS (C2128); M24SR64-Y DocID023790 Rev 20.
 """
 
 from parts import HAND, HAND_D103, C, R, active, test_points
 from sch import Sheet
 
-PFET = "Transistor_FET:Q_Dual_PMOS_S1G1S2G2D2D2D1D1"
-SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+PFET = "Transistor_FET:AO3401A"  # P-MOSFET, SOT-23 1 G, 2 S, 3 D: the HL3407A's pinout (datasheet p.1)
+SOT23 = "Package_TO_SOT_SMD:SOT-23"
 
 
 def build(project, values):
     sh = Sheet(project, 1, "power_entry", "Battery input and protection")
-    sh.desc = ["XT30 3S LiPo input, 4 A fuse", "AO4805 back-to-back P-FET switch:", "reverse polarity, soft start",
+    sh.desc = ["XT30 3S LiPo input, 4 A fuse", "4 x HL3407A back-to-back P-FET switch (2 per side):", "reverse polarity, soft start",
                "SMBJ15A clamp, VBAT sense divider", "SW101 push button + MCU hold, NFC power-on (D-100)"]
 
     sh.box(15.24, 20.32, 182.88, 129.54, "Input, fuse and power path (D-011, D-021)")
@@ -24,14 +25,21 @@ def build(project, values):
     j.fpos = (-5.08, 8.89, "left")
     f = active(sh, "F101", "1206FA-4A", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", 40.64, 50.8, 90,
                value="4A fast", purpose="300 A @ 24 V breaking capacity", **HAND_D103)
-    qa = active(sh, "Q101", "AO4805", PFET, SOIC8, 60.96, 53.34, 90, unit=1,
-                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load",
-                **HAND_D103)
-    qb = active(sh, "Q101", "AO4805", PFET, SOIC8, 119.38, 53.34, 90, unit=2, mirror="y",
-                purpose="FET1 (D1 to battery) blocks reverse polarity; FET2 (D2 to VBAT) switches the load",
-                **HAND_D103)
+    qa = active(sh, "Q101", "HL3407A", PFET, SOT23, 60.96, 53.34, 90,
+                purpose="drain to the battery: blocks a reversed pack (D-011, D-104)")
+    qb = active(sh, "Q104", "HL3407A", PFET, SOT23, 119.38, 53.34, 90, mirror="y",
+                purpose="drain to VBAT: switches the load (D-011, D-104)")
     qa.fpos = (-3.81, -10.16, "left")
     qb.fpos = (-3.81, -10.16, "left")
+    # D-104: a second HL3407A in parallel with each (S3: the pair's 2 x 46 mOhm sagged VBAT 0.2 V more on a 4 A step)
+    qc = active(sh, "Q105", "HL3407A", PFET, SOT23, 48.26, 86.36, 90,
+                purpose="in parallel with Q101: halves the battery side's R_DS(on) and heat (D-104)")
+    qd = active(sh, "Q106", "HL3407A", PFET, SOT23, 116.84, 86.36, 90, mirror="y",
+                purpose="in parallel with Q104: halves the load side's R_DS(on) and heat (D-104)")
+    qc.fpos = (-3.81, -10.16, "left")
+    qd.fpos = (-3.81, -10.16, "left")
+    sh.nets(qc, {"1": "PP_G", "2": "PP_S", "3": "BAT_F"})
+    sh.nets(qd, {"1": "PP_G", "2": "PP_S", "3": "VBAT"})
     r101 = R(sh, "R101", "100k", 73.66, 58.42, "PP_G", "PP_S", rot=180, purpose="gate off while SW_ON is released")
     d101 = active(sh, "D101", "BZT52C15", "Device:D_Zener", "Diode_SMD:D_SOD-123", 83.82, 58.42, 270,
                   purpose="V_GS clamp 14.25-15.75 V < 20 V (BZT52C15, C19077412 datasheet)")
@@ -49,24 +57,23 @@ def build(project, values):
     fg = sh.flag("GND", (165.1, 99.06), label=False)
 
     sh.link(j["1"], f["1"], "BAT_P")
-    sh.link(f["2"], qa["7"], "BAT_F")
-    sh.link(qa["8"], qa["7"], "BAT_F")
-    sh.rail("PP_S", 50.8, [qa["1"], r101["2"], d101["1"], c102["2"], qb["3"]])
-    sh.rail("PP_G", 66.04, [qa["2"], r101["1"], r102["1"], d101["2"], c102["1"], qb["4"], r103["1"]])
+    sh.link(f["2"], qa["3"], "BAT_F")
+    sh.rail("PP_S", 50.8, [qa["2"], r101["2"], d101["1"], c102["2"], qb["2"]])
+    sh.rail("PP_G", 66.04, [qa["1"], r101["1"], r102["1"], d101["2"], c102["1"], qb["1"], r103["1"]])
     sh.net(r102["2"], "SW_ON")
     sh.link(r103["2"], c101["1"], "PP_SS")
-    sh.link(qb["6"], qb["5"], "VBAT")
-    sh.rail("VBAT", 50.8, [qb["5"], c101["2"], d102["1"], fv["1"]], tap=(172.72, (0, -1)))
+    sh.rail("VBAT", 50.8, [qb["3"], c101["2"], d102["1"], fv["1"]], tap=(172.72, (0, -1)))
     sh.path("GND", [j["2"], (33.02, 53.34), (33.02, 99.06)])
     sh.rail("GND", 99.06, [(33.02, 99.06), d102["2"], fg["1"]], tap=(172.72, (0, 1)))
     sh.note(20.32, 104.14, [
         "J101 XT30: 3S LiPo, 9.0-12.6 V, pad 1 = +.  F101 4 A fast, 300 A at 24 V breaking capacity.",
-        "Q101 AO4805 (D-011): FET A (drain to the battery) blocks a reversed pack; FET B switches the load.",
+        "Q101 + Q105 / Q104 + Q106 HL3407A, two in parallel per side (D-011, D-104): Q101 / Q105 (drain to the battery)",
+        "block a reversed pack; Q104 / Q106 switch the load.  ~23 mOhm per side at -6.3 V; 0.37 W per FET at the 4.2 A peak.",
         "SW_ON low (Q102 or the NFC power-on, box right): R102 pulls PP_G low, V_GS = -VBAT/2 (-4.5 V at 9.0 V,",
         "-6.8 V at 13.5 V); D101 keeps |V_GS| < 20 V.  SW_ON released: R101 holds the gates off; C102 limits the",
         "hot-plug V_GS step to -0.57 V (< |V_th| 1.0 V) (S1).",
         "Soft start (D-021): R103 + C101 Miller integrator, ~1.7 V/ms, inrush ~0.7 A for ~7 ms (S1); turn-off tau 105 ms.",
-        "D102 SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (AO4805) and 32 V (TPS62933).",
+        "D102 SMBJ15A after the FETs: V_RWM 15 V > 13.5 V, V_C 24.4 V < 30 V (HL3407A) and 32 V (TPS62933).",
         "It must never sit before the FETs: a reversed pack would forward-bias it through the fuse."])
 
     sh.box(187.96, 20.32, 279.4, 129.54, "VBAT sense (ADC PC3)")
@@ -145,9 +152,9 @@ def power_button(sh):
     sh.net(r113["2"], "GND")
     sh.rail("NFC_GPO", 182.88, [q103["2"]], label="right", ext=7.62)
     sh.note(193.04, 190.5, [
-        "On: SW101 drives BTN_G = VBAT / 2 into Q102 (D105), SW_ON goes low and Q101 turns on with the soft start.",
+        "On: SW101 drives BTN_G = VBAT / 2 into Q102 (D105), SW_ON goes low and the four FETs turn on with the soft start.",
         "The MCU sets PWR_HOLD (PC11) first thing after reset; Q102 then holds SW_ON low (D104) once the button is let go.",
-        "Off: the firmware drops PWR_HOLD (long press, low battery); R107 releases the gate, R101 turns Q101 off (tau 105 ms).",
+        "Off: the firmware drops PWR_HOLD (long press, low battery); R107 releases the gate, R101 turns the FETs off (tau 105 ms).",
         "A reset releases PWR_HOLD too: the 105 ms turn-off rides through a normal reset, not a long hold in reset.",
         "Button: BTN_SENSE = 0.270 x VBAT, 2.40-3.46 V over 9.0-12.6 V with 1 % parts (V_IH 2.31 V; < 3.6 V with VDD",
         "off up to 13.1 V: DS11929 Table 72); PC14, EXTI14.  The contacts carry 1.0-1.5 mA (KMR2 silver: >= 1 mA).",
@@ -158,4 +165,4 @@ def power_button(sh):
         "field alone, or the board turns itself on, take R114 off: the button and the hold still work.",
         "R115 (not fitted): fit to tie SW_ON low, always on as a closed switch.  D820 / R811 on the UI sheet: GPO's",
         "pull-up through a diode so the dead +3V3 can't pull NFC_GPO low; fit R811 to restore ST's direct pull-up.",
-        "Off-state drain <= 5.1 uA at 25 C (docs/design-calcs.md; HW-PWR-007 <= 10 uA).  Press >= 100 ms (S1: VBAT up in 34 ms)."])
+        "Off-state drain <= 6.1 uA at 25 C (docs/design-calcs.md; HW-PWR-007 <= 10 uA).  Press >= 100 ms (S1: VBAT up in 28 ms)."])

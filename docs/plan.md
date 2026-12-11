@@ -69,8 +69,8 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 | Sense resistors ×2 | WSL2512R0500FEA (50 mΩ, firmware default) | C413486 | 44.8k |
 | IMU | MPU-6500 | C50278 | 3.6k; **0 on 2026-12-07** (`bom/stock_check.json`, review 2026-12-07 #8) |
 | Buck 5 V | TPS62933DRLR (3.8–30 V) | C3200405 | 22k |
-| LDO 3V3 | TLV75533PDBVR | C404027 | 95k |
-| Power-path FET | AO4805 (dual P, 30 V) | C3040596 | 12k |
+| LDO 3V3 | AMS1117-3.3 (D-104, basic; TLV75533PDBVR C404027 before) | C6186 | basic (2026-12-11) |
+| Power-path FET | 4 × HL3407A (P, 30 V, SOT-23, two per side; D-104, preferred; AO4805 C3040596 before) | C28646269 | ok (2026-12-11) |
 | TVS VBAT / Vgs clamp | SMBJ15A / BZT52C15 | C19077569 / C19077412 (JLCPCB preferred, D-103; C83846 / C2104 before) | 18k / 137k |
 | Bulk cap | 220 µF 25–35 V polymer/electrolytic (EEEFK1V221P) | C178562 | 6.6k |
 | Battery connector | XT30UPB-F | C108769 | 36k |
@@ -80,7 +80,7 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 | Encoder ESD | TPD4E05U06QDQARQ1 (SLVSCO7A; alternate TPD4E05U06DQAR C138714, same pinout and footprint); not fitted on the first build (D-103) | C81353 | 2.4k (2026-11-14) |
 | SPI flash | ZD25WQ80CSIGT, 1 MB, SOP-8 208 mil, the W25Q16JV's pins and commands (D-103; W25Q16JVSSIQ C131025 before) | C45350866 | 2.0k (2026-12-11) |
 | Debug | FTSH-107-01-L-DV-K (STDC14) | C5307809 | 616 |
-| RGB LED / LED buffer / switch / Qwiic | WS2812B-2020-V6 / SN74AHCT1G125DBVR / SS-12D10L5 / SM04B-SRSS-TB | C52917434 / C7484 / C319012 / C160404 | ok (2026-11-14) |
+| RGB LED / LED buffer / switch / Qwiic | WS2812B-2020-V6 / SN74AHCT1G125DBVR (a BSS138, C7420339, since D-104) / SS-12D10L5 / SM04B-SRSS-TB | C52917434 / C7484 / C319012 / C160404 | ok (2026-11-14) |
 
 Stock risk (2026-11-04): the MCU (225) and DRV8711 (128) are thin; on 2026-11-16 the MCU is down to 158 and the DRV8711 at 6006 (all 75 BOM lines in stock for 5 boards, about $44 per board at 1-off prices, `bom/stock_check.json`). Order them with the first PCBA run, or reserve them through JLC parts pre-order. `scripts/jlc_stock.py` re-checks every BOM line against the JLC API before each order.
 
@@ -283,6 +283,10 @@ is frozen as committed.
   (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB). 5 PCBs, 3 assembled first.
 - **D-103:** D101 / D102 from JLCPCB's preferred list, FB801 the basic GZ2012D601TF, U702 the ZD25WQ80CSIGT (1 MB),
   C507 / F101 / F601 / F801 / Q101 / SW101 / U202 / U804 hand-soldered, U601 / U603 / U801 not fitted (study build).
+- **D-104:** every Q* and U* machine-soldered again, as cheaper parts: four HL3407A for the AO4805 (two per side),
+  the AMS1117-3.3 (with C210 10 µF tantalum and R205 330 Ω) for the TLV75533P, a BSS138 shifter (Q801, R812) for
+  U804; by hand only C507 / F101 / F601 / F801 / SW101 and the connectors. The nine parts are parked below r2 for
+  the owner.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
