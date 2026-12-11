@@ -11,9 +11,9 @@ Since D-039 the **NFC corner is a copy of ST's X-NUCLEO-NFC01A1, board MB1163 re
 
 The owner's reason, as for the RF corner (D-037): follow the manufacturer's proven design instead of our own coil.
 
-**On r2 the coil is ours (D-079).** The owner asked for a round coil in the right ear, to make room on the board.
-The copy still covers the tag, its capacitors, its supply filter, its pull-ups and ST's copper. ANT14 stays on rev A.
-See "Coil on r2" below.
+**The coil is ours (D-079).** The owner asked for a round coil in the right ear, to make room on the board.
+The copy still covers the tag, its capacitors, its supply filter, its pull-ups and ST's copper. ST's ANT14 is the
+reference the round coil is checked against. See "Round coil" below.
 
 | Device | Part (LCSC) | I2C address (7-bit) | Other pins | Source |
 |---|---|---|---|---|
@@ -50,15 +50,17 @@ External Qwiic devices must avoid 0x50 and 0x56.
     - Nets come from copper connectivity, named from ST's schematic.
     - The script fails if a copper island would need two nets, if a pad's net differs from ST's schematic, or if the coil
       is not one path from AC0 to AC1.
-  - `scripts/pcb/nfc_block.py --apply` pasted the corner once, as a group "MB1163 NFC corner" (ungrouped since D-046).
+  - A one-shot script pasted the corner once onto the earlier layout, as a group "MB1163 NFC corner" (D-039; ungrouped
+    since D-046). The board took the copy from there (D-069, D-075).
   - `scripts/nfc_coil.py` checks the coil (below).
+  - The one-shot layout scripts this page cites by D-id are in git history (D-105).
 
 ## The circuit (MB1163 C-01 sheet 1)
 
 | Ours | MB1163 | Part | Role |
 |---|---|---|---|
 | U803 | U1 | M24SR64-YMN6T/2 (C222221) | NFC Forum Type 4 tag, I2C |
-| AE801 | Antenna1 "ANT14" | printed coil, `MB1163_ANT14`; on r2 `NFC_Coil_Round_26.6mm` (ours, D-079) | 13.56 MHz antenna |
+| AE801 | Antenna1 "ANT14" | printed coil `NFC_Coil_Round_26.6mm` (ours, D-079); ST's `MB1163_ANT14` until D-079 | 13.56 MHz antenna |
 | C820, C819 | C8, C6 | 47 pF C0G 0603 (CL10C470JB8NNNC, C1671) | AC0 / AC1 to GND: 23.5 pF across the coil |
 | C822, C821 | C9, C7 | not fitted | tuning spares, AC0 / AC1 to GND |
 | C823 | C2 | not fitted | tuning spare across the coil |
@@ -79,6 +81,8 @@ External Qwiic devices must avoid 0x50 and 0x56.
 - GPO stays on PA2.
 
 ## Coil: ANT14 (`scripts/nfc_coil.py`)
+
+ST's coil, on the board until D-079. The round coil is checked against it.
 
 | Item | Value | Source |
 |---|---|---|
@@ -102,7 +106,7 @@ External Qwiic devices must avoid 0x50 and 0x56.
     C821 / C822.
   - Fit these only after a loop-probe / VNA measurement or a phone read-range check.
 
-## Coil on r2: round, 26.6 mm (`scripts/nfc_round_coil.py`, D-079)
+## Round coil, 26.6 mm (`scripts/nfc_round_coil.py`, D-079)
 
 | Item | Value | Source |
 |---|---|---|
@@ -133,13 +137,14 @@ External Qwiic devices must avoid 0x50 and 0x56.
 - **Expect a shorter read range.** The coil's outline is 60 % of ANT14's (**ASSUMPTION**: the range is not calculated
   and not measured).
 
-## Field-solver check of r2's coil (`scripts/nfc_field.py`)
+## Field-solver check of the round coil (`scripts/nfc_field.py`)
 
-The section above takes the coil alone, with uniform current. This check solves the coil's copper as it is on r2's
+The section above takes the coil alone, with uniform current. This check solves the coil's copper as it is on the
 board, at 13.56 MHz, alone and with the copper and the parts round it. It solves ANT14 the same way. The results are
 in `simulation/results/nfc_field.json`.
 
-**Solver.** `scripts/peec.py`, our own: straight copper bars, their partial inductances, loop analysis, numpy.
+**Solver.** The kit's `peec.py` (`.claude/skills/rf-layout/scripts/`), ours until D-105 moved it to the kit: straight
+copper bars, their partial inductances, loop analysis, numpy.
 - A track is a row of bars. Each bar is split across its width into 5 strips, so the current can crowd at the edges.
 - A copper sheet is a grid of bars one cell wide. A floating sheet, plate or ring gets its own current loops.
 - Formulas: two parallel tapes in closed form (Ruehli, IBM J. Res. Develop. 16(5), 1972; Hoer and Love, J. Res. NBS
@@ -164,22 +169,22 @@ The last two also prove the winding sense. A B.Cu spiral wound against the F.Cu 
 (derived: one layer is 0.702 µH, both are 2.300 µH without the feed).
 
 **Model.**
-- Round coil: AE801's arcs and lines on F.Cu and B.Cu, read from r2's board. Arcs are 1.5 mm chords. The two plated
+- Round coil: AE801's arcs and lines on F.Cu and B.Cu, read from the board. Arcs are 1.5 mm chords. The two plated
   holes join the layers. The port is at the two pads.
 - ANT14: `scripts/pcb/mb1163_nfc.json`, its runs in 3 mm pieces.
-- Copper heights and thicknesses: `scripts/pcb/board.py`, `STACKUP`. Copper 5.8e7 S/m.
+- Copper heights and thicknesses: `scripts/pcb/common.py`, `STACKUP`. Copper 5.8e7 S/m.
 - Sheets: cell 1.5 mm, inside a window 40 mm each way from the coil's centre. The layers are not tied to each other.
 - Parts: a copper plate of the body's F.Fab outline at half the body's height. SW101 5.0 mm (**ASSUMPTION**),
   U201 0.6 mm, L201 3.0 mm (datasheets).
 - Battery: a copper plate of its outline, 1.0 mm under B.Cu (**ASSUMPTION**).
-- The script reads r2's board. It writes nothing to it.
+- The script reads the board. It writes nothing to it.
 
 **Cases at 13.56 MHz.** f0 is with 49.5 pF across the coil, as in the sections above.
 
 | Case | Coil | Round it | L (µH) | L against the coil alone | R (Ω) | Q | f0 (MHz) |
 |---|---|---|---|---|---|---|---|
 | R0 | round | nothing | 2.2703 | | 1.28 | 151 | 15.01 |
-| R1 | round | r2's filled pours as they are today (ST's four in the RF strip; the owner's six of 594f2ef, the L2 ground among them) | 2.2628 | −0.33 % | 1.29 | 150 | 15.04 |
+| R1 | round | the board's filled pours as they are today (ST's four in the RF strip; the owner's six of 594f2ef, the L2 ground among them) | 2.2628 | −0.33 % | 1.29 | 150 | 15.04 |
 | R2 | round | copper on all four layers, everywhere outside `NFC_POUR_GAP` | 2.2597 | −0.47 % | 1.28 | 150 | 15.05 |
 | R3 | round | SW101 | 2.2702 | −0.003 % | 1.28 | 151 | 15.01 |
 | R4 | round | the buck (U201, L201) | 2.2703 | −0.000 % | 1.28 | 151 | 15.01 |
@@ -211,7 +216,7 @@ The limit is 1 %.
 - **Pours up to `NFC_POUR_GAP` on all four layers take 0.47 % off L** (f0 +0.23 %). This is the most the rule areas
   allow. The pours make a C, open at the right edge and at the arch, not a ring.
 - **A closed ring would not be harmless.** A closed 0.2 mm track 1 mm outside the coil's copper takes 20.2 % off L and
-  adds 1.0 Ω (what-if, not on r2). The rule areas do not forbid such a track (open item 15).
+  adds 1.0 Ω (what-if, not on the board). The rule areas do not forbid such a track (open item 15).
 - **SW101, the buck and the battery, as conductors: under 0.01 % each** (since 594f2ef SW101's pins are 10.96 mm from
   the coil's copper, the buck's U201 37.6 mm and L201 31.7 mm).
   - SW101's plate on the board: −0.003 %. At the top of its body: −0.002 %. With steel's surface resistance: −0.002 %
@@ -228,7 +233,7 @@ The limit is 1 %.
   across the coil. The reasons under "Coil: ANT14" hold: measure first.
 
 **Limits:**
-- **Our own solver.** See "Solver" above. The tests cover rings, a rectangle and a plane, to 1 % and 3 %. The whole
+- **Our own solver, now the kit's.** See "Solver" above. The tests cover rings, a rectangle and a plane, to 1 % and 3 %. The whole
   ANT14 is tested against Greenhouse only, to 5 %.
 - **R is a floor and Q a ceiling.** With 7 strips R is 3.5 % (round) and 11.9 % (ANT14) higher than with 5: the strips
   do not resolve the edge crowding. The model has no skin effect through the copper's thickness. L moves by under
@@ -240,7 +245,7 @@ The limit is 1 %.
 
 ## Layout
 
-- **r2 since D-078 and D-079.** The items below describe rev A and r2 up to D-077. On r2 now:
+- **The coil and the cluster (D-078, D-079, D-086):**
   - AE801 is the round coil, centred at (+27.195, 106.0) on the right ear's axis. Its ring spans x +13.9 to +40.5
     and z 92.7 to 119.3: 2.0 mm from the right edge (**ASSUMPTION**, as ANT14's 2 mm) and 2.4 mm from the ear's arch.
   - Since D-086 ST's tag cluster (14 parts and their copper) stands 5.0 mm to the right, as one piece: its tuning
@@ -252,36 +257,32 @@ The limit is 1 %.
   - Nearest metal, pad copper to the outer turn: SW101's pins 10.96 mm, the buck IC U201 37.6 mm, its inductor L201
     31.7 mm, since the owner's 594f2ef (4.86, 7.4 and 12.4 mm at D-078); ST's C821 4.48 mm (D-086). The 2.4 GHz
     antenna's copper is 30.6 mm away.
-  - Both layer changes are plated, as ANT14's are on our boards (see "Deviation" below).
-- **What is left of the copy (D-046, owner):** AE801, the 14 cluster parts, ST's 58 tracks and 13 vias; no group and no
-  pours, all unlocked. ST's GND pour (F.Cu and B.Cu, cut to the cluster, 0.3 mm clearance) is gone: the owner pours the
-  ground, and `NFC_POUR_GAP` still keeps any pour 4.4 mm from the coil. Every reference is on the silkscreen (D-041).
-  `nfc_block.py` does nothing once AE801 is on the board.
+  - Both layer changes are plated, as ANT14's were (see "Deviation" below).
+- **What is left of the copy (D-046, owner):** at D-046, AE801 (then ANT14), the 14 cluster parts, ST's 58 tracks and 13
+  vias; no group and no pours, all unlocked. ST's GND pour (F.Cu and B.Cu, cut to the cluster, 0.3 mm clearance) is
+  gone: the owner pours the ground, and `NFC_POUR_GAP` still keeps any pour 4.4 mm from the coil. Every reference is on
+  the silkscreen (D-041).
 - **Position:**
   - ST's layout is turned 90° counter-clockwise (a rotation, no mirror; owner, 2026-11-15: D-039's 180°, then 90°
     clockwise). The coil is at the right edge; the tag cluster sits to its left, toward the MCU.
-  - The whole group sits 8 mm below the corner (`placement.NFC_DROP`), so the tag clears the RF corner's copper. In the
-    corner it overlapped the MCU's VDDA / VREF caps and ST's RF ground-strip vias by 0.65 mm.
-  - ANT14 copper spans x 10.5 to 40.5 and z 76.5 to 107.5 (mechanical, `docs/mechanical.md`). That is 2 mm in from the
-    right edge (**ASSUMPTION**; ST had ≥ 7.6 mm of bare board around it on a board end).
-  - U803 is at (−0.6, 91.6); the cluster spans about x −11 to +8, z 82 to 100.
-- **Outline:** right of x +6.1 the top edge is back at z 117.5. x +6.1 is the coil's left edge minus ST's 4.4 mm
-  coil-to-pour gap. Between the RF tab and x +6.1 the edge stays on MB1355's step at z 110.02 (D-037). With the coil
-  8 mm lower, the strip above it (z 107.5 to 117.5) carries no parts, only the keep-outs.
-- **Outline on r2 (D-076):** the right of two arched ears stands over the corner, from x +11.9 to the right edge, with
-  its top at z 121.72. Between the ears the edge is at z 110.02. Since D-101 both are 12 mm lower (z 109.72 / 98.02),
-  with the coil and the whole NFC corner: every distance here stands.
+  - The whole group sits 8 mm below the corner, so the tag clears the RF corner's copper. In the corner it overlapped
+    the MCU's VDDA / VREF caps and ST's RF ground-strip vias by 0.65 mm.
+  - ANT14's spot (x 10.5 to 40.5, z 76.5 to 107.5, 2 mm in from the right edge; ST had ≥ 7.6 mm of bare board round it)
+    and U803's first spot (−0.6, 91.6) are history: D-079 and D-086 set today's (above).
+- **Outline (D-076):** the right of two arched ears stands over the corner, from x +11.9 to the right edge, with its top
+  at z 121.72. Between the ears the edge is at z 110.02, MB1355's step (D-037). Since D-101 both are 12 mm lower
+  (z 109.72 / 98.02), with the coil and the whole NFC corner: every distance here stands.
   - The coil's copper keeps 2.0 mm to the right edge, as before, and 2.58 mm to the ear and the dip.
   - A bare piece of the corner left of the ear is gone: 50 mm², x +6.1 to +15.3, above z 110.02. No copper, no part.
+    Before D-076 the edge stood at z 117.5 right of x +6.1, ANT14's left edge minus ST's 4.4 mm coil-to-pour gap.
   - `NFC_COIL` and `NFC_POUR_GAP` reach 1 mm over the ear's top: the ear carries no copper.
 - **Rule areas** (all four layers, so L2 is open under the coil, the NFC exception to "L2 never cut"):
   - `NFC_COIL`: the coil + 0.5 mm, to the board edges. No tracks, vias or pour; only the coil footprint's own copper.
   - `NFC_POUR_GAP`: the coil + ST's 4.4 mm pour gap (MB1163's pour edge). No pour or vias. ST's own cluster copper sits
     in it, as on MB1163.
-- **Clearances:**
-  - from metal: the battery's top edge (z 75, on the back) is **1.5 mm** below the coil. That is under the 5 mm this
-    doc asked for: accepted by the owner with the 90° turn. Expect more downward detuning; C821–C823 are the spares;
-  - from the 2.4 GHz antenna (x ≤ −14.0): ≥ 24.5 mm.
+- **Clearances:** the battery, the nearest metal and the 2.4 GHz antenna: see the first bullet. ANT14 sat 1.5 mm above
+  the battery (under the 5 mm this doc asked for; the owner accepted it with the 90° turn) and ≥ 24.5 mm from the
+  antenna.
 - **DRC and the routing gate:**
   - ST's GND T-branch on B.Cu (from the VSS via to the C6 / C8 ground vias) is a 0.45 / 0.20 mm via at the junction
     since D-053: the two in-line arms went, the branch ends on the via, and ST's B.Cu ground pour (restored, D-053) and
@@ -289,8 +290,9 @@ The limit is 1 %.
   - The routing gate runs with `--gate track_junctions=1` (and `jogs=4` for MB1355). Shorts, clearance and the fab
     floor are not relaxed.
 - **Deviation:** ST's drill file lists ANT14's two layer changes as **non-plated** 0.5 mm holes. A non-plated hole
-  would leave the coil open between F.Cu and B.Cu, so ours are plated (0.5 mm drill, 1.27 mm pads, as ST's lands).
-- **Open ends closed from ST's reference (D-055, `scripts/pcb/vendor_gaps.py`):** NFC_VCC (C804 → C803 and U803 → FB801,
+  would leave the coil open between F.Cu and B.Cu, so ours were plated (0.5 mm drill, 1.27 mm pads, as ST's lands).
+  The round coil's are plated too (D-079).
+- **Open ends closed from ST's reference (D-055, a one-shot script):** NFC_VCC (C804 → C803 and U803 → FB801,
   which moved 8 mm) and NFC_RF_DIS (U803 → R804, moved 2.2 mm) re-joined at 0.2 mm on F.Cu; one GND via at C803 and
   R804. ST's 4 missing vias are not restored: they led to the Arduino header, which this board does not have.
 
@@ -309,15 +311,14 @@ The limit is 1 %.
 3. Owner: route NFC_GPO (PA2), NFC_RF_DIS (PC13), QWIIC_SDA / SCL and +3V3 into the cluster; pour the cluster's ground
    to the board-wide ground.
 4. Owner: keep the bumper screws, the battery cradle and any metal out of `NFC_POUR_GAP`.
-5. **ASSUMPTION:** the coil's 2 mm from the board edge. Check the phone read range with the bumper fitted.
-6. The coil is 1.5 mm above the battery (owner, 2026-11-15). Measure f0 with the battery fitted, not on a bare board.
-7. **`NFC_COIL` and `NFC_POUR_GAP` are back on the board (D-053),** with ST's B.Cu ground pour cut to the cluster (ST's
-   1.5 mm² F.Cu patch is left out: here it would reach one pad only). C803 is back on ST's land in the cluster (D-051).
-8. **The right LED ring's top row (D809–D811, D-050) sits in the 4.4 mm pour gap,** its pads about 1.6 mm below the coil.
-   D-039's rule forbids vias and pour there, not pads, and ST's own cluster copper sits in the gap too. Keep the LED
-   routing's vias out of it, and measure f0 with the LEDs fitted. Rev A only: on r2 the ring is out of the gap (D-079).
+5. ANT14's 2 mm from the board edge: history (D-079). Item 11 holds it for the round coil.
+6. ANT14 sat 1.5 mm above the battery (owner, 2026-11-15); the round coil is 17.7 mm above it (D-079). Item 9 holds the
+   measurement with the battery fitted.
+7. D-053 put `NFC_COIL`, `NFC_POUR_GAP` and ST's B.Cu ground pour (cut to the cluster; ST's 1.5 mm² F.Cu patch left
+   out) back round ANT14. D-079 redrew the rule areas round the round coil. C803 is on ST's land in the cluster (D-051).
+8. The right LED ring's top row (D809–D811, D-050) sat in ANT14's 4.4 mm pour gap; it is out of the gap since D-079.
 
-**r2's round coil (D-079).** Items 1, 2, 3 and 4 hold for r2 too. Items 5 to 8 are ANT14's. For r2 add:
+**The round coil (D-079).** Items 1, 2, 3 and 4 hold for it too. Items 5 to 8 are ANT14's. For the round coil add:
 
 9. **The tuning is calculated, by two methods now, not measured** (ring formulas: 14.89 MHz; the filament solver:
    15.05 MHz with the pours and the parts round it). Measure f0 on the first assembled board (loop probe / VNA), with
