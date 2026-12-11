@@ -1,6 +1,6 @@
 # e-inverted-pendulum — Agent Rules
 
-<!-- hw-shared:begin 0.2.0 sha256:67f04004dc2bf85f -->
+<!-- hw-shared:begin 0.3.0 sha256:67f04004dc2bf85f -->
 Canonical rules for Claude, Copilot and sub-agents on a KiCad board repository. Sections marked *(shared)* come from
 gabrielfrasantos/hardware-agent-kit: edit them there, not here. *(repo)* sections belong to this repository.
 *Exceptions* overrides a shared rule.
