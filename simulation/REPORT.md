@@ -2,8 +2,9 @@
 
 Reproduce everything: `python3 simulation/run_all.py` (Python with numpy ≥ 2; `fetch_models.py`'s TI models are
 no longer used since D-104). Per-step results are in `results/*.json` and plots in `plots/`.
-Values are read from `hardware/e-inverted-pendulum-r2/*.kicad_sch` (`kicad_values.py`; r2, rev B, carries the design since
-D-067); the Phase 1 values are kept as explicit comparison variants so the before/after numbers stay reproducible.
+Values are read from `hardware/e-inverted-pendulum/*.kicad_sch` (`simulation/common.py` through the kit's
+`kicad_values.py`, D-105; this layout carries the design since D-067); the Phase 1 values are kept as explicit
+comparison variants so the before/after numbers stay reproducible.
 Last full run: 2026-12-11 (D-104: four HL3407A in the power path, the AMS1117-3.3 LDO, the BSS138 LED shifter): every
 script passes except `bridge.py`, whose phase-pin checks fail without the SS34 clamps. That is D-080's open item (S2,
 finding 6).
@@ -53,9 +54,9 @@ gear sweep behind D-013/D-014 is superseded; it is in git history (commit 802eb5
 - Body parameters come from `mechanical/mass_budget.csv` (bracket, motors, battery on the back; pivot on the axle).
 
 **Hand cross-checks.**
-- Body: m = 0.384 kg, ℓ = 23.6 mm, J = 3.11e-04 kg·m² (r2's outline with the two arched ears, 12 mm shorter since
-  D-101, the parts and the battery 12 mm lower; before D-101: 0.387 kg, 28.6 mm, 4.36e-04 kg·m², 83 ms; with rev A's
-  outline: 0.386 kg, 28.5 mm, 4.32e-04 kg·m²).
+- Body: m = 0.384 kg, ℓ = 23.6 mm, J = 3.11e-04 kg·m² (the board's outline with the two arched ears, 12 mm shorter since
+  D-101, the parts and the battery 12 mm lower; before D-101: 0.387 kg, 28.6 mm, 4.36e-04 kg·m², 83 ms; with the earlier
+  layout's outline: 0.386 kg, 28.5 mm, 4.32e-04 kg·m²).
   τ = √((J + mℓ²)/(m·g·ℓ)) = √((3.11e-04 + 0.384·0.0236²) / (0.384·9.81·0.0236)) =
   77 ms. The script prints 77 ms.
 - Cruise voltage at 1.0 m/s = Ke·G·v/r + R·I₀ = 0.00609·20·1.0/0.0325 + 3.70·0.12 = 4.19 V. The script prints 4.19 V.
@@ -278,13 +279,13 @@ each closed through pin 42's own via:
 | Loop | Sum | Pieces |
 |---|---|---|
 | ST's MB1355, C24 on top | 3.17 nH | 3.0 mm of 0.25 mm track 1.63, ESL 0.40, ground via 0.29 + stub 0.13, pin 42's via 0.29 + track 0.42 nH |
-| **r2, ST's lands, ST's vias at 0.25 / 0.15 (D-097, the board)** | **2.34 nH** | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ST's ground via 0.13 + 0.26 mm to it 0.10, pin 42's ST via 0.13 + track 0.33 nH |
-| r2, ST's lands and vias at ST's 0.3 / 0.2 (D-096, the record) | 2.32 nH | as above, each via 0.12 nH |
-| r2, C318 on ST's land, our vias (D-093, the record) | 2.35 nH | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ground via 0.12 + 0.48 mm to it 0.15, pin 42's via 0.13 + stub 0.31 nH |
-| r2, C318 on the back (D-090, the record) | 4.51 nH | the two vias 1.38 + 1.12, stubs 1.17, ESL 0.40, pin 42's via 0.13 + stub 0.31 nH |
+| **ST's lands, ST's vias at 0.25 / 0.15 (D-097, the board)** | **2.34 nH** | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ST's ground via 0.13 + 0.26 mm to it 0.10, pin 42's ST via 0.13 + track 0.33 nH |
+| ST's lands and vias at ST's 0.3 / 0.2 (D-096, the record) | 2.32 nH | as above, each via 0.12 nH |
+| C318 on ST's land, our vias (D-093, the record) | 2.35 nH | ST's track 1.24 (L1-to-L2 0.24 mm, ST's 0.46), ESL 0.40, ground via 0.12 + 0.48 mm to it 0.15, pin 42's via 0.13 + stub 0.31 nH |
+| C318 on the back (D-090, the record) | 4.51 nH | the two vias 1.38 + 1.12, stubs 1.17, ESL 0.40, pin 42's via 0.13 + stub 0.31 nH |
 
 AN5165 Rev 11 §5.3.2 asks for ≤ 2.0 nH. The sum ignores mutual inductance and puts ST's own layout above the limit, so
-it overestimates. The finding is the ratio: **r2's loop is 0.74 × ST's** (D-096's 0.73 ×, D-093's 0.74 ×); the back position was 1.42 × (D-090 quoted
+it overestimates. The finding is the ratio: **our loop is 0.74 × ST's** (D-096's 0.73 ×, D-093's 0.74 ×); the back position was 1.42 × (D-090 quoted
 1.83 × against ST's loop without its pin-42 return). The capacitor's ESL (0.4 nH) is an **ASSUMPTION**, the same on
 every case.
 

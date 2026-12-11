@@ -1,18 +1,19 @@
-# r2 re-layout study
+# Re-layout study
 
-Why r2's routing stalls, what was tried, and what is left for the owner (D-073). It follows D-072, which left
+Why the re-layout's routing stalls, what was tried, and what is left for the owner (D-073). It follows D-072, which left
 **41 connections open** and **11 of U301's signal pins short of their IC or connector**.
 
-**Since D-075 (2026-12-07) this is the record of a board that is gone.** The owner reset r2's copper to the three
-vendor copies and takes the layout. The counts, pictures and commands below describe the routed board, not r2 as it is.
+**Since D-075 (2026-12-07) this is the record of a routed board that is gone.** The owner reset the board's copper to
+the three vendor copies and takes the layout. The counts and commands below describe the routed board, not the board as
+it is. The scripts named below were one-shot scripts: D-105 deleted them, and git history keeps them (last at 2e3468c).
 
 The owner's scope (2026-12-06): pins and free parts first, no anchor moves. The encoder index lines, DRV_NSTALL and
 some test pads may be dropped. `hminhphi/kicad-pcb-workflow` gives ideas only: nothing is installed, no code is copied.
 
 ## 1. What the linked repository teaches
 
-It re-lays out one 2-layer ESP32 board. Its tools do not fit r2: two layers, a box outline, no rule areas, and they
-delete copper they do not know. Its method does fit:
+It re-lays out one 2-layer ESP32 board. Its tools do not fit the board: two layers, a box outline, no rule areas, and
+they delete copper they do not know. Its method does fit:
 
 - Diagnose before routing: name what blocks each connection.
 - Judge per net group, never on one total.
@@ -23,9 +24,9 @@ delete copper they do not know. Its method does fit:
 
 ## 2. Two groups, counted apart
 
-`python3 scripts/pcb/r2_reach.py` splits KiCad's open connections (DRC, zones refilled):
+The reach script (`reach.py`) splits KiCad's open connections (DRC, zones refilled):
 
-| Group | Open on r2 (D-072) | Nets |
+| Group | Open (D-072) | Nets |
 |---|---|---|
 | MCU signals: the pin map's nets, their `_BUS` ends, NRST | 17 | DRV_BIN1 2, BOOT0, FLASH_NCS, IMU_INT, IMU_MISO, IMU_NCS, IMU_SCK_BUS, LED_DATA, LED_GREEN, NFC_RF_DIS, NRST, SPI1_SCK_BUS, SWDIO, VBAT_SENSE, VCP_RX, VCP_TX |
 | The rest: supplies, ground, the vendor copies' own | 24 | GND 8, +3V3 5, NFC_AC1 2, PP_G 2, BUCK_BST, BUCK_EN, IMU_REGOUT, MOT_R_P, SENSE_A, SENSE_B, VBAT |
@@ -35,7 +36,7 @@ A pin map can close the first group at most. Of U301's 38 signal pins, 13 do not
 
 ## 3. The floor plan seen from U301
 
-`python3 scripts/pcb/r2_floorplan.py --study` prints the table per pin. On r2 as D-072 left it:
+The floor-plan script (`floorplan.py --study`) prints the table per pin. On the re-layout as D-072 left it:
 
 - Signal pins by side: N 11, E 11, S 9, W 7. All 11 north pins face ST's RF ground strip.
 - 27 of the 38 signals go to parts between east and south of U301.
@@ -82,7 +83,7 @@ cross at U301's south-west corner, and each trial below shows them taking each o
 
 ## 4. Why each connection stays open
 
-`python3 scripts/pcb/r2_escape.py --why --inner --small-vias` gives each missing connection to `maze.Router.why`, with
+The escape script (`escape.py --why --inner --small-vias`) gives each missing connection to `maze.Router.why`, with
 pass 5's limits (D-071). It adds nothing to the board. Per connection it tells whether a legal path exists now, and
 for an enclosed end how far its pocket goes and what stands on the pocket's border.
 
@@ -153,11 +154,11 @@ The other nine of the 24 have no terminal to route from:
   C303, C305, C306 pad 2, Y301 pad 2, and one piece with room for a via. KiCad's connectivity holds a zone as one
   item, so pass 1's "one via per ground island" (D-054) never saw them.
 - **NFC_AC1, 2.** AE801 has three pads numbered 2, joined by the footprint's own copper. It is not a routing gap; the
-  first board shows the same two (D-069).
+  earlier layout showed the same two (D-069).
 
 ## 5. What these opens mean for the board
 
-Counting hides what matters. As D-072 left r2, these keep the board from working:
+Counting hides what matters. As D-072 left the re-layout, these keep the board from working:
 
 | Open | Effect |
 |---|---|
@@ -171,25 +172,26 @@ Counting hides what matters. As D-072 left r2, these keep the board from working
 | IMU_NCS, IMU_MISO, IMU_INT, IMU_SCK_BUS, FLASH_NCS, SPI1_SCK_BUS | No IMU, no flash. |
 | DRV_BIN1 | One bridge input is not driven. |
 
-The cause at the buck: `r2_power.py` shapes each L1 power pour as the convex hull of its pads (D-069). The hull of
-U201 pin 3 and C201–C203 covers U201 itself, so the pour walls in pins 1, 2 and 4. At Q101 the PP_S hull walls in
-gate pin 2 and R101.
+The cause at the buck: the power script (`power.py`) shapes each L1 power pour as the convex hull of its pads (D-069).
+The hull of U201 pin 3 and C201–C203 covers U201 itself, so the pour walls in pins 1, 2 and 4. At Q101 the PP_S hull
+walls in gate pin 2 and R101.
 
-One more measured figure. The copper path of PP_S between Q101's two source pads is 0.84 mm wide on r2. The power map
-asks for no neck below 2.2 mm on that path (`docs/power-map.md`). `r2_power.py --joins` now measures it
+One more measured figure. The copper path of PP_S between Q101's two source pads is 0.84 mm wide on the re-layout. The
+power map asks for no neck below 2.2 mm on that path (`docs/power-map.md`). `power.py --joins` now measures it
 (`pour_widths`); the links added here do not change it.
 
 ## 6. Trials
 
-Each trial is a scratch copy of r2 given pass 5 (`r2_escape.py --route left --inner --small-vias`) in the order named,
-then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are those that miss an IC or a connector.
+Each trial is a scratch copy of the re-layout given pass 5 (`escape.py --route left --inner --small-vias`) in the order
+named, then `reach.py`. Open connections are MCU signals / the rest; pins short are those that miss an IC or a
+connector.
 
 | Trial | Board | Order | Open | Pins short |
 |---|---|---|---|---|
-| D-072 | r2 | - | 41: 17 / 24 | 11 |
-| t1 | r2 | IMU and flash lines first, then the rest | 35: 11 / 24 | 7 |
-| t2 | r2 | J301's lines first, then the rest | 36: 12 / 24 | 8 |
-| t3 | r2 less ENC_L_Z, ENC_R_Z, DRV_NSTALL (`--take-up`) | J301's and the north lines, then IMU and flash | 32: 8 / 24 | 6 |
+| D-072 | re-layout | - | 41: 17 / 24 | 11 |
+| t1 | re-layout | IMU and flash lines first, then the rest | 35: 11 / 24 | 7 |
+| t2 | re-layout | J301's lines first, then the rest | 36: 12 / 24 | 8 |
+| t3 | re-layout less ENC_L_Z, ENC_R_Z, DRV_NSTALL (`--take-up`) | J301's and the north lines, then IMU and flash | 32: 8 / 24 | 6 |
 
 - Order matters as much as room: t1 and t2 differ only in order and close different lines.
 - Without the three signals four more MCU lines route (t2 against t3). The owner allowed the drop, so it is made
@@ -199,8 +201,8 @@ then `r2_reach.py`. Open connections are MCU signals / the rest; pins short are 
 
 ### Pass 5 after the local fixes
 
-The start is r2 with section 7's steps 1 to 3 (36 open: 17 / 19). Each trial gives pass 5 in the order named. The
-closing chain of section 7 follows for o2 and o3.
+The start is the re-layout with section 7's steps 1 to 3 (36 open: 17 / 19). Each trial gives pass 5 in the order named.
+The closing chain of section 7 follows for o2 and o3.
 
 | Trial | Order | Open | Pins short |
 |---|---|---|---|
@@ -208,14 +210,14 @@ closing chain of section 7 follows for o2 and o3.
 | o2 | J301's and the north lines; IMU and flash lines; every open connection | 26: 8 / 18 | 6 |
 | o2 + closing chain | - | 24: 7 / 17 | 5 |
 | o3 | Nine short MCU nets; every open connection | 25: 8 / 17 | 7 |
-| o3 + closing chain (**r2 now**) | - | **23: 7 / 16** | **6** |
+| o3 + closing chain (**the re-layout after D-073**) | - | **23: 7 / 16** | **6** |
 
 - The nine nets of o3: LED_GREEN, BOOT0, SWDIO, VCP_TX, VCP_RX, NRST, FLASH_NCS, SPI1_SCK_BUS, VBAT_SENSE.
 - o1 and o3 end with the same open connections.
 - o2 routes SWDIO (two vias) and VCP_TX (four vias), which o3 leaves open. It leaves IMU_INT and SPI1_SCK_BUS open,
   which o3 routes. The two sets compete for the same room at U301: the order decides which one gets it.
-- r2 holds o3's board: one connection fewer. o2's board has one pin fewer short and it has SWD (SWDIO and SWCLK), but
-  the flash has no clock and the IMU has no interrupt. Neither board can be built, so the count decides.
+- The re-layout holds o3's board: one connection fewer. o2's board has one pin fewer short and it has SWD (SWDIO and
+  SWCLK), but the flash has no clock and the IMU has no interrupt. Neither board can be built, so the count decides.
 - o2's `--nets` lists, to build it again: first `SWDIO|VCP_TX|VCP_RX|LED_GREEN|NRST|BOOT0|DRV_BIN1|LED_DATA|NFC_RF_DIS`;
   then `FLASH_NCS|IMU_INT|IMU_NCS|IMU_SCK_BUS|SPI1_SCK_BUS|VBAT_SENSE|IMU_MISO|GND` plus the first list; then none.
 - No route is over twice its direct length or has more than four vias. The longest ratio is IMU_MISO: 25.9 mm direct,
@@ -223,7 +225,7 @@ closing chain of section 7 follows for o2 and o3.
 
 ### What stops the seven open MCU signals now
 
-`r2_escape.py --why` on r2 after pass 5:
+`escape.py --why` on the re-layout after pass 5:
 
 | Signal | Open between | Verdict | On the pocket's border |
 |---|---|---|---|
@@ -244,8 +246,9 @@ of the lines that fence these six.
 A scratch trial put U301's seven decoupling capacitors on the back, to free its fan-out. The owner stopped it before
 pass 5, so it has no verdict. What it showed up to there:
 
-- Start: r2 without its routing passes (the board of `8e7d0ea`, today's schematic), with the fan-out of 35 pins.
-- `r2_escape.py --caps-back --board PATH` puts the seven on the back: 0 DRC errors, parity 0. Six sit under their
+- Start: the re-layout without its routing passes (the board of `8e7d0ea`, today's schematic), with the fan-out of 35
+  pins.
+- `escape.py --caps-back` puts the seven on the back: 0 DRC errors, parity 0. Six sit under their
   pin (0.07 to 0.10 mm off). C304 sits 0.90 mm from pin 1.
 - After `--route mcu`, with the capacitors on top (arm A) and on the back (arm B):
 
@@ -257,29 +260,29 @@ pass 5, so it has no verdict. What it showed up to there:
 - Three capacitors stay open in arm B. Pin 30 faces ST's RF strip. Pins 68 and 1 end in ST's stubs in U301's
   corner, and the router allows no via under a body.
 - The passes simple, short and long ran in both arms; pass 5 did not. The figures are mid-chain: they do not compare
-  with r2's 23 open connections and 6 pins short.
+  with the re-layout's 23 open connections and 6 pins short.
 - The cost at JLCPCB, five boards, assembly fees without parts and boards (76 BOM lines, 49 of them extended; help
   page "PCB Assembly Cost", dated 2026-10-22): Economic, top side only, $160.14; Standard, top side only, $166.97;
   Standard, both sides, $200.74. Parts on the back need Standard: $40.60 more than Economic.
-- Parts on the back stay the owner's decision (D-048). The step refuses r2 itself.
-- Since D-096 no assembled part is on the back (`r2_planes.py --top`: U301's 18 back-side parts on top, out of the
-  signal pins' fan-out lanes): r2 takes Economic top-side assembly, $40.60 less than Standard both sides by the
+- Parts on the back stay the owner's decision (D-048). The step refuses the board itself.
+- Since D-096 no assembled part is on the back (`planes.py --top`: U301's 18 back-side parts on top, out of the
+  signal pins' fan-out lanes): the board takes Economic top-side assembly, $40.60 less than Standard both sides by the
   figures above. Re-quote before ordering: the figures are from 2026-10-22.
 
-## 7. What changed on r2
+## 7. What changed on the re-layout
 
 1. **Three signals dropped through the schematic** (owner, 2026-12-06): ENC_L_Z (PC5), ENC_R_Z (PC3) and DRV_NSTALL
    (PB2, with R516). The buffers' third channels keep a grounded input and an open output; DRV8711 pin 19 is open.
-   `sync.py`, then `r2_escape.py --dead` took their copper off the board.
-2. **Ground pads on cut-off fill pieces**: `r2_fill.py --islands` gives a piece a via where one fits;
-   `r2_power.py --joins` links the others to the nearest ground via (U201 pin 1, Y301 pad 2).
-3. **Pins walled in by an L1 power pour**: `r2_power.py --joins` lays PP_G (twice) and BUCK_BST through the pour at
+   `sync.py`, then `escape.py --dead` took their copper off the board.
+2. **Ground pads on cut-off fill pieces**: `fill.py --islands` gives a piece a via where one fits;
+   `power.py --joins` links the others to the nearest ground via (U201 pin 1, Y301 pad 2).
+3. **Pins walled in by an L1 power pour**: `power.py --joins` lays PP_G (twice) and BUCK_BST through the pour at
    0.2 mm and takes a link back when a pour's path gets narrower.
-4. **A via in a pin's only exit**: `r2_escape.py --unblock` moves DRV_BIN2's via 0.87 mm up its own track. It stood
+4. **A via in a pin's only exit**: `escape.py --unblock` moves DRV_BIN2's via 0.87 mm up its own track. It stood
    0.035 mm from the only track that leaves U501 pin 12. DRV_BIN1 then routes: both its connections close.
 5. **Pass 5 again**, in o3's order (section 6): 11 more connections close (34 to 23, with step 6).
-6. **The closing chain**: `r2_escape.py --unblock` and DRV_BIN1 (step 4), `r2_tidy.py --apply`, `r2_fill.py --islands`,
-   `r2_power.py --joins`, `r2_fill.py --islands`, `pcb_rules.py apply`.
+6. **The closing chain**: `escape.py --unblock` and DRV_BIN1 (step 4), `tidy.py --apply`, `fill.py --islands`,
+   `power.py --joins`, `fill.py --islands`, `pcb_rules.py apply`.
    - `--joins` now checks a new via against L3's tracks. Its routes use L1 and L4, so one ground via landed on
      DRV_AIN2's L3 track in the first run.
    - `--islands` now takes out bare slivers. The centre of IMU_INT's new L3 track is 0.34 mm below ST's L3 ground.
@@ -287,14 +290,14 @@ pass 5, so it has no verdict. What it showed up to there:
      no-fill rule area of its own shape. ST's fill loses 0.07 mm² beside them: four wedges thinner than the fill's
      minimum width.
 
-**r2 now: DRC 0 errors, parity 0, 23 open: 7 on MCU signals, 16 elsewhere; 6 pins miss an IC or a connector**
-(D-072: 41, 17 / 24, 11). No part moved: the 97 locked footprints and the 155 free ones stand where D-072 left them.
-Pictures of the pins that reach their parts: [the board](images/r2/reach_board.png),
-[U301](images/r2/reach_mcu.png) (`r2_shots.py --name reach`).
+**The re-layout after D-073: DRC 0 errors, parity 0, 23 open: 7 on MCU signals, 16 elsewhere; 6 pins miss an IC or a
+connector** (D-072: 41, 17 / 24, 11). No part moved: the 97 locked footprints and the 155 free ones stand where D-072
+left them. Pictures of the pins that reach their parts, on the board and at U301 (`shots.py --name reach`): in git
+history (D-105).
 
-The kit's gates, same command on both boards (`pcb_rules.py check --fab jlcpcb --allow-unrouted`):
+The kit's gates, the same command before and after (`pcb_rules.py check --fab jlcpcb --allow-unrouted`):
 
-| Metric | D-072 | r2 now |
+| Metric | D-072 | After D-073 |
 |---|---|---|
 | Shorts, clearance, acute or right-angle corners, track junctions | 0 | 0 |
 | zone_islands | 0 | 0 |
@@ -332,12 +335,12 @@ no LED chain, no 5 V or 3.3 V (U201 pin 4).
 
 ## 8. For the owner
 
-Three things need a decision. None is applied to r2.
+Three things need a decision. None is applied to the re-layout.
 
 ### 8.1 Test pads to remove
 
-r2 had 45 test pads. TP701, TP702 and TP703 left the schematic with the IMU's own bus (D-074), so 42 are left. The
-owner allowed some to go (2026-12-06). These five are proposed, each with its reason:
+The re-layout had 45 test pads. TP701, TP702 and TP703 left the schematic with the IMU's own bus (D-074), so 42 are
+left. The owner allowed some to go (2026-12-06). These five are proposed, each with its reason:
 
 | Pad | Net | mm from U301 | Why it can go |
 |---|---|---|---|
@@ -355,15 +358,14 @@ connections that go with their pad (SENSE_A, SENSE_B, NRST's pad link).
 
 ### 8.2 The buck's input loop
 
-U201 pin 4 is the buck's power ground. It has no copper on r2, so the board has no 5 V and no 3.3 V. A thin link is
-wrong there: the pin closes the converter's hot loop (`power-pcb-layout` §3.1, TI's layout example for the TPS62933).
-BUCK_EN at pin 2 is open for the same cause.
+U201 pin 4 is the buck's power ground. It has no copper on the re-layout, so the board has no 5 V and no 3.3 V. A thin
+link is wrong there: the pin closes the converter's hot loop (`power-pcb-layout` §3.1, TI's layout example for the
+TPS62933). BUCK_EN at pin 2 is open for the same cause.
 
-Today: [picture](images/r2/buck_input_today.png). C203 (100 nF) stands 2 mm east of the pins. Its ground goes down a
+Today (picture: in git history, D-105): C203 (100 nF) stands 2 mm east of the pins. Its ground goes down a
 via. C201's ground (10 µF) is a 0.15 mm track 5 mm long. The VBAT pour covers U201 and walls in pins 1, 2 and 4.
 
-Proposed: [picture](images/r2/buck_input_proposal.png). `python3 scripts/pcb/r2_power.py --buck --board PATH` makes
-it on a scratch copy:
+Proposed (picture: in git history, D-105): the power script (`power.py --buck`) makes it on a scratch copy:
 
 | Item | Today | Proposed |
 |---|---|---|
@@ -380,11 +382,11 @@ it on a scratch copy:
 Coordinates are the board's, in mm. The hot loop shrinks from about 2 mm × 2.5 mm through a via and the L2 plane to
 about 1.6 mm × 0.6 mm on L1. Spacing between the three parts' pads is 0.5 mm or more (D-052).
 
-Measured on a scratch copy of r2 with the drops: 0 DRC errors, parity 0, open connections 36 → 34 (U201 pin 4,
-BUCK_EN). No anchor moves: U201, C201, C202 and C203 are not locked.
+Measured on a scratch copy of the re-layout with the drops: 0 DRC errors, parity 0, open connections 36 → 34 (U201 pin
+4, BUCK_EN). No anchor moves: U201, C201, C202 and C203 are not locked.
 
 **Gate:** it moves two parts, so the owner signs it from the two pictures. Then `--buck` loses its scratch-only
-guard, `r2_place.py` gets the two spots and `r2_power.py` builds the pour from `BUCK_POUR`.
+guard, the placement script gets the two spots and the power script builds the pour from `BUCK_POUR`.
 
 ### 8.3 The IMU's pins
 
@@ -404,6 +406,6 @@ routed count decides, not the score.
 ### 8.4 A parity gap that was there before
 
 `python3 scripts/check_pinmap.py --firmware` reports `eepromScl` and `eepromSda` (PB10, PB11) with no row in
-`pin-data/pinmap.csv`. The map on r2 never had them; CI runs the check without `--firmware`. After D-073's drops it
-also reports `leftIndex` (PC5) and `rightIndex` (PC3): the firmware still names the two index inputs. Both belong to
+`pin-data/pinmap.csv`. The re-layout's map never had them; CI runs the check without `--firmware`. After D-073's drops
+it also reports `leftIndex` (PC5) and `rightIndex` (PC3): the firmware still names the two index inputs. Both belong to
 the firmware's new target for this board.

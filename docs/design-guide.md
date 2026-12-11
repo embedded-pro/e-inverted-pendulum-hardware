@@ -80,7 +80,7 @@ The **power entry** decides whether a reversed plug or a fall costs a fuse or a 
 
 ### 1.1 Traceability
 
-- **Every hardware requirement traces** to a firmware `REQ-*`, a firmware file and line, or a decision (CLAUDE.md §2). A requirement without a trace is a wish. One without a verification method is untested.
+- **Every hardware requirement traces** to a firmware `REQ-*`, a firmware file and line, or a decision (AGENTS.md *Sources*). A requirement without a trace is a wish. One without a verification method is untested.
 - **Verification method per row:** R (design review), S (simulation step), B (bring-up test) (`docs/requirements.md`). A review closes R items, cites the S step for S items, and lists B items as open until bring-up.
 - **One pin map,** machine-checked against the package, the alternate functions and the firmware (`pin-data/pinmap.csv`, `scripts/check_pinmap.py`):
   - every pin bonded on the chosen package (e.g. D-001: the 48-pin package lacks SPI2);
@@ -524,8 +524,8 @@ Gates and their criteria are in `docs/plan.md`; the user signs off each one. Thi
 ### 14.1 Parts
 
 - **LCSC number on every BOM line;** basic parts before extended (extended parts add a per-part setup fee; check JLCPCB's current pricing).
-- **Stock for the build quantity,** re-checked before each order and before a schematic freeze (`scripts/jlc_stock.py`). Reserve or pre-order thin-stock parts (e.g. the MCU and the driver, `docs/plan.md`).
-- **The footprint matches the LCSC part's package exactly** (CLAUDE.md). Check:
+- **Stock for the build quantity,** re-checked before each order and before a schematic freeze (`.claude/skills/hardware-project/scripts/jlc_stock.py`). Reserve or pre-order thin-stock parts (e.g. the MCU and the driver, `docs/plan.md`).
+- **The footprint matches the LCSC part's package exactly** (AGENTS.md *Parts & pins*). Check:
   - package-variant suffixes and exposed-pad size;
   - pin 1, polarity marks (diodes, TVS, electrolytics) and the pad view (top or bottom, e.g. the buzzer, Phase 1 open item);
   - SOT-23 and SO-8 pinout variants for FETs;
@@ -746,6 +746,6 @@ Verify every rating against the live datasheet or app note. The numbers here are
 - **[JLC-CAP]** JLCPCB, *PCB Manufacturing & Assembly Capabilities*, jlcpcb.com/capabilities/pcb-capabilities.
 - **[JLC-IMP]** JLCPCB, *Impedance calculator and stack-ups*, jlcpcb.com/impedance.
 
-**Skills** (the `hardware-design` plugin, CLAUDE.md §1): `mcu-circuit-design`, `analog-circuit-design`, `circuit-simulation`, `power-pcb-layout`, `rf-layout`, `interface-layout`, `pcb-design-rules`. Section numbers are cited as e.g. [power-pcb-layout §3.1]; each skill lists its own primary sources.
+**Skills** (the kit in `.claude/skills/`, `AGENTS.md` *Skills*): `mcu-circuit-design`, `analog-circuit-design`, `circuit-simulation`, `power-pcb-layout`, `rf-layout`, `interface-layout`, `pcb-design-rules`. Section numbers are cited as e.g. [power-pcb-layout §3.1]; each skill lists its own primary sources.
 
 **This repository:** `docs/requirements.md` (contract), `docs/decisions.md` (intent), `docs/plan.md` (phases and gates), `simulation/REPORT.md` (S0–S5 evidence), `docs/design-calcs.md`, `docs/power-map.md`, `docs/rf.md`, `docs/nfc.md`, `docs/mechanical.md`, `docs/layout.md`, `docs/firmware-interface.md`.

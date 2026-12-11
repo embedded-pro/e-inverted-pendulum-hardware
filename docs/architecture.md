@@ -25,7 +25,7 @@ graph LR
     MCU --> UI[Status LED, Qwiic, EEPROM, NFC tag]
 ```
 
-Pins: `docs/pinmap.md`. Parts and stock: `bom/parts.csv`, checked by `scripts/jlc_stock.py`.
+Pins: `docs/pinmap.md`. Parts and stock: `bom/parts.csv`, checked by `.claude/skills/hardware-project/scripts/jlc_stock.py`.
 
 ## Power tree and budget
 

@@ -1,19 +1,19 @@
 # Schematic review, 2026-11-29
 
 The schematic review made with the hardware-design plugin (`gabrielfrasantos/hardware-design-skills`, `main` at
-0f908b2; the repo's wrappers pin `v0.1.0`, D-064) before the r2 board (D-066). **Nothing in the schematic is changed by
+0f908b2; the repo's wrappers pin `v0.1.0`, D-064) before this board's layout (D-066). **Nothing in the schematic is changed by
 this review**: the owner chooses which findings to act on (owner, 2026-11-29: "report, then ask").
 
 ## How it was made
 
-1. `scripts/export_review.py`: the review package in `review_exports/e-inverted-pendulum/` (gitignored): schematic PDF,
+1. `export_review.py` (the kit's since D-105): the review package in `review_exports/e-inverted-pendulum/` (gitignored): schematic PDF,
    netlist, ERC, DRC, BOM, the plugin's scripted findings.
 2. The plugin's `design-review` `review.py`, schematic only: the exported netlist (`kicad-cli sch export netlist
    --format kicadsexpr`) with `--skip rules,netclasses,placement,blocks`. ERC 0 violations, library check clean,
    0 BLOCKER, 0 MAJOR, 5 MINOR, 1 NOTE (F1–F6 below).
-3. The `pendulum-board-reviewer` agent (`.claude/agents/`), read-only, on the package, with `docs/requirements.md` as the
+3. The `board-reviewer` agent (`.claude/agents/`), read-only, on the package, with `docs/requirements.md` as the
    contract, `simulation/REPORT.md` as evidence, `docs/decisions.md` as intent and
-   `docs/robot-hardware-design-guide.md` as the rubric; PCB sections out of scope.
+   `docs/design-guide.md` as the rubric; PCB sections out of scope.
 4. Spot checks of the agent's claims against the netlist, the BOM and `datasheets/` (column "Checked" below).
 
 ## Verdict
@@ -22,12 +22,12 @@ this review**: the owner chooses which findings to act on (owner, 2026-11-29: "r
 Every IC pin the agent traced matches its datasheet's pin table; the reset safe state, the pull-ups and the protection
 chain are correct. The agent's conditions before placement: decide #1 (phase pins above VM), close #3 (J301 land
 pattern) and the cable checks (MG310 pinout, XT30 gender and polarity), and settle the MINORs that add or resize
-footprints (#4, #5, #6, #12, #13). The owner chose to place r2 now and re-run the placement after any change (D-066).
+footprints (#4, #5, #6, #12, #13). The owner chose to place the board now and re-run the placement after any change (D-066).
 
 ## Status (2026-11-29, after the owner's choice)
 
 The owner chose to act on #1, #3, the footprint MINORs (#4, #5, #6, #12, #13) and the paperwork (#7, #8, #9, #10, #11,
-#14, #15, #19), and to freeze the first board: the fixes are in r2 only (D-067, D-068).
+#14, #15, #19), and to freeze the earlier layout: the fixes are in our board only (D-067, D-068).
 
 | # | Status | What was done |
 |---|---|---|
@@ -50,7 +50,7 @@ The owner chose to act on #1, #3, the footprint MINORs (#4, #5, #6, #12, #13) an
 
 ## Findings
 
-Footprint: what accepting the fix does to the board (new parts or a changed land pattern need the r2 placement re-run).
+Footprint: what accepting the fix does to the board (new parts or a changed land pattern need the placement re-run).
 
 | # | Sev | Finding | Proposed fix | Footprint | Checked |
 |---|---|---|---|---|---|
@@ -113,8 +113,8 @@ and the B methods).
 ## Owner's decisions
 
 Each accepted fix goes into `scripts/schgen/design/*.py` (both boards build from it, D-066), then
-`check_equivalence.py` / ERC, then the r2 board: `sync.py`, `r2_place.py --apply` (new parts added to `ATTACH`), the
-optimizer for the test pads, `r2_place.py --silk`, the placement gate.
+`check_equivalence.py` / ERC, then the board: `sync.py`, the placement script with `--apply` (new parts added to `ATTACH`),
+the optimizer for the test pads, the placement script with `--silk`, the placement gate (the scripts are deleted, D-105).
 
 1. #1: rerun S2 with the regenerating case; add the 4 phase → VBAT SS34 if it fails.
 2. #2: the PWM frequency (firmware and HW-DRV-007).

@@ -5,14 +5,14 @@
 `embedded-pro/e-inverted-pendulum-hardware` is empty (no commits). The firmware
 (`embedded-pro/e-inverted-pendulum`) already runs on a NUCLEO-WB55RG and defines what the board must do. One firmware fact replaces the stepper assumption: **one DRV8711, with its indexer bypassed, drives two brushed DC gearmotors**, one per H-bridge, from TIM1 CH1–CH4 PWM at 25 kHz with slow decay. Each wheel has a quadrature encoder. The IMU is an MPU9250 on SPI2 with a 1 kHz data-ready line. BLE runs on the STM32WB's radio.
 
-Goal: one 4-layer PCB that is also the robot's structural body. It carries the motors, battery, electronics and antenna, is built and assembled at JLCPCB, and is designed with the `hardware-design` skills (`mcu-circuit-design`, `power-pcb-layout`, `circuit-simulation`, `rf-layout`, `analog-circuit-design`, `interface-layout`).
+Goal: one 4-layer PCB that is also the robot's structural body. It carries the motors, battery, electronics and antenna, is built and assembled at JLCPCB, and is designed with the hardware skills (now hardware-agent-kit, D-105) (`mcu-circuit-design`, `power-pcb-layout`, `circuit-simulation`, `rf-layout`, `analog-circuit-design`, `interface-layout`).
 
 ### Decisions locked with the user
 | Topic | Decision | Why |
 |---|---|---|
 | MCU | **STM32WB55RGV6** (VFQFPN68, LCSC C401505, 225 in stock), replacing the CG | Same die and pins as the Nucleo, so the firmware pin map is reused 1:1. The CG (QFN48) has no PB10–15 or PC0–6: no SPI2, and all 27 GPIOs would be used. |
 | Motors | 2 × 25 mm 12 V gearmotor (JGA25-370 class) with **ABZ encoder** (A, B, index Z) | Motor on a 2-pin XH; encoder on a 5-pin PH (VCC, GND, A, B, Z). Firmware encoder pins kept exactly. |
-| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711; the ZD25WQ80CSIGT (1 MB, C45350866) since D-103 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. On r2 the IMU joins SPI1 (D-074). |
+| Storage | **SPI NOR flash W25Q16JVSSIQ** (2 MB, C131025) on SPI1 next to the DRV8711; the ZD25WQ80CSIGT (1 MB, C45350866) since D-103 | Parameter store (REQ-TUNE-007), BLE bonds, telemetry log. SPI1 carries only occasional DRV8711 traffic, so it doesn't disturb the 1 kHz IMU traffic on SPI2. Since D-074 the IMU joins SPI1. |
 | Battery | 3S LiPo pack, 9.0–12.6 V, XT30, external balance charger | DRV8711 needs VM ≥ 8 V |
 | IMU | **MPU-6500** (C50278) | Same accel/gyro die and registers as the MPU9250. Only WHO_AM_I changes (0x70). |
 | Chassis | Single vertical plate, about 100 × 160 mm (final size from sizing) | Motors on L-brackets at the bottom edge, battery strapped to the back face, antenna on the top edge |
@@ -28,11 +28,11 @@ Goal: one 4-layer PCB that is also the robot's structural body. It carries the m
                                                   ├─ VBAT divider ─ ADC
                                                   └─ TPS62933 buck → 5V0 ─ TLV75533 LDO → 3V3 ─ STM32WB55RG (SMPS on, 10µH+10nH)
                                                                        │                         ├ SPI1 ─ DRV8711 + SPI flash      ├ RF1 ─ MLPF ─ match ─ antenna (MB1355)
-                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz (r2: no LSE, D-082)
+                                                                       └ encoder VCC (0Ω opt)    ├ SPI2 ─ MPU-6500 *  ├ HSE 32 MHz (no LSE, D-082)    
                                                                          ABZ ×2 ─ ESD ─ LVC3G17 ─┤ (5 V-tolerant Schmitt buffers powered from 3V3)
                                                                                                  └ STDC14, status LED, 18 RGB LEDs (D-035, D-081), Qwiic (I2C3)
 ```
-\* On r2 the IMU is on SPI1 with the DRV8711 and the flash (D-074).
+\* Since D-074 the IMU is on SPI1 with the DRV8711 and the flash.
 
 Back-to-back PMOS is used rather than an ideal diode: regenerated motor energy must be able to flow back into the battery while the board is on. When the board is off, the TVS and bulk capacitors absorb it.
 
@@ -43,7 +43,7 @@ Back-to-back PMOS is used rather than an ideal diode: regenerated motor energy m
 | DRV nFAULT | PA6 (TIM1_BKIN) + PC4 (EXTI4), same net | open-drain, 10 kΩ to 3V3 |
 | DRV SPI1 / CS (active-high) / SLEEPn / RESET | PB3/PB4/PB5, PA4, PB8, PB9 | SDATO pull-up if open-drain (check SLVSC40). SCS has an internal pull-down, so the DRV8711 is deselected at reset. |
 | **New:** flash on SPI1, CS (active-low) | PB3/PB4/PB5, PA15 | 10 kΩ pull-up on /CS; /WP and /HOLD pulled up. Mode 0 matches the DRV8711; firmware sets the prescaler per device. |
-| IMU SPI2 / CS / DRDY | PB13/PB14/PB15, PB12, PC6 | On r2 the IMU is on SPI1 (PB3/PB4/PB5) and PB13–PB15 are free (D-074). |
+| IMU SPI2 / CS / DRDY | PB13/PB14/PB15, PB12, PC6 | Since D-074 the IMU is on SPI1 (PB3/PB4/PB5) and PB13–PB15 are free. |
 | Enc L A/B/Z | PC0 (LPTIM1_IN1) / PC2 (LPTIM1_IN2) / PC5 | Exactly as `WheelEncodersStm.hpp:23-25` |
 | Enc R A/B/Z | PA0 (TIM2_CH1) / PA1 (TIM2_CH2) / PC3 | Exactly as `WheelEncodersStm.hpp:27-29`; `invertPhaseA` handles the mirrored mounting |
 | Index as EXTI | PC5 = EXTI5, PC3 = EXTI3 | Wired so the firmware can latch the index later (REQ-ODOM-005); unique against EXTI0/4/6 |
@@ -62,7 +62,7 @@ Before the schematic is frozen, confirm in CubeMX that PB11, PD0, PB2 and PA15 a
 | MCU | STM32WB55RGV6 (the REV6, C1558409, since D-102) | C401505 | 225 |
 | RF IPD | MLPF-WB55-01E3 | C2651048 | 3.3k |
 | HSE 32 MHz (ST-recommended, no load caps, HSETUNE) | NX2016SA-32M-EXS00A-CS06465 | C1986260 | 49.7k |
-| ~~LSE 32.768 kHz~~ | none on r2 (D-082); rev A: NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF) on MB1355's X2 land (D-037) | C889705 | — |
+| ~~LSE 32.768 kHz~~ | none since D-082; before: NX2012SA-32.768KHZ-STD-MUB-3 (C_L 6 pF) on MB1355's X2 land (D-037) | C889705 | — |
 | SMPS L / series L / caps | LQM21FN100M80L (10 µH) / LQG15HS10NJ02D (10 nH) / CL05A475MP5NRNC | C162582 / C77103 / C23733 | ok |
 | Motor driver | DRV8711DCPR | C60013 | 128 |
 | Bridge FETs (×4 duals, one half-bridge each) | CSD88537ND, 60 V | C117439 | 14.8k |
@@ -86,17 +86,17 @@ Stock risk (2026-11-04): the MCU (225) and DRV8711 (128) are thin; on 2026-11-16
 
 ## Hardware repo layout (`e-inverted-pendulum-hardware`, the e-psu-hardware shape since D-033)
 ```
-README.md, CLAUDE.md, PROJECT_CONTEXT.md, .mcp.json
-.claude/settings.json            # hardware-skills marketplace; agents/pendulum-board-reviewer.md
-docs/ requirements.md decisions.md plan.md design-calcs.md power-map.md pinmap.md mechanical.md rf.md nfc.md layout.md
-      robot-hardware-design-guide.md schematic.pdf images/
+README.md, AGENTS.md, CLAUDE.md (@AGENTS.md), PROJECT_CONTEXT.md, .hardware-agent-kit.json
+.claude/skills/ .claude/agents/board-reviewer.md   # hardware-agent-kit (D-105)
+docs/ requirements.md decisions.md plan.md design-calcs.md power-map.md pinmap.md mechanical.md rf.md nfc.md drive.md
+      layout.md relayout.md design-guide.md schematic.pdf board.gif
 hardware/e-inverted-pendulum/    # KiCad 10 project: root + 8 sheets, .kicad_pcb, .kicad_dru, project .kicad_sym / .pretty
-scripts/schgen/                  # schematic generator (design/*.py), check.py, check_equivalence.py, render.sh
-scripts/pcb/                     # board sync from the schematic (add-only, D-032), renders
-scripts/ export_review.py export_jlcpcb.py export_release.py visual_diff.py, check_*.py, export_bom.py, jlc_stock.py
+scripts/schgen/                  # schematic generator (design/*.py), config.py (REV), check.py, check_equivalence.py, render.sh
+scripts/pcb/                     # pcbnew tools: render.py, silk.py, vias.py, pinout.py
+scripts/ gates.py, check_*.py, design_calcs.py, export_bom.py, gcpw.py, nfc_*.py, *_reference.py
 pin-data/ bom/ simulation/ mechanical/
-review_exports/ manufacturing/ release/ diff/   # generated, gitignored
-.github/workflows/               # hardware.yml, kicad-bot.yml, kicad-diff.yml, release.yml
+review_exports/ manufacturing/ release/ diff/ gates/ docs/images/   # generated, gitignored
+.github/workflows/               # hardware.yml, kicad-bot.yml, kicad-diff.yml, release.yml, agents.yml
 ```
 Tooling: KiCad 10 (`kicad-cli`, 10.0.8), ngspice (42 from Ubuntu; 47 if available), Python with numpy/scipy/matplotlib/spicelib.
 
@@ -149,7 +149,7 @@ Rules come from `mcu-circuit-design` §2–§12 and `analog-circuit-design`; the
    - LSE with load capacitors from the C_L formula (stated stray convention).
 4. **RF**:
    - Since D-037 (2026-11-15): copy ST's NUCLEO-WB55 RF corner (MB1355 rev D-01) as a whole: schematic, parts, land
-     patterns and copper (`scripts/rf_reference.py`, `scripts/pcb/rf_block.py`, `docs/rf.md`).
+     patterns and copper (`scripts/rf_reference.py`, `docs/rf.md`).
    - Earlier plan, superseded: MLPF section from AN5165, own 50 Ω GCPW to a DNP U.FL, pi network, published IFA.
 5. **Motor drive**, per the DRV8711 datasheet (SLVSC40) and the BOOST-DRV8711 reference:
    - VM decoupling;
@@ -172,7 +172,7 @@ Rules come from `mcu-circuit-design` §2–§12 and `analog-circuit-design`; the
    - ZD25WQ80CSIGT (D-103; W25Q16JVSSIQ before) on SPI1 with /CS on PA15 (10 kΩ pull-up) and /WP and /HOLD pulled up to 3V3; 100 nF at VCC.
    - 33 Ω series on SCK at the MCU, because SPI1 now has three loads (DRV8711, flash, test pad).
    - Place it near the MCU, away from the DRV8711 power stage.
-7. **IMU**: MPU-6500 per its datasheet (REGOUT cap, VDDIO, decoupling) and SPI2 (SPI1 on r2, D-074), with the data-ready line on PC6.
+7. **IMU**: MPU-6500 per its datasheet (REGOUT cap, VDDIO, decoupling) and SPI2 (SPI1 since D-074), with the data-ready line on PC6.
 8. **UI and expansion**:
    - STDC14 pinout per ST UM2448;
    - status LED, BOOT0 pad (D-035 later replaced the user button, buzzer and red LED with a 12-LED RGB chain);
@@ -242,57 +242,30 @@ Gate:
 - DRC clean with schematic parity;
 - quality-bar metrics: the `pcb-design-rules` gate (`pcb_rules.py check --fab jlcpcb`, without `--allow-unrouted`);
 - `power-pcb-layout` §7, `rf-layout` §12 and `interface-layout` §2 checklists (`docs/checklists/phase3.md`);
-- JLC DFM: JLCPCB's rules (D-036). Vias: 335 of 654 have a 0.3 mm or larger hole; the rest are 0.15 / 0.25 (the
-  owner's fan-out and GND lattice, D-048 / D-049) and 0.2 / 0.3–0.45 (ST's RF-corner copy, D-037). JLCPCB builds them
-  but charges extra below a 0.30 mm hole (`pcb-design-rules` skill, fab table): since ST's copy already needs 0.2 mm
-  holes, the small-via option is part of this board's price. Get the quote with 0.15 mm and with 0.2 mm as the
-  smallest hole before ordering.
+- JLC DFM: JLCPCB's rules (D-036). Vias are 0.25 / 0.15 mm, except on the PWR_4.2A, PWR_2A and SENSE nets (D-097).
+  JLCPCB builds them but charges extra below a 0.30 mm hole (`pcb-design-rules` skill, fab table). Get the quote
+  before ordering.
 
-**r2 (D-066, D-067, D-068, D-069).** A second board, `hardware/e-inverted-pendulum-r2/` (rev B), started afresh with
-the hardware-design plugin from the owner's anchors, with the 2026-11-29 review's fixes. The first board (rev A, above)
-is frozen as committed.
+**Placement gate: signed off by the owner (2026-11-29).** "Route as placed".
 
-**r2 placement gate: signed off by the owner (2026-11-29).** "Route as placed", D505–D508 where they are.
-
-**r2 routing (D-069, D-070, D-071, D-072), for the owner's review.**
-- The copies' copper is copied from the first board.
-- The power path and the deliberate joins are scripted.
-- The rest is routed by the first board's MCU fan-out and maze router (D-070). Freerouting's first pass (D-069) is
-  replaced.
-- Then the L1 / L4 ground fills.
-- Pass 5 (D-071) retried the 29 open signals with relaxed limits (up to four vias): 4 routed.
-- D-072: routed again from the MCU out, U301's nets first, with L3 as a third signal layer for the signal classes
-  (L2 stays solid): 41 open (D-071: 42), U301 pins not reaching their part 11 (21), every supply whole. L3's GND
-  fill is split in four pieces under B.Cu.
-- DRC: 0 errors, parity 0, 41 unconnected (the first board: 46). The open items are listed in D-072.
-- D-073, the re-layout study (`docs/relayout.md`): ENC_L_Z, ENC_R_Z and DRV_NSTALL dropped through the schematic,
-  local fixes for the grounds on cut-off fill pieces, the pins inside the L1 power pours and DRV_BIN1 at U501, then
-  pass 5 again. DRC: 0 errors, parity 0, 23 unconnected (7 on MCU signals, 16 elsewhere); U301 pins that miss an IC
-  or a connector: 6. No part moved. L3's GND fill is in six pieces.
-- Six of the seven open MCU signals are enclosed at U301's fan-out (SWDIO, VCP_TX, VCP_RX, NRST, LED_DATA,
-  NFC_RF_DIS). The next step is at the package: other pins, or a rip-up of the lines that fence them.
-- **Waiting for the owner (D-073, `docs/relayout.md` §8):** the test pads to remove; the buck's input loop (U201
-  pin 4, the buck's power ground, is open until C203 moves); the IMU's pins. The first two re-open the placement gate
-  for the parts they move.
-- **D-075 (2026-12-07): the owner reset r2's copper to the three vendor copies and takes the layout.** The list above
-  is the record of the routed board. r2 now: 271 tracks, 4 arcs and 251 vias, each one a copy's, and ST's 5 pours
-  (TI's 12 pours went with D-077); 248 parts in place; DRC 0 errors, parity 0, 499 unconnected.
-- **D-076:** r2's top edge is two arched ears; the board is 85 × 134.22 mm.
-- **D-101:** everything above the bracket strip 12 mm down (`scripts/pcb/r2_height.py`); the board is 85 × 122.22 mm.
-- **D-102:** the JLCPCB bill cut: 12 extended types to basic, J101 / J301 / J601 / J602 / J801 hand-soldered
-  (`bom/bom_hand.csv`), U301 the STM32WB55REV6 (512 KB). 5 PCBs, 3 assembled first.
-- **D-103:** D101 / D102 from JLCPCB's preferred list, FB801 the basic GZ2012D601TF, U702 the ZD25WQ80CSIGT (1 MB),
-  C507 / F101 / F601 / F801 / Q101 / SW101 / U202 / U804 hand-soldered, U601 / U603 / U801 not fitted (study build).
-- **D-104:** every Q* and U* machine-soldered again, as cheaper parts: four HL3407A for the AO4805 (two per side),
-  the AMS1117-3.3 (with C210 10 µF tantalum and R205 330 Ω) for the TLV75533P, a BSS138 shifter (Q801, R812) for
-  U804; by hand only C507 / F101 / F601 / F801 / SW101 and the connectors. The nine parts are parked below r2 for
-  the owner.
+**Layout record** (`docs/decisions.md` has each row; `docs/relayout.md` the routing study).
+- D-066 to D-068: the board restarted from the owner's anchors, with the 2026-11-29 review's fixes.
+- D-069 to D-073: routing passes. D-073's study ended at DRC 0 errors, parity 0, 23 unconnected.
+- **D-075 (2026-12-07): the owner reset the copper to the three vendor copies and takes the layout.** 271 tracks,
+  4 arcs and 251 vias, each one a copy's, and ST's 5 pours (TI's 12 went with D-077); DRC 0 errors, parity 0,
+  499 unconnected.
+- D-076: two arched ears at the top. D-078, D-085, D-086: the floor plan. D-087: no signal on U301 pins 18–34.
+- D-088 to D-099: L2 one GND plane, L3 power, the RF line over L2, U301's parts on top, small vias, the owner's fixes.
+- D-101: everything above the bracket strip 12 mm down; the board is 85 × 122.22 mm.
+- D-102 to D-104: the JLCPCB bill cut. Hand-soldered: C507 / F101 / F601 / F801 / SW101 and the connectors
+  (`bom/bom_hand.csv`). The new parts wait outside the outline for the owner.
+- D-105: one board, rev A, in `hardware/e-inverted-pendulum/`; the earlier layout is deleted (git history keeps it).
 
 ## Phase 4: fab and bring-up
-- `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
+- The kit's `export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.
 - `docs/bringup.md`, in order:
   1. Bench supply 12 V at 100 mA, then the rails.
-  2. SWD connect; HSE start (no LSE on r2, D-082).
+  2. SWD connect; HSE start (no LSE, D-082).
   3. HSE trim with a counter per AN5042, stored in OTP.
   4. BLE advertising and RSSI.
   5. MPU-6500 WHO_AM_I and DRV8711 register read-back (REQ-SYS-003).
@@ -305,7 +278,7 @@ is frozen as committed.
 
 ## Firmware follow-ups (separate task in `e-inverted-pendulum`; no pin changes)
 - New board preset and PlatformImpl, copied from `targets/platform_implementations/st/`, with:
-  - clock config: SMPS on, HSE trim; r2 has no LSE (D-082): RF wake-up clock HSE / 1024 (`RfWakeupClock::highSpeedExternal`),
+  - clock config: SMPS on, HSE trim; no LSE (D-082): RF wake-up clock HSE / 1024 (`RfWakeupClock::highSpeedExternal`),
     no LSE start, no Stop modes while the radio is on;
   - RGB chain of 18 (D-081): 18 × 24-bit frame, an average-brightness cap and gyro bias tracking against TEMP_OUT;
   - IMU WHO_AM_I accepting 0x70 (MPU-6500);
@@ -320,7 +293,7 @@ is frozen as committed.
 ## Verification
 - `kicad-cli sch erc` and `kicad-cli pcb drc --schematic-parity`, both with zero errors, in CI.
 - `python3 simulation/run_all.py` regenerates every number in `simulation/REPORT.md`; all checks pass (re-run 2026-11-16 after D-042 / D-043: no result changed).
-- `python3 scripts/export_bom.py`, then `python3 scripts/jlc_stock.py bom/bom.csv --boards 5 --json bom/stock_check.json`, reports every LCSC part in stock for the build quantity.
+- `python3 scripts/export_bom.py`, then the kit's `jlc_stock.py bom/bom.csv --boards 5 --json bom/stock_check.json` (and `bom/bom_hand.csv`), reports every LCSC part in stock for the build quantity.
 - CubeMX opens the `.ioc` with no pin conflicts.
 - Per-layer SVG renders reviewed at each layout phase.
 - Bring-up checklist results recorded in `docs/bringup.md`.
@@ -330,5 +303,5 @@ is frozen as committed.
 2. Wheel: 65–68 mm (firmware uses r = 0.034 m).
 3. Battery capacity and size: default 3S 1000 mAh, about 75 × 35 × 25 mm. This sets the strap slots and CoM.
 4. Encoder part, line count and output type (push-pull or open-collector): set by the purchased encoder. Defaults are 5V0 supply, OC pull-ups DNP, and CPR taken from S0.
-5. LSE crystal variant: in stock with C_L ≤ 7 pF. Moot on r2: no LSE (D-082).
+5. LSE crystal variant: in stock with C_L ≤ 7 pF. Moot: no LSE (D-082).
 6. Rsense: stays 50 mΩ unless S0 or S2 says otherwise.

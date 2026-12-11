@@ -8,7 +8,7 @@
 
 The plan called for a CubeMX `.ioc`. STM32CubeMX can't run in this environment, so the script
 replaces it for bonding, alternate functions, EXTI uniqueness and firmware parity. Generating the
-`.ioc` (clock tree, SMPS; no LSE on r2, D-082) is left for someone with CubeMX installed. It doesn't block the
+`.ioc` (clock tree, SMPS; no LSE, D-082) is left for someone with CubeMX installed. It doesn't block the
 schematic.
 
 ## What the check enforces
@@ -20,12 +20,12 @@ schematic.
 4. Unique EXTI lines. In use: 2 (NFC GPO), 6 (IMU data-ready), 10 (driver fault, D-087). Lines 3 and 5 (the
    encoder index) are free since D-073, line 4 since D-087.
 5. Firmware parity (`--firmware`): each pin declared in `targets/platform_implementations/st/*.hpp` sits on the same
-   pin. Since D-073 the check reports `leftIndex` (PC5) and `rightIndex` (PC3) as declared pins with no row: r2 does
+   pin. Since D-073 the check reports `leftIndex` (PC5) and `rightIndex` (PC3) as declared pins with no row: the board does
    not wire the index lines, and the firmware's target for this board leaves them out (owner, 2026-11-30). Since
-   D-074 it also reports the IMU's `clock`, `miso` and `mosi` (PB13, PB14, PB15): r2 has the IMU on SPI1. CI runs
+   D-074 it also reports the IMU's `clock`, `miso` and `mosi` (PB13, PB14, PB15): the board has the IMU on SPI1. CI runs
    the check without `--firmware`. Since D-087 it also reports the nine symbols the remap moves (`leftInput1/2`,
    `faultBreak`, `faultInterrupt`, `spiSelect`, `resetPin`, `chipSelect`, `leftPhaseA`, `spiMosi`): the firmware's
-   target for r2 follows the table below.
+   target for this board follows the table below.
 
 ## Firmware-visible changes
 
@@ -54,7 +54,7 @@ the supply (VDD, VDDRF, VSSRF), RF1 and OSC_OUT.
 
 Free since D-087: PA3–PA9, PB10, PB11, PC4. Free before: PB1, PB2, PB15, PC5, PC11, PC14, PC15 (no LSE, D-082), PE4.
 
-Every pin on r2, top view, with its net and port: `docs/images/r2/u301_pins.png` (`scripts/pcb/r2_pinout.py`).
+Every pin on the board, top view, with its net and port (run `python3 scripts/pcb/pinout.py`).
 
 New signals for the firmware's board target:
 
@@ -69,9 +69,9 @@ New signals for the firmware's board target:
 
 ## Consequences
 
-- **No index:** the MG310 encoders are A/B only (D-028). r2 does not wire the index lines: PC5 is free, PC3 is
+- **No index:** the MG310 encoders are A/B only (D-028). The board does not wire the index lines: PC5 is free, PC3 is
   VBAT_SENSE since D-087 (D-073).
-- **No nSTALL:** r2 leaves the DRV8711's nSTALL open; PB2 is free (D-073). The firmware never used it.
+- **No nSTALL:** the board leaves the DRV8711's nSTALL open; PB2 is free (D-073). The firmware never used it.
 - **One SPI bus (D-074):** the DRV8711, the flash and the IMU share SPI1. The firmware bounds each transfer
   (`docs/firmware-interface.md`).
 - **No SWO:** PB3 is SPI1_SCK.
