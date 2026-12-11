@@ -70,7 +70,7 @@ requirement to a firmware `REQ-*` ID or to a decision in [docs/decisions.md](doc
 | Drive | DRV8711, PWMMODE 1, trip 2.0 A (ISGAIN 20, TORQUE 186), 0.5 A continuous by firmware I²t | D-027, S0 |
 | Encoders | Hall A/B, no index; 1040 counts per wheel revolution (13 PPR is an assumption) | D-028 |
 | Radio | BLE on the STM32WB55, RF corner copied from ST's NUCLEO-WB55 (MB1355) | D-001, D-007, D-037 |
-| PCB | 85 × 134.2 mm with two arched ears at the top (rev A: 85 × 130 mm), 4 layers JLC04161H-7628, L2 solid GND, JLCPCB assembly | D-008, D-024, D-076 |
+| PCB | 85 × 122.2 mm with two arched ears at the top (rev A: 85 × 130 mm), 4 layers JLC04161H-7628, L2 solid GND, JLCPCB assembly | D-008, D-024, D-076, D-101 |
 
 [docs/firmware-interface.md](docs/firmware-interface.md) lists the settings the firmware must apply (DRV8711 registers,
 voltage cap, ADC scaling, clock trims, I2C addresses).

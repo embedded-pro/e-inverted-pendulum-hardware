@@ -192,7 +192,8 @@ $200.74 for Standard both sides, 5 boards (−$40.60, `docs/relayout.md` §6).
 
 - **Antenna:** the meander antenna of MB1355 (ST AN3359 type), copied as copper: one custom pad on F.Cu, under solder mask.
 - **The tab on r2 is the left of two arched ears (D-076, the owner's choice): a deviation from ST's outline.**
-  - The ear spans x −42.5 to −11.9 and rises 11.7 mm above the ground line, to z 121.72. It is three tangent arcs
+  - The ear spans x −42.5 to −11.9 and rises 11.7 mm above the ground line, to z 121.72 (z 109.72 since D-101 moved
+    everything above the bracket strip 12 mm down; the corner's geometry is unchanged). It is three tangent arcs
     (R 10 mm, R 19.13 mm, R 10 mm) and an R 2 mm fillet to the dip (`scripts/pcb/r2_ears.py`).
   - Unchanged: the antenna's copper and position, the ground line (z 109.98), the feed and the match.
   - A no-pour rule area (`EAR_FOOT`) follows ST's board edge at the tab's foot. There the fillet moved the edge

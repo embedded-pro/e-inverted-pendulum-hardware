@@ -269,7 +269,8 @@ The limit is 1 %.
   coil-to-pour gap. Between the RF tab and x +6.1 the edge stays on MB1355's step at z 110.02 (D-037). With the coil
   8 mm lower, the strip above it (z 107.5 to 117.5) carries no parts, only the keep-outs.
 - **Outline on r2 (D-076):** the right of two arched ears stands over the corner, from x +11.9 to the right edge, with
-  its top at z 121.72. Between the ears the edge is at z 110.02.
+  its top at z 121.72. Between the ears the edge is at z 110.02. Since D-101 both are 12 mm lower (z 109.72 / 98.02),
+  with the coil and the whole NFC corner: every distance here stands.
   - The coil's copper keeps 2.0 mm to the right edge, as before, and 2.58 mm to the ear and the dip.
   - A bare piece of the corner left of the ear is gone: 50 mm², x +6.1 to +15.3, above z 110.02. No copper, no part.
   - `NFC_COIL` and `NFC_POUR_GAP` reach 1 mm over the ear's top: the ear carries no copper.

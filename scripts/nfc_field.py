@@ -55,7 +55,7 @@ import nfc_coil as ANT14  # noqa: E402
 import nfc_round_coil as ROUND  # noqa: E402
 import peec  # noqa: E402
 from board import ORIGIN, STACKUP  # noqa: E402
-from placement import BATTERY  # noqa: E402
+from placement import R2_BATTERY as BATTERY  # noqa: E402 (r2's battery, D-101)
 
 RESULT = ROOT / "simulation" / "results" / "nfc_field.json"
 WORK = ROOT / "simulation" / "work" / "nfc_field"

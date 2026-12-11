@@ -210,7 +210,8 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
   - `python3 scripts/pcb/r2_ears.py --apply [--board PATH]` (repeatable, D-076): r2's top edge as two arched ears
     (three tangent arcs each, R 2 mm fillets to the dip), the left ear's two keep-outs grown over it and the `EAR_FOOT`
     no-pour area at the tab's foot. It checks the outline, ST's FR-4 near the antenna, the antenna's and the coil's
-    distance to the edge and the pours' fills. It writes nothing when a check fails.
+    distance to the edge and the pours' fills. It writes nothing when a check fails. Since D-101 it refuses r2: it
+    draws the ears at their first spot and is D-076's record.
   - `python3 scripts/pcb/r2_blocks.py --apply [--board PATH]` (one shot, D-078, D-079), after the plugin's `sync.py`:
     moves whole blocks as one piece. The motor-driver stage goes under the MCU with TI's tracks and vias. SW101, the
     battery entry and the buck with the LDO go to the right edge, each turned 180°. AE801, the round coil, goes to the
@@ -260,6 +261,12 @@ The `hardware-design` plugin (marketplace `hardware-skills`, registered in
 - `python3 scripts/pcb/r2_d100.py --apply [--board PATH]` (one shot, D-100), after the plugin's `sync.py`: SW101 and
   the 21 parts of D-100 at the pins they serve (`r2_place.py`'s rules), the test pads on the back; takes up ST's NFC_GPO
   tracks on R810 pad 1. It refuses once SW101 is on the board.
+- `python3 scripts/pcb/r2_height.py --apply [--board PATH]` (one shot, D-101): r2 12 mm shorter. Every item above
+  z 18 (parts, the parked ones too, tracks, vias, zones, rule areas, drawings, the ears) moves down
+  `placement.R2_DROP`; the side edges and the planes crossing z 18 keep their lower vertices; the strip, its holes and
+  the bottom edge stay. It checks the strip's 0.2 mm clearance and every pad's connected group, saves as
+  `r2_moves.save` does, and refuses once the ears' tops are lower. The design frame stays (z = 0 on the axle): z values
+  above the strip in records before D-101 are 12 mm higher than on r2 now. r2's battery is `placement.R2_BATTERY`.
 - r2's copper (D-069), in order:
   - `python3 scripts/pcb/r2_copper.py --apply`: the three copies' copper (tracks, arcs, vias) and pours plus the L2
     plane, copied from the first board's history by provenance (net, layer, ends, width), and D-060's phases.

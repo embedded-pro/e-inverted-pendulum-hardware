@@ -20,6 +20,7 @@ the left ear carries no copper and no part. The right ear carries the round NFC 
 the tab's foot, so a no-pour rule area (EAR_FOOT) follows ST's edge there at the board's copper-to-edge clearance:
 ST's ground keeps the edge it has. The pours are filled again. Repeatable: it takes up the outline above DIP and
 EAR_FOOT and draws them afresh. --board runs it on a scratch copy of r2's folder.
+Since D-101 (r2_height.py moved everything above the strip 12 mm down) it refuses r2: it is D-076's record.
 """
 
 import argparse
@@ -275,6 +276,9 @@ def checks(board, first, before, apex):
 def stage(path):
     board, first = pcbnew.LoadBoard(str(path)), pcbnew.LoadBoard(str(RC.FIRST))
     before, fill = outline(board), filled(board)
+    if before is not None and before.bounds[1] > DIP - RISE + 1:
+        sys.exit("r2_ears: r2_height.py (D-101) moved r2's top edge down; this script draws D-076's ears at their first "
+                 "spot and is its record now")
     shapes, apex = top_edge()
     foot = shapes[3][2][0]
     redraw(board, shapes)

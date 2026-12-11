@@ -137,6 +137,8 @@ The firmware is the requirement source: every hardware requirement in `docs/requ
 - **D-079: r2's NFC coil is round and ours**, 26.6 mm, 4 + 4 turns, in the right ear (`scripts/nfc_round_coil.py`).
   - Calculated 2.312 µH and 14.88 MHz with ST's capacitors (ANT14: 2.298 µH, 14.92 MHz).
   - It is not ST's proven coil: measure f0 and the read range at bring-up (`docs/nfc.md` open items 9 to 13).
+- **D-101: r2 is 12 mm shorter**, 85 × 122.22 mm (`scripts/pcb/r2_height.py`): everything above the bracket strip moved
+  down as one piece, the battery with it. S0: ℓ 23.6 mm, τ 77 ms, static lean ≈ 21.5°; the IMU 66 mm above the axle.
 
 ## Still to check or do
 

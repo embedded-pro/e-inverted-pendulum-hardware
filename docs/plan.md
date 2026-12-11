@@ -278,6 +278,7 @@ is frozen as committed.
   is the record of the routed board. r2 now: 271 tracks, 4 arcs and 251 vias, each one a copy's, and ST's 5 pours
   (TI's 12 pours went with D-077); 248 parts in place; DRC 0 errors, parity 0, 499 unconnected.
 - **D-076:** r2's top edge is two arched ears; the board is 85 × 134.22 mm.
+- **D-101:** everything above the bracket strip 12 mm down (`scripts/pcb/r2_height.py`); the board is 85 × 122.22 mm.
 
 ## Phase 4: fab and bring-up
 - `scripts/export_jlcpcb.py`: Gerbers, drill, and BOM/CPL in JLC format via `kicad-cli`. Check rotations in JLC's viewer. Order 5 PCBs, 2–3 assembled.

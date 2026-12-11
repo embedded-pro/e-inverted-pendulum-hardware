@@ -56,6 +56,10 @@ TOP_RIGHT_Z = TAB_OUTLINE[-1][1]
 GROUND_EDGE_Z = round(TOP_Z - (MB1355["ground_edge_y"] - MB1355["tab_top_y"]), 4)
 
 BATTERY = {"x0": -37.5, "x1": 37.5, "z0": 40.0, "z1": 75.0}
+# r2 (D-101): everything above the bracket strip sits R2_DROP mm lower than on the first board (scripts/pcb/r2_height.py),
+# the battery and its cradle with it. Rev A keeps BATTERY.
+R2_DROP = 12.0
+R2_BATTERY = {"x0": BATTERY["x0"], "x1": BATTERY["x1"], "z0": BATTERY["z0"] - R2_DROP, "z1": BATTERY["z1"] - R2_DROP}
 STRAP_SLOTS = []
 
 _HALF = WIDTH / 2

@@ -289,7 +289,7 @@ Gates and their criteria are in `docs/plan.md`; the user signs off each one. Thi
 - **PWM with slow decay** (both low sides on during the off time) gives torque close to proportional to duty and low ripple. Fast decay returns energy to the bus every period (§6.7).
 - **Ripple:** $ΔI_{pp} = V_{bus} D (1 − D) / (L \cdot f_{PWM})$, largest at D = 0.5: e.g. 12.6 V, 1 mH, 25 kHz → 126 mA (S0, S2). Keep the PWM period well below $τ_e = L/R$ (HW-DRV-007), and $f_{PWM}$ above the audible band.
 - **Low-voltage motors on a higher bus:** firmware caps the average duty (e.g. a 7.4 V motor on 3S, duty ≤ 7.4 / $V_{bat}$, D-027). The hardware still sees the full bus on every edge.
-- **Size the trip and the motor from the plant, not from the motor label** (S0: trips of 1.0–1.5 A recover only 12–18° of tilt; 2.0 A recovers 21.6–23°).
+- **Size the trip and the motor from the plant, not from the motor label** (S0: trips of 1.0–1.5 A recover only 14–20° of tilt at the 7.4 / 8.4 V caps; 2.0 A recovers 26.8–28.2°, D-101).
 
 ### 6.2 FET selection
 
@@ -463,7 +463,7 @@ Gates and their criteria are in `docs/plan.md`; the user signs off each one. Thi
   - mating force on an SMD header goes into the board, so place it near a support;
   - the battery connector is through-hole for retention (e.g. XT30).
 - **Falls:** bumpers on both faces at the top (HW-MEC-004); the battery cradle has a lip that takes a backward fall (`docs/mechanical.md`).
-- **Mass and centre of mass are design outputs.** The plate is the pendulum body. Keep a mass budget (`mechanical/mass_budget.csv`), rerun sizing (S0) when the battery or heavy parts move, and feed the static lean to the firmware (e.g. ≈ 18°).
+- **Mass and centre of mass are design outputs.** The plate is the pendulum body. Keep a mass budget (`mechanical/mass_budget.csv`), rerun sizing (S0) when the battery or heavy parts move, and feed the static lean to the firmware (e.g. ≈ 21.5°, D-101).
 - **One mechanical origin** (e.g. the axle on the centreline) shared by the docs, the placement and the firmware: IMU position, wheel radius, track width.
 - **Board thickness is also an RF parameter.** Changing it retunes the antenna (D-008 rejected 2.0 mm for that reason).
 

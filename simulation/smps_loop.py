@@ -77,10 +77,10 @@ def st_loop():
     return pieces, {"track_mm": round(length, 3), "pin": pin}
 
 
-PIN44, PIN42 = (-21.499, 96.826), (-21.499, 97.626)       # U301's pads on r2 (design frame, mm)
-PIN42_VIA = (-22.099, 97.626)                             # pin 42's GND via 0.25 / 0.15 (r2_planes.py --decoupling)
-C318_2 = (-23.605, 96.175)                                # C318's ground pad (ST's C24 land)
-ST_C24_VIA, ST_PIN42_VIA = (-23.849, 96.265), (-22.233, 97.626)   # ST's GND vias on r2 (r2_planes.py --top)
+PIN44, PIN42 = (-21.499, 84.826), (-21.499, 85.626)       # U301's pads on r2 (design frame since D-101, mm)
+PIN42_VIA = (-22.099, 85.626)                             # pin 42's GND via 0.25 / 0.15 (r2_planes.py --decoupling)
+C318_2 = (-23.605, 84.175)                                # C318's ground pad (ST's C24 land)
+ST_C24_VIA, ST_PIN42_VIA = (-23.849, 84.265), (-22.233, 85.626)   # ST's GND vias on r2 (r2_planes.py --top)
 ST_VIA_D096, ST_VIA_D097 = (0.3, 0.2), (0.25, 0.15)      # their diameter / drill, mm: ST's (D-096); r2_vias.py (D-097)
 
 
@@ -112,7 +112,7 @@ def r2_c318():
     GND via 0.45 / 0.2 its ring touched (C309's, on the back then; ST's own via had no room beside it) -> L2; L2 ->
     pin 42's via."""
     _, length = st_data()
-    gnd_via = (-24.05, 96.001)
+    gnd_via = (-24.05, 84.001)
     pieces = {
         "pin 44 -> C318, ST's 0.25 mm track on L1": track(length, 0.25, L2 - L1),
         "C318 (ESL, ASSUMPTION)": ESL_0402,
@@ -127,8 +127,8 @@ def r2_c318():
 def r2_back():
     """r2's C318 on the back (r2_planes.py --decoupling, D-090; the record): pin 44 -> F.Cu stub -> via 0.45 / 0.2 ->
     B.Cu stub -> C318 pad 1; C318 pad 2 -> B.Cu stub -> GND via 0.45 / 0.2 -> L2; L2 -> pin 42's via."""
-    joint, c318_1, c318_2 = (-22.649, 96.826), (-22.95, 97.2), (-22.95, 96.0)
-    gnd_via = (-22.65, 96.001)
+    joint, c318_1, c318_2 = (-22.649, 84.826), (-22.95, 85.200), (-22.95, 84.000)
+    gnd_via = (-22.65, 84.001)
     pieces = {
         "pin 44 -> via, 0.15 mm stub on L1": track(math.dist(PIN44, joint), 0.15, L2 - L1),
         "via 0.45 / 0.2, L1 -> L4": via(L4 - L1, 0.2),

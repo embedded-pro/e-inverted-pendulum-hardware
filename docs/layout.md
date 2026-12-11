@@ -30,8 +30,8 @@ anything on the board.
 
 | Item | Value | Source |
 |---|---|---|
-| Outline | r2 (D-076): 85 mm wide, two arched ears at the top, 134.22 mm tall at their tops, 122.52 mm between them (`docs/mechanical.md`). Rev A: 85 mm wide; 130 mm tall at MB1355's antenna tab (top-left, x −42.5 to −14.0) and right of x +6.1 (MB1163 NFC corner), 122.5 mm between them (top edge z 110.02); 1 mm radii on the other corners | D-024, D-037, D-039 |
-| Coordinates | Grid origin on the wheel axle at the centre line (x = 0, z = 0); the bottom edge is z −12.5, the top edge z 117.5 (r2: z 121.72 at the ears' tops) (KiCad Y = 150 − z) | D-026 |
+| Outline | r2 (D-076, D-101): 85 mm wide, two arched ears at the top, 122.22 mm tall at their tops, 110.52 mm between them (`docs/mechanical.md`; 134.22 / 122.52 mm before D-101 moved everything above the strip 12 mm down). Rev A: 85 mm wide; 130 mm tall at MB1355's antenna tab (top-left, x −42.5 to −14.0) and right of x +6.1 (MB1163 NFC corner), 122.5 mm between them (top edge z 110.02); 1 mm radii on the other corners | D-024, D-037, D-039 |
+| Coordinates | Grid origin on the wheel axle at the centre line (x = 0, z = 0); the bottom edge is z −12.5, the top edge z 117.5 (r2: z 109.72 at the ears' tops, D-101) (KiCad Y = 150 − z) | D-026 |
 | Stack-up | JLC04161H-7628: L1 0.035 / 7628 0.2104 / L2 0.0152 / core 1.065 / L3 0.0152 / 7628 0.2104 / L4 0.035 mm | D-008 |
 | Layers | L1 parts, RF, short power pours · L2 solid GND, never cut except MB1355's cut-out under the RF line (r2: under RF1 and FL401 only, D-094) · L3 (r2, D-089) the +3V3 plane with VBAT and +5V islands, ST's GND under the RF box (D-094), no signals (rev A: VBAT/5V0/3V3 pours, slow signals, GND under the RF strip) · L4 signals + GND fill | `docs/plan.md`, D-037 |
 | Net classes | The plugin's standard set (D-062): PWR_4.2A 2.174 mm (a pour), PWR_2A 0.781, PWR_1A 0.30, PWR_0.6A / PWR_0.2A, SENSE, ANALOG, CLK, GND and SIGNAL at 0.15; RF_50 0.6 (MB1355; r2 0.3 over L2, D-094); clearance 0.15 | `docs/power-map.md` |
