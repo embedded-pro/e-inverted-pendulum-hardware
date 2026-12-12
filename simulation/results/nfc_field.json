@@ -1,0 +1,694 @@
+{
+  "solver": "the kit's peec.py (.claude/skills/rf-layout/scripts): partial inductances of straight filaments, loop analysis, numpy; FastHenry was not built (docs/nfc.md)",
+  "frequency_MHz": 13.56,
+  "settings": {
+    "step": 1.5,
+    "strips": 5,
+    "cell": 1.5,
+    "part_cell": 0.5,
+    "window": 40.0,
+    "gauss": 1
+  },
+  "finer_settings": {
+    "step": 0.75,
+    "strips": 7,
+    "cell": 1.0,
+    "part_cell": 0.35,
+    "window": 55.0,
+    "gauss": 2
+  },
+  "tests": [
+    {
+      "test": "rings",
+      "value_nH": 32.3634,
+      "reference_nH": 32.3635,
+      "error_pct": -0.0,
+      "limit_pct": 1.0,
+      "what": "mutual inductance of two coaxial rings, 12.9 and 12.1 mm, 1.551 mm apart, against Maxwell"
+    },
+    {
+      "test": "rings",
+      "value_nH": 107.0099,
+      "reference_nH": 106.992,
+      "error_pct": 0.017,
+      "limit_pct": 1.0,
+      "what": "self-inductance of the 12.9 mm ring against mu0 a (ln(8 a / GMD) - 2)"
+    },
+    {
+      "test": "shorted ring",
+      "value_nH": 58.0575,
+      "reference_nH": 57.9355,
+      "error_pct": 0.211,
+      "limit_pct": 1.0,
+      "what": "a 10.5 mm ring inside a floating closed 14 mm ring, against Im(j w L1 + w2 M2 / (R2 + j w L2)) / w"
+    },
+    {
+      "test": "shorted ring",
+      "value_nH": 58.0575,
+      "reference_nH": 58.0575,
+      "error_pct": -0.0,
+      "limit_pct": 1.0,
+      "what": "the same, against Z11 - Z12 Z21 / Z22 of the run with the outer ring cut"
+    },
+    {
+      "test": "plane",
+      "value_nH": -1.8833,
+      "reference_nH": -1.8744,
+      "error_pct": 0.479,
+      "limit_pct": 3.0,
+      "what": "what a floating 48 mm square copper plane 4 mm under a 6 mm ring takes off its inductance, against the ring's image (a perfect, endless plane)"
+    },
+    {
+      "test": "rectangle",
+      "value_nH": 112.3497,
+      "reference_nH": 112.141,
+      "error_pct": 0.186,
+      "limit_pct": 1.0,
+      "what": "a 31 x 30 mm rectangle of 0.6 mm track (ANT14's outline and width, square corners), against its sides as straight filaments (Rosa 1908)"
+    },
+    {
+      "test": "round coil",
+      "value_nH": 2293.2454,
+      "reference_nH": 2307.7373,
+      "error_pct": -0.628,
+      "limit_pct": 5.0,
+      "what": "the round coil alone, uniform current, against the ring model of scripts/nfc_round_coil.py"
+    },
+    {
+      "test": "ANT14",
+      "value_nH": 2333.7543,
+      "reference_nH": 2297.6812,
+      "error_pct": 1.57,
+      "limit_pct": 5.0,
+      "what": "ANT14 alone on our stack-up, uniform current, against Greenhouse (scripts/nfc_coil.py)"
+    }
+  ],
+  "cases": {
+    "R0": {
+      "L_uH": 2.27026,
+      "R_ohm": 1.28,
+      "Q": 151.106,
+      "f0_MHz": 15.013,
+      "f0_range_MHz": [
+        14.648,
+        15.408
+      ],
+      "bars": 2060,
+      "loops": 1649,
+      "seconds": 9.3,
+      "note": "round coil alone",
+      "dL_pct": 0.0,
+      "f0_with_stacked_C_MHz": 14.926
+    },
+    "R1": {
+      "L_uH": 2.26209,
+      "R_ohm": 1.285,
+      "Q": 149.965,
+      "f0_MHz": 15.041,
+      "f0_range_MHz": [
+        14.675,
+        15.435
+      ],
+      "bars": 4186,
+      "loops": 2568,
+      "seconds": 17.7,
+      "note": "with the board's filled pours as they are today",
+      "dL_pct": -0.36,
+      "f0_with_stacked_C_MHz": 14.953
+    },
+    "R2": {
+      "L_uH": 2.25969,
+      "R_ohm": 1.282,
+      "Q": 150.187,
+      "f0_MHz": 15.048,
+      "f0_range_MHz": [
+        14.682,
+        15.444
+      ],
+      "bars": 7736,
+      "loops": 4357,
+      "seconds": 60.1,
+      "note": "with pours on all four layers as far as NFC_POUR_GAP allows",
+      "dL_pct": -0.465,
+      "f0_with_stacked_C_MHz": 14.961
+    },
+    "R3": {
+      "L_uH": 2.27024,
+      "R_ohm": 1.28,
+      "Q": 151.101,
+      "f0_MHz": 15.013,
+      "f0_range_MHz": [
+        14.648,
+        15.408
+      ],
+      "bars": 2127,
+      "loops": 1677,
+      "seconds": 6.7,
+      "note": "with SW101",
+      "dL_pct": -0.001,
+      "f0_with_stacked_C_MHz": 14.926
+    },
+    "R4": {
+      "L_uH": 2.27026,
+      "R_ohm": 1.28,
+      "Q": 151.106,
+      "f0_MHz": 15.013,
+      "f0_range_MHz": [
+        14.648,
+        15.408
+      ],
+      "bars": 2189,
+      "loops": 1704,
+      "seconds": 6.5,
+      "note": "with the buck (U201, L201)",
+      "dL_pct": -0.0,
+      "f0_with_stacked_C_MHz": 14.926
+    },
+    "R5": {
+      "L_uH": 2.27019,
+      "R_ohm": 1.28,
+      "Q": 151.098,
+      "f0_MHz": 15.014,
+      "f0_range_MHz": [
+        14.648,
+        15.408
+      ],
+      "bars": 2352,
+      "loops": 1777,
+      "seconds": 6.8,
+      "note": "with the battery",
+      "dL_pct": -0.003,
+      "f0_with_stacked_C_MHz": 14.926
+    },
+    "R6": {
+      "L_uH": 2.25968,
+      "R_ohm": 1.282,
+      "Q": 150.186,
+      "f0_MHz": 15.049,
+      "f0_range_MHz": [
+        14.682,
+        15.444
+      ],
+      "bars": 8224,
+      "loops": 4568,
+      "seconds": 66.4,
+      "note": "with the pours, SW101, the buck and the battery",
+      "dL_pct": -0.466,
+      "f0_with_stacked_C_MHz": 14.961
+    },
+    "A0 ours": {
+      "L_uH": 2.30652,
+      "R_ohm": 0.985,
+      "Q": 199.517,
+      "f0_MHz": 14.895,
+      "f0_range_MHz": [
+        14.532,
+        15.286
+      ],
+      "bars": 1330,
+      "loops": 1065,
+      "seconds": 9.1,
+      "note": "ANT14 alone on our stack-up",
+      "dL_pct": 0.1,
+      "f0_with_stacked_C_MHz": 14.661
+    },
+    "A0": {
+      "L_uH": 2.30422,
+      "R_ohm": 0.984,
+      "Q": 199.45,
+      "f0_MHz": 14.902,
+      "f0_range_MHz": [
+        14.54,
+        15.294
+      ],
+      "bars": 1330,
+      "loops": 1065,
+      "seconds": 8.5,
+      "note": "ANT14 alone on ST's 2-layer board",
+      "dL_pct": 0.0,
+      "f0_with_stacked_C_MHz": 14.669
+    },
+    "A1": {
+      "L_uH": 2.30413,
+      "R_ohm": 0.984,
+      "Q": 199.429,
+      "f0_MHz": 14.903,
+      "f0_range_MHz": [
+        14.54,
+        15.294
+      ],
+      "bars": 1416,
+      "loops": 1098,
+      "seconds": 8.8,
+      "note": "ANT14 with ST's ground pours on MB1163",
+      "dL_pct": -0.004,
+      "f0_with_stacked_C_MHz": 14.669
+    }
+  },
+  "convergence": {
+    "R0": {
+      "step": {
+        "from": 1.5,
+        "to": 0.75,
+        "L_uH": 2.27028,
+        "change_pct": 0.001,
+        "R_ohm": 1.282,
+        "R_change_pct": 0.15,
+        "bars": 4065,
+        "seconds": 30.1
+      },
+      "strips": {
+        "from": 5,
+        "to": 7,
+        "L_uH": 2.27109,
+        "change_pct": 0.036,
+        "R_ohm": 1.325,
+        "R_change_pct": 3.52,
+        "bars": 2884,
+        "seconds": 16.0
+      },
+      "gauss": {
+        "from": 1,
+        "to": 2,
+        "L_uH": 2.27028,
+        "change_pct": 0.001,
+        "R_ohm": 1.28,
+        "R_change_pct": -0.01,
+        "bars": 2060,
+        "seconds": 6.7
+      }
+    },
+    "R1": {
+      "cell": {
+        "from": 1.5,
+        "to": 1.0,
+        "L_uH": 2.25986,
+        "change_pct": -0.098,
+        "R_ohm": 1.287,
+        "R_change_pct": 0.17,
+        "bars": 7512,
+        "seconds": 51.0
+      },
+      "window": {
+        "from": 40.0,
+        "to": 55.0,
+        "L_uH": 2.26027,
+        "change_pct": -0.08,
+        "R_ohm": 1.285,
+        "R_change_pct": 0.01,
+        "bars": 6147,
+        "seconds": 32.9
+      }
+    },
+    "R2": {
+      "cell": {
+        "from": 1.5,
+        "to": 1.0,
+        "L_uH": 2.25731,
+        "change_pct": -0.105,
+        "R_ohm": 1.285,
+        "R_change_pct": 0.26,
+        "bars": 15620,
+        "seconds": 333.1
+      },
+      "window": {
+        "from": 40.0,
+        "to": 55.0,
+        "L_uH": 2.25811,
+        "change_pct": -0.07,
+        "R_ohm": 1.282,
+        "R_change_pct": -0.01,
+        "bars": 14080,
+        "seconds": 244.7
+      }
+    },
+    "R3": {
+      "part_cell": {
+        "from": 0.5,
+        "to": 0.35,
+        "L_uH": 2.27023,
+        "change_pct": -0.0,
+        "R_ohm": 1.28,
+        "R_change_pct": 0.0,
+        "bars": 2232,
+        "seconds": 7.0
+      }
+    },
+    "R4": {
+      "part_cell": {
+        "from": 0.5,
+        "to": 0.35,
+        "L_uH": 2.27026,
+        "change_pct": 0.0,
+        "R_ohm": 1.28,
+        "R_change_pct": 0.0,
+        "bars": 2307,
+        "seconds": 6.5
+      }
+    },
+    "R5": {
+      "cell": {
+        "from": 1.5,
+        "to": 1.0,
+        "L_uH": 2.27018,
+        "change_pct": -0.0,
+        "R_ohm": 1.28,
+        "R_change_pct": 0.0,
+        "bars": 2787,
+        "seconds": 9.1
+      },
+      "window": {
+        "from": 40.0,
+        "to": 55.0,
+        "L_uH": 2.27002,
+        "change_pct": -0.007,
+        "R_ohm": 1.28,
+        "R_change_pct": 0.0,
+        "bars": 3292,
+        "seconds": 10.4
+      }
+    },
+    "R6": {
+      "step": {
+        "from": 1.5,
+        "to": 0.75,
+        "L_uH": 2.25965,
+        "change_pct": -0.002,
+        "R_ohm": 1.285,
+        "R_change_pct": 0.21,
+        "bars": 10229,
+        "seconds": 153.2
+      },
+      "strips": {
+        "from": 5,
+        "to": 7,
+        "L_uH": 2.26051,
+        "change_pct": 0.036,
+        "R_ohm": 1.327,
+        "R_change_pct": 3.53,
+        "bars": 9048,
+        "seconds": 105.3
+      },
+      "cell": {
+        "from": 1.5,
+        "to": 1.0,
+        "L_uH": 2.2573,
+        "change_pct": -0.106,
+        "R_ohm": 1.285,
+        "R_change_pct": 0.26,
+        "bars": 16543,
+        "seconds": 388.2
+      },
+      "part_cell": {
+        "from": 0.5,
+        "to": 0.35,
+        "L_uH": 2.25968,
+        "change_pct": -0.0,
+        "R_ohm": 1.282,
+        "R_change_pct": 0.0,
+        "bars": 8447,
+        "seconds": 75.8
+      },
+      "window": {
+        "from": 40.0,
+        "to": 55.0,
+        "L_uH": 2.2581,
+        "change_pct": -0.07,
+        "R_ohm": 1.282,
+        "R_change_pct": -0.01,
+        "bars": 15508,
+        "seconds": 327.9
+      },
+      "gauss": {
+        "from": 1,
+        "to": 2,
+        "L_uH": 2.25968,
+        "change_pct": -0.0,
+        "R_ohm": 1.282,
+        "R_change_pct": 0.03,
+        "bars": 8224,
+        "seconds": 67.2
+      }
+    },
+    "A0 ours": {
+      "step": {
+        "from": 1.5,
+        "to": 0.75,
+        "L_uH": 2.30644,
+        "change_pct": -0.004,
+        "R_ohm": 0.986,
+        "R_change_pct": 0.08,
+        "bars": 2575,
+        "seconds": 18.9
+      },
+      "strips": {
+        "from": 5,
+        "to": 7,
+        "L_uH": 2.30613,
+        "change_pct": -0.017,
+        "R_ohm": 1.102,
+        "R_change_pct": 11.93,
+        "bars": 1862,
+        "seconds": 16.3
+      },
+      "gauss": {
+        "from": 1,
+        "to": 2,
+        "L_uH": 2.30652,
+        "change_pct": -0.0,
+        "R_ohm": 0.985,
+        "R_change_pct": 0.0,
+        "bars": 1330,
+        "seconds": 8.0
+      }
+    },
+    "A0": {
+      "step": {
+        "from": 1.5,
+        "to": 0.75,
+        "L_uH": 2.30414,
+        "change_pct": -0.004,
+        "R_ohm": 0.985,
+        "R_change_pct": 0.08,
+        "bars": 2575,
+        "seconds": 17.3
+      },
+      "strips": {
+        "from": 5,
+        "to": 7,
+        "L_uH": 2.30382,
+        "change_pct": -0.017,
+        "R_ohm": 1.102,
+        "R_change_pct": 11.92,
+        "bars": 1862,
+        "seconds": 16.3
+      },
+      "gauss": {
+        "from": 1,
+        "to": 2,
+        "L_uH": 2.30422,
+        "change_pct": -0.0,
+        "R_ohm": 0.984,
+        "R_change_pct": 0.0,
+        "bars": 1330,
+        "seconds": 8.2
+      }
+    },
+    "A1": {
+      "cell": {
+        "from": 1.5,
+        "to": 1.0,
+        "L_uH": 2.30403,
+        "change_pct": -0.004,
+        "R_ohm": 0.984,
+        "R_change_pct": 0.01,
+        "bars": 1692,
+        "seconds": 9.7
+      },
+      "window": {
+        "from": 40.0,
+        "to": 55.0,
+        "L_uH": 2.30413,
+        "change_pct": 0.0,
+        "R_ohm": 0.984,
+        "R_change_pct": 0.0,
+        "bars": 1416,
+        "seconds": 8.5
+      },
+      "step": {
+        "from": 1.5,
+        "to": 0.75,
+        "L_uH": 2.30405,
+        "change_pct": -0.004,
+        "R_ohm": 0.985,
+        "R_change_pct": 0.08,
+        "bars": 2661,
+        "seconds": 17.7
+      },
+      "strips": {
+        "from": 5,
+        "to": 7,
+        "L_uH": 2.30373,
+        "change_pct": -0.017,
+        "R_ohm": 1.102,
+        "R_change_pct": 11.92,
+        "bars": 1948,
+        "seconds": 17.3
+      },
+      "gauss": {
+        "from": 1,
+        "to": 2,
+        "L_uH": 2.30413,
+        "change_pct": -0.0,
+        "R_ohm": 0.984,
+        "R_change_pct": 0.0,
+        "bars": 1416,
+        "seconds": 8.9
+      }
+    }
+  },
+  "convergence_worst_pct": 0.106,
+  "what_ifs": {
+    "SW101's plate on the board": {
+      "L_uH": 2.27024,
+      "R_ohm": 1.28,
+      "Q": 151.1,
+      "dL_pct": -0.001,
+      "dR_ohm": 0.0
+    },
+    "SW101's plate at the top of its body": {
+      "L_uH": 2.27024,
+      "R_ohm": 1.28,
+      "Q": 151.1,
+      "dL_pct": -0.001,
+      "dR_ohm": 0.0
+    },
+    "SW101's plate with steel's surface resistance": {
+      "L_uH": 2.27025,
+      "R_ohm": 1.281,
+      "Q": 151.0,
+      "dL_pct": -0.0,
+      "dR_ohm": 0.0008
+    },
+    "the battery's foil 0.1 mm under B.Cu": {
+      "L_uH": 2.27019,
+      "R_ohm": 1.28,
+      "Q": 151.1,
+      "dL_pct": -0.003,
+      "dR_ohm": 0.0
+    },
+    "a closed 0.2 mm track round the coil, 1.0 mm outside its copper (not on the board)": {
+      "L_uH": 1.81184,
+      "R_ohm": 2.278,
+      "Q": 67.8,
+      "dL_pct": -20.192,
+      "dR_ohm": 0.9984
+    }
+  },
+  "stacked_spirals_capacitance": {
+    "round": {
+      "overlap_mm2": 65.7,
+      "plates_pF": 1.74,
+      "at_terminals_pF": 0.58,
+      "er": 4.539,
+      "distance_mm": 1.5162
+    },
+    "ANT14 on MB1163": {
+      "overlap_mm2": 183.1,
+      "plates_pF": 4.77,
+      "at_terminals_pF": 1.59,
+      "er": 4.5,
+      "distance_mm": 1.53
+    }
+  },
+  "magnetic_bound": {
+    "SW101": {
+      "body_mm": [
+        4.2,
+        2.8,
+        1.9
+      ],
+      "H_per_A_per_m": 51.3,
+      "H_rms_per_A_per_m": 37.7,
+      "demagnetising_factor": 0.2118,
+      "dL_max_nH": 0.35,
+      "dL_max_pct": 0.015,
+      "dL_rms_field_nH": 0.19,
+      "height_source": "C&K KMR2 push button, 1.9 mm high (D-100, docs/mechanical.md)"
+    },
+    "L201": {
+      "body_mm": [
+        4.0,
+        4.0,
+        3.0
+      ],
+      "H_per_A_per_m": 3.3,
+      "H_rms_per_A_per_m": 2.9,
+      "demagnetising_factor": 0.3003,
+      "dL_max_nH": 0.0,
+      "dL_max_pct": 0.0,
+      "dL_rms_field_nH": 0.0,
+      "height_source": "SWPA4030S: 3.0 mm max"
+    }
+  },
+  "verdict": {
+    "f0_R6_MHz": 15.049,
+    "f0_A1_MHz": 14.903,
+    "f0_R6_vs_A1_pct": 0.98,
+    "with_stacked_C_pct": 1.99,
+    "with_magnetic_bound_pct": [
+      0.97,
+      1.98
+    ],
+    "limit_pct": 2.0,
+    "no_action": true,
+    "to_match_A1_pF_across_coil": 0.97,
+    "to_13p56_MHz_pF_across_coil": 11.46,
+    "L_plus_magnetic_bound_uH": 2.26
+  },
+  "capacitors_pF": {
+    "c_tun": [
+      22.5,
+      25.0,
+      27.5
+    ],
+    "c_ext": 23.5,
+    "c_parasitic": 1.0
+  },
+  "assumptions": {
+    "plating_mm": 0.02,
+    "battery_gap_mm": 1.0,
+    "mb1163_er": 4.5,
+    "steel": {
+      "relative_permeability": 100.0,
+      "conductivity_S_per_m": 6000000.0
+    },
+    "part_heights_mm": {
+      "SW101": {
+        "height": 1.9,
+        "source": "C&K KMR2 push button, 1.9 mm high (D-100, docs/mechanical.md)"
+      },
+      "U201": {
+        "height": 0.6,
+        "source": "TPS62933F, SOT-583 (DRL): 0.6 mm max"
+      },
+      "L201": {
+        "height": 3.0,
+        "source": "SWPA4030S: 3.0 mm max"
+      }
+    },
+    "c_parasitic_pF": "1 pF of pads and traces, as scripts/nfc_coil.py takes it",
+    "stacked_C": "parallel plates, no fringing: a lower bound",
+    "A1": "MB1163 alone, no Nucleo board under it"
+  },
+  "sources": {
+    "tape": "A. E. Ruehli, IBM J. Res. Develop. 16(5), 1972; C. Hoer and C. Love, J. Res. NBS 69C(2), 1965",
+    "rings": "scripts/nfc_round_coil.py (Maxwell; Grover 1946)",
+    "rectangle": "E. B. Rosa, Bull. Bureau of Standards 4(2), 1908 (straight filaments)",
+    "greenhouse": "scripts/nfc_coil.py (Greenhouse 1974)",
+    "demagnetising": "A. Aharoni, J. Appl. Phys. 83(6), 1998, eq. 1",
+    "stack-up": "scripts/pcb/common.py STACKUP (JLC04161H-7628)",
+    "board": "hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_pcb",
+    "ant14": "scripts/pcb/mb1163_nfc.json (MB1163 rev C-01)"
+  }
+}

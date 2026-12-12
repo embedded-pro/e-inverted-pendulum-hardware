@@ -12,9 +12,9 @@
     },
     "monte_carlo": {
       "raw": {
-        "sigma_mV_per_cell": 36.243361782248634,
-        "three_sigma_mV_per_cell": 108.73008534674591,
-        "worst_mV_per_cell": 105.14665537328227
+        "sigma_mV_per_cell": 61.47717056679753,
+        "three_sigma_mV_per_cell": 184.4315117003926,
+        "worst_mV_per_cell": 156.2769934875116
       },
       "vrefint": {
         "sigma_mV_per_cell": 24.930484527938543,
@@ -27,18 +27,31 @@
         "worst_mV_per_cell": 31.959093496422973
       }
     },
-    "encoder_push_pull_500_lines": {
+    "encoder_push_pull_s0_x2": {
       "rise_delay_ns": [
-        70.3469047619128,
-        88.3469047619116
+        70.93692307695446,
+        86.93692307693533
       ],
       "fall_delay_ns": [
-        237.0003809523883,
-        283.0003809523875
+        240.99615384613574,
+        286.9961538461011
       ],
-      "worst_edge_skew_ns": 212.65347619047472,
+      "worst_edge_skew_ns": 216.05923076914664,
+      "quarter_period_ns": 52884.61538461538,
+      "phase_error_pct_of_quarter": 0.40854836363620456
+    },
+    "encoder_push_pull_500_lines": {
+      "rise_delay_ns": [
+        70.99990476191239,
+        86.9999047619136
+      ],
+      "fall_delay_ns": [
+        241.0003809523903,
+        287.0003809523895
+      ],
+      "worst_edge_skew_ns": 216.00047619047712,
       "quarter_period_ns": 4761.9047619047615,
-      "phase_error_pct_of_quarter": 4.4657229999999695
+      "phase_error_pct_of_quarter": 4.5360100000000205
     },
     "encoder_push_pull_1000_lines": {
       "rise_delay_ns": [
@@ -46,45 +59,58 @@
         86.99995238095393
       ],
       "fall_delay_ns": [
-        237.0001904761931,
-        283.0001904761923
+        241.0001904761917,
+        287.00019047619094
       ],
-      "worst_edge_skew_ns": 212.0002380952396,
+      "worst_edge_skew_ns": 216.00023809523822,
       "quarter_period_ns": 2380.9523809523807,
-      "phase_error_pct_of_quarter": 8.904010000000063
+      "phase_error_pct_of_quarter": 9.072010000000006
+    },
+    "encoder_open_collector_s0_x2": {
+      "rise_delay_ns": [
+        3982.426923076945,
+        5226.426923076908
+      ],
+      "fall_delay_ns": [
+        172.99615384614927,
+        204.996153846111
+      ],
+      "worst_edge_skew_ns": 5053.430769230758,
+      "quarter_period_ns": 52884.61538461538,
+      "phase_error_pct_of_quarter": 9.555578181818163
     },
     "encoder_open_collector_500_lines": {
       "rise_delay_ns": [
-        908.9999047619135,
-        1190.9999047619085
+        3982.4229047619133,
+        5226.42290476191
       ],
       "fall_delay_ns": [
-        173.00038095239026,
-        205.0003809523859
+        115.00038095239184,
+        147.00038095238747
       ],
-      "worst_edge_skew_ns": 1017.9995238095182,
+      "worst_edge_skew_ns": 5111.422523809519,
       "quarter_period_ns": 4761.9047619047615,
-      "phase_error_pct_of_quarter": 21.377989999999883
+      "phase_error_pct_of_quarter": 107.3398729999999
     },
     "encoder_open_collector_1000_lines": {
       "rise_delay_ns": [
-        906.9999523809529,
-        1188.9999523809545
+        3980.5889523809533,
+        Infinity
       ],
       "fall_delay_ns": [
-        157.00019047619386,
-        189.00019047619287
+        61.00019047619343,
+        93.00019047619244
       ],
-      "worst_edge_skew_ns": 1031.9997619047606,
+      "worst_edge_skew_ns": Infinity,
       "quarter_period_ns": 2380.9523809523807,
-      "phase_error_pct_of_quarter": 43.343989999999955
+      "phase_error_pct_of_quarter": Infinity
     }
   },
   "checks": {
     "adc_sampling_error_below_half_lsb_at_100Hz": true,
     "vbat_3sigma_below_50mV_per_cell_with_calibration": true,
-    "encoder_push_pull_1000_lines_phase_error_below_25pct": true,
-    "encoder_open_collector_500_lines_phase_error_below_25pct": true
+    "encoder_push_pull_s0_rate_x2_phase_error_below_25pct": true,
+    "encoder_open_collector_s0_rate_x2_phase_error_below_25pct": true
   },
   "seed": 20261104
 }

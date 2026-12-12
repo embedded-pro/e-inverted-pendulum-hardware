@@ -1,44 +1,50 @@
 #!/usr/bin/env python3
 """Export the schematic BOM: bom/bom.csv (stock-check format) and bom/bom_jlc.csv (JLCPCB assembly format).
 
-DNP parts and parts excluded from the BOM (antenna, net ties, test points) are left out.
-Lines are grouped by LCSC number.
+Runs the kit's .claude/skills/hardware-project/scripts/export_bom.py with the same arguments (D-105).
+`python3 scripts/export_bom.py --help` shows them.
 
-Usage: export_bom.py [kicad/e-inverted-pendulum.kicad_sch]
+Then bom/bom_hand.csv (stock-check format): the parts out of JLCPCB's BOM because they are bought from LCSC and
+soldered by hand, the symbols with `Assembly` = `hand` (D-102). The kit's jlc_stock.py checks them:
+`python3 .claude/skills/hardware-project/scripts/jlc_stock.py bom/bom_hand.csv`.
 """
-
+import collections
 import csv
-import io
 import pathlib
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+KIT = ROOT / ".claude" / "skills" / "hardware-project" / "scripts" / "export_bom.py"
+DEFAULT = ROOT / "hardware" / "e-inverted-pendulum" / "e-inverted-pendulum.kicad_sch"
 
 
-def main():
-    schematic = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "kicad" / "e-inverted-pendulum.kicad_sch"
-    out = ROOT / "bom" / "raw_bom.csv"
-    subprocess.run(["kicad-cli", "sch", "export", "bom", "--exclude-dnp", "--fields",
-                    "Reference,Value,Footprint,LCSC,MPN,${QUANTITY}", "--labels", "Reference,Value,Footprint,LCSC,MPN,Qty",
-                    "--group-by", "LCSC", "--ref-range-delimiter", "", "-o", str(out), str(schematic)],
-                   check=True, capture_output=True)
-    rows = list(csv.DictReader(io.StringIO(out.read_text(encoding="utf-8"))))
-    out.unlink()
-    rows = [r for r in rows if r["LCSC"]]
-    rows.sort(key=lambda r: r["Reference"])
-    with open(ROOT / "bom" / "bom.csv", "w", newline="", encoding="utf-8") as handle:
+def hand_bom(schematic):
+    with tempfile.TemporaryDirectory() as work:
+        net = pathlib.Path(work) / "board.xml"
+        subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", str(net), str(schematic)],
+                       check=True, capture_output=True)
+        root = ET.parse(net).getroot()
+    lines = collections.defaultdict(list)
+    for comp in root.iter("comp"):
+        fields = {f.get("name"): (f.text or "") for f in comp.iter("field")}
+        if fields.get("Assembly", "").strip().lower() == "hand" and fields.get("LCSC"):
+            key = (fields["LCSC"], fields.get("MPN", ""), comp.findtext("footprint", "").split(":")[-1])
+            lines[key].append((comp.get("ref"), comp.findtext("value", "")))
+    with open(ROOT / "bom" / "bom_hand.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["group", "function", "mpn", "lcsc", "qty", "notes"])
-        for row in rows:
-            writer.writerow(["schematic", row["Value"], row["MPN"], row["LCSC"], row["Qty"], row["Reference"]])
-    with open(ROOT / "bom" / "bom_jlc.csv", "w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
-        for row in rows:
-            writer.writerow([row["Value"], row["Reference"], row["Footprint"].split(":")[-1], row["LCSC"]])
-    print(f"{len(rows)} BOM lines, {sum(int(r['Qty']) for r in rows)} placements -> bom/bom.csv, bom/bom_jlc.csv")
+        writer.writerow(["group", "function", "mpn", "lcsc", "qty", "notes", "footprint"])
+        for (lcsc, mpn, footprint), parts in sorted(lines.items(), key=lambda item: min(item[1])):
+            values = " / ".join(sorted({value for _, value in parts}))
+            writer.writerow(["hand", values, mpn, lcsc, len(parts), ",".join(sorted(ref for ref, _ in parts)), footprint])
+    print(f"{len(lines)} hand-soldered lines, {sum(len(r) for r in lines.values())} parts -> bom/bom_hand.csv")
 
 
 if __name__ == "__main__":
-    main()
+    status = subprocess.run([sys.executable, str(KIT), *sys.argv[1:]], cwd=ROOT).returncode
+    if status == 0 and "--help" not in sys.argv and "-h" not in sys.argv:
+        schematics = [a for a in sys.argv[1:] if a.endswith(".kicad_sch")]
+        hand_bom(pathlib.Path(schematics[0]) if schematics else DEFAULT)
+    sys.exit(status)
