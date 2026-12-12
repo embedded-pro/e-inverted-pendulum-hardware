@@ -84,3 +84,5 @@ A CSV row with an empty `firmware_symbol` is a new signal. The next table gives 
    (`docs/design-calcs.md` "Power button").
 9. No CubeMX `.ioc` (clock tree, SMPS; no LSE, D-082): STM32CubeMX does not run in this environment.
    `scripts/check_pinmap.py` replaces it for the pins. Someone with CubeMX makes it.
+10. Firmware repo: enable the IWDG.
+11. Firmware repo: keep the parameter store and the BLE bonds in the external flash (REQ-TUNE-007, HW-MEM-001).
