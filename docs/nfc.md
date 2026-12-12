@@ -184,7 +184,7 @@ The last two also prove the winding sense. A B.Cu spiral wound against the F.Cu 
 | Case | Coil | Round it | L (µH) | L against the coil alone | R (Ω) | Q | f0 (MHz) |
 |---|---|---|---|---|---|---|---|
 | R0 | round | nothing | 2.2703 | | 1.28 | 151 | 15.01 |
-| R1 | round | the board's filled pours as they are today (rev A, D-105; the L2 ground among them) | 2.2621 | −0.36 % | 1.29 | 150 | 15.04 |
+| R1 | round | the board's filled pours as they are today (rev A, D-105; the L2 ground among them) | 2.2623 | −0.35 % | 1.29 | 150 | 15.04 |
 | R2 | round | copper on all four layers, everywhere outside `NFC_POUR_GAP` | 2.2597 | −0.47 % | 1.28 | 150 | 15.05 |
 | R3 | round | SW101 (KMR2) | 2.2702 | −0.001 % | 1.28 | 151 | 15.01 |
 | R4 | round | the buck (U201, L201) | 2.2703 | −0.000 % | 1.28 | 151 | 15.01 |
@@ -211,14 +211,14 @@ The limit is 1 %.
     nothing before the measurement (open item 9).
 - **The round coil's inductance is under ANT14's, not over it.** Alone: 2.270 µH against 2.304 µH, −1.5 %. The
   formulas gave +0.4 %. Each formula is within 1.6 % of the solver, with opposite signs (the tests' last two rows).
-- **Today's copper takes 0.36 % off L** (f0 +0.19 %): the board's pours (rev A), the L2 ground plane among them,
+- **Today's copper takes 0.35 % off L** (f0 +0.18 %): the board's pours (rev A), the L2 ground plane among them,
   reach `NFC_POUR_GAP` (−0.002 % with ST's five pours alone, before).
 - **Pours up to `NFC_POUR_GAP` on all four layers take 0.47 % off L** (f0 +0.23 %). This is the most the rule areas
   allow. The pours make a C, open at the right edge and at the arch, not a ring.
 - **A closed ring would not be harmless.** A closed 0.2 mm track 1 mm outside the coil's copper takes 20.2 % off L and
   adds 1.0 Ω (what-if, not on the board). The rule areas do not forbid such a track (open item 15).
 - **SW101, the buck and the battery, as conductors: under 0.01 % each** (SW101's pads are 7.0 mm from the coil's
-  copper since D-107, the buck's U201 37.9 mm and L201 32.2 mm; the check ran at 7.05, 37.6 and 31.7 mm).
+  copper since D-107, the buck's U201 37.9 mm and L201 32.2 mm; the check ran on this board, D-110).
   - SW101 is the KMR2 push button (D-100): 4.2 × 2.8 mm, 1.9 mm high.
   - SW101's plate on the board: −0.001 %. At the top of its body: −0.001 %. With steel's surface resistance: −0.000 %
     and +0.001 Ω.
@@ -226,7 +226,7 @@ The limit is 1 %.
 - **SW101's steel shell as a magnetic body can only raise L.**
   - Upper bound: ΔL ≤ µ0 (V / N) (H / I)², with the body's volume V, its smallest demagnetising factor N (Aharoni,
     J. Appl. Phys. 83(6), 1998) and the coil's largest field H in the body.
-  - SW101: at most +0.35 nH (+0.015 %); with the rms field in the body, +0.19 nH. L201's ferrite: under 0.01 nH.
+  - SW101: at most +0.31 nH (+0.014 %); with the rms field in the body, +0.14 nH. L201's ferrite: under 0.01 nH.
   - With the whole bound, f0 of R6 against A1 is +0.97 % (+1.98 % with the stacked spirals' capacitance).
 - **By this method too, the calculated f0 is about 10 % above the carrier.** R6 at 13.56 MHz would take +11.46 pF
   across the coil. The reasons under "Coil: ANT14" hold: measure first.
@@ -327,7 +327,7 @@ The limit is 1 %.
 11. **ASSUMPTION:** the coil's copper 2.0 mm from the board edge (2.4 mm from the ear's arch).
 12. **The buck stands 37.9 mm (U201) and 32.2 mm (L201) from the coil; SW101's pads 7.0 mm** (D-107). As
     conductors they move the coil's inductance by under 0.01 % ("Field-solver check"). Two effects stay open: SW101's
-    steel as a magnetic body (bound: at most +0.015 % of L) and the buck's switching noise in the tag. Read the tag with the robot
+    steel as a magnetic body (bound: at most +0.014 % of L) and the buck's switching noise in the tag. Read the tag with the robot
     powered and the motors driven, and compare with the robot off.
 13. **The feed pair (6.8 mm since D-086) is unshielded.** Keep other tracks out of `NFC_COIL`; route nothing along the pair.
 14. **No independent solver confirms the field check.** FastHenry was not built: the session's permission check
