@@ -1,6 +1,6 @@
 # e-inverted-pendulum — Agent Rules
 
-<!-- hw-shared:begin 0.3.0 sha256:67f04004dc2bf85f -->
+<!-- hw-shared:begin 0.3.0 sha256:43de04ec51e7f0df -->
 Canonical rules for Claude, Copilot and sub-agents on a KiCad board repository. Sections marked *(shared)* come from
 gabrielfrasantos/hardware-agent-kit: edit them there, not here. *(repo)* sections belong to this repository.
 *Exceptions* overrides a shared rule.
@@ -104,8 +104,18 @@ Load the skill before the work, when it is installed:
 
 ## Documentation *(shared)*
 
-- Update `docs/` with each design change.
-- One fact, one place: link, never restate.
+- One fact, one place: its source. Link to it; never restate it.
+- Pins, values, nets, coordinates, check counts and results live in source files and script outputs.
+  Do not copy them into prose. Link to the file, or generate the document from it.
+- Three kinds of document:
+  - Overview (`README.md`, `docs/architecture.md`): blocks, rails, interfaces. It changes with the architecture only.
+  - Contract (`docs/requirements.md`, the firmware interface): exact. It changes with the contract only.
+  - Decision log (`docs/decisions.md`): one row per decision, ≤ 80 words: what, what was rejected, why.
+    An old row may be trimmed to this; git keeps the full text.
+- A topic document (`docs/<topic>.md`) gives the method, the reasons and the open items. It links to results.
+- Check results go in the commit message, CI or `simulation/REPORT.md`, not in `docs/`.
+- If a routine change would make a sentence wrong, delete the sentence or generate it.
+- A design change touches its source, one decision row, and `requirements.md` if the contract changes.
 - Visuals: Mermaid or ASCII.
 
 ## Review *(shared)*
@@ -118,38 +128,25 @@ Load the skill before the work, when it is installed:
 
 ## Domain *(repo)*
 
-- Board: e-inverted-pendulum rev A, the self-balancing robot's PCB, which is also its chassis
-  (`hardware/e-inverted-pendulum/`, D-105).
-- Firmware: `embedded-pro/e-inverted-pendulum`. It is read-only for this repository.
-- Fab and assembler: JLCPCB (D-036), 4 layers, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner copper.
-
-- Pin map: `pin-data/pinmap.csv`, checked by `scripts/check_pinmap.py` against ST DS11929.
-  It stays 1:1 with the firmware's `targets/platform_implementations/st/` for each pin the firmware uses.
-  Decided exceptions: index lines and nSTALL (D-073), IMU on SPI1 (D-074), no signal on U301 pins 18–34 (D-087),
-  nFAULT on PB12 alone (D-108).
-- Component values: the schematic. The simulations read them with the kit's `kicad_values.py`.
-  A proposed value goes in `simulation/common.PROPOSED` until it is accepted.
-- L2 is one GND pour over the board (D-088). It is cut only under RF1 and FL401 (D-037, D-094) and in the NFC coil
-  keep-out, which is on all layers (D-039).
-- L3 is a power plane: +3V3, VBAT and +5V islands, and ST's ground under the RF box. No signal tracks (D-089).
-- Three blocks are vendor copies. Change one only with the vendor's files in the gitignored `reference/`. All three
-  carry the board's teardrops, except on RF_50 nets (D-110):
-  - RF corner: ST NUCLEO-WB55 MB1355 rev D-01 (D-037, `docs/rf.md`). Decided exceptions: arched-ear antenna tab
-    (D-076); U301's decoupling, BOOT0 pull-down and SMPS parts on top, each with its own track and via, the SMPS parts
-    on ST's lands with ST's copper (D-096); VDDRF fed on B.Cu from C307; ST's strip pours cut to the RF box (D-088);
-    our 0.3 mm 50 Ω line FL401 → R401 → C401 over L2 with a 1.2 mm via fence (D-094, D-095); ST's ground vias at
-    0.25 / 0.15 mm (D-097).
-  - NFC corner: ST X-NUCLEO-NFC01A1 MB1163 rev C-01 (D-039, `docs/nfc.md`). Decided exception: our round coil in the
-    right ear (D-079).
-  - Motor-driver stage: TI BOOST-DRV8711 (D-040, `docs/drive.md`). Decided exceptions: the board's pours replace TI's
-    (D-077); TI's GND and signal vias at 0.25 / 0.15 mm (D-097).
-- Silkscreen: the test pads' net names and the title block (D-106). Every other reference is on F.Fab (D-035, D-052).
-  `scripts/pcb/silk.py` lays the names out. `scripts/title_block.py` makes the block.
+- Board: e-inverted-pendulum rev A, the robot's PCB and chassis (`hardware/e-inverted-pendulum/`, D-105).
+- Firmware: `embedded-pro/e-inverted-pendulum`. It is read-only here.
+- Fab: JLCPCB (D-036), 4 layers, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner copper.
+- Pins: `pin-data/pinmap.csv`, checked by `scripts/check_pinmap.py`. It matches the firmware's ST target, except
+  D-073, D-074, D-087 and D-108.
+- Values: the schematic. The simulations read them with `kicad_values.py`. A proposed value stays in
+  `simulation/common.PROPOSED` until it is accepted.
+- L2: one GND pour, cut only under RF1, FL401 and the NFC coil keep-out (D-088, D-037, D-039, D-094).
+- L3: +3V3, VBAT and +5V islands, and ST's ground under the RF box. No signal tracks (D-089).
+- Vendor copies: RF corner (ST MB1355, D-037, `docs/rf.md`), NFC (ST MB1163, D-039, `docs/nfc.md`), motor driver
+  (TI BOOST-DRV8711, D-040, `docs/drive.md`). Change one only with the vendor's files in `reference/`.
+  Decided exceptions: D-076, D-077, D-079, D-088, D-094 to D-097, D-110.
+- Silkscreen: the test pads' net names and the title block only (D-106). Other references go on F.Fab.
+  `scripts/pcb/silk.py` and `scripts/title_block.py` make them.
 - Vias: 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097). Run `scripts/pcb/vias.py --defaults` after
   `netclasses.py apply` or `pcb_rules.py apply --netclasses`.
-- A part soldered by hand has `Assembly` = `hand`. It stays out of JLCPCB's BOM (D-102, D-103, D-104).
-- pcbnew (SWIG) is built for the system Python 3.12. Where `python3` is newer, put `/opt/kicad-python/bin` first in
-  `PATH`.
+- Teardrops: on every pad and via with a track, except on RF_50 and DIFF_* nets (D-110).
+- A part soldered by hand has `Assembly` = `hand`. It stays out of JLCPCB's BOM (D-102).
+- pcbnew (SWIG) needs Python 3.12. Put `/opt/kicad-python/bin` first in `PATH`.
 
 ## Build *(repo)*
 
