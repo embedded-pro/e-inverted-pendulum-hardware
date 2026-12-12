@@ -282,9 +282,47 @@ def apply(at_design=None):
     return at
 
 
+# Nodes KiCad writes with their default value when it saves; the script leaves them out.
+KICAD_DEFAULTS = {"duplicate_pad_numbers_are_jumpers", "embedded_fonts"}
+TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[()]|[^\s()"]+')
+
+
+def tree(text):
+    """S-expression text as nested lists of atoms."""
+    stack = [[]]
+    for tok in TOKEN.findall(text):
+        if tok == "(":
+            stack.append([])
+        elif tok == ")":
+            node = stack.pop()
+            stack[-1].append(node)
+        else:
+            stack[-1].append(tok)
+    return stack[0]
+
+
+def canon(node):
+    """A form that KiCad's save does not change: numbers rounded to 1 nm, sub-lists in sorted order, KiCad's default
+    nodes left out. Point order in a polygon is not compared."""
+    if isinstance(node, str):
+        try:
+            return f"{round(float(node), 6):g}"
+        except ValueError:
+            return node
+    atoms = [canon(n) for n in node if isinstance(n, str)]
+    if atoms and atoms[0] in KICAD_DEFAULTS:
+        return None
+    lists = sorted(c for c in (canon(n) for n in node if isinstance(n, list)) if c is not None)
+    return "(" + " ".join(atoms + lists) + ")"
+
+
+def same(a, b):
+    return [canon(n) for n in tree(a)] == [canon(n) for n in tree(b)]
+
+
 def check():
     errors = []
-    if not LIBRARY.exists() or LIBRARY.read_text(encoding="utf-8") != footprint():
+    if not LIBRARY.exists() or not same(LIBRARY.read_text(encoding="utf-8"), footprint()):
         errors.append(f"{LIBRARY.name} differs from title_block.py (run: title_block.py footprint)")
     text = BOARD.read_text(encoding="utf-8")
     at = current_at(text)
@@ -293,7 +331,7 @@ def check():
     else:
         have = "".join(text[s:e] for s, e in ours(text))
         want = "".join(board_items(at))
-        if have != want:
+        if not same(have, want):
             errors.append(f"{BOARD.name}: the title block differs from title_block.py at {at} (run: title_block.py "
                           "apply; moved by hand? move the group, not its members)")
     return errors
