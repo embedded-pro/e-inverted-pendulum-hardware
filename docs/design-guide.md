@@ -223,7 +223,7 @@ Gates and their criteria are in `docs/plan.md`; the user signs off each one. Thi
   | Driver sleep / enable | asleep | SLEEPn 10 k pull-down (no internal pull) |
   | Each SPI chip select | deselected | Active-high SCS internal pull-down; flash /CS and IMU nCS pull-ups |
   | Buzzer, LED data and other loads | off / idle | LED data 10 k pull-down at the level shifter input (D-035) |
-  | Driver fault → timer break | armed in hardware | nFAULT on TIM1_BKIN and EXTI4 (HW-DRV-003) |
+  | Driver fault → timer break | armed in hardware | nFAULT on TIM1_BKIN (PB12) alone; the TIM1_BRK interrupt reports it (HW-DRV-003, D-108) |
 
 - **Hardware fault path.** The driver's fault output reaches a timer break input, so all bridge inputs tri-state with no firmware involved (HW-DRV-003).
 - **Coils** (buzzer, relays): flyback diode [mcu-circuit-design §11]. Check peak drive against the part's rating.

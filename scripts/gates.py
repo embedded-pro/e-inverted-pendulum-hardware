@@ -28,7 +28,7 @@ LIMITS = {
         "tracks_below_class_width": 140,  # +5V and other power tracks routed at 0.15-0.25 mm
     },
     "rules": {"acute_corners": 16, "right_angle_corners": 7, "track_junctions": 11, "jogs": 19,
-              "teardrops_disabled": 210, "zone_unfilled": 2},
+              "zone_unfilled": 2},       # teardrops_disabled 210 -> 0 at D-110: the kit's own limit
 }
 
 

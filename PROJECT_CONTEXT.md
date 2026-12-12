@@ -21,8 +21,9 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
   - 30 parts and test pads sit outside the outline (D-104), with MC1–MC4 and MH1–MH2.
   - One +5V F.Cu track at (142.71, 83.30) is 0.06 mm from the edge.
   - 9 references are not on F.Fab yet (`scripts/pcb/silk.py --check`).
-- `scripts/gates.py` holds the kit's gates at the D-105 counts (ratchet). The review is report-only until every part is
-  inside the outline.
+- `scripts/gates.py` holds the kit's gates at the D-105 counts (ratchet; teardrops at 0 since D-110). It fails on
+  34b3a21's routing: acute_corners 22 > 16, jogs 46 > 19, one PP_S neck on F.Cu. The review is report-only until
+  every part is inside the outline.
 - Other open items: `docs/plan.md` and each doc's open-items section.
 
 ## Architecture
@@ -79,7 +80,9 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
 
 - L1 parts and RF. L2 one GND plane, cut only under RF1 and FL401 and in the NFC coil keep-out (D-088, D-094, D-039).
   L3 power: +3V3, VBAT and +5V islands, ST's ground under the RF box, no signal tracks (D-089, D-107). L4 signals.
-- Vias 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097, `scripts/pcb/vias.py`).
+- Vias 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097, `scripts/pcb/vias.py`). Open: 28 VBAT vias of
+  0.25 / 0.15 mm at (30, 45) (D-109).
+- Teardrops on every pad and via with a track, except RF_50 and DIFF_* nets (D-110).
 - Assembled on one side (D-096). Hand-soldered parts have `Assembly` = `hand` and go in `bom/bom_hand.csv`
   (D-102, D-103, D-104). JLCPCB, 2026-12-11: $195.03 for 3 boards, $266.24 for 5 (D-104).
 - Silkscreen: test-pad net names and the title block (logo, name, revision, date; D-106, `scripts/title_block.py`);

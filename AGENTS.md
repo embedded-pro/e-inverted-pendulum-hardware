@@ -125,13 +125,15 @@ Load the skill before the work, when it is installed:
 
 - Pin map: `pin-data/pinmap.csv`, checked by `scripts/check_pinmap.py` against ST DS11929.
   It stays 1:1 with the firmware's `targets/platform_implementations/st/` for each pin the firmware uses.
-  Decided exceptions: index lines and nSTALL (D-073), IMU on SPI1 (D-074), no signal on U301 pins 18–34 (D-087).
+  Decided exceptions: index lines and nSTALL (D-073), IMU on SPI1 (D-074), no signal on U301 pins 18–34 (D-087),
+  nFAULT on PB12 alone (D-108).
 - Component values: the schematic. The simulations read them with the kit's `kicad_values.py`.
   A proposed value goes in `simulation/common.PROPOSED` until it is accepted.
 - L2 is one GND pour over the board (D-088). It is cut only under RF1 and FL401 (D-037, D-094) and in the NFC coil
   keep-out, which is on all layers (D-039).
 - L3 is a power plane: +3V3, VBAT and +5V islands, and ST's ground under the RF box. No signal tracks (D-089).
-- Three blocks are vendor copies. Change one only with the vendor's files in the gitignored `reference/`:
+- Three blocks are vendor copies. Change one only with the vendor's files in the gitignored `reference/`. All three
+  carry the board's teardrops, except on RF_50 nets (D-110):
   - RF corner: ST NUCLEO-WB55 MB1355 rev D-01 (D-037, `docs/rf.md`). Decided exceptions: arched-ear antenna tab
     (D-076); U301's decoupling, BOOT0 pull-down and SMPS parts on top, each with its own track and via, the SMPS parts
     on ST's lands with ST's copper (D-096); VDDRF fed on B.Cu from C307; ST's strip pours cut to the RF box (D-088);

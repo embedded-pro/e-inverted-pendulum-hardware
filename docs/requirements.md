@@ -28,7 +28,7 @@ Verification methods:
 |---|---|---|---|
 | HW-DRV-001 | One DRV8711 shall drive two brushed DC motors, bridge B = left and bridge A = right (D-042), through its xIN inputs with the indexer bypassed. | REQ-DRIVE-002, `motion-actuation.md` Part A | R |
 | HW-DRV-002 | The four bridge inputs shall connect to TIM1: BIN1/BIN2 (bridge B, left motor) to PB13/PB14 (CH1N/CH2N, D-087) and AIN1/AIN2 (bridge A, right motor) to PA10/PA11 (CH3/CH4). | `MotorDriverStm.cpp:19-28`, D-042, D-087 | R (`check_pinmap.py`) |
-| HW-DRV-003 | DRV8711 nFAULT shall connect to both PB12 (TIM1_BKIN) and PC10 (EXTI10), so a fault tri-states all four inputs in hardware. | REQ-DRIVE-004, REQ-SAFE-006, `MotorDriverStm.hpp:34-35`, D-087 | R, B |
+| HW-DRV-003 | DRV8711 nFAULT shall connect to PB12 (TIM1_BKIN) and to no other MCU pin, so a fault tri-states all four inputs in hardware. The firmware latches and reports the fault from the TIM1 break flag and interrupt. | REQ-DRIVE-004, REQ-SAFE-006, `MotorDriverStm.hpp:34-35`, D-087, D-108 | R, B |
 | HW-DRV-004 | The DRV8711 shall be configurable and readable over SPI1 (PB3/PB4/PA12, CS PD1 active-high). SLEEPn = PB8, RESET = PD0. | REQ-DRIVE-001, REQ-SYS-003, D-087 | R, B |
 | HW-DRV-005 | With the MCU in reset or unpowered, the bridges shall be tri-stated: every xIN low and SLEEPn asserted, using pull-downs. | REQ-SYS-002, REQ-SAFE-009 | R, B |
 | HW-DRV-006 | Rsense shall let the configured trip current span from below the motor's rated current up to its stall current, with TORQUE ≤ 255 at the chosen ISGAIN (`Drv8711DriverConfiguration.cpp:10-19`). | REQ-DRIVE-005 | S0, S2 |

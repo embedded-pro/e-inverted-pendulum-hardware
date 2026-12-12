@@ -55,6 +55,6 @@ Numbers marked **A** are ASSUMPTIONS to replace with datasheet maxima during the
    - pull-downs on AIN1/AIN2/BIN1/BIN2 hold every bridge input low (tri-state);
    - a pull-down on SLEEPn keeps the DRV8711 asleep;
    - the DRV8711's SCS pull-down keeps SPI1 traffic from reaching it until firmware selects it.
-2. A driver fault (nFAULT, open-drain) reaches TIM1_BKIN (PB12, D-087), which tri-states all four inputs in hardware with no firmware involved. It also reaches EXTI10 (PC10) to latch the fault (REQ-DRIVE-004).
+2. A driver fault (nFAULT, open-drain) reaches TIM1_BKIN (PB12, D-087), which tri-states all four inputs in hardware with no firmware involved. The same break latches the fault (MOE stays clear) and raises the TIM1_BRK interrupt to report it (REQ-DRIVE-004). PB12 is nFAULT's only MCU pin (D-108).
 3. Switching off the board while the wheels spin: the bridges' body diodes rectify the motor back-EMF onto VM, where the 220 µF and the SMBJ15A absorb it (HW-PWR-004, verified in S1).
 4. The battery voltage is visible to the MCU (PC3, ADC1_IN4) for the undervoltage fault (HW-PWR-006).

@@ -3,8 +3,7 @@ BRIDGE_B_IN1,PB13,af,TIM1_CH1N,leftInput1,DRV_BIN1,"left motor (bridge B since D
 BRIDGE_B_IN2,PB14,af,TIM1_CH2N,leftInput2,DRV_BIN2,"pull-down; TIM1 channel 2 on its complementary pin alone (CC2E = 0, CC2NE = 1), D-087"
 BRIDGE_A_IN1,PA10,af,TIM1_CH3,rightInput1,DRV_AIN1,right motor (bridge A since D-042); pull-down
 BRIDGE_A_IN2,PA11,af,TIM1_CH4,rightInput2,DRV_AIN2,pull-down; PA11 is also USB_DM so the board has no USB (D-009)
-DRV_FAULT_BREAK,PB12,af,TIM1_BKIN,faultBreak,DRV_NFAULT,same net as DRV_FAULT_IRQ; open-drain with 10k pull-up to 3V3; PB12 since D-087
-DRV_FAULT_IRQ,PC10,exti,EXTI10,faultInterrupt,DRV_NFAULT,same net as DRV_FAULT_BREAK; PC10 / EXTI10 since D-087 (was PC4 / EXTI4)
+DRV_FAULT_BREAK,PB12,af,TIM1_BKIN,faultBreak,DRV_NFAULT,the only MCU pin on DRV_NFAULT since D-108: BKIN tri-states the bridge in hardware and the firmware takes the fault interrupt from TIM1_BRK; open-drain with 10k pull-up to 3V3; PB12 since D-087
 SPI1_SCK,PB3,af,SPI1_SCK,spiClock,SPI1_SCK,shared: DRV8711 + SPI flash + MPU-6500 (D-074); SWO unavailable as a result
 SPI1_MISO,PB4,af,SPI1_MISO,spiMiso,SPI1_MISO,shared
 SPI1_MOSI,PA12,af,SPI1_MOSI,spiMosi,SPI1_MOSI,"shared; PA12 since D-087 (PB5 went to ENC_L_A; USB is not used, D-009)"

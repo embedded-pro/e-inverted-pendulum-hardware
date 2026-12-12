@@ -15,17 +15,18 @@ schematic.
 
 1. Every pin is bonded on VFQFPN68.
 2. Every alternate function or ADC channel exists on its pin.
-3. One signal per pin. The only shared net is `DRV_NFAULT`, which reaches PB12 (TIM1_BKIN) and
-   PC10 (EXTI10, D-087), as the firmware expects (on PA6 / PC4 before D-087).
-4. Unique EXTI lines. In use: 2 (NFC GPO), 6 (IMU data-ready), 10 (driver fault, D-087). Lines 3 and 5 (the
-   encoder index) are free since D-073, line 4 since D-087.
+3. One signal per pin, and no net on two MCU pins. `DRV_NFAULT` reaches only PB12 (TIM1_BKIN) since D-108. From D-087
+   to D-108 it also reached PC10 (EXTI10); before D-087, PA6 and PC4.
+4. Unique EXTI lines. In use: 2 (NFC GPO), 6 (IMU data-ready), 14 (button, D-100). Lines 3 and 5 (the encoder
+   index) are free since D-073, line 4 since D-087, line 10 since D-108.
 5. Firmware parity (`--firmware`): each pin declared in `targets/platform_implementations/st/*.hpp` sits on the same
    pin. Since D-073 the check reports `leftIndex` (PC5) and `rightIndex` (PC3) as declared pins with no row: the board does
    not wire the index lines, and the firmware's target for this board leaves them out (owner, 2026-11-30). Since
    D-074 it also reports the IMU's `clock`, `miso` and `mosi` (PB13, PB14, PB15): the board has the IMU on SPI1. CI runs
    the check without `--firmware`. Since D-087 it also reports the nine symbols the remap moves (`leftInput1/2`,
    `faultBreak`, `faultInterrupt`, `spiSelect`, `resetPin`, `chipSelect`, `leftPhaseA`, `spiMosi`): the firmware's
-   target for this board follows the table below.
+   target for this board follows the table below. Since D-108 `faultInterrupt` has no row: the board takes the fault
+   from TIM1's break.
 
 ## Firmware-visible changes
 
@@ -41,13 +42,21 @@ the supply (VDD, VDDRF, VSSRF), RF1 and OSC_OUT.
 |---|---|---|---|
 | BRIDGE_B_IN1 / IN2 (`leftInput1/2`) | PA8 / PA9, TIM1_CH1 / CH2 | PB13 / PB14, TIM1_CH1N / CH2N | Channels 1 and 2 on their complementary pins alone: CCxE = 0, CCxNE = 1, so OCxN = OCxREF xor CCxNP (RM0434 Rev 16 Table 177). Same timer, same channels, same break. |
 | DRV_FAULT_BREAK (`faultBreak`) | PA6, TIM1_BKIN | PB12, TIM1_BKIN | Pin and AF only |
-| DRV_FAULT_IRQ (`faultInterrupt`) | PC4, EXTI4 | PC10, EXTI10 | EXTI15_10 interrupt |
+| DRV_FAULT_IRQ (`faultInterrupt`) | PC4, EXTI4 | PC10, EXTI10; none since D-108 | D-108: the TIM1_BRK interrupt replaces it |
 | DRV_CS (`spiSelect`) | PA4 | PD1 | GPIO port |
 | DRV_RESET (`resetPin`) | PB9 | PD0 | GPIO port |
 | IMU_CS (`chipSelect`) | PB12 | PC12 | GPIO port |
 | ENC_L_A (`leftPhaseA`) | PC0, LPTIM1_IN1 | PB5, LPTIM1_IN1 | Pin and AF only |
 | SPI1_MOSI (`spiMosi`) | PB5 | PA12 | Pin and AF only (USB is not used, D-009) |
 | VBAT_SENSE | PC1, ADC1_IN2 | PC3, ADC1_IN4 | ADC channel |
+
+D-108: one MCU pin per net. `DRV_NFAULT` keeps PB12 (TIM1_BKIN) and leaves PC10 (EXTI10). The break does all three
+parts of REQ-DRIVE-004 with one pin. It clears MOE, so the four bridge inputs tri-state in hardware. With AOE = 0, MOE
+stays clear until the firmware sets it again: the latch. BIF in TIM1_SR records the break, and BIE in TIM1_DIER raises
+the TIM1_BRK interrupt, IRQ 24 (`stm32wb55xx.h` lines 105, 11297, 11344, 11754, 11757): the report. The firmware reads
+the line level from PB12's input data register, which works in alternate-function mode. Firmware change:
+`MotorDriverStm` drops `faultInterrupt` (PC10) and enables the break interrupt; hal-st's `PwmStm` configures the
+break (`PwmStm.cpp:341-344`, `:380`) but has no break callback yet.
 | LED_RGB | PA7, TIM17_CH1 | PB9, TIM17_CH1 | Pin and AF only; same timer and DMA request |
 | I2C3_SCL / SDA | PB10 / PB11 | PC0 / PC1 | Pin and AF only |
 | NFC_RF_DISABLE | PA3 | PC13 | GPIO port. PC13 is supplied through the backup switch: ≤ 3 mA sink, ≤ 2 MHz, ≤ 30 pF, not a current source (DS11929 Rev 18 Table 16 note 1). A static level into the tag's CMOS input suits it. |
