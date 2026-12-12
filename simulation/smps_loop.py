@@ -19,7 +19,7 @@ via 0.73 mm away (0.25 / 0.15 mm since D-097), in D-090 / D-093 its 0.15 mm stub
 the two vias the current runs on L2 (not counted).
 
 Geometry. ST's: from scripts/pcb/mb1355_rf.json (MB1355.PcbDoc), its stack-up L1->L2 18 mil. Ours: the copper of
-each case's decision (D-090, D-093, D-096, D-097), on JLC04161H-7628 (docs/layout.md:
+each case's decision (D-090, D-093, D-096, D-097), on JLC04161H-7628 (scripts/pcb/common.py STACKUP:
 L1 0.035 / 0.2104 / L2 0.0152 / 1.065 / L3 0.0152 / 0.2104 / L4 0.035 mm).
 Run: python3 simulation/smps_loop.py -> simulation/results/smps_loop.json
 """

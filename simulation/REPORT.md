@@ -90,8 +90,8 @@ gear sweep behind D-013/D-014 is superseded; it is in git history (commit 802eb5
 - `Drv8711DriverConfiguration`: Rsense 0.05 Ω, I_trip 2.0 A → ISGAIN 20, TORQUE 186; continuous rating 0.5 A by I²t.
 - Average motor voltage capped at 7.4 V (duty ≤ 7.4 / VBAT).
 - Gear ratio 20; wheel radius 0.0325 m; 1040 counts per wheel revolution (13 PPR ASSUMED; count at bring-up).
-- Pitch setpoint about 21.5° toward the front (`docs/mechanical.md`); fall limit measured from it.
-- Add reflected inertia to the plant model; J about the CoM (`docs/mechanical.md`).
+- Pitch setpoint about 21.5° toward the front (`docs/firmware-interface.md`, Model); fall limit measured from it.
+- Add reflected inertia to the plant model; J about the CoM (`docs/firmware-interface.md`, Model).
 
 ### Model limits
 
