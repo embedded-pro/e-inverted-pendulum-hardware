@@ -217,8 +217,8 @@ The limit is 1 %.
   allow. The pours make a C, open at the right edge and at the arch, not a ring.
 - **A closed ring would not be harmless.** A closed 0.2 mm track 1 mm outside the coil's copper takes 20.2 % off L and
   adds 1.0 Ω (what-if, not on the board). The rule areas do not forbid such a track (open item 15).
-- **SW101, the buck and the battery, as conductors: under 0.01 % each** (SW101's pads are 7.05 mm from the coil's
-  copper since D-100, the buck's U201 37.6 mm and L201 31.7 mm).
+- **SW101, the buck and the battery, as conductors: under 0.01 % each** (SW101's pads are 7.0 mm from the coil's
+  copper since D-107, the buck's U201 37.9 mm and L201 32.2 mm; the check ran at 7.05, 37.6 and 31.7 mm).
   - SW101 is the KMR2 push button (D-100): 4.2 × 2.8 mm, 1.9 mm high.
   - SW101's plate on the board: −0.001 %. At the top of its body: −0.001 %. With steel's surface resistance: −0.000 %
     and +0.001 Ω.
@@ -253,8 +253,8 @@ The limit is 1 %.
   - `NFC_COIL`: the coil's circle plus 0.5 mm, and the feed from x +13.4 to the ring. No tracks, vias or pour.
   - `NFC_POUR_GAP`: a circle of radius 17.7 mm round the coil's centre (the coil plus ST's 4.4 mm). No pour or vias.
   - The battery's top edge (z 63, D-101) is 17.7 mm below the coil (ANT14: 1.5 mm). The right LED ring is out of the gap.
-  - Nearest metal, pad copper to the outer turn: SW101's pads 7.05 mm (D-100), the buck IC U201 37.6 mm, its inductor
-    L201 31.7 mm (594f2ef; 4.86, 7.4 and 12.4 mm at D-078); ST's C821 4.48 mm (D-086). The 2.4 GHz
+  - Nearest metal, pad copper to the outer turn: SW101's pads 7.0 mm (D-107), the buck IC U201 37.9 mm, its inductor
+    L201 32.2 mm (D-107; 31.7 mm at 594f2ef; 4.86, 7.4 and 12.4 mm at D-078); ST's C821 4.48 mm (D-086). The 2.4 GHz
     antenna's copper is 30.6 mm away.
   - Both layer changes are plated, as ANT14's were (see "Deviation" below).
 - **What is left of the copy (D-046, owner):** at D-046, AE801 (then ANT14), the 14 cluster parts, ST's 58 tracks and 13
@@ -325,7 +325,7 @@ The limit is 1 %.
 10. **ASSUMPTION:** the read range with 60 % of ANT14's outline area is enough for a phone. Check it with an Android
     and an iOS phone, with the bumper fitted.
 11. **ASSUMPTION:** the coil's copper 2.0 mm from the board edge (2.4 mm from the ear's arch).
-12. **The buck stands 37.6 mm (U201) and 31.7 mm (L201) from the coil; SW101's pads 7.05 mm** (D-100). As
+12. **The buck stands 37.9 mm (U201) and 32.2 mm (L201) from the coil; SW101's pads 7.0 mm** (D-107). As
     conductors they move the coil's inductance by under 0.01 % ("Field-solver check"). Two effects stay open: SW101's
     steel as a magnetic body (bound: at most +0.015 % of L) and the buck's switching noise in the tag. Read the tag with the robot
     powered and the motors driven, and compare with the robot off.

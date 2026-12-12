@@ -78,7 +78,7 @@ battery. A WHEELTEC 102 mm steel U-bracket with two MG310 gear motors bolts to i
 ## PCB
 
 - L1 parts and RF. L2 one GND plane, cut only under RF1 and FL401 and in the NFC coil keep-out (D-088, D-094, D-039).
-  L3 power: +3V3, VBAT and +5V islands, ST's ground under the RF box, no signal tracks (D-089). L4 signals.
+  L3 power: +3V3, VBAT and +5V islands, ST's ground under the RF box, no signal tracks (D-089, D-107). L4 signals.
 - Vias 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097, `scripts/pcb/vias.py`).
 - Assembled on one side (D-096). Hand-soldered parts have `Assembly` = `hand` and go in `bom/bom_hand.csv`
   (D-102, D-103, D-104). JLCPCB, 2026-12-11: $195.03 for 3 boards, $266.24 for 5 (D-104).
