@@ -16,7 +16,7 @@ At every gate:
 | 0: requirements, sizing, mechanics | Signed off, 2026-11-04 |
 | 1: schematic | Signed off (date not recorded) |
 | 2: simulation | Signed off (date not recorded). S2 fails since D-080: a bench item (`simulation/REPORT.md`) |
-| 3: layout | Placement gate signed off, 2026-11-29: "Route as placed" (D-069). Layout gate open: `PROJECT_CONTEXT.md` *State* |
+| 3: layout | Placement gate signed off, 2026-11-29: "Route as placed" (D-069). Layout gate open: `PROJECT_CONTEXT.md` *Phase and gate* |
 | 4: fab and bring-up | Not started |
 
 ## Phase 0: requirements, sizing, mechanics
