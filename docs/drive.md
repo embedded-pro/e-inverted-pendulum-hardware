@@ -59,8 +59,8 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
   D-078, D-085 and D-099 set its place.
 - **Pours (D-077):** the board's pours replace TI's. TI's parts, tracks and vias stay, except A1LS's path (D-118); the
   owner draws the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The phases are F.Cu
-  pours (D-099). As on TI's top layer, a pour joins each high-side source to its phase (D-116), and GND pours cover
-  U501 and R512 (D-117).
+  pours (D-099). As on TI's top layer, a pour joins each high-side source to its phase (D-116), a pour joins each
+  shunt's SENSE pad to the low-side source next to it (D-121), and GND pours cover U501 and R512 (D-117).
 - **L2** stays solid GND under the stage, never cut: closer to the hot loops than TI's bottom layer.
 - **Hot loop:** C507 → FETs → shunts, ≤ 5 nH (S2). Without clamps it is the only limit on the phase ringing: keep it
   tight.
