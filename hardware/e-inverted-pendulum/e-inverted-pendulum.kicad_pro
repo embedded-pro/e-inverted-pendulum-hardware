@@ -1227,7 +1227,7 @@
       },
       {
         "netclass": "PWR_0.2A",
-        "pattern": "QWIIC_3V3"
+        "pattern": "*/QWIIC_3V3"
       }
     ]
   },

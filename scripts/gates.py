@@ -23,7 +23,7 @@ OUT = ROOT / "gates"
 # Ratchet limits: the counts at D-105 (2026-12-11), the board as the owner left it after D-104.
 LIMITS = {
     "netclasses": {
-        "nets_in_default": 1,             # QWIIC_3V3
+        "nets_in_default": 0,
         "class_values_stale": 10,         # every class's via at 0.25 / 0.15 mm on purpose (D-097, vias.py --defaults)
         "tracks_below_class_width": 140,  # +5V and other power tracks routed at 0.15-0.25 mm
     },
