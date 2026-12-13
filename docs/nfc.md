@@ -53,6 +53,7 @@ the headers.
   leave the coil open between F.Cu and B.Cu. Ours are plated (D-079).
 - **Teardrops (D-110):** the copy carries the board's teardrops.
 - **SDA and SCL vias (D-125):** not kept. ST used them to reach its headers.
+- **SDA track (D-126):** straight. ST's step at its via is gone.
 
 ## Coil: ANT14 (`scripts/nfc_coil.py`)
 

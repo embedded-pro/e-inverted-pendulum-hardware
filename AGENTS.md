@@ -144,7 +144,7 @@ Load the skill before the work, when it is installed:
 - L1 and L4: GND fills at the lowest priority, stitched to L2. No stitching via in a narrow part of an L3 power zone (D-122).
 - Vendor copies: RF corner (ST MB1355, D-037, `docs/rf.md`), NFC (ST MB1163, D-039, `docs/nfc.md`), motor driver
   (TI BOOST-DRV8711, D-040, `docs/drive.md`). Change one only with the vendor's files in `reference/`.
-  Decided exceptions: D-076, D-077, D-079, D-088, D-094 to D-097, D-110, D-118, D-125.
+  Decided exceptions: D-076, D-077, D-079, D-088, D-094 to D-097, D-110, D-118, D-125, D-126.
 - Silkscreen: the test pads' net names and the title block only (D-106). Other references go on F.Fab.
   `scripts/pcb/silk.py` and `scripts/title_block.py` make them.
 - Vias: 0.25 / 0.15 mm, except on PWR_4.2A, PWR_2A and SENSE nets (D-097). Run `scripts/pcb/vias.py --defaults` after
