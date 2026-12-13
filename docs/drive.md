@@ -57,8 +57,10 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
 - **Orientation:** TI's stage is turned 180° about its centre (owner, D-040). Bridge A is on the right and drives the
   right motor (J602); bridge B is on the left and drives the left motor (J601), so the outputs do not cross (D-042).
   D-078, D-085 and D-099 set its place.
-- **Pours (D-077):** the board's pours replace TI's. TI's parts, tracks and vias stay; the owner draws the stage's
-  power copper (VM, phases, sense nodes, ground) from the board's pours. The phases are F.Cu pours (D-099).
+- **Pours (D-077):** the board's pours replace TI's. TI's parts, tracks and vias stay, except A1LS's path (D-118); the
+  owner draws the stage's power copper (VM, phases, sense nodes, ground) from the board's pours. The phases are F.Cu
+  pours (D-099). As on TI's top layer, a pour joins each high-side source to its phase (D-116), and GND pours cover
+  U501 and R512 (D-117).
 - **L2** stays solid GND under the stage, never cut: closer to the hot loops than TI's bottom layer.
 - **Hot loop:** C507 → FETs → shunts, ≤ 5 nH (S2). Without clamps it is the only limit on the phase ringing: keep it
   tight.
@@ -84,5 +86,3 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
    per phase of D-022 / D-068 on a later revision.
 3. Shunt temperature at the 2.0 A trip (0.2 W in a 3 W 2512, TI's part).
 4. Confirm TI's design-file licence for publishing the derived footprints and geometry.
-5. Nine GND vias around U501 reach only L2; KiCad DRC calls them dangling. Compare the top and bottom GND pours
-   there with TI's (`reference/`). Restore the pour, or delete the vias with a D-row.

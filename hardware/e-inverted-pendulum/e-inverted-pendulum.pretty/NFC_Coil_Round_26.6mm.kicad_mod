@@ -55,7 +55,7 @@
 	)
 	(attr smd exclude_from_pos_files exclude_from_bom)
 	(net_tie_pad_groups "1,2")
-	(duplicate_pad_numbers_are_jumpers no)
+	(duplicate_pad_numbers_are_jumpers yes)
 	(fp_line
 		(start -11.0883 8.7098)
 		(end -14.395 13.6)

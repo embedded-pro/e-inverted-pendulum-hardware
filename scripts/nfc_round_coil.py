@@ -189,6 +189,8 @@ def write_footprint(arcs, lines, holes, pads):
     attr = next(i for i in node if isinstance(i, list) and i and i[0] == Sym("attr"))
     attr[1:] = [Sym("smd"), Sym("exclude_from_pos_files"), Sym("exclude_from_bom")]
     node.insert(node.index(attr) + 1, [Sym("net_tie_pad_groups"), Str("1,2")])
+    # The coil's copper is drawn, not pads: the three pad 2s are one node, or DRC calls AC1 unconnected.
+    node.insert(node.index(attr) + 2, [Sym("duplicate_pad_numbers_are_jumpers"), Sym("yes")])
     with tempfile.TemporaryDirectory() as folder:
         scratch = pathlib.Path(folder) / "coil.pretty"
         scratch.mkdir()
