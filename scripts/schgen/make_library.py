@@ -84,6 +84,9 @@ SYMBOLS = {
         "description": "13.56 MHz printed coil ANT14, copied from ST's X-NUCLEO-NFC01A1 MB1163 rev C-01 (docs/nfc.md)",
         "left": [("1", "A", "passive")],
         "right": [("2", "B", "passive")],
+        # The footprint has three pad 2s joined by drawn copper. KiCad copies this flag to the footprint at each
+        # Update PCB from Schematic; without it, the pads show as unconnected (D-119).
+        "jumpers": True,
     },
 }
 
@@ -118,6 +121,7 @@ def symbol(name, spec):
             [Sym("fill"), [Sym("type"), Sym("background")]]]
     return [Sym("symbol"), Str(name), [Sym("pin_names"), [Sym("offset"), 1.016]],
             [Sym("exclude_from_sim"), False], [Sym("in_bom"), True], [Sym("on_board"), True],
+            [Sym("duplicate_pin_numbers_are_jumpers"), bool(spec.get("jumpers"))],
             _property("Reference", spec["reference"], -half_width, height + 1.27),
             _property("Value", name, -half_width, bottom - 1.27),
             _property("Footprint", spec["footprint"], 0, 0, hide=True),

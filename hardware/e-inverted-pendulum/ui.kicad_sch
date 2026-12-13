@@ -3209,7 +3209,7 @@
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
+			(duplicate_pin_numbers_are_jumpers yes)
 			(property "Reference" "AE"
 				(at -6.35 3.81 0)
 				(show_name no)
