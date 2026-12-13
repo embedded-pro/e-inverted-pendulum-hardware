@@ -25,9 +25,10 @@ SENSE nets keep vias of at least 0.6 / 0.3 mm (D-097).
 governs, and every class uses it (D-062). The switch nodes keep 0.15 mm, because SMPS_LX sits on the MCU's 0.4 mm-pitch
 pins.
 
-**L3 power islands (D-089, D-107):** In2.Cu is the PWR layer in `e-inverted-pendulum.kicad_dru`. Each island keeps
-0.5 mm from the +3V3 fill: a house margin over IPC-2221 Table 6-1 B1's 0.05 mm at
-≤ 30 V. The VBAT island's narrowest neck is at least the PWR_4.2A inner width, 5.0 mm.
+**L3 power islands (D-089, D-107, D-124):** In2.Cu is the PWR layer in `e-inverted-pendulum.kicad_dru`. Each island
+keeps 0.5 mm from the +3V3 fill: a house margin over IPC-2221 Table 6-1 B1's 0.05 mm at ≤ 30 V. The VBAT island's
+narrowest copper section is at least the PWR_4.2A inner width. A section is the sum of the copper between the via
+holes that a line across the island cuts.
 
 ## Nets
 
