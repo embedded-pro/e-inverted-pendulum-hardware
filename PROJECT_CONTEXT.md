@@ -14,17 +14,15 @@ Firmware: `embedded-pro/e-inverted-pendulum`, the requirement source (read-only 
 
 - Phase 3 (layout). The owner signed off Phases 0–2 and the placement gate (2026-11-29).
 - The owner lays out the board from the three vendor copies and owns placement and routing (D-075).
-- Gate status: the Phase 3 gate is open; `scripts/gates.py` fails on the routing in progress (34b3a21).
+- Gate status: the Phase 3 gate is open; `scripts/gates.py` fails on the routing in progress (2a32214).
 
 ## Open items that block the Phase 3 gate
 
-- Parts and test pads outside the outline, among them MC1–MC4 and MH1–MH2 (D-104); the review is report-only until
-  they are in (D-105).
-- Routing: unconnected nets, acute corners, jogs and a PP_S neck on F.Cu (`scripts/gates.py`, D-105).
-- A +5V F.Cu track too near the board edge (DRC).
-- References not yet on F.Fab (`scripts/pcb/silk.py --check`, D-052).
+- MC1–MC4 and MH1–MH2 wait outside the outline (D-104); the review is report-only until they are in (D-105). MH2
+  needs a new spot under the NFC coil (D-078, D-079, `docs/mechanical.md`).
+- Routing: right-angle corners and jogs above the limits, and dangling vias (`scripts/gates.py`, DRC).
 - 28 VBAT vias of 0.25 / 0.15 mm beside D102 and the buck input (D-097, D-109).
-- MH2 needs a new spot under the NFC coil (D-078, D-079, `docs/mechanical.md`).
+- The surface finish is not decided (D-123).
 - The gate's checklists: `power-pcb-layout` §7, `rf-layout` §12, `interface-layout` §2 (`docs/plan.md`).
 - Stock check for `bom/bom.csv` and `bom/bom_hand.csv` before the order.
 
