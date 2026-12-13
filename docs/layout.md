@@ -17,7 +17,7 @@ Parts not yet placed wait beside the board. The project library has `MountingHol
 | Item | Rule | Source |
 |---|---|---|
 | Stack-up | JLC04161H-7628, 1.6 mm: `scripts/pcb/common.py` STACKUP | D-008 |
-| Layers | L1 parts, RF, short power pours. L2 and L3: `AGENTS.md` *Domain*. L4 signals + GND fill | D-088, D-089 |
+| Layers | L1 parts, RF, short power pours, GND fill. L2 and L3: `AGENTS.md` *Domain*. L4 signals + GND fill | D-088, D-089, D-122 |
 | Fab rules | The JLCPCB profile of `pcb-design-rules` (`pcb_rules.py apply`) | D-036 |
 | Silkscreen | The title block on the bracket strip's front (`scripts/title_block.py`). Otherwise only the test pads' net names: 1.0 mm text, 0.15 mm line (JLCPCB's minimum), clear of every label, outline, pad, via, body and the edge, 0.5 mm from each other so two names never read as one, next to their pad. Every other part's reference is on F.Fab (the assembly drawing), sized inside the part; nothing on a net tie. Outlines at 0.15 mm, pin-1 marks and J101's polarity stay | D-035, D-041, D-052, D-106, `scripts/pcb/silk.py` |
 | Test pads | On a 0.25 mm grid; 0.25 mm courtyard gap; ≥ 0.3 mm to other copper; ≥ 1 mm from the board edge | D-091 |

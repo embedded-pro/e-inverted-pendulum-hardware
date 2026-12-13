@@ -141,6 +141,7 @@ Load the skill before the work, when it is installed:
   `simulation/common.PROPOSED` until it is accepted.
 - L2: one GND pour, cut only under RF1, FL401 and the NFC coil keep-out (D-088, D-037, D-039, D-094).
 - L3: +3V3, VBAT and +5V islands, and ST's ground under the RF box. No signal tracks (D-089).
+- L1 and L4: GND fills at the lowest priority, stitched to L2. No stitching via in a narrow part of an L3 power zone (D-122).
 - Vendor copies: RF corner (ST MB1355, D-037, `docs/rf.md`), NFC (ST MB1163, D-039, `docs/nfc.md`), motor driver
   (TI BOOST-DRV8711, D-040, `docs/drive.md`). Change one only with the vendor's files in `reference/`.
   Decided exceptions: D-076, D-077, D-079, D-088, D-094 to D-097, D-110, D-118.

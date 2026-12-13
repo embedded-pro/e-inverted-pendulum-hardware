@@ -51,7 +51,7 @@ pins.
 | RF1, RF_50, RF_MATCH, RF_ANT | RF (MB1355 copy) | — | — | 0.3 mm, 0.2 mm gaps, over L2 (D-094); RF1 fan-out 0.265 mm (`docs/rf.md`, D-037) | `RF_50` |
 | HSE_IN/OUT | crystal | µA | 3.3 V | At the pins, short and symmetric, GND guard, no vias | `CLK` |
 | ENC_* (raw, filtered, buffered) | off-board digital input | mA | 5 V | Away from MOT_* on every layer; ESD part at the connector, pass-through | `SIGNAL` |
-| GND | plane | — | — | L2 per `AGENTS.md` *Domain* (D-088); GND fill on L1/L4; stitching about every 5 mm | `GND` |
+| GND | plane | — | — | L2 per `AGENTS.md` *Domain* (D-088); GND fill on L1/L4; stitching about every 5 mm (D-122) | `GND` |
 | Everything else | digital | mA | 3.3 V | 0.15 mm, 0.15 mm clearance | `SIGNAL` |
 
 ## Classes
