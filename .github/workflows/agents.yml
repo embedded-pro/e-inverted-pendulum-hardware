@@ -8,4 +8,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gabrielfrasantos/hardware-agent-kit@0410398c651ea982bca4341a7153d3856d56bba7 # main after #54
+      - uses: gabrielfrasantos/hardware-agent-kit@56a5eefc1e7436ac23ee6701050f9d1477f8003a # v0.4.0
