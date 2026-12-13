@@ -84,3 +84,5 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
    per phase of D-022 / D-068 on a later revision.
 3. Shunt temperature at the 2.0 A trip (0.2 W in a 3 W 2512, TI's part).
 4. Confirm TI's design-file licence for publishing the derived footprints and geometry.
+5. Nine GND vias around U501 reach only L2; KiCad DRC calls them dangling. Compare the top and bottom GND pours
+   there with TI's (`reference/`). Restore the pour, or delete the vias with a D-row.
