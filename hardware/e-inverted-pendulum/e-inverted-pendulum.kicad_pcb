@@ -66587,7 +66587,7 @@
 			)
 		)
 		(property "Value" "VDDA"
-			(at 0.098746 1.931925 0)
+			(at -3.237758 -0.04518 0)
 			(layer "B.SilkS")
 			(uuid "8011f7dc-a315-56d7-8cfb-17106e1b40c4")
 			(effects
