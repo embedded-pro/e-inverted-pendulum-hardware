@@ -52,6 +52,7 @@ the headers.
 - **Plated layer changes:** ST's drill file lists ANT14's two layer changes as **non-plated** 0.5 mm holes, which would
   leave the coil open between F.Cu and B.Cu. Ours are plated (D-079).
 - **Teardrops (D-110):** the copy carries the board's teardrops.
+- **SDA and SCL vias (D-125):** not kept. ST used them to reach its headers.
 
 ## Coil: ANT14 (`scripts/nfc_coil.py`)
 
