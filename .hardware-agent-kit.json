@@ -82,6 +82,7 @@
     ".claude/skills/schematic-capture/scripts/schgen/netlist.py",
     ".claude/skills/schematic-capture/scripts/schgen/sch.py",
     ".claude/skills/schematic-capture/scripts/schgen/sexpr.py",
+    ".githooks/pre-commit",
     ".github/agents/board-reviewer.agent.md"
   ]
 }
