@@ -20,7 +20,12 @@ Firmware: `embedded-pro/e-inverted-pendulum`, the requirement source (read-only 
 
 - MC1–MC4 and MH1–MH2 wait outside the outline (D-104); the review is report-only until they are in (D-105). MH2
   needs a new spot under the NFC coil (D-078, D-079, `docs/mechanical.md`).
-- Routing: right-angle corners and jogs above the limits, and dangling vias (`scripts/gates.py`, DRC).
+- The `board-reviewer` verdict on fe5f0dd is NO-GO. The DRV8711 phase pins go below their absolute minimum without
+  clamps (D-080, `simulation/REPORT.md` S2). The owner decides: clamp footprints, TI's written limit, or the bench
+  test first.
+- Routing: right-angle corners and jogs above the limits (`scripts/gates.py`, DRC).
+- ST's SDA and SCL vias in the NFC copy join one layer only, so DRC reports them as dangling (D-039). The owner
+  decides if they go.
 - 28 VBAT vias of 0.25 / 0.15 mm beside D102 and the buck input (D-097, D-109).
 - The surface finish is not decided (D-123).
 - The gate's checklists: `power-pcb-layout` §7, `rf-layout` §12, `interface-layout` §2 (`docs/plan.md`).
