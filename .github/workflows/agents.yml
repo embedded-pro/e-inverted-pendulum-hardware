@@ -8,4 +8,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gabrielfrasantos/hardware-agent-kit@0c00de3794fc048ae62b6f4fa38a77a710449b23 # teardrops-default branch
+      - uses: gabrielfrasantos/hardware-agent-kit@c6b3444901eeb5cea21ee37d71c0af44f6bfd1aa # pcb-cleanup branch

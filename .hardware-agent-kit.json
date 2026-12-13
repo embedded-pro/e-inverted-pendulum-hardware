@@ -51,6 +51,7 @@
     ".claude/skills/pcb-design-rules/profiles/jlcpcb.json",
     ".claude/skills/pcb-design-rules/profiles/seeed.json",
     ".claude/skills/pcb-design-rules/profiles/stackups.json",
+    ".claude/skills/pcb-design-rules/scripts/cleanup.py",
     ".claude/skills/pcb-design-rules/scripts/copper.py",
     ".claude/skills/pcb-design-rules/scripts/nets.py",
     ".claude/skills/pcb-design-rules/scripts/pcb_rules.py",
