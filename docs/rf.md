@@ -116,7 +116,7 @@ the RF path) and `scripts/schgen/design/mcu.py` (SMPS, HSE, decoupling).
 - **Project DRC rules** (`hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_dru`, D-037, D-046): ST's own
   clearances on the RF, SMPS and HSE nets, C318 and the RF1 fan-out, except to pours, and ST's placement of Y301
   against U301. No DRC exclusions: ST's near-45° bends are exact (D-053).
-- **Routing gate:** ST's short sideways jogs at the MCU pins stay as copied. `scripts/gates.py` holds the limits.
+- **Routing gate:** ST's short sideways jogs at the MCU pins stay as copied, except the upper +3V3 step (D-127). `scripts/gates.py` holds the limits.
   Shorts, clearance and the fab floor are not relaxed.
 - **Assembly spacing (D-052):** JLCPCB keeps 0.5 mm between parts. ST packed some parts tighter; they moved, and the
   copied tracks stay on the moved pads. The match's geometry changes by at most 0.1 mm: tune C401 / C402 on the bench

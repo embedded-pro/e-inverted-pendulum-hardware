@@ -72,7 +72,7 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
   holes over 0.4 mm, so they count as vias; real leads are still caught (D-040).
 - **Project DRC rules** (`hardware/e-inverted-pendulum/e-inverted-pendulum.kicad_dru`, D-040, D-046): TI's 0.178 mm
   clearance on the DRV8711's own nets (DRV_*), except to pours. No DRC exclusions: TI's bends are exact 45° (D-053).
-- **Routing gate:** TI's short jogs stay as copied. `scripts/gates.py` holds the limits. Shorts, clearance
+- **Routing gate:** TI's short jogs stay as copied, except A2HS (D-127). `scripts/gates.py` holds the limits. Shorts, clearance
   and the fab floor are not relaxed.
 - **Assembly spacing (D-052):** JLCPCB keeps 0.5 mm between parts. TI's C510, C511 and C514 moved ≤ 0.15 mm, their
   tracks on the moved pads.
