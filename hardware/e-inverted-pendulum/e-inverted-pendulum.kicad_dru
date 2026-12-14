@@ -63,3 +63,8 @@
 (rule "NPTH to copper: screw threads touch the hole wall; washers and brackets are kept off by the footprint keep-out"
   (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
   (constraint hole_clearance (min 0.5mm)))
+
+(rule "Vias: no via below 0.45 / 0.30 mm; a smaller hole adds the fab's small-via fee (D-134)"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.45mm))
+  (constraint hole_size (min 0.3mm)))
