@@ -35,10 +35,8 @@ python3 .claude/skills/hardware-project/scripts/jlc_cost.py bom/bom.csv \
 
 ## Open items
 
-1. **Vias in DRC conflict after D-134.** Some vias of 0.45 / 0.30 mm break clearance: GND, +5V and +3V3 vias
-   beside the LED and capacitor pads, and signal vias in U301's and U701's fan-out. Fix them by hand in KiCad with
-   the interactive router (push and shove). Run KiCad's DRC for the list. The layout gate stays open until DRC passes.
-2. Re-quote in JLCONE when item 1 is closed. Record the result in issue #17.
-3. The kit's `pcb-routing/scripts/route.py` fails on this board: a null `netclass_assignments`, an outline of lines
-   and arcs, back-side footprints, glob net-class patterns, and via sizes that the library does not list. Report them
+1. Re-quote in JLCONE. Record the result in issue #17.
+2. The kit's `pcb-routing/scripts/route.py` fails on this board: a null `netclass_assignments`, an outline of lines
+   and arcs, back-side footprints, glob net-class patterns, and via sizes that the library does not list. It also routes on In1.Cu and In2.Cu,
+   against D-089. Report them
    upstream (gabrielfrasantos/hardware-agent-kit).
