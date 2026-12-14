@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/embedded-pro/e-inverted-pendulum-hardware/compare/v0.1.0...v1.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **board:** the class names change, and scripts that import drv_block need reference/boost-drv8711/boost_drv8711.json.
+
+### Features
+
+* **board:** choose ENIG (D-133); fix the release gate's packages ([#15](https://github.com/embedded-pro/e-inverted-pendulum-hardware/issues/15)) ([9ee3092](https://github.com/embedded-pro/e-inverted-pendulum-hardware/commit/9ee3092bbe41c72fb083bfb820c25edb67394fbd))
+
 ## 0.1.0 (2026-12-14)
 
 
