@@ -20,7 +20,6 @@ Firmware: `embedded-pro/e-inverted-pendulum`, the requirement source (read-only 
 
 ## Open items that block the Phase 3 gate
 
-- The surface finish is not decided (D-123).
 - The ⚠️ items in `docs/checklists/phase3.md`.
 - Stock check for `bom/bom.csv` and `bom/bom_hand.csv` before the order.
 
