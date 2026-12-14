@@ -73413,8 +73413,8 @@
 	)
 	(via
 		(at 128.5 80.275)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -73432,8 +73432,8 @@
 	)
 	(via
 		(at 125.7 74.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -73587,8 +73587,8 @@
 	)
 	(via
 		(at 122 75.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -73606,8 +73606,8 @@
 	)
 	(via
 		(at 92.55 73.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -73625,8 +73625,8 @@
 	)
 	(via
 		(at 81.2 73.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75043,49 +75043,9 @@
 		(uuid "fd94f796-23ea-48b7-9fe3-5b189e1b39b5")
 	)
 	(via
-		(at 118.5 100.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "002097bd-acdd-4c00-b43f-8197635ffed5")
-	)
-	(via
-		(at 124.9 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "002ceeda-f12a-4626-973d-68f77b5f3eec")
-	)
-	(via
 		(at 91.2 92.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75103,8 +75063,8 @@
 	)
 	(via
 		(at 118.5 99.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75122,29 +75082,9 @@
 		(uuid "05bd05d9-9d7b-4b2c-b0d5-affeff2ac533")
 	)
 	(via
-		(at 72.1 113.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "069929a0-da80-4868-84c7-f1c6cbc5522f")
-	)
-	(via
 		(at 112.51 94.29)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75162,8 +75102,8 @@
 	)
 	(via
 		(at 87.265 92.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75181,8 +75121,8 @@
 	)
 	(via
 		(at 71.7 112.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75201,8 +75141,8 @@
 	)
 	(via
 		(at 113.3575 83.3425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75220,8 +75160,8 @@
 	)
 	(via
 		(at 87.265 91.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75238,49 +75178,9 @@
 		(uuid "111ec0a1-dc20-4d56-ba5c-f95a0dc5ffa4")
 	)
 	(via
-		(at 126.4 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "1214aa10-cf6e-486a-a639-abbc2ed6e90a")
-	)
-	(via
-		(at 124.4 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "13a140a1-6323-4e5e-a2db-7d29d507f77f")
-	)
-	(via
 		(at 126.1 101.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75299,8 +75199,8 @@
 	)
 	(via
 		(at 93 90.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75318,8 +75218,8 @@
 	)
 	(via
 		(at 124.9 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75338,8 +75238,8 @@
 	)
 	(via
 		(at 116.3 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75357,8 +75257,8 @@
 	)
 	(via
 		(at 126.4 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75377,8 +75277,8 @@
 	)
 	(via
 		(at 110.0075 83.4925)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75396,8 +75296,8 @@
 	)
 	(via
 		(at 90.6 92)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75415,8 +75315,8 @@
 	)
 	(via
 		(at 113.3 94.31)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75434,8 +75334,8 @@
 	)
 	(via
 		(at 111.92 94.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75453,8 +75353,8 @@
 	)
 	(via
 		(at 118.9 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75473,8 +75373,8 @@
 	)
 	(via
 		(at 125.9 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75493,8 +75393,8 @@
 	)
 	(via
 		(at 111.4 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75512,8 +75412,8 @@
 	)
 	(via
 		(at 83.8675 89.8325)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75530,29 +75430,9 @@
 		(uuid "279e8718-6e25-431b-a82e-64d23fbd30cf")
 	)
 	(via
-		(at 125.9 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "291ff62b-c980-4582-997c-573e1e3130cf")
-	)
-	(via
 		(at 110.8575 83.4575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75570,8 +75450,8 @@
 	)
 	(via
 		(at 118.9 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75590,8 +75470,8 @@
 	)
 	(via
 		(at 85.55 89.85)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75609,8 +75489,8 @@
 	)
 	(via
 		(at 70.1 113.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75629,8 +75509,8 @@
 	)
 	(via
 		(at 118.1 100.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75649,8 +75529,8 @@
 	)
 	(via
 		(at 117.0075 83.4925)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75668,8 +75548,8 @@
 	)
 	(via
 		(at 87.05 93.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75687,8 +75567,8 @@
 	)
 	(via
 		(at 106.485 84.485)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75706,8 +75586,8 @@
 	)
 	(via
 		(at 111.2 93.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75725,8 +75605,8 @@
 	)
 	(via
 		(at 94.2 84.04)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75744,8 +75624,8 @@
 	)
 	(via
 		(at 108.9 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75762,29 +75642,9 @@
 		(uuid "3afa6710-b590-4af2-bf54-b0368ebf272b")
 	)
 	(via
-		(at 70.1 112.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "3cafc672-9694-4691-9890-a56554fe3c88")
-	)
-	(via
 		(at 112.8 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75802,8 +75662,8 @@
 	)
 	(via
 		(at 88.9 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75820,69 +75680,9 @@
 		(uuid "3eb70f96-cce3-4751-8a1a-6b08d02a8f31")
 	)
 	(via
-		(at 70.5 112.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "409b2a2e-8572-4e6c-828b-569d6c92d7cb")
-	)
-	(via
-		(at 71.7 112.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "43371af4-3993-42f5-b656-f4ac0dfbaa94")
-	)
-	(via
-		(at 124.9 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "44751602-c035-44c6-a692-135bfad56dd0")
-	)
-	(via
 		(at 72.5 113.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75901,8 +75701,8 @@
 	)
 	(via
 		(at 70.9 113.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75921,8 +75721,8 @@
 	)
 	(via
 		(at 125.4 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75941,8 +75741,8 @@
 	)
 	(via
 		(at 112.1 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75960,8 +75760,8 @@
 	)
 	(via
 		(at 70.1 112.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -75980,8 +75780,8 @@
 	)
 	(via
 		(at 82.2 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -75998,29 +75798,9 @@
 		(uuid "4c52796f-6e00-409c-bb46-7be21ccc59c3")
 	)
 	(via
-		(at 123.9 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "4e625e59-3f2e-4115-96f5-b61a99b925fc")
-	)
-	(via
 		(at 118.9 98.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76039,8 +75819,8 @@
 	)
 	(via
 		(at 118.1 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76059,8 +75839,8 @@
 	)
 	(via
 		(at 72.1 112.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76079,8 +75859,8 @@
 	)
 	(via
 		(at 118.9 100.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76098,29 +75878,9 @@
 		(uuid "53d55c46-98ec-48a2-8e1f-3c17c9cbb80c")
 	)
 	(via
-		(at 118.5 99.5)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "572ff8b1-2f57-4805-adb1-503afdfbd15c")
-	)
-	(via
 		(at 112.6575 89.7425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76138,8 +75898,8 @@
 	)
 	(via
 		(at 90.9575 83.4425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76157,8 +75917,8 @@
 	)
 	(via
 		(at 124.4 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76177,8 +75937,8 @@
 	)
 	(via
 		(at 125.3 103.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76197,8 +75957,8 @@
 	)
 	(via
 		(at 125.3 101.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76217,8 +75977,8 @@
 	)
 	(via
 		(at 92.1 83.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76236,8 +75996,8 @@
 	)
 	(via
 		(at 106.29 87.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76255,8 +76015,8 @@
 	)
 	(via
 		(at 110.8175 89.8175)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76274,8 +76034,8 @@
 	)
 	(via
 		(at 106.9 88.95)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76293,8 +76053,8 @@
 	)
 	(via
 		(at 126.1 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76313,8 +76073,8 @@
 	)
 	(via
 		(at 81.46 83.56)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76332,8 +76092,8 @@
 	)
 	(via
 		(at 90.4 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76351,8 +76111,8 @@
 	)
 	(via
 		(at 114.3175 89.8175)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76370,8 +76130,8 @@
 	)
 	(via
 		(at 106.29 87.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76389,8 +76149,8 @@
 	)
 	(via
 		(at 106.29 85)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76407,29 +76167,9 @@
 		(uuid "735fcd70-b3ed-4c3a-a8d5-285b5be88c2c")
 	)
 	(via
-		(at 72.5 112.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "745b1295-755b-47c5-aeae-f75c3fd86ced")
-	)
-	(via
 		(at 83.8575 83.3425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76446,29 +76186,9 @@
 		(uuid "74b09313-9637-4652-8d2c-0b87fca6da79")
 	)
 	(via
-		(at 118.9 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "77c82abc-9a36-45f4-b12d-d5ff418c73b2")
-	)
-	(via
 		(at 86.7575 89.8425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76486,8 +76206,8 @@
 	)
 	(via
 		(at 125.9 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76506,8 +76226,8 @@
 	)
 	(via
 		(at 118.1 98.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76525,29 +76245,9 @@
 		(uuid "7a9714ec-8dc3-4245-8d8f-f3e20f23dd05")
 	)
 	(via
-		(at 71.3 113.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "7bf0df20-a165-43e0-8262-75e2cfec0547")
-	)
-	(via
 		(at 106.29 86.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76565,8 +76265,8 @@
 	)
 	(via
 		(at 114.5 94.31)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76584,8 +76284,8 @@
 	)
 	(via
 		(at 116.75 89.75)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76603,8 +76303,8 @@
 	)
 	(via
 		(at 114 94.31)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76621,29 +76321,9 @@
 		(uuid "835b6058-d071-40f0-bcf7-72b7fcb56e95")
 	)
 	(via
-		(at 125.4 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "83c52db1-eebb-48bb-943c-fa9f53250060")
-	)
-	(via
 		(at 125.3 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76661,29 +76341,9 @@
 		(uuid "84fea8ec-c708-40bd-9c21-5c2f724dd2f8")
 	)
 	(via
-		(at 125.4 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "85197578-f970-44b7-bf2c-35f99970cbe6")
-	)
-	(via
 		(at 118.3 83.97)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76700,89 +76360,9 @@
 		(uuid "8525a22f-93ce-4573-a957-71d8355aa32e")
 	)
 	(via
-		(at 126.4 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "88ab218c-7d6c-4b4d-846c-bd4fc0655b3b")
-	)
-	(via
-		(at 118.9 99.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "8abfbc26-86e1-4ab0-a287-cb4fc8d534c5")
-	)
-	(via
-		(at 71.3 112.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "8bff8144-ba20-4b8f-bbf2-a41f9b59098c")
-	)
-	(via
-		(at 124.4 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "8c3e9522-ffa6-4025-bbde-a20c62792d2e")
-	)
-	(via
 		(at 83.765 91.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76800,8 +76380,8 @@
 	)
 	(via
 		(at 72.5 112.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -76820,8 +76400,8 @@
 	)
 	(via
 		(at 108.3 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76839,8 +76419,8 @@
 	)
 	(via
 		(at 99.2 90.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76858,8 +76438,8 @@
 	)
 	(via
 		(at 92.5 91.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76877,8 +76457,8 @@
 	)
 	(via
 		(at 115.5 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76896,8 +76476,8 @@
 	)
 	(via
 		(at 109.2075 89.7925)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76915,8 +76495,8 @@
 	)
 	(via
 		(at 93.8 84.04)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -76933,69 +76513,9 @@
 		(uuid "9c506b1c-5b9f-46cb-9f43-46f89be21f15")
 	)
 	(via
-		(at 118.1 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "9ca8ca62-f6a8-496a-a946-90f20b9989b5")
-	)
-	(via
-		(at 123.9 100.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "9d75b617-728f-41bf-83b8-ab7bc4be5541")
-	)
-	(via
-		(at 118.1 99.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "9ec37a28-3eeb-4bee-8557-15f72dcdae50")
-	)
-	(via
 		(at 107.535 83.435)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77013,8 +76533,8 @@
 	)
 	(via
 		(at 107 83.42)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77032,8 +76552,8 @@
 	)
 	(via
 		(at 118.386827 83.156827)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77051,8 +76571,8 @@
 	)
 	(via
 		(at 126.4 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77070,29 +76590,9 @@
 		(uuid "aa09c7fb-e0bc-4aa7-9aef-b12635980d49")
 	)
 	(via
-		(at 118.5 100.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "aa1f07e3-d585-4227-a050-7b351d4a4092")
-	)
-	(via
 		(at 83 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77110,8 +76610,8 @@
 	)
 	(via
 		(at 116.11 93.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77129,8 +76629,8 @@
 	)
 	(via
 		(at 90.8175 89.7825)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77148,8 +76648,8 @@
 	)
 	(via
 		(at 106.5 88)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77167,8 +76667,8 @@
 	)
 	(via
 		(at 125.4 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77187,8 +76687,8 @@
 	)
 	(via
 		(at 88.3675 89.7675)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77206,8 +76706,8 @@
 	)
 	(via
 		(at 109.78 94.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77225,8 +76725,8 @@
 	)
 	(via
 		(at 126.1 103.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77245,8 +76745,8 @@
 	)
 	(via
 		(at 70.9 112.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77265,8 +76765,8 @@
 	)
 	(via
 		(at 83.765 92.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77284,8 +76784,8 @@
 	)
 	(via
 		(at 106.29 86.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77303,8 +76803,8 @@
 	)
 	(via
 		(at 85.2 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77322,8 +76822,8 @@
 	)
 	(via
 		(at 86.9 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77340,49 +76840,9 @@
 		(uuid "c3311d31-bb36-4bf1-808f-c2cdeddcefce")
 	)
 	(via
-		(at 118.5 98.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "c4d65b66-99ef-4124-8e75-89222de18941")
-	)
-	(via
-		(at 70.5 113.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "c8744981-64fb-4a0b-a24f-70db7c92ef2c")
-	)
-	(via
 		(at 118.5 99.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77400,29 +76860,9 @@
 		(uuid "ca915028-2f83-46d8-9edd-3ff8ce680c9c")
 	)
 	(via
-		(at 72.1 112.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "cb4449a7-280e-4bcb-b58e-4f66bb814f6c")
-	)
-	(via
 		(at 114.4575 83.3575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77440,8 +76880,8 @@
 	)
 	(via
 		(at 124.4 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77460,8 +76900,8 @@
 	)
 	(via
 		(at 90.8075 91.4075)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77479,8 +76919,8 @@
 	)
 	(via
 		(at 71.3 112.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77499,8 +76939,8 @@
 	)
 	(via
 		(at 123.9 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77519,8 +76959,8 @@
 	)
 	(via
 		(at 110.5 93.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77538,8 +76978,8 @@
 	)
 	(via
 		(at 96.6 86)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77556,29 +76996,9 @@
 		(uuid "db93aa40-20b5-40fb-981c-84842baa5d57")
 	)
 	(via
-		(at 70.9 112.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "dd2033cd-1334-4a71-b98a-43866d540abc")
-	)
-	(via
 		(at 93 89)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77595,29 +77015,9 @@
 		(uuid "dfdefb14-c040-4b0b-a37e-e732f75cfb6b")
 	)
 	(via
-		(at 125.9 99.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+5V")
-		(uuid "e354bda4-f7d5-4eed-b61f-598970c8ff19")
-	)
-	(via
 		(at 93 89.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77635,8 +77035,8 @@
 	)
 	(via
 		(at 114.9 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77654,8 +77054,8 @@
 	)
 	(via
 		(at 70.5 112.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77674,8 +77074,8 @@
 	)
 	(via
 		(at 123.9 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77694,8 +77094,8 @@
 	)
 	(via
 		(at 90.6075 92.5925)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77713,8 +77113,8 @@
 	)
 	(via
 		(at 124.9 100.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77733,8 +77133,8 @@
 	)
 	(via
 		(at 118.1 99.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77753,8 +77153,8 @@
 	)
 	(via
 		(at 106.29 85.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77772,8 +77172,8 @@
 	)
 	(via
 		(at 71.7 113.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -77792,8 +77192,8 @@
 	)
 	(via
 		(at 109.5 83.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -77811,8 +77211,8 @@
 	)
 	(via
 		(at 91.95 92.75)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80502,8 +79902,8 @@
 	)
 	(via
 		(at 111.717 118.7154)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80522,8 +79922,8 @@
 	)
 	(via
 		(at 81.491 122.5254)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80541,8 +79941,8 @@
 	)
 	(via
 		(at 101.95 83)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80560,8 +79960,8 @@
 	)
 	(via
 		(at 110.447 117.9534)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80580,8 +79980,8 @@
 	)
 	(via
 		(at 76.6 131.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80599,8 +79999,8 @@
 	)
 	(via
 		(at 65 67.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80619,8 +80019,8 @@
 	)
 	(via
 		(at 64.2 76.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80639,8 +80039,8 @@
 	)
 	(via
 		(at 84.9 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80659,8 +80059,8 @@
 	)
 	(via
 		(at 62.5 77.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80679,8 +80079,8 @@
 	)
 	(via
 		(at 123.9 80.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80699,8 +80099,8 @@
 	)
 	(via
 		(at 95 74.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80719,8 +80119,8 @@
 	)
 	(via
 		(at 83.988142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80738,8 +80138,8 @@
 	)
 	(via
 		(at 125 78.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80758,8 +80158,8 @@
 	)
 	(via
 		(at 129 82.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80778,8 +80178,8 @@
 	)
 	(via
 		(at 128.9 110.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80798,8 +80198,8 @@
 	)
 	(via
 		(at 140.75 122.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80818,8 +80218,8 @@
 	)
 	(via
 		(at 128.6 127.275)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80837,8 +80237,8 @@
 	)
 	(via
 		(at 121.1 108.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80856,8 +80256,8 @@
 	)
 	(via
 		(at 126.5 78.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80876,8 +80276,8 @@
 	)
 	(via
 		(at 83.188142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80895,8 +80295,8 @@
 	)
 	(via
 		(at 99.35 111.6034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80914,8 +80314,8 @@
 	)
 	(via
 		(at 60 67.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80934,8 +80334,8 @@
 	)
 	(via
 		(at 80 107.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -80953,28 +80353,9 @@
 		(uuid "11ab5461-e4a5-4fe6-8fe9-6d4c3599249e")
 	)
 	(via
-		(at 83.988142 62.3744)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "127c19e6-543f-443a-9cc8-591839ae273e")
-	)
-	(via
 		(at 63.689617 85.235)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -80992,8 +80373,8 @@
 	)
 	(via
 		(at 83.015 122.4894)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81011,8 +80392,8 @@
 	)
 	(via
 		(at 110 77.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81031,8 +80412,8 @@
 	)
 	(via
 		(at 127.7 111.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81051,8 +80432,8 @@
 	)
 	(via
 		(at 126.1 79.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81070,9 +80451,9 @@
 		(uuid "149e970c-1809-4947-96b9-3e0a499545a5")
 	)
 	(via
-		(at 80.788142 63.9744)
-		(size 0.25)
-		(drill 0.15)
+		(at 80.7501 64.0664)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81089,29 +80470,9 @@
 		(uuid "14e6a42a-6910-43d5-8f7f-6f4b41101df3")
 	)
 	(via
-		(at 129.9 112.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "15375936-f569-4ad1-9278-e41c5d11aa95")
-	)
-	(via
 		(at 123.9 96.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81130,8 +80491,8 @@
 	)
 	(via
 		(at 60 92.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81150,8 +80511,8 @@
 	)
 	(via
 		(at 85.2 59.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81170,8 +80531,8 @@
 	)
 	(via
 		(at 113.7475 111.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81189,8 +80550,8 @@
 	)
 	(via
 		(at 140.75 117.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81209,8 +80570,8 @@
 	)
 	(via
 		(at 92.15 112.8034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81228,8 +80589,8 @@
 	)
 	(via
 		(at 126.5 78.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81248,8 +80609,8 @@
 	)
 	(via
 		(at 126.5 79.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81267,29 +80628,9 @@
 		(uuid "1a714b00-eee9-4024-9896-6c56fa878a5c")
 	)
 	(via
-		(at 84.7 58.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "1a907897-0ed0-46a6-bf37-86916e04712f")
-	)
-	(via
 		(at 90 98.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81308,8 +80649,8 @@
 	)
 	(via
 		(at 113.7475 114)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81327,8 +80668,8 @@
 	)
 	(via
 		(at 100.55 112.8034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81346,8 +80687,8 @@
 	)
 	(via
 		(at 116 123.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81366,8 +80707,8 @@
 	)
 	(via
 		(at 80.788142 65.5744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81385,8 +80726,8 @@
 	)
 	(via
 		(at 91.8 56)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81405,8 +80746,8 @@
 	)
 	(via
 		(at 70 77.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81425,8 +80766,8 @@
 	)
 	(via
 		(at 88.5 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81445,8 +80786,8 @@
 	)
 	(via
 		(at 83.188142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81464,8 +80805,8 @@
 	)
 	(via
 		(at 66.9 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81484,8 +80825,8 @@
 	)
 	(via
 		(at 59.25 122.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81504,8 +80845,8 @@
 	)
 	(via
 		(at 87.4 70.88)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81523,8 +80864,8 @@
 	)
 	(via
 		(at 60 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81543,8 +80884,8 @@
 	)
 	(via
 		(at 102.35 83)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81562,8 +80903,8 @@
 	)
 	(via
 		(at 100.25 122.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81582,8 +80923,8 @@
 	)
 	(via
 		(at 109.3 92.675)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81601,8 +80942,8 @@
 	)
 	(via
 		(at 65.25 134.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81621,8 +80962,8 @@
 	)
 	(via
 		(at 65.164617 90.435)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81639,9 +80980,9 @@
 		(uuid "2589e98d-7f49-4e1b-822c-337fbecffced")
 	)
 	(via
-		(at 83.988142 63.9744)
-		(size 0.25)
-		(drill 0.15)
+		(at 83.9501 64.0664)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81659,8 +81000,8 @@
 	)
 	(via
 		(at 59.25 127.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81679,8 +81020,8 @@
 	)
 	(via
 		(at 70 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81699,8 +81040,8 @@
 	)
 	(via
 		(at 127.6 127.275)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81718,8 +81059,8 @@
 	)
 	(via
 		(at 91.8 57)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81738,8 +81079,8 @@
 	)
 	(via
 		(at 76.1515 65.7354)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81757,8 +81098,8 @@
 	)
 	(via
 		(at 100 53.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81777,8 +81118,8 @@
 	)
 	(via
 		(at 126.7 81.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81796,9 +81137,9 @@
 		(uuid "28c863d6-f96f-4d87-a7ed-b760289db984")
 	)
 	(via
-		(at 82.388142 63.9744)
-		(size 0.25)
-		(drill 0.15)
+		(at 82.3501 64.0664)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81815,9 +81156,9 @@
 		(uuid "2a14f180-a29b-4e2a-872c-403c7fd68b14")
 	)
 	(via
-		(at 85.467487 64.902513)
-		(size 0.25)
-		(drill 0.15)
+		(at 85.4325 64.8675)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81835,8 +81176,8 @@
 	)
 	(via
 		(at 111.717 121.7634)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81855,8 +81196,8 @@
 	)
 	(via
 		(at 86.55 71.38)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81874,8 +81215,8 @@
 	)
 	(via
 		(at 83.988142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81893,8 +81234,8 @@
 	)
 	(via
 		(at 60.474475 104.04)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81912,8 +81253,8 @@
 	)
 	(via
 		(at 120.8 108.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81931,8 +81272,8 @@
 	)
 	(via
 		(at 97.85 88.35)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81950,8 +81291,8 @@
 	)
 	(via
 		(at 75.55 55.185)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -81969,8 +81310,8 @@
 	)
 	(via
 		(at 65.7 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -81989,8 +81330,8 @@
 	)
 	(via
 		(at 135.7 73.775)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82007,29 +81348,9 @@
 		(uuid "310052e8-1aa1-4b6b-bf03-1cba248aca1a")
 	)
 	(via
-		(at 124.9 81.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "31779cad-e945-4fa7-a712-d1133ffc70de")
-	)
-	(via
 		(at 85 107.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82048,8 +81369,8 @@
 	)
 	(via
 		(at 90.25 132.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82068,8 +81389,8 @@
 	)
 	(via
 		(at 116.6 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82087,8 +81408,8 @@
 	)
 	(via
 		(at 60 77.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82107,8 +81428,8 @@
 	)
 	(via
 		(at 92.3 57.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82126,9 +81447,9 @@
 		(uuid "32ed0d58-c710-4d6a-8d9b-8665bb6c77f6")
 	)
 	(via
-		(at 79.921751 61.577219)
-		(size 0.25)
-		(drill 0.15)
+		(at 79.9568 61.6122)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82145,29 +81466,9 @@
 		(uuid "340722c1-3bcb-4be8-9b1c-85308b2f2fef")
 	)
 	(via
-		(at 128.7 81.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "34317162-c468-4330-8a45-ac301bb2cf13")
-	)
-	(via
 		(at 92.15 111.6034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82185,8 +81486,8 @@
 	)
 	(via
 		(at 82.0812 52.2556)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82204,8 +81505,8 @@
 	)
 	(via
 		(at 126.2 124.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82223,8 +81524,8 @@
 	)
 	(via
 		(at 121 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82243,8 +81544,8 @@
 	)
 	(via
 		(at 63.6 77)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82263,8 +81564,8 @@
 	)
 	(via
 		(at 86.9 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82282,8 +81583,8 @@
 	)
 	(via
 		(at 62.809617 92.035)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82301,8 +81602,8 @@
 	)
 	(via
 		(at 107.05 74.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82320,8 +81621,8 @@
 	)
 	(via
 		(at 129.4 110.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82340,8 +81641,8 @@
 	)
 	(via
 		(at 105 102.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82359,29 +81660,9 @@
 		(uuid "3a35224c-e34d-4a50-8be1-ceb00add5548")
 	)
 	(via
-		(at 128.7 82.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "3aef377d-4895-40ff-900a-5539e5abcd9a")
-	)
-	(via
 		(at 120.975 105.25)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82399,8 +81680,8 @@
 	)
 	(via
 		(at 101.175 99.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82418,8 +81699,8 @@
 	)
 	(via
 		(at 126.5 80.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82438,8 +81719,8 @@
 	)
 	(via
 		(at 91.7 67)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82457,8 +81738,8 @@
 	)
 	(via
 		(at 115 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82477,8 +81758,8 @@
 	)
 	(via
 		(at 70 128.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82497,8 +81778,8 @@
 	)
 	(via
 		(at 77.41903 57.33)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82516,8 +81797,8 @@
 	)
 	(via
 		(at 60 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82536,8 +81817,8 @@
 	)
 	(via
 		(at 81.2539 58.4453)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82555,8 +81836,8 @@
 	)
 	(via
 		(at 81.588142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82574,8 +81855,8 @@
 	)
 	(via
 		(at 122.7 95.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82593,29 +81874,9 @@
 		(uuid "3eddb090-f727-442c-a567-a72258b26961")
 	)
 	(via
-		(at 123.3 97.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "3f336ff5-7835-4576-9cb0-4c78cafd2b6a")
-	)
-	(via
 		(at 124.4 80.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82634,8 +81895,8 @@
 	)
 	(via
 		(at 112.08 117.1914)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82654,8 +81915,8 @@
 	)
 	(via
 		(at 122.6 110.725)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82673,8 +81934,8 @@
 	)
 	(via
 		(at 115.2 121)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82693,8 +81954,8 @@
 	)
 	(via
 		(at 119.25 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82713,8 +81974,8 @@
 	)
 	(via
 		(at 65 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82733,8 +81994,8 @@
 	)
 	(via
 		(at 91.3 56)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82753,8 +82014,8 @@
 	)
 	(via
 		(at 83.4 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82772,8 +82033,8 @@
 	)
 	(via
 		(at 63.689617 82.535)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82791,8 +82052,8 @@
 	)
 	(via
 		(at 81.0703 53.476599)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82810,8 +82071,8 @@
 	)
 	(via
 		(at 95 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82830,8 +82091,8 @@
 	)
 	(via
 		(at 132.5 78.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82849,8 +82110,8 @@
 	)
 	(via
 		(at 125 92.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82869,8 +82130,8 @@
 	)
 	(via
 		(at 129.9 110.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82888,29 +82149,9 @@
 		(uuid "43c04743-5ef5-42df-9921-9f70cb01aaa4")
 	)
 	(via
-		(at 127.7 112.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "4617104d-7acb-479d-8a15-0ba975f984da")
-	)
-	(via
 		(at 100 92.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82929,8 +82170,8 @@
 	)
 	(via
 		(at 109.75 62.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82949,8 +82190,8 @@
 	)
 	(via
 		(at 82.388142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -82968,8 +82209,8 @@
 	)
 	(via
 		(at 125 78.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -82988,8 +82229,8 @@
 	)
 	(via
 		(at 87.1 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83007,8 +82248,8 @@
 	)
 	(via
 		(at 79.988142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83026,8 +82267,8 @@
 	)
 	(via
 		(at 108.75 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83046,8 +82287,8 @@
 	)
 	(via
 		(at 62.903081 86.626535)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83065,8 +82306,8 @@
 	)
 	(via
 		(at 128.3 111.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83085,8 +82326,8 @@
 	)
 	(via
 		(at 70.3 115.725)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83104,8 +82345,8 @@
 	)
 	(via
 		(at 83.982564 61.962564)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83122,9 +82363,9 @@
 		(uuid "4a518997-b59c-4eac-a940-1a383f2e94d9")
 	)
 	(via
-		(at 79.2793 52.2195)
-		(size 0.25)
-		(drill 0.15)
+		(at 79.2443 52.2545)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83142,8 +82383,8 @@
 	)
 	(via
 		(at 66.411546 83.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83160,29 +82401,9 @@
 		(uuid "4bc5c940-50f1-4509-8d2a-5e01f2346b25")
 	)
 	(via
-		(at 128.4 81.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "4ce3804e-d7d1-4b91-a7b1-fe28f9e106f4")
-	)
-	(via
 		(at 66.35 111.125)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83200,8 +82421,8 @@
 	)
 	(via
 		(at 80.788142 67.1744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83219,8 +82440,8 @@
 	)
 	(via
 		(at 83.523 119.4774)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83237,28 +82458,9 @@
 		(uuid "4e57b838-2693-4d6b-bc34-f5c9b27fbca6")
 	)
 	(via
-		(at 82.388142 62.3744)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "4eb36a18-9c91-4b15-9a2e-032bf73fb443")
-	)
-	(via
 		(at 129 131.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83277,8 +82479,8 @@
 	)
 	(via
 		(at 63 77.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83297,8 +82499,8 @@
 	)
 	(via
 		(at 124.4 96.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83317,8 +82519,8 @@
 	)
 	(via
 		(at 85 98.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83334,26 +82536,6 @@
 		)
 		(net "GND")
 		(uuid "5327fd4d-52ff-41e9-a4b7-a9d08485d7f0")
-	)
-	(via
-		(at 129.9 112.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "55d84c2e-045f-4cac-8af0-583222b4f658")
 	)
 	(via
 		(at 130.1 97.89)
@@ -83376,8 +82558,8 @@
 	)
 	(via
 		(at 110.447 122.5254)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83396,8 +82578,8 @@
 	)
 	(via
 		(at 125.8 79.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83416,8 +82598,8 @@
 	)
 	(via
 		(at 109.5 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83435,8 +82617,8 @@
 	)
 	(via
 		(at 111.209 117.9534)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83454,29 +82636,9 @@
 		(uuid "56fd1e8e-4699-47a4-8d97-d067ec36d300")
 	)
 	(via
-		(at 128.9 112.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "57177cdf-7df6-4e36-9aaf-f3cbebf87ee9")
-	)
-	(via
 		(at 120 82.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83495,8 +82657,8 @@
 	)
 	(via
 		(at 75.25 114.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83515,8 +82677,8 @@
 	)
 	(via
 		(at 95 68.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83535,8 +82697,8 @@
 	)
 	(via
 		(at 115.2 122.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83555,8 +82717,8 @@
 	)
 	(via
 		(at 89.239619 69.509619)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83574,8 +82736,8 @@
 	)
 	(via
 		(at 127.7 96.42)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83593,8 +82755,8 @@
 	)
 	(via
 		(at 115.2 123.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83613,8 +82775,8 @@
 	)
 	(via
 		(at 116 122.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83633,8 +82795,8 @@
 	)
 	(via
 		(at 107.2 67.474999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83652,8 +82814,8 @@
 	)
 	(via
 		(at 83.7 57.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83672,8 +82834,8 @@
 	)
 	(via
 		(at 111.717 120.2394)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83691,29 +82853,9 @@
 		(uuid "5dbf33b4-97b3-4b34-b05b-4eee2a118aca")
 	)
 	(via
-		(at 129.4 111.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "5e85f14f-e980-4ca4-8832-5957bdbb6a0f")
-	)
-	(via
 		(at 59.7 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83732,8 +82874,8 @@
 	)
 	(via
 		(at 68.1 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83752,8 +82894,8 @@
 	)
 	(via
 		(at 123.3 96.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83772,8 +82914,8 @@
 	)
 	(via
 		(at 80 77.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83792,8 +82934,8 @@
 	)
 	(via
 		(at 101.8 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83811,8 +82953,8 @@
 	)
 	(via
 		(at 93.1 86)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83830,8 +82972,8 @@
 	)
 	(via
 		(at 80 102.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83850,8 +82992,8 @@
 	)
 	(via
 		(at 91.3 57.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83870,8 +83012,8 @@
 	)
 	(via
 		(at 88.3 70.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83889,8 +83031,8 @@
 	)
 	(via
 		(at 82.388142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -83908,8 +83050,8 @@
 	)
 	(via
 		(at 83.7 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83928,8 +83070,8 @@
 	)
 	(via
 		(at 70 121.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83948,8 +83090,8 @@
 	)
 	(via
 		(at 69 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83968,8 +83110,8 @@
 	)
 	(via
 		(at 84.7 57.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -83988,8 +83130,8 @@
 	)
 	(via
 		(at 70.25 83.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84008,8 +83150,8 @@
 	)
 	(via
 		(at 80.788142 64.7744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84027,8 +83169,8 @@
 	)
 	(via
 		(at 87.3 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84066,8 +83208,8 @@
 	)
 	(via
 		(at 120 91.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84086,8 +83228,8 @@
 	)
 	(via
 		(at 110 109.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84106,8 +83248,8 @@
 	)
 	(via
 		(at 83.523 120.2394)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84124,29 +83266,9 @@
 		(uuid "69f6c62b-8556-4d3a-8d5e-3537bd649d0f")
 	)
 	(via
-		(at 124.4 81.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "6b03b0b7-9c1a-4a62-8da8-6b248d2abe60")
-	)
-	(via
 		(at 90.25 127.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84165,8 +83287,8 @@
 	)
 	(via
 		(at 64.164617 90.435)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84184,8 +83306,8 @@
 	)
 	(via
 		(at 85.2 57.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84204,8 +83326,8 @@
 	)
 	(via
 		(at 88.7 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84223,8 +83345,8 @@
 	)
 	(via
 		(at 128.4 82.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84243,8 +83365,8 @@
 	)
 	(via
 		(at 128.3 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84263,8 +83385,8 @@
 	)
 	(via
 		(at 132.3 118)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84282,8 +83404,8 @@
 	)
 	(via
 		(at 73.556 118.778)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84302,8 +83424,8 @@
 	)
 	(via
 		(at 125 79.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84322,8 +83444,8 @@
 	)
 	(via
 		(at 75.55 56.385)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84341,8 +83463,8 @@
 	)
 	(via
 		(at 105 92.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84361,8 +83483,8 @@
 	)
 	(via
 		(at 60.174475 106.34)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84380,8 +83502,8 @@
 	)
 	(via
 		(at 122.505025 108.405025)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84399,8 +83521,8 @@
 	)
 	(via
 		(at 115.2 120.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84419,8 +83541,8 @@
 	)
 	(via
 		(at 116 121)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84439,8 +83561,8 @@
 	)
 	(via
 		(at 123.3 120.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84458,8 +83580,8 @@
 	)
 	(via
 		(at 116.427 84.764)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84478,8 +83600,8 @@
 	)
 	(via
 		(at 100.65 86.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84497,8 +83619,8 @@
 	)
 	(via
 		(at 125.8 78.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84517,8 +83639,8 @@
 	)
 	(via
 		(at 91 63.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84537,8 +83659,8 @@
 	)
 	(via
 		(at 127.7 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84557,8 +83679,8 @@
 	)
 	(via
 		(at 60.474475 107.04)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84576,8 +83698,8 @@
 	)
 	(via
 		(at 92.15 110.4034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84596,8 +83718,8 @@
 	)
 	(via
 		(at 76.58803 58.39)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84615,8 +83737,8 @@
 	)
 	(via
 		(at 105 67.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84635,8 +83757,8 @@
 	)
 	(via
 		(at 111.717 121.0014)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84655,8 +83777,8 @@
 	)
 	(via
 		(at 127.7 110.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84675,8 +83797,8 @@
 	)
 	(via
 		(at 64.5 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84695,8 +83817,8 @@
 	)
 	(via
 		(at 62.5 77)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84715,8 +83837,8 @@
 	)
 	(via
 		(at 128.9 111.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84735,8 +83857,8 @@
 	)
 	(via
 		(at 105 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84755,8 +83877,8 @@
 	)
 	(via
 		(at 62.809617 90.235)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84774,8 +83896,8 @@
 	)
 	(via
 		(at 115 76.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84794,8 +83916,8 @@
 	)
 	(via
 		(at 140 137.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84814,8 +83936,8 @@
 	)
 	(via
 		(at 124.4 95.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84834,8 +83956,8 @@
 	)
 	(via
 		(at 126.9 79.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84854,8 +83976,8 @@
 	)
 	(via
 		(at 115 97.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84874,8 +83996,8 @@
 	)
 	(via
 		(at 62.1 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84894,8 +84016,8 @@
 	)
 	(via
 		(at 91.3 57)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84914,8 +84036,8 @@
 	)
 	(via
 		(at 121.0875 105.6125)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84933,8 +84055,8 @@
 	)
 	(via
 		(at 85.2 57.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84953,8 +84075,8 @@
 	)
 	(via
 		(at 129.2 115.23)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -84972,8 +84094,8 @@
 	)
 	(via
 		(at 92.3 56)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -84992,8 +84114,8 @@
 	)
 	(via
 		(at 105 53.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85011,9 +84133,9 @@
 		(uuid "8628c212-447a-4bd5-96ca-4d7ae42294ca")
 	)
 	(via
-		(at 76.6572 53.4479)
-		(size 0.25)
-		(drill 0.15)
+		(at 76.6222 53.4829)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85031,8 +84153,8 @@
 	)
 	(via
 		(at 128.9 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85050,29 +84172,9 @@
 		(uuid "86d79033-0c05-46ea-ad11-93813a3ac0d2")
 	)
 	(via
-		(at 127.7 112.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "86fe88b5-90c6-4191-8cb1-5cc211d05851")
-	)
-	(via
 		(at 95 62.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85091,8 +84193,8 @@
 	)
 	(via
 		(at 104.25 62.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85111,8 +84213,8 @@
 	)
 	(via
 		(at 83.988142 65.5744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85130,8 +84232,8 @@
 	)
 	(via
 		(at 131.45 117.15)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85148,9 +84250,9 @@
 		(uuid "8975487c-5fee-45ea-ac6e-9a0f4837169d")
 	)
 	(via
-		(at 77.781 52.2355)
-		(size 0.25)
-		(drill 0.15)
+		(at 77.7460 52.2005)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85168,8 +84270,8 @@
 	)
 	(via
 		(at 64.2 77)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85187,9 +84289,9 @@
 		(uuid "898303cf-44e7-45e1-846b-4b14f1939989")
 	)
 	(via
-		(at 78.397633 53.40955)
-		(size 0.25)
-		(drill 0.15)
+		(at 78.3626 53.4445)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85207,8 +84309,8 @@
 	)
 	(via
 		(at 109.195 119.4774)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85227,8 +84329,8 @@
 	)
 	(via
 		(at 129.9 111.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85247,8 +84349,8 @@
 	)
 	(via
 		(at 62.809617 93.035)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85266,8 +84368,8 @@
 	)
 	(via
 		(at 60 137.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85286,8 +84388,8 @@
 	)
 	(via
 		(at 82.388142 67.1744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85304,29 +84406,9 @@
 		(uuid "8c826f5e-14d2-437b-acc4-a4600c0f27b5")
 	)
 	(via
-		(at 128.9 112.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "8ca1258f-c0d7-403d-b967-ca6f0bb1b32c")
-	)
-	(via
 		(at 95 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85345,8 +84427,8 @@
 	)
 	(via
 		(at 80.788142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85364,8 +84446,8 @@
 	)
 	(via
 		(at 85.2 58.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85383,29 +84465,9 @@
 		(uuid "909b071e-aefa-4b99-8f0a-990393ef4189")
 	)
 	(via
-		(at 128.3 112.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "90a59ba8-daeb-4e49-b5de-b6a7f4b7310a")
-	)
-	(via
-		(at 80.5076 52.2312)
-		(size 0.25)
-		(drill 0.15)
+		(at 80.4016 52.3372)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85423,8 +84485,8 @@
 	)
 	(via
 		(at 69.3 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85443,8 +84505,8 @@
 	)
 	(via
 		(at 108.75 67.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85463,8 +84525,8 @@
 	)
 	(via
 		(at 59.25 117.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85482,29 +84544,9 @@
 		(uuid "919a65b0-f539-4b87-8f6e-ab8de9413a80")
 	)
 	(via
-		(at 123.9 97.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "91ea0c58-e179-4331-b4bd-1ae0f45f9881")
-	)
-	(via
 		(at 92.3 57)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85523,8 +84565,8 @@
 	)
 	(via
 		(at 110 102.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85542,29 +84584,9 @@
 		(uuid "9271f098-6bfe-48c4-986a-03a7cb5dca96")
 	)
 	(via
-		(at 85.2 58.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "9333312e-f6a3-430a-b9db-d9cbd37697af")
-	)
-	(via
 		(at 70.5 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85583,8 +84605,8 @@
 	)
 	(via
 		(at 62.809617 87.635)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85602,8 +84624,8 @@
 	)
 	(via
 		(at 74.25 134.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85622,8 +84644,8 @@
 	)
 	(via
 		(at 120.8 106.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85641,8 +84663,8 @@
 	)
 	(via
 		(at 70 62.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85661,8 +84683,8 @@
 	)
 	(via
 		(at 111.717 119.4774)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85681,8 +84703,8 @@
 	)
 	(via
 		(at 85.2 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85700,8 +84722,8 @@
 	)
 	(via
 		(at 60 62.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85720,8 +84742,8 @@
 	)
 	(via
 		(at 98.9 69.474999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85739,8 +84761,8 @@
 	)
 	(via
 		(at 85 102.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85759,8 +84781,8 @@
 	)
 	(via
 		(at 105 98.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85779,8 +84801,8 @@
 	)
 	(via
 		(at 125 79.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85799,8 +84821,8 @@
 	)
 	(via
 		(at 122.7 96.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85819,8 +84841,8 @@
 	)
 	(via
 		(at 123.3 96.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85839,8 +84861,8 @@
 	)
 	(via
 		(at 120.8 109.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85858,8 +84880,8 @@
 	)
 	(via
 		(at 69.25 87.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85878,8 +84900,8 @@
 	)
 	(via
 		(at 79.5125 54.4193)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85896,29 +84918,9 @@
 		(uuid "9c7acee0-61f3-4bf1-93c1-efcef8d3be02")
 	)
 	(via
-		(at 126.5 79.8)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "9cf2d35c-da41-4223-b2e8-74b90507c3eb")
-	)
-	(via
 		(at 63.689617 83.835)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -85936,8 +84938,8 @@
 	)
 	(via
 		(at 96 118.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85956,8 +84958,8 @@
 	)
 	(via
 		(at 91.8 57.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -85975,29 +84977,9 @@
 		(uuid "9fac7e6e-3b09-4f11-a3bd-a90cd9c4eebc")
 	)
 	(via
-		(at 129 81.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "a02d128f-edcf-4d36-86d4-3f711a9a6285")
-	)
-	(via
 		(at 116 120.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86016,8 +84998,8 @@
 	)
 	(via
 		(at 100 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86036,8 +85018,8 @@
 	)
 	(via
 		(at 100 62.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86056,8 +85038,8 @@
 	)
 	(via
 		(at 65 87.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86076,8 +85058,8 @@
 	)
 	(via
 		(at 103.97 109.5714)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86095,8 +85077,8 @@
 	)
 	(via
 		(at 60.174475 105.54)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86114,8 +85096,8 @@
 	)
 	(via
 		(at 93.75 83.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86134,8 +85116,8 @@
 	)
 	(via
 		(at 75.55 52.785)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86152,29 +85134,9 @@
 		(uuid "a4c4ade4-c32c-4cb6-9a66-5c245c982402")
 	)
 	(via
-		(at 128.9 111.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "a4d7eedf-baf2-4ee2-a797-a8dffb95bc22")
-	)
-	(via
 		(at 81.045999 55.682)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86192,8 +85154,8 @@
 	)
 	(via
 		(at 108.75 53.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86212,8 +85174,8 @@
 	)
 	(via
 		(at 99.35 110.4034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86231,8 +85193,8 @@
 	)
 	(via
 		(at 120.75 78.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86251,8 +85213,8 @@
 	)
 	(via
 		(at 79.746 55.733999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86270,8 +85232,8 @@
 	)
 	(via
 		(at 71 97.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86290,8 +85252,8 @@
 	)
 	(via
 		(at 92.3 56.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86309,9 +85271,9 @@
 		(uuid "a7f24ea7-a319-4d6e-8cff-e7b7e40d7b8a")
 	)
 	(via
-		(at 77.2597 53.471199)
-		(size 0.25)
-		(drill 0.15)
+		(at 77.2407 53.5172)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86329,8 +85291,8 @@
 	)
 	(via
 		(at 120.65 99.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86348,8 +85310,8 @@
 	)
 	(via
 		(at 126.25 126.45)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86367,8 +85329,8 @@
 	)
 	(via
 		(at 114 93.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86387,8 +85349,8 @@
 	)
 	(via
 		(at 93.35 111.6034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86406,8 +85368,8 @@
 	)
 	(via
 		(at 109.195 121.0014)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86426,8 +85388,8 @@
 	)
 	(via
 		(at 93.1 86.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86445,8 +85407,8 @@
 	)
 	(via
 		(at 99.25 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86465,8 +85427,8 @@
 	)
 	(via
 		(at 60 82.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86485,8 +85447,8 @@
 	)
 	(via
 		(at 100.9 101.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86504,8 +85466,8 @@
 	)
 	(via
 		(at 72.9 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86524,8 +85486,8 @@
 	)
 	(via
 		(at 82.4 61.93)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86543,8 +85505,8 @@
 	)
 	(via
 		(at 60 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86563,8 +85525,8 @@
 	)
 	(via
 		(at 129.4 111.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86583,8 +85545,8 @@
 	)
 	(via
 		(at 109.195 121.7634)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86622,8 +85584,8 @@
 	)
 	(via
 		(at 82.388142 65.5744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86641,8 +85603,8 @@
 	)
 	(via
 		(at 111.209 122.4894)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86659,29 +85621,9 @@
 		(uuid "ae92b043-8aac-4f51-b315-f68a5ffb5939")
 	)
 	(via
-		(at 123.9 81.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "afd2ae27-6bba-4a72-8304-7cfcbbde9c58")
-	)
-	(via
 		(at 123.9 95.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86700,8 +85642,8 @@
 	)
 	(via
 		(at 113 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86719,8 +85661,8 @@
 	)
 	(via
 		(at 80.8 62.49897)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86738,8 +85680,8 @@
 	)
 	(via
 		(at 94.5 122.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86758,8 +85700,8 @@
 	)
 	(via
 		(at 60 97.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86777,49 +85719,9 @@
 		(uuid "b20bd8ed-7b44-48f8-b283-1bddda1bfd06")
 	)
 	(via
-		(at 128.3 111.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "b239ee22-e0b9-4eed-b2c4-3da46a0cdf1e")
-	)
-	(via
-		(at 128.3 112.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "b23a0b1e-a724-4c33-baad-fa254f7e66e0")
-	)
-	(via
 		(at 79 127.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86838,8 +85740,8 @@
 	)
 	(via
 		(at 65 98.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86858,8 +85760,8 @@
 	)
 	(via
 		(at 91.3 56.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86878,8 +85780,8 @@
 	)
 	(via
 		(at 110 98.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86897,29 +85799,9 @@
 		(uuid "b3ba74ed-0336-4075-bc99-ec0b0ddf2f35")
 	)
 	(via
-		(at 129.4 112.1)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "b3e01754-b881-49a6-a997-1e71327b443a")
-	)
-	(via
 		(at 63 77)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86938,8 +85820,8 @@
 	)
 	(via
 		(at 65 57.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86958,8 +85840,8 @@
 	)
 	(via
 		(at 85 93.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -86978,8 +85860,8 @@
 	)
 	(via
 		(at 114.55 116.35)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -86997,8 +85879,8 @@
 	)
 	(via
 		(at 73.32 125.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87015,47 +85897,9 @@
 		(uuid "b8d71c9e-6cc8-4ba6-a60b-d8e119f50df8")
 	)
 	(via
-		(at 79.53 64.8)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "ba2ee448-9e32-439d-a4f3-aa6bf689f246")
-	)
-	(via
-		(at 122.1 108.4)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "babb4f8d-1cfc-4b69-bba7-81419c843b06")
-	)
-	(via
 		(at 124.4 96.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87074,8 +85918,8 @@
 	)
 	(via
 		(at 67.514617 89.685)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87093,8 +85937,8 @@
 	)
 	(via
 		(at 108.6 74.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87112,8 +85956,8 @@
 	)
 	(via
 		(at 104.75 77.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87132,8 +85976,8 @@
 	)
 	(via
 		(at 66.75 111.125)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87151,8 +85995,8 @@
 	)
 	(via
 		(at 71 107.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87171,8 +86015,8 @@
 	)
 	(via
 		(at 126.2 125.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87190,8 +86034,8 @@
 	)
 	(via
 		(at 62.5 76.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87210,8 +86054,8 @@
 	)
 	(via
 		(at 94 93.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87230,8 +86074,8 @@
 	)
 	(via
 		(at 114.13 117.1914)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87250,8 +86094,8 @@
 	)
 	(via
 		(at 81.588142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87269,8 +86113,8 @@
 	)
 	(via
 		(at 124.9 80.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87289,8 +86133,8 @@
 	)
 	(via
 		(at 76 122.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87309,8 +86153,8 @@
 	)
 	(via
 		(at 122.2 110.725)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87328,8 +86172,8 @@
 	)
 	(via
 		(at 63.3 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87348,8 +86192,8 @@
 	)
 	(via
 		(at 97.15 69.474999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87367,8 +86211,8 @@
 	)
 	(via
 		(at 111.3 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87386,8 +86230,8 @@
 	)
 	(via
 		(at 83.988142 67.1744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87405,8 +86249,8 @@
 	)
 	(via
 		(at 77.7673 64.374399)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87443,8 +86287,8 @@
 	)
 	(via
 		(at 100.65 86.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87462,8 +86306,8 @@
 	)
 	(via
 		(at 105.75 82.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87482,8 +86326,8 @@
 	)
 	(via
 		(at 125.8 78.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87502,8 +86346,8 @@
 	)
 	(via
 		(at 83.523 121.7634)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87520,9 +86364,9 @@
 		(uuid "c6f251c3-a6eb-4e84-9c67-89d8ff152ebb")
 	)
 	(via
-		(at 121.6 108.4)
-		(size 0.25)
-		(drill 0.15)
+		(at 121.6000 108.4000)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87540,8 +86384,8 @@
 	)
 	(via
 		(at 82.247 94.165)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87560,8 +86404,8 @@
 	)
 	(via
 		(at 99.35 112.8034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87580,8 +86424,8 @@
 	)
 	(via
 		(at 140 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87600,8 +86444,8 @@
 	)
 	(via
 		(at 83.4 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87618,29 +86462,9 @@
 		(uuid "cac7cfdc-32bf-4296-b8a2-f67ca70b1cb7")
 	)
 	(via
-		(at 126.5 80.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "cc5f482f-9de6-4684-9b95-94828b546eb6")
-	)
-	(via
 		(at 79.746 58.096999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87658,8 +86482,8 @@
 	)
 	(via
 		(at 91.575 59.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87677,8 +86501,8 @@
 	)
 	(via
 		(at 81.491 117.9534)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87696,8 +86520,8 @@
 	)
 	(via
 		(at 119.15 114.95)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87715,8 +86539,8 @@
 	)
 	(via
 		(at 90 102.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87735,8 +86559,8 @@
 	)
 	(via
 		(at 82.243 117.9534)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87754,8 +86578,8 @@
 	)
 	(via
 		(at 63 76.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87773,9 +86597,9 @@
 		(uuid "cf8b0003-f30e-499e-9e91-af78c5807c08")
 	)
 	(via
-		(at 79.746 56.919)
-		(size 0.25)
-		(drill 0.15)
+		(at 79.7810 56.8840)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87793,8 +86617,8 @@
 	)
 	(via
 		(at 81.045999 56.867)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87812,8 +86636,8 @@
 	)
 	(via
 		(at 120.65 100.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87831,8 +86655,8 @@
 	)
 	(via
 		(at 109.685 122.5254)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87851,8 +86675,8 @@
 	)
 	(via
 		(at 128.7 81.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87871,8 +86695,8 @@
 	)
 	(via
 		(at 65 62.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87891,8 +86715,8 @@
 	)
 	(via
 		(at 100.65 86.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -87910,8 +86734,8 @@
 	)
 	(via
 		(at 85 77.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87930,8 +86754,8 @@
 	)
 	(via
 		(at 140 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87950,8 +86774,8 @@
 	)
 	(via
 		(at 70 134.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87970,8 +86794,8 @@
 	)
 	(via
 		(at 63.6 76.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -87990,8 +86814,8 @@
 	)
 	(via
 		(at 60 87.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88010,8 +86834,8 @@
 	)
 	(via
 		(at 140.75 68.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88030,8 +86854,8 @@
 	)
 	(via
 		(at 63.6 77.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88050,8 +86874,8 @@
 	)
 	(via
 		(at 81.71 91.225)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88069,8 +86893,8 @@
 	)
 	(via
 		(at 81.7425 87.1425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88088,8 +86912,8 @@
 	)
 	(via
 		(at 108.6 65.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88107,8 +86931,8 @@
 	)
 	(via
 		(at 83.523 121.0014)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88126,8 +86950,8 @@
 	)
 	(via
 		(at 132.9 78.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88145,8 +86969,8 @@
 	)
 	(via
 		(at 100.55 111.6034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88164,8 +86988,8 @@
 	)
 	(via
 		(at 120.8 110)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88183,8 +87007,8 @@
 	)
 	(via
 		(at 95 53.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88203,8 +87027,8 @@
 	)
 	(via
 		(at 122.7 96.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88223,8 +87047,8 @@
 	)
 	(via
 		(at 74.75 107.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88243,8 +87067,8 @@
 	)
 	(via
 		(at 140.75 127.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88263,8 +87087,8 @@
 	)
 	(via
 		(at 75.55 58.785)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88282,8 +87106,8 @@
 	)
 	(via
 		(at 116 121.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88302,8 +87126,8 @@
 	)
 	(via
 		(at 75.25 127.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88322,8 +87146,8 @@
 	)
 	(via
 		(at 114.8 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88341,8 +87165,8 @@
 	)
 	(via
 		(at 125 87.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88361,8 +87185,8 @@
 	)
 	(via
 		(at 125 132.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88381,8 +87205,8 @@
 	)
 	(via
 		(at 129.9 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88401,8 +87225,8 @@
 	)
 	(via
 		(at 108.6 70.425)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88420,8 +87244,8 @@
 	)
 	(via
 		(at 108.75 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88440,8 +87264,8 @@
 	)
 	(via
 		(at 109.195 118.7154)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88460,8 +87284,8 @@
 	)
 	(via
 		(at 113.1 85.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88478,29 +87302,9 @@
 		(uuid "e3a876f7-04a3-4d7b-865d-a41c2bcc169e")
 	)
 	(via
-		(at 129.9 111.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "e3b65bb5-fb63-4202-bb45-dc6f99722d12")
-	)
-	(via
 		(at 91.8 56.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88519,8 +87323,8 @@
 	)
 	(via
 		(at 74.75 103.523)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88539,8 +87343,8 @@
 	)
 	(via
 		(at 123.3 95.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88559,8 +87363,8 @@
 	)
 	(via
 		(at 109.195 120.2394)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88579,8 +87383,8 @@
 	)
 	(via
 		(at 84.788142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88598,8 +87402,8 @@
 	)
 	(via
 		(at 123.9 96.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88618,8 +87422,8 @@
 	)
 	(via
 		(at 60.9 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88638,8 +87442,8 @@
 	)
 	(via
 		(at 65.311546 83.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88657,8 +87461,8 @@
 	)
 	(via
 		(at 94 70.35)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88676,8 +87480,8 @@
 	)
 	(via
 		(at 84.7 58.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88696,8 +87500,8 @@
 	)
 	(via
 		(at 82.253 122.5254)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88714,29 +87518,9 @@
 		(uuid "e877d392-f873-4c31-8837-3b850fc4d440")
 	)
 	(via
-		(at 124.4 97.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "e8ba4dac-7d75-41a1-8939-a7b229ca1e04")
-	)
-	(via
 		(at 70 67.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88755,8 +87539,8 @@
 	)
 	(via
 		(at 126.8 127)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88774,8 +87558,8 @@
 	)
 	(via
 		(at 79.988142 66.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88792,29 +87576,9 @@
 		(uuid "eac9bf06-72cd-4685-9c58-0743691bcc88")
 	)
 	(via
-		(at 127.7 111.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "ec43a0e9-8283-42d3-a179-ec104ed1ff7c")
-	)
-	(via
 		(at 84.7 57.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88833,8 +87597,8 @@
 	)
 	(via
 		(at 100 98.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88853,8 +87617,8 @@
 	)
 	(via
 		(at 115.2 121.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88873,8 +87637,8 @@
 	)
 	(via
 		(at 71.7 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88892,9 +87656,9 @@
 		(uuid "ed5e3d84-4321-4f32-9c64-9ff14fec12b4")
 	)
 	(via
-		(at 75.6966 52.2429)
-		(size 0.25)
-		(drill 0.15)
+		(at 75.6616 52.2779)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88911,29 +87675,9 @@
 		(uuid "ed9a309e-db3b-4399-a935-07d5cc4b90e2")
 	)
 	(via
-		(at 122.7 97.3)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "eeb8f2cf-6c6d-4011-95d7-37949aa0c605")
-	)
-	(via
 		(at 100.55 110.4034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88951,8 +87695,8 @@
 	)
 	(via
 		(at 74.1 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -88971,8 +87715,8 @@
 	)
 	(via
 		(at 81.4744 57.9657)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -88990,8 +87734,8 @@
 	)
 	(via
 		(at 124.95 108.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89009,8 +87753,8 @@
 	)
 	(via
 		(at 64.2 77.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89029,8 +87773,8 @@
 	)
 	(via
 		(at 75.55 57.584999)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89048,8 +87792,8 @@
 	)
 	(via
 		(at 86 72.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89068,8 +87812,8 @@
 	)
 	(via
 		(at 100.6 81.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89087,8 +87831,8 @@
 	)
 	(via
 		(at 75.55 53.985)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89106,8 +87850,8 @@
 	)
 	(via
 		(at 129.4 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89126,8 +87870,8 @@
 	)
 	(via
 		(at 93.35 112.8034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89145,8 +87889,8 @@
 	)
 	(via
 		(at 86.1 52.37)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89165,8 +87909,8 @@
 	)
 	(via
 		(at 73.59743 66.491299)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89184,8 +87928,8 @@
 	)
 	(via
 		(at 131 123.023)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89204,8 +87948,8 @@
 	)
 	(via
 		(at 100 77.273)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89224,8 +87968,8 @@
 	)
 	(via
 		(at 128.3 110.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89244,8 +87988,8 @@
 	)
 	(via
 		(at 111.3 86.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89263,8 +88007,8 @@
 	)
 	(via
 		(at 100.9 103.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89281,29 +88025,9 @@
 		(uuid "f7fead46-a510-4c83-a1c9-950083ce2311")
 	)
 	(via
-		(at 129.4 112.9)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "GND")
-		(uuid "f83fb0a7-5b71-47f2-a915-206c2ff11c6f")
-	)
-	(via
 		(at 62.342546 103.94)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89321,8 +88045,8 @@
 	)
 	(via
 		(at 83.523 118.7154)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89340,8 +88064,8 @@
 	)
 	(via
 		(at 121.0375 110.2625)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89359,8 +88083,8 @@
 	)
 	(via
 		(at 93.35 110.4034)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89378,8 +88102,8 @@
 	)
 	(via
 		(at 84.2 57.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89398,8 +88122,8 @@
 	)
 	(via
 		(at 60.174475 104.84)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89417,8 +88141,8 @@
 	)
 	(via
 		(at 90 53.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89437,8 +88161,8 @@
 	)
 	(via
 		(at 120 87.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89457,8 +88181,8 @@
 	)
 	(via
 		(at 62.809617 91.135)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89476,8 +88200,8 @@
 	)
 	(via
 		(at 84.7 59.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89496,8 +88220,8 @@
 	)
 	(via
 		(at 100 73.773)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -89612,8 +88336,8 @@
 	)
 	(via
 		(at 130.275 94.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89879,8 +88603,8 @@
 	)
 	(via
 		(at 104.3 71.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89898,8 +88622,8 @@
 	)
 	(via
 		(at 92.996791 61.396791)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89917,8 +88641,8 @@
 	)
 	(via
 		(at 88.8 61.5744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -89936,8 +88660,8 @@
 	)
 	(via
 		(at 92.55 73.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90139,8 +88863,8 @@
 	)
 	(via
 		(at 127.9 75.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90158,8 +88882,8 @@
 	)
 	(via
 		(at 91 69.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90177,8 +88901,8 @@
 	)
 	(via
 		(at 87.7 67.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90196,8 +88920,8 @@
 	)
 	(via
 		(at 132.6 76.975)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90215,8 +88939,8 @@
 	)
 	(via
 		(at 91.9 78)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90234,8 +88958,8 @@
 	)
 	(via
 		(at 105.8 77.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90651,8 +89375,8 @@
 	)
 	(via
 		(at 135.7 82.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90670,8 +89394,8 @@
 	)
 	(via
 		(at 131.4 87.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90689,8 +89413,8 @@
 	)
 	(via
 		(at 138.3 88.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -90708,8 +89432,8 @@
 	)
 	(via
 		(at 134.8 88.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -91199,8 +89923,8 @@
 	)
 	(via
 		(at 99.8 81.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92026,8 +90750,8 @@
 	)
 	(via
 		(at 79.775 108.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92045,8 +90769,8 @@
 	)
 	(via
 		(at 113.1 107.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92064,49 +90788,9 @@
 		(uuid "104ac2dc-0812-4218-a1b1-aae39cd5b7c9")
 	)
 	(via
-		(at 83.4 58.7)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+3V3")
-		(uuid "12d88c40-7b80-463f-a22f-acf7e9d030d6")
-	)
-	(via
-		(at 86.3 58.4)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+3V3")
-		(uuid "18c54baf-581a-4bb7-8c31-d79647299f7c")
-	)
-	(via
 		(at 79.11697 56.88)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92124,8 +90808,8 @@
 	)
 	(via
 		(at 58.8 103.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92144,8 +90828,8 @@
 	)
 	(via
 		(at 59.3 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92164,8 +90848,8 @@
 	)
 	(via
 		(at 59.3 103.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92184,8 +90868,8 @@
 	)
 	(via
 		(at 85.919 69.481)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92203,8 +90887,8 @@
 	)
 	(via
 		(at 87.27 70.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92222,8 +90906,8 @@
 	)
 	(via
 		(at 59.8 101.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92242,8 +90926,8 @@
 	)
 	(via
 		(at 58.8 101)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92262,8 +90946,8 @@
 	)
 	(via
 		(at 83.6 59.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92282,8 +90966,8 @@
 	)
 	(via
 		(at 104.3 63.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92301,8 +90985,8 @@
 	)
 	(via
 		(at 83 58.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92321,8 +91005,8 @@
 	)
 	(via
 		(at 68.264617 96.835)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92340,8 +91024,8 @@
 	)
 	(via
 		(at 78.28851 65.362268)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92359,8 +91043,8 @@
 	)
 	(via
 		(at 103.45 83.98)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92378,8 +91062,8 @@
 	)
 	(via
 		(at 58.8 101.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92398,8 +91082,8 @@
 	)
 	(via
 		(at 60.4 113.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92418,8 +91102,8 @@
 	)
 	(via
 		(at 58.9 111.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92438,8 +91122,8 @@
 	)
 	(via
 		(at 59.8 102)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92458,8 +91142,8 @@
 	)
 	(via
 		(at 87.82 68.32)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92477,8 +91161,8 @@
 	)
 	(via
 		(at 75.33 125.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92496,8 +91180,8 @@
 	)
 	(via
 		(at 80.388142 69.2619)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92515,8 +91199,8 @@
 	)
 	(via
 		(at 59.3 103)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92535,8 +91219,8 @@
 	)
 	(via
 		(at 113.1 107.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92555,8 +91239,8 @@
 	)
 	(via
 		(at 59.4 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92575,8 +91259,8 @@
 	)
 	(via
 		(at 59.8 103)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92595,8 +91279,8 @@
 	)
 	(via
 		(at 113.1 106.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92615,8 +91299,8 @@
 	)
 	(via
 		(at 114.1 107.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92635,8 +91319,8 @@
 	)
 	(via
 		(at 60.4 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92655,8 +91339,8 @@
 	)
 	(via
 		(at 113.1 105.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92675,8 +91359,8 @@
 	)
 	(via
 		(at 60.9 113.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92695,8 +91379,8 @@
 	)
 	(via
 		(at 60.9 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92714,29 +91398,9 @@
 		(uuid "5daeedc9-85aa-439a-b285-c3ef0aa1f762")
 	)
 	(via
-		(at 86 59.8)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+3V3")
-		(uuid "5ee18f08-3f33-482b-9b1e-992888a5db59")
-	)
-	(via
 		(at 114.6 106.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92755,8 +91419,8 @@
 	)
 	(via
 		(at 114.6 106.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92775,8 +91439,8 @@
 	)
 	(via
 		(at 59.3 102)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92795,8 +91459,8 @@
 	)
 	(via
 		(at 113.6 106.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92815,8 +91479,8 @@
 	)
 	(via
 		(at 60.274475 100.94)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92834,8 +91498,8 @@
 	)
 	(via
 		(at 114.1 106.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92854,8 +91518,8 @@
 	)
 	(via
 		(at 75.9 110.725)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92873,8 +91537,8 @@
 	)
 	(via
 		(at 113.6 106.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92893,8 +91557,8 @@
 	)
 	(via
 		(at 114.6 107.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92913,8 +91577,8 @@
 	)
 	(via
 		(at 123.69 119.61)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92932,8 +91596,8 @@
 	)
 	(via
 		(at 87.2 57.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92952,8 +91616,8 @@
 	)
 	(via
 		(at 99.3 87.225)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -92971,8 +91635,8 @@
 	)
 	(via
 		(at 86.7 57.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -92991,8 +91655,8 @@
 	)
 	(via
 		(at 58.9 112)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93011,8 +91675,8 @@
 	)
 	(via
 		(at 85.888142 68.6619)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93030,8 +91694,8 @@
 	)
 	(via
 		(at 102.075 80.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93049,8 +91713,8 @@
 	)
 	(via
 		(at 113.6 107.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93069,8 +91733,8 @@
 	)
 	(via
 		(at 114.6 108.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93089,8 +91753,8 @@
 	)
 	(via
 		(at 114.6 107.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93109,8 +91773,8 @@
 	)
 	(via
 		(at 59.4 113.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93129,8 +91793,8 @@
 	)
 	(via
 		(at 113.6 105.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93149,8 +91813,8 @@
 	)
 	(via
 		(at 70.559617 81.5625)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93168,8 +91832,8 @@
 	)
 	(via
 		(at 68.264617 97.635)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93187,8 +91851,8 @@
 	)
 	(via
 		(at 113.6 107.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93207,8 +91871,8 @@
 	)
 	(via
 		(at 113.1 108.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93227,8 +91891,8 @@
 	)
 	(via
 		(at 83.1 59.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93247,8 +91911,8 @@
 	)
 	(via
 		(at 59.9 113.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93267,8 +91931,8 @@
 	)
 	(via
 		(at 114.6 105.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93287,8 +91951,8 @@
 	)
 	(via
 		(at 59.4 111.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93307,8 +91971,8 @@
 	)
 	(via
 		(at 86.3 58)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93327,8 +91991,8 @@
 	)
 	(via
 		(at 76.4449 66.5802)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93346,8 +92010,8 @@
 	)
 	(via
 		(at 86.3 58.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93366,8 +92030,8 @@
 	)
 	(via
 		(at 58.8 103)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93386,8 +92050,8 @@
 	)
 	(via
 		(at 86.3 59.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93406,8 +92070,8 @@
 	)
 	(via
 		(at 60.274475 101.74)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93425,8 +92089,8 @@
 	)
 	(via
 		(at 114.1 107.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93445,8 +92109,8 @@
 	)
 	(via
 		(at 59.9 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93465,8 +92129,8 @@
 	)
 	(via
 		(at 114.1 108.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93485,8 +92149,8 @@
 	)
 	(via
 		(at 103.1 77.05)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93504,8 +92168,8 @@
 	)
 	(via
 		(at 85.675 108.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93523,8 +92187,8 @@
 	)
 	(via
 		(at 114.1 106.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93543,8 +92207,8 @@
 	)
 	(via
 		(at 77.442894 62.008136)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93562,8 +92226,8 @@
 	)
 	(via
 		(at 59.8 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93582,8 +92246,8 @@
 	)
 	(via
 		(at 59.4 112)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93602,8 +92266,8 @@
 	)
 	(via
 		(at 89.6 109.825)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93621,8 +92285,8 @@
 	)
 	(via
 		(at 113.6 108.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93641,8 +92305,8 @@
 	)
 	(via
 		(at 114.1 105.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93661,8 +92325,8 @@
 	)
 	(via
 		(at 59.3 101)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93680,29 +92344,9 @@
 		(uuid "e20239be-1a5a-4343-98c6-51c8fab8b961")
 	)
 	(via
-		(at 59.8 101)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "+3V3")
-		(uuid "e2853653-89aa-45ee-a86e-970b44354653")
-	)
-	(via
 		(at 124.1 119.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93720,8 +92364,8 @@
 	)
 	(via
 		(at 58.8 102.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93740,8 +92384,8 @@
 	)
 	(via
 		(at 79.820381 116.759619)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93759,8 +92403,8 @@
 	)
 	(via
 		(at 102.5 63.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -93778,8 +92422,8 @@
 	)
 	(via
 		(at 58.8 102)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93798,8 +92442,8 @@
 	)
 	(via
 		(at 59.3 101.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93818,8 +92462,8 @@
 	)
 	(via
 		(at 58.9 112.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -93838,8 +92482,8 @@
 	)
 	(via
 		(at 113.1 106.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -94122,8 +92766,8 @@
 	)
 	(via
 		(at 71.20758 119.575)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94141,8 +92785,8 @@
 	)
 	(via
 		(at 73.1 117.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94160,8 +92804,8 @@
 	)
 	(via
 		(at 71.2 125.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94419,8 +93063,8 @@
 	)
 	(via
 		(at 75.4 62.2685)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94656,8 +93300,8 @@
 	)
 	(via
 		(at 130 118)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94675,8 +93319,8 @@
 	)
 	(via
 		(at 123.3 121.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94814,8 +93458,8 @@
 	)
 	(via
 		(at 111.2 91.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94833,8 +93477,8 @@
 	)
 	(via
 		(at 107 93.175003)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94852,8 +93496,8 @@
 	)
 	(via
 		(at 90.9 94.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -94871,8 +93515,8 @@
 	)
 	(via
 		(at 89.6 90.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -95090,8 +93734,8 @@
 	)
 	(via
 		(at 88.2 67.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -95205,8 +93849,8 @@
 	)
 	(via
 		(at 89.2 58.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -95681,26 +94325,6 @@
 		(uuid "016a756a-e374-4cb8-82f4-0fbc8417b6c4")
 	)
 	(via
-		(at 128.3 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "02cc80c3-5372-4251-bf49-d77864c4f85e")
-	)
-	(via
 		(at 95.588 130.780399)
 		(size 0.635)
 		(drill 0.381)
@@ -95718,26 +94342,6 @@
 		)
 		(net "VBAT")
 		(uuid "02d1d538-6849-48c7-8b79-dfc0fd67fe1a")
-	)
-	(via
-		(at 131.1 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "046e404f-5416-44ec-93ad-543b7e0db1f3")
 	)
 	(via
 		(at 107.0755 131.542399)
@@ -95799,8 +94403,8 @@
 	)
 	(via
 		(at 130.7 106)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -95838,8 +94442,8 @@
 	)
 	(via
 		(at 128.3 105.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -95974,8 +94578,8 @@
 	)
 	(via
 		(at 130.7 105.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96014,8 +94618,8 @@
 	)
 	(via
 		(at 129.9 105.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96053,26 +94657,6 @@
 		(uuid "311bb398-7b4e-45d1-bc61-0fc1b1361792")
 	)
 	(via
-		(at 129.5 105.2)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "34ea3840-2e1b-443a-bae0-5fbac11d626e")
-	)
-	(via
 		(at 95.207 131.542399)
 		(size 0.635)
 		(drill 0.381)
@@ -96090,26 +94674,6 @@
 		)
 		(net "VBAT")
 		(uuid "35a2e2a5-1bcd-4299-8dbd-c6ef7abd0b3d")
-	)
-	(via
-		(at 130.3 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "35ce4817-a1aa-4e64-8c6b-0ab85e192b24")
 	)
 	(via
 		(at 86.7544 130.780399)
@@ -96172,8 +94736,8 @@
 	)
 	(via
 		(at 128.7 106)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96310,8 +94874,8 @@
 	)
 	(via
 		(at 131.1 105.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96509,8 +95073,8 @@
 	)
 	(via
 		(at 130.3 105.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96648,8 +95212,8 @@
 	)
 	(via
 		(at 131.5 106)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -96685,26 +95249,6 @@
 		)
 		(net "VBAT")
 		(uuid "6edbbd5c-8c74-4d4b-baca-520d073eca1c")
-	)
-	(via
-		(at 129.9 105.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "71bbee9f-14b3-4c55-a119-d5a001a4d5fe")
 	)
 	(via
 		(at 86.0066 130.780399)
@@ -96823,26 +95367,6 @@
 		)
 		(net "VBAT")
 		(uuid "78ceb289-2559-4479-b6f3-ea0148b34d81")
-	)
-	(via
-		(at 131.9 105.2)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "79f6cb3b-b261-41f8-901b-aecf16269903")
 	)
 	(via
 		(at 82.4 126.5)
@@ -96981,26 +95505,6 @@
 		)
 		(net "VBAT")
 		(uuid "88164f9d-c91b-48e5-9361-b0765b4c3abf")
-	)
-	(via
-		(at 130.7 105.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "8a2514b8-a9d7-4555-a481-3ac0f81a369b")
 	)
 	(via
 		(at 84.285 130.018399)
@@ -97239,29 +95743,9 @@
 		(uuid "a26a6286-2b0a-4cec-8ff5-a0fee735a204")
 	)
 	(via
-		(at 129.1 105.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "a5be385b-dcc0-443f-8dcc-d2a06022b4f0")
-	)
-	(via
 		(at 129.1 105.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -97457,26 +95941,6 @@
 		(uuid "bd977e2e-3cf6-4d1e-a025-1653dab8adcd")
 	)
 	(via
-		(at 128.7 105.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "bdd5572e-c538-4651-877d-304a01db0e4c")
-	)
-	(via
 		(at 132.45 81.15)
 		(size 0.6)
 		(drill 0.3)
@@ -97536,26 +96000,6 @@
 		(uuid "bf59ef4b-fb41-47ae-8cba-39f84f136e42")
 	)
 	(via
-		(at 129.5 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "c067eb64-f7d6-4215-873b-930f3b3bcaa2")
-	)
-	(via
 		(at 107.4132 130.780399)
 		(size 0.635)
 		(drill 0.381)
@@ -97595,29 +96039,9 @@
 		(uuid "c27c3faa-e232-4ae1-b5d6-9bf1c2da0400")
 	)
 	(via
-		(at 131.1 105.2)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "c6113d10-4f8e-46d6-8ac1-712c38b4a475")
-	)
-	(via
 		(at 129.5 105.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -97653,26 +96077,6 @@
 		)
 		(net "VBAT")
 		(uuid "cb2c3e4f-edec-45d8-a5a6-3e830adc5b2f")
-	)
-	(via
-		(at 129.1 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "cdce355a-bb17-45d3-8318-7d2bf64309da")
 	)
 	(via
 		(at 111.59 128.6214)
@@ -97774,26 +96178,6 @@
 		(uuid "d2f0912a-d910-4f2e-8493-e04736bf97f2")
 	)
 	(via
-		(at 131.5 105.6)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "d2f0f35d-2dd8-432d-aaf2-939fb3493347")
-	)
-	(via
 		(at 110.32 131.161399)
 		(size 0.635)
 		(drill 0.381)
@@ -97893,26 +96277,6 @@
 		(uuid "de785917-af11-4fe9-b2a5-682ac5ecc4b0")
 	)
 	(via
-		(at 131.9 106)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "de91a85d-1baf-4c2a-8cba-b97a6dd58126")
-	)
-	(via
 		(at 97.112 130.780399)
 		(size 0.635)
 		(drill 0.381)
@@ -97952,29 +96316,9 @@
 		(uuid "e68092c1-a7c8-4808-be87-cb8900c5621d")
 	)
 	(via
-		(at 130.3 105.2)
-		(size 0.25)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges yes)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(net "VBAT")
-		(uuid "e710f4c5-3314-4463-83f9-a0481424bf0b")
-	)
-	(via
 		(at 131.5 105.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -98013,8 +96357,8 @@
 	)
 	(via
 		(at 129.9 106)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -98052,8 +96396,8 @@
 	)
 	(via
 		(at 131.9 105.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(free yes)
 		(teardrops
@@ -98361,8 +96705,8 @@
 	)
 	(via
 		(at 90 74.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -98380,8 +96724,8 @@
 	)
 	(via
 		(at 93.3 74.3)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -98591,8 +96935,8 @@
 	)
 	(via
 		(at 126.6 83.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -98778,8 +97122,8 @@
 	)
 	(via
 		(at 89.900003 77.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -98797,8 +97141,8 @@
 	)
 	(via
 		(at 89.900003 79.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -98816,8 +97160,8 @@
 	)
 	(via
 		(at 96.55 84.95)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -99091,8 +97435,8 @@
 	)
 	(via
 		(at 95.6 64.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -99110,8 +97454,8 @@
 	)
 	(via
 		(at 122.375 77.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -99129,8 +97473,8 @@
 	)
 	(via
 		(at 95.6 66.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -99898,8 +98242,8 @@
 	)
 	(via
 		(at 93.4 65.499997)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -99917,8 +98261,8 @@
 	)
 	(via
 		(at 72 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -100144,8 +98488,8 @@
 	)
 	(via
 		(at 90.6 84.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -100163,8 +98507,8 @@
 	)
 	(via
 		(at 109.4 84.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -100542,8 +98886,8 @@
 	)
 	(via
 		(at 71.599997 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -100561,8 +98905,8 @@
 	)
 	(via
 		(at 93.4 65.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101031,8 +99375,8 @@
 	)
 	(via
 		(at 68.8 117.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101050,8 +99394,8 @@
 	)
 	(via
 		(at 74.9 118.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101437,8 +99781,8 @@
 	)
 	(via
 		(at 77.3 97.699997)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101456,8 +99800,8 @@
 	)
 	(via
 		(at 79.200003 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101475,8 +99819,8 @@
 	)
 	(via
 		(at 77.6 107.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101950,8 +100294,8 @@
 	)
 	(via
 		(at 89.099997 77.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101969,8 +100313,8 @@
 	)
 	(via
 		(at 77.3 98.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -101988,8 +100332,8 @@
 	)
 	(via
 		(at 80.42427 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102007,8 +100351,8 @@
 	)
 	(via
 		(at 89.099997 79.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102045,8 +100389,8 @@
 	)
 	(via
 		(at 96.496776 83.153463)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102064,8 +100408,8 @@
 	)
 	(via
 		(at 99.6 86.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102459,8 +100803,8 @@
 	)
 	(via
 		(at 77.3 96.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102478,8 +100822,8 @@
 	)
 	(via
 		(at 78.800403 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102497,8 +100841,8 @@
 	)
 	(via
 		(at 77.3 98.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102516,8 +100860,8 @@
 	)
 	(via
 		(at 79.3 74.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -102535,8 +100879,8 @@
 	)
 	(via
 		(at 81.2 74.4)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103058,8 +101402,8 @@
 	)
 	(via
 		(at 77.7 95.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103077,8 +101421,8 @@
 	)
 	(via
 		(at 94.35 107.702)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103096,8 +101440,8 @@
 	)
 	(via
 		(at 80.824273 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103115,8 +101459,8 @@
 	)
 	(via
 		(at 81.2 74)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103134,8 +101478,8 @@
 	)
 	(via
 		(at 83.6 74.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103153,8 +101497,8 @@
 	)
 	(via
 		(at 88.7 77.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103172,8 +101516,8 @@
 	)
 	(via
 		(at 88.7 79.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103415,8 +101759,8 @@
 	)
 	(via
 		(at 90.55 106.05)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103434,8 +101778,8 @@
 	)
 	(via
 		(at 77.3 97)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103453,8 +101797,8 @@
 	)
 	(via
 		(at 78.4 68.38)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103472,8 +101816,8 @@
 	)
 	(via
 		(at 77.7 65.974)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103491,8 +101835,8 @@
 	)
 	(via
 		(at 78.4 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103510,8 +101854,8 @@
 	)
 	(via
 		(at 90.55 107.15)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103921,8 +102265,8 @@
 	)
 	(via
 		(at 88.9 65.1744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103940,8 +102284,8 @@
 	)
 	(via
 		(at 75.5 68.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -103959,8 +102303,8 @@
 	)
 	(via
 		(at 68.6 107.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -104506,8 +102850,8 @@
 	)
 	(via
 		(at 78 72.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -104525,8 +102869,8 @@
 	)
 	(via
 		(at 88.9 66.100006)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -104704,8 +103048,8 @@
 	)
 	(via
 		(at 77.5 72.05)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -104723,8 +103067,8 @@
 	)
 	(via
 		(at 82.7 72.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -104958,8 +103302,8 @@
 	)
 	(via
 		(at 77.1 71.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105145,8 +103489,8 @@
 	)
 	(via
 		(at 77.5 71.300003)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105164,8 +103508,8 @@
 	)
 	(via
 		(at 79.1 72.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105183,8 +103527,8 @@
 	)
 	(via
 		(at 95.5227 107.323)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105386,8 +103730,8 @@
 	)
 	(via
 		(at 75.3 69.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105557,8 +103901,8 @@
 	)
 	(via
 		(at 75.7 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105576,8 +103920,8 @@
 	)
 	(via
 		(at 76.8 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105787,8 +104131,8 @@
 	)
 	(via
 		(at 81.5 72.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105806,8 +104150,8 @@
 	)
 	(via
 		(at 77.3 96.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105825,8 +104169,8 @@
 	)
 	(via
 		(at 83.5 72.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105844,8 +104188,8 @@
 	)
 	(via
 		(at 93.5 107.602)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -105863,8 +104207,8 @@
 	)
 	(via
 		(at 80.024267 92.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106122,8 +104466,8 @@
 	)
 	(via
 		(at 73.7 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106141,8 +104485,8 @@
 	)
 	(via
 		(at 80 70.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106288,8 +104632,8 @@
 	)
 	(via
 		(at 74.147488 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106307,8 +104651,8 @@
 	)
 	(via
 		(at 80.8 70.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106526,8 +104870,8 @@
 	)
 	(via
 		(at 72.4 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106545,8 +104889,8 @@
 	)
 	(via
 		(at 84.8 71)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106844,8 +105188,8 @@
 	)
 	(via
 		(at 72.83204 71.01068)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -106863,8 +105207,8 @@
 	)
 	(via
 		(at 84.8 70.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107130,8 +105474,8 @@
 	)
 	(via
 		(at 123.5 109.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107149,8 +105493,8 @@
 	)
 	(via
 		(at 126.1 106.7)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107336,8 +105680,8 @@
 	)
 	(via
 		(at 88.75 63.9744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107355,8 +105699,8 @@
 	)
 	(via
 		(at 76 68.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107374,8 +105718,8 @@
 	)
 	(via
 		(at 74 116.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107601,8 +105945,8 @@
 	)
 	(via
 		(at 125.4 118.1)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107620,8 +105964,8 @@
 	)
 	(via
 		(at 88.8 62.3744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107639,8 +105983,8 @@
 	)
 	(via
 		(at 91.450003 69.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107970,8 +106314,8 @@
 	)
 	(via
 		(at 91.850006 69.5)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -107989,8 +106333,8 @@
 	)
 	(via
 		(at 88.8 61.9744)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108008,8 +106352,8 @@
 	)
 	(via
 		(at 124.1 123.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108323,8 +106667,8 @@
 	)
 	(via
 		(at 84.8 71.8)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108342,8 +106686,8 @@
 	)
 	(via
 		(at 101.100005 86.701179)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108361,8 +106705,8 @@
 	)
 	(via
 		(at 77.5 70.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108380,8 +106724,8 @@
 	)
 	(via
 		(at 89.5 79.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108399,8 +106743,8 @@
 	)
 	(via
 		(at 89.5 77.6)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108418,8 +106762,8 @@
 	)
 	(via
 		(at 96.500006 82.753474)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108645,8 +106989,8 @@
 	)
 	(via
 		(at 84.8 70.2)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108664,8 +107008,8 @@
 	)
 	(via
 		(at 75.3 69.9)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108683,8 +107027,8 @@
 	)
 	(via
 		(at 74.225 121.875)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108854,8 +107198,8 @@
 	)
 	(via
 		(at 107 91.674997)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)
@@ -108873,8 +107217,8 @@
 	)
 	(via
 		(at 111.85 89.85)
-		(size 0.25)
-		(drill 0.15)
+		(size 0.45)
+		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(teardrops
 			(best_length_ratio 0.5)

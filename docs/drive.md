@@ -64,7 +64,7 @@ phase at −0.74 V (dead time) and VM + 0.73 V (regenerating) for about 3 µs pe
 - **L2** stays solid GND under the stage, never cut: closer to the hot loops than TI's bottom layer.
 - **Hot loop:** C507 → FETs → shunts, ≤ 5 nH (S2). Without clamps it is the only limit on the phase ringing: keep it
   tight.
-- **Vias (D-097):** TI's GND and signal vias are 0.25 / 0.15 mm; vias on the PWR_4.2A, PWR_2A and SENSE nets keep
+- **Vias (D-134):** TI's GND and signal vias are 0.45 / 0.30 mm; vias on the PWR_4.2A, PWR_2A and SENSE nets keep
   their size. Two of TI's
   vias moved 0.01 mm to keep JLCPCB's 0.20 mm hole-to-copper from the net ties' bridges.
 - **Teardrops (D-110):** the copy carries the board's teardrops.

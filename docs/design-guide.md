@@ -355,9 +355,9 @@ classes: `docs/power-map.md`.
 
 ### 14.3 Fab
 
-- The named stack-up with impedance control [JLC-IMP] (D-008).
+- The named stack-up, without impedance control (D-008, D-135).
 - Rules from the fab profile (D-036) against JLCPCB's current capability page [JLC-CAP], with its date.
-- Vias below a 0.30 mm hole cost extra: get the quote (D-097). Know the tightest rule and why (`docs/power-map.md`).
+- No via below 0.45 / 0.30 mm: smaller vias cost extra (D-134, `docs/cost.md`). Know the tightest rule and why (`docs/power-map.md`).
 
 ### 14.4 KiCad
 
