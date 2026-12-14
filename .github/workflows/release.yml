@@ -4,8 +4,9 @@ name: release
 #
 #   1. release-please tracks Conventional Commits on `main`, opens/maintains a
 #      release PR, and on merge creates the GitHub Release + tag + CHANGELOG.
-#   2. When a release is cut, each board is re-verified (ERC/DRC via kicad-bot)
-#      and a per-project bundle is built with the kit's export_release.py
+#   2. When a release is cut, each board is re-verified (ERC via kicad-bot, DRC via
+#      scripts/release_drc.py, layout gates via scripts/gates.py; D-128) and a
+#      per-project bundle, <board>-v<REV>.zip, is built with the kit's export_release.py
 #      (schematic PDF + board PDFs + Gerbers + BOM + CPL) and attached to the
 #      Release — one zip per board.
 #
@@ -58,14 +59,14 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name }}
           fetch-depth: 0
 
-      - name: Verify design (ERC/DRC) — gate the release
-        # Re-run ERC/DRC on this board; a violation fails the release.
+      - name: Verify design (ERC) — gate the release
+        # ERC through kicad-bot. DRC is gated below by scripts/release_drc.py (D-128).
         uses: embedded-pro/kicad-bot@693908db94231f662dde94b19cf5d282210c3a93 # v0.1.5
         with:
           project-dir: "hardware/${{ matrix.board }}"
           kicad-version: "10"     # the project is saved by KiCad 10 (action default is 9)
           run-verify: "true"      # ERC + DRC
-          fail-on-drc: "true"
+          fail-on-drc: "false"    # D-128: release_drc.py accepts only track_angle, which gates.py ratchets
           fail-on-erc: "true"
           upload-artifact: "false"   # we attach our own bundle; avoids matrix name collision
           pr-comment: "false"        # release runs on push/tag, not a PR
@@ -75,20 +76,29 @@ jobs:
         # (Ubuntu 26.04 runners otherwise get Ubuntu's KiCad 9).
         run: bash scripts/install_kicad.sh 10
 
-      - name: Build release bundle
-        # One zip per project: schematic PDF + board PDFs (silk/copper top+bottom)
-        # + gerbers + BOM + CPL  ->  release/<board>-<tag>.zip
+      - name: Verify design (DRC and layout gates) — gate the release
+        # D-128: every DRC error fails, except track_angle; gates.py holds the ratchet limits.
         run: |
           set -euo pipefail
-          python3 .claude/skills/hardware-project/scripts/export_release.py \
-            --name "${{ matrix.board }}" \
-            --version "${{ needs.release-please.outputs.tag_name }}"
+          sudo apt-get install -y -qq --no-install-recommends python3-shapely python3-numpy python3-scipy
+          python3 scripts/release_drc.py
+          python3 scripts/gates.py
+
+      - name: Build release bundle
+        # One zip per project: schematic PDF + board PDFs (silk/copper top+bottom)
+        # + gerbers + BOM + CPL  ->  release/<board>-v<REV>.zip
+        # The bundle version is v<REV> (scripts/schgen/config.py), not the release-please tag (D-128).
+        id: bundle
+        run: |
+          set -euo pipefail
+          python3 .claude/skills/hardware-project/scripts/export_release.py --name "${{ matrix.board }}"
+          echo "zip=$(ls release/${{ matrix.board }}-v*.zip)" >> "$GITHUB_OUTPUT"
 
       - name: Attach bundle to the GitHub Release
         uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
         with:
           tag_name: ${{ needs.release-please.outputs.tag_name }}
-          files: release/${{ matrix.board }}-${{ needs.release-please.outputs.tag_name }}.zip
+          files: ${{ steps.bundle.outputs.zip }}
 
       - name: Upload bundle as workflow artifact
         if: always()
