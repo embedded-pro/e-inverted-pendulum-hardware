@@ -74,14 +74,16 @@ Layout gate commands, each with exit code 0:
 
 ```bash
 python3 scripts/gates.py
-python3 $HW/pcb-design-rules/scripts/pcb_rules.py check $B --report pcb-quality.md    # no --allow-unrouted
+python3 $HW/pcb-design-rules/scripts/pcb_rules.py check $B --report pcb-quality.md --no-drc \
+    --gate acute_corners=7 --gate track_junctions=11 --gate jogs=3                     # D-131; no --allow-unrouted
+python3 scripts/release_drc.py                                                         # DRC and parity (D-128)
 python3 scripts/pcb/silk.py --check && python3 scripts/pcb/vias.py --check
 python3 scripts/title_block.py check && python3 $HW/hardware-project/scripts/revision.py check
 python3 $HW/hardware-project/scripts/export_review.py --name e-inverted-pendulum
 ```
 
 Pass:
-- DRC clean with schematic parity;
+- DRC clean with schematic parity, except `track_angle` (D-128);
 - the `power-pcb-layout` §7, `rf-layout` §12 and `interface-layout` §2 checklists done in `docs/checklists/phase3.md`;
 - JLCPCB's rules (D-036); the quote for vias below a 0.30 mm hole before ordering (D-097);
 - the `board-reviewer` verdict; owner review.

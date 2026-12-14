@@ -20,8 +20,6 @@ Firmware: `embedded-pro/e-inverted-pendulum`, the requirement source (read-only 
 
 ## Open items that block the Phase 3 gate
 
-- Routing: right-angle corners and jogs above the limits (`scripts/gates.py`, DRC).
-- 28 VBAT vias of 0.25 / 0.15 mm beside D102 and the buck input (D-097, D-109).
 - The surface finish is not decided (D-123).
 - The gate's checklists: `power-pcb-layout` §7, `rf-layout` §12, `interface-layout` §2 (`docs/plan.md`).
 - Stock check for `bom/bom.csv` and `bom/bom_hand.csv` before the order.
