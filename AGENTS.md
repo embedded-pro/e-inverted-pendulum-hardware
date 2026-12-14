@@ -179,6 +179,7 @@ python3 scripts/export_bom.py && python3 $HW/hardware-project/scripts/jlc_stock.
 python3 $HW/hardware-project/scripts/jlc_stock.py bom/bom_hand.csv --boards 5
 python3 $HW/hardware-project/scripts/export_review.py --name e-inverted-pendulum --allow-unrouted
 python3 $HW/hardware-project/scripts/export_jlcpcb.py --name e-inverted-pendulum
+python3 scripts/release_drc.py                     # release DRC gate (D-128)
 python3 scripts/pcb/render.py                      # renders to docs/images/ (gitignored); --gif: docs/board.gif
 ```
 
