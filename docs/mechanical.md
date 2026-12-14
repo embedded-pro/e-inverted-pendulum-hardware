@@ -25,7 +25,7 @@ Side view (robot drives left/right on the page):
    z 109.7 ────────────┤ │  tops of the two ears (D-076, D-101); the 2.4 GHz antenna is in the left one; z 98 between them
                        │ │
    z 63    ────────────┤ ├────────┐
-                       │ │BATTERY │ 22 mm thick, on a printed cradle (4 × M3)
+                       │ │BATTERY │ 22 mm thick, in a printed cradle held by a strap or adhesive (D-129)
    z 28    ────────────┤ ├────────┘
                        │ │
    z 12.5  ────────────┤ ├─┐  bracket base (2 mm steel) on the back of the strip
@@ -108,11 +108,10 @@ Results (m, ℓ, J, τ, lean): `simulation/results/sizing_summary.json`. Consequ
 
 1. Weigh the motors, wheels, bracket and battery; update `mass_budget.csv`; rerun `sizing.py`.
 2. Confirm the bracket's 18 mm axis-to-base dimension and which base holes carry the screws.
-3. Design the battery cradle on the 4 × M3 holes (MC1–MC4). Falling backward lands on the battery, so the cradle
-   should have a lip that takes the impact.
-4. Bumpers (HW-MEC-004): MH1 top-left and MH2 on the right edge below the NFC coil. Use nylon hardware, and keep metal
-   at least ST's 4.4 mm pour gap from the coil (`docs/nfc.md`). The power column stands under the coil (D-078, D-079),
-   so MH2 needs a new spot. MH1 and MH2 wait beside the board; the owner places them.
+3. Design the battery cradle with no screw holes: a strap or adhesive holds it (D-129). Falling backward lands on the
+   battery, so the cradle should have a lip that takes the impact.
+4. Bumpers (HW-MEC-004): clip-on, on both faces near the top, with no screw holes (D-129). Keep metal at least ST's
+   4.4 mm pour gap from the coil (`docs/nfc.md`).
 5. Motor plugs (D-042, D-052): J601 / J602 keep JLCPCB's 2.5 mm from body to edge, so their plugs start about 2.5 mm
    inside the edge and the cables enter over the board. Check the PH plug, its latch and the cable bend against the
    bracket legs (x ±51, behind the board) and the wheels on the assembled robot.

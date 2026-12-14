@@ -63,7 +63,7 @@ Verification methods:
 
 | ID | Requirement | Source | Verify |
 |---|---|---|---|
-| HW-MEC-001 | The PCB carries every electronic part. It bolts to the WHEELTEC U-bracket (which holds both motors) in its bottom 25 mm strip, and carries the battery on its back. | D-006, D-025, D-026 | R |
+| HW-MEC-001 | The PCB carries every electronic part. It bolts to the WHEELTEC U-bracket (which holds both motors) in its bottom 25 mm strip, and carries the battery on its back. | D-006, D-025, D-026, D-129 | R |
 | HW-MEC-002 | Wheel radius 0.0325 m (65 mm wheels) and track width about 0.15 m (102 mm bracket plus hubs). Final values are measured and fed back to the firmware (placeholders 0.034 m / 0.145 m). | `WheelOdometryImpl.hpp:19-20`, D-026 | R |
 | HW-MEC-003 | Mass, CoM height ℓ and inertia J shall be computed from the CAD/mass budget and published for the firmware model. | `pendulum-dynamics.md` | S0 |
-| HW-MEC-004 | A fall shall not strike the antenna edge: bumpers on both faces near the top. | D-007 | R |
+| HW-MEC-004 | A fall shall not strike the antenna edge: bumpers on both faces near the top. | D-007, D-129 | R |

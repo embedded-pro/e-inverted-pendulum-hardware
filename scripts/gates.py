@@ -2,9 +2,8 @@
 """The kit's layout gates on the board, as CI runs them (D-105; the kit's synced copy in .claude/skills/).
   - pcb-copper netclasses.py check: every net in a standard class, class values current, tracks at their class width;
   - pcb-design-rules pcb_rules.py check --no-drc: shorts, clearance, routing geometry, teardrops, pours, ground;
-  - design-review review.py: the scripted review (decoupling, pull-ups, ratings, ESD, assembly spacing, ...), report
-    only: until the owner places the parts parked beside the board (D-100, D-104) and the test pads, every one of them
-    is a parts_off_board BLOCKER. Add --fail-on BLOCKER here when they are placed.
+  - design-review review.py: the scripted review (decoupling, pull-ups, ratings, ESD, assembly spacing, ...).
+    A BLOCKER fails it. No part sits outside the outline since D-129.
 Gates that fail today have LIMITS at today's count: a ratchet. CI fails when a count rises; lower the limit when a
 fix lands, never raise it without a decision. KiCad's DRC is not run here; kicad-bot runs it.
 Reports go to gates/ (gitignored).
@@ -27,7 +26,7 @@ LIMITS = {
         "class_values_stale": 10,         # every class's via at 0.25 / 0.15 mm on purpose (D-097, vias.py --defaults)
         "tracks_below_class_width": 140,  # +5V and other power tracks routed at 0.15-0.25 mm
     },
-    "rules": {"acute_corners": 12, "right_angle_corners": 0, "track_junctions": 11, "jogs": 3,
+    "rules": {"acute_corners": 7, "right_angle_corners": 0, "track_junctions": 11, "jogs": 3,
               "zone_unfilled": 2},       # teardrops_disabled 210 -> 0 at D-110: the kit's own limit
 }
 
@@ -44,8 +43,8 @@ def main():
         ("rules and geometry", "pcb-design-rules/scripts/pcb_rules.py",
          ["check", str(BOARD), "--no-drc", "--report", str(OUT / "rules.md"), "--json", str(OUT / "rules.json"),
           *gates("rules")]),
-        ("design review (report only)", "design-review/scripts/review.py",
-         [str(BOARD.parent), "--out", str(OUT / "review"), "--skip", "erc,stock"]),
+        ("design review", "design-review/scripts/review.py",
+         [str(BOARD.parent), "--out", str(OUT / "review"), "--skip", "erc,stock", "--fail-on", "BLOCKER"]),
     ]
     failed = []
     for title, script, args in steps:

@@ -75,4 +75,3 @@ rule in `e-inverted-pendulum.kicad_dru` allows 0.104 mm clearance on RF1 only. T
 
 1. **ASSUMPTION:** about 0.5 A per 0.25 / 0.15 mm via, scaled by circumference from the 1 A figure, with the same 25 µm
    plating.
-2. 28 VBAT vias of 0.25 / 0.15 mm beside D102 and the buck input, against D-097 (D-109).
