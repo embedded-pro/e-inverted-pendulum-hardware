@@ -17,6 +17,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Build and attach the bundle to this existing release tag (e.g. v0.1.0)"
+        required: false
+        default: ""
 
 permissions:
   contents: write        # create releases, tags and the release PR commits
@@ -46,7 +51,7 @@ jobs:
   fabrication:
     name: Build & attach fabrication package (${{ matrix.board }})
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    if: ${{ needs.release-please.outputs.release_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.tag != '') }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false          # build every board's bundle even if one fails
@@ -56,7 +61,7 @@ jobs:
       - name: Checkout released revision
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
           fetch-depth: 0
 
       - name: Verify design (ERC) — gate the release
@@ -78,9 +83,10 @@ jobs:
 
       - name: Verify design (DRC and layout gates) — gate the release
         # D-128: every DRC error fails, except track_angle; gates.py holds the ratchet limits.
+        # pip, not apt: kicad-bot puts its own Python first in PATH, and apt installs only for the system Python.
         run: |
           set -euo pipefail
-          sudo apt-get install -y -qq --no-install-recommends python3-shapely python3-numpy python3-scipy
+          python3 -m pip install --quiet shapely numpy scipy
           python3 scripts/release_drc.py
           python3 scripts/gates.py
 
@@ -97,7 +103,7 @@ jobs:
       - name: Attach bundle to the GitHub Release
         uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
         with:
-          tag_name: ${{ needs.release-please.outputs.tag_name }}
+          tag_name: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
           files: ${{ steps.bundle.outputs.zip }}
 
       - name: Upload bundle as workflow artifact
