@@ -67,5 +67,5 @@ Status legend: ✅ done · ⚠️ open (reason given) · ➖ not applicable.
 
 1. JLCPCB's rules (D-036) and fiducials (D-130): DRC and GATES. Open: the quote for vias below JLCPCB's standard
    hole, before the order (D-097).
-2. The surface finish (D-123).
+2. The surface finish: ENIG, in the board file and the Gerber job file (D-133).
 3. The REVIEW verdict and the owner's review.
