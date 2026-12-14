@@ -1,0 +1,63 @@
+{
+ "model": "sum of partial inductances (no mutual), nH",
+ "limit_nH": 2.0,
+ "esl_0402_nH": 0.4,
+ "st_mb1355": {
+  "pin 44 -> C24, 0.25 mm track on L1": 1.631,
+  "C24 (ESL, ASSUMPTION)": 0.4,
+  "C24 pad 2 -> GND via, 0.26 mm on L1": 0.13,
+  "GND via 0.3 / 0.2 L1 -> L2": 0.294,
+  "pin 42's GND via 0.3 / 0.2, L2 -> L1": 0.294,
+  "pin 42's 0.2 mm track on L1": 0.422
+ },
+ "st_total_nH": 3.17,
+ "st_geometry": {
+  "track_mm": 3.029,
+  "pin": [
+   134.4419,
+   93.3896
+  ]
+ },
+ "board": {
+  "pin 44 -> C318, ST's 0.25 mm track on L1": 1.244,
+  "C318 (ESL, ASSUMPTION)": 0.4,
+  "C318 pad 2 -> ST's GND via, 0.26 mm on L1": 0.098,
+  "ST's GND via 0.25 / 0.15, L1 -> L2": 0.134,
+  "pin 42's ST GND via 0.25 / 0.15, L2 -> L1": 0.134,
+  "pin 42's ST 0.2 mm track on L1": 0.333
+ },
+ "board_total_nH": 2.34,
+ "board_over_st": 0.74,
+ "d096": {
+  "pin 44 -> C318, ST's 0.25 mm track on L1": 1.244,
+  "C318 (ESL, ASSUMPTION)": 0.4,
+  "C318 pad 2 -> ST's GND via, 0.26 mm on L1": 0.098,
+  "ST's GND via 0.3 / 0.2, L1 -> L2": 0.12,
+  "pin 42's ST GND via 0.3 / 0.2, L2 -> L1": 0.12,
+  "pin 42's ST 0.2 mm track on L1": 0.333
+ },
+ "d096_total_nH": 2.32,
+ "d096_over_st": 0.73,
+ "d093": {
+  "pin 44 -> C318, ST's 0.25 mm track on L1": 1.244,
+  "C318 (ESL, ASSUMPTION)": 0.4,
+  "C318 pad 2 -> GND via, 0.48 mm on L1": 0.147,
+  "GND via 0.45 / 0.2, L1 -> L2": 0.12,
+  "pin 42's via 0.25 / 0.15, L2 -> L1": 0.134,
+  "pin 42's 0.15 mm stub on L1": 0.305
+ },
+ "d093_total_nH": 2.35,
+ "d093_over_st": 0.74,
+ "d090": {
+  "pin 44 -> via, 0.15 mm stub on L1": 0.585,
+  "via 0.45 / 0.2, L1 -> L4": 1.376,
+  "via -> C318 pad 1, 0.25 mm stub on L4": 0.359,
+  "C318 (ESL, ASSUMPTION)": 0.4,
+  "C318 pad 2 -> GND via, 0.25 mm stub on L4": 0.224,
+  "GND via 0.45 / 0.2, L4 -> L2": 1.124,
+  "pin 42's via 0.25 / 0.15, L2 -> L1": 0.134,
+  "pin 42's 0.15 mm stub on L1": 0.305
+ },
+ "d090_total_nH": 4.51,
+ "d090_over_st": 1.42
+}

@@ -1,18 +1,19 @@
 # Mechanical concept: the PCB on a WHEELTEC U-bracket
 
-Status: Phase 3, re-baselined 2026-11-13 for the owner's hardware (D-025 to D-029). Dimensions marked **ASSUMPTION**
-become anchors once the parts are measured. `mechanical/mass_budget.csv` is the single source for
-`simulation/sizing.py`.
+The owner's hardware sets the concept (D-025 to D-029). A dimension marked **ASSUMPTION** becomes an anchor once the
+part is measured.
 
-## Coordinates
+## Design frame
 
 - **x:** across the plate, along the wheel axle; x = 0 on the vertical centreline. The plate spans x −42.5 … +42.5 mm.
 - **z:** up the plate, with z = 0 on the wheel axle at the centre of the 25 mm bracket strip. The bottom edge is
-  z −12.5 and the top edge z +117.5 (D-024 outline, D-026 axle).
+  z −12.5. The top edge is two arched ears: z +109.72 at their tops, z +98.02 between them (D-024, D-026, D-076,
+  D-101).
 - **y:** through the plate, from its mid-plane, positive toward the **back** (where the bracket, motors and battery
   are). The front is the component side.
 
 The pivot is the wheel axle: y = +18.8 mm, i.e. the bracket leg's hole 18 mm from the base plus the 0.8 mm half plate.
+`scripts/pcb/common.py` maps the frame to KiCad's coordinates (ORIGIN) and holds the battery's box (BATTERY).
 
 ## Arrangement
 
@@ -21,11 +22,11 @@ Side view (robot drives left/right on the page):
 ```
                  front │ │ back
                 (parts)│ │
-   z 117.5 ────────────┤ │  2.4 GHz antenna band (front, all layers)
+   z 109.7 ────────────┤ │  tops of the two ears (D-076, D-101); the 2.4 GHz antenna is in the left one; z 98 between them
                        │ │
-   z 75    ────────────┤ ├────────┐
+   z 63    ────────────┤ ├────────┐
                        │ │BATTERY │ 22 mm thick, on a printed cradle (4 × M3)
-   z 40    ────────────┤ ├────────┘
+   z 28    ────────────┤ ├────────┘
                        │ │
    z 12.5  ────────────┤ ├─┐  bracket base (2 mm steel) on the back of the strip
    z 0     ─ ─ ─ ─ ─ ─ ┤ ├─┼──────(●) motor axis = wheel axle, y = +18.8 mm
@@ -35,25 +36,38 @@ Side view (robot drives left/right on the page):
 Front view (component side):
 
 ```
- x −42.5                                              +42.5
-   ┌──────────────────────────────────────────────────┐ z 117.5
-   │ ░░░░░░░ 2.4 GHz IFA keep-out band (all layers) ░░░░░░│
-   │  MCU top centre, IMU beside it        NFC coil      │
-   │                                                    │ z ~76
-   │       (battery behind this band: SMD parts only)   │ ◄ STDC14 at the middle of the right edge
-   │                                                    │ z ~40
-   │► motor L (PH6)       DRV8711 + bridges     motor R ◄│
+ x −42.5          −11.9            +11.9           +42.5
+   ╭─────────────────╮                ╭─────────────────╮ z 109.7: the ears' tops (D-076, D-101)
+   │ ░ antenna ░░░░░ │                │  round NFC coil │
+   │ ░ (MB1355) ░░░░ │                │  26.6 mm (D-079)│
+   │ ░ no ground ░░░ ╰────────────────╯                 │ z 98.0 between the ears
+   │  MCU + RF corner   M24SR64-Y tag ── feed ──► coil  │ z 80.7 (coil bottom)
+   │  (MB1355 copy)     (MB1163 copy)   buck, LDO  SW101│ z ~72: SW101 push button (D-100)
+   │                                                    │ z ~63
+   │     (battery behind this band:    battery     J101 │ z 42–50: XT30 (D-078)
+   │      SMD parts only)              entry            │ z ~28
+   │◄J601 (L) bridge B DRV8711 bridge A        J602 (R)►│ PH6 plugs enter from the side edges (D-042)
    ├──────────────────────────────────────────────────┤ z 12.5
    │ ○M3  ∘M2     bracket strip: no parts        ∘M2  ○M3│ (axle z 0)
    └──────────────────────────────────────────────────┘ z −12.5
       bracket legs 8.5 mm outside each side edge (x ±51)
 ```
 
+Left edge, top to bottom: J301 (STDC14, left of the MCU), J801 (Qwiic), J601 (left motor). Right edge, top to bottom:
+SW101 (power button), J101 (XT30 battery input), J602 (right motor). The motor-driver stage stands under the MCU.
+
 - **Front:** every SMD part (JLC single-side PCBA), with no parts in the bottom 25 mm strip.
 - **Back:** the bracket in the strip, the motors behind it, and the battery above them. No parts.
-- **Plate:** 85 mm wide × 130 mm tall × 1.6 mm (D-024).
+- **Plate (D-076, D-101):** 85 mm wide × 1.6 mm; 122.22 mm tall at the tops of two arched ears, 110.52 mm between
+  them (top edge z 98.02, ST's ground line, D-037).
+  - Each ear is 30.6 mm wide and 11.7 mm high: three tangent arcs, R 10 mm at the sides and R 19.13 mm at the crown.
+  - R 2 mm fillets join the ears to the dip. The dip is 23.8 mm wide between the ears' feet; 20.1 mm of it is straight.
+  - The left ear stands on MB1355's antenna tab (x −42.5 to −11.9). The right ear is its mirror, over the NFC corner.
+  - The left ear carries no copper and no part. The right ear carries the round NFC coil (D-079, `docs/nfc.md`).
 - **Mechanical holes:** NPTH with an outer-layer copper keep-out (7 mm for M3, 5.5 mm for M2). The strip has no
   B.Cu copper at all, because the steel base presses on it.
+- **Lean:** the axle is 18.8 mm behind the plate's mid-plane. The plate, the parts and even the back-mounted battery
+  are in front of it, so the body leans toward the front (S0; firmware: `docs/firmware-interface.md`, Model row).
 
 ## Chassis: WHEELTEC U-bracket (D-026)
 
@@ -73,6 +87,8 @@ From the owner's drawing (2026-11-13):
   4 × Ø2.4 holes (77 × 14 mm) are provided as well.
 - The motors sit inside the U, gearbox faces against the legs, shafts out through them.
 - **ASSUMPTION:** the 18 mm dimension is measured from the base's outer face. Check it on the part.
+- **Track width ≈ 0.15 m** (HW-MEC-002): the wheel centre planes sit about 24 mm outside the 102 mm bracket (shaft, hub
+  and half the wheel width). Measure it once assembled.
 
 ## Motors: MG310 1:20 (D-027)
 
@@ -82,45 +98,27 @@ From the owner's drawing (2026-11-13):
 - **Mass:** 65 g each, **ASSUMPTION** (60–70 g in listings).
 - **Stall current:** 2.0 A at 7.4 V, **ASSUMPTION** (the listing says "≤ 2 mA").
 
-## Mass budget (from `mechanical/mass_budget.csv`)
+## Mass budget
 
-| Item | Mass | Position (z above the axle, y from the axle; + = back) | Source |
-|---|---|---|---|
-| PCB plate 85 × 130 × 1.6 | 33 g | z 52.5, y −18.8 mm | D-024, FR-4 1.85 g/cm³ |
-| Components | 30 g | z 60, y −20.8 mm | ASSUMPTION |
-| 3S 1000 mAh LiPo, 75 × 35 × 22 | 85 g | z 57.5, y −7.0 mm (on the back, z 40–75) | ASSUMPTION |
-| Battery cradle | 10 g | z 57.5, y −12.8 mm | ASSUMPTION |
-| 2 × MG310 + encoder | 2 × 65 g | on the axle | ASSUMPTION |
-| WHEELTEC bracket | 64 g | z 0, y −11.7 mm | derived: 8.2 cm³ of steel |
-| Screws, cables, XT30 lead, bumpers | 35 g | z 10–100 mm | ASSUMPTION |
-| 2 × wheel, Ø65 mm | 2 × 30 g | wheel mass M | owner: 65 mm; mass ASSUMPTION |
-
-Result (S0, `simulation/results/sizing_summary.json`):
-- body m = 0.387 kg;
-- ℓ = 28.6 mm;
-- J about the CoM = 4.35e-04 kg·m²;
-- **fall time constant τ = 83 ms**: about 41 updates per τ at 500 Hz.
-
-## Consequences for the firmware
-
-- **Static lean ≈ 18° toward the front.** The bracket puts the axle 18.8 mm behind the plate. The plate and parts
-  are in front of it, and even the back-mounted battery is 7 mm in front (battery on the front: 27°).
-  - Calibrate the pitch setpoint.
-  - Measure the fall limit (REQ-SAFE-002) from that setpoint, not from vertical.
-- **Wheel radius 0.0325 m** (65 mm wheels, owner). **Track width ≈ 0.15 m**: wheel centre planes about 24 mm outside
-  the 102 mm bracket (shaft, hub and half the wheel width; measure once assembled). This replaces the 0.145 m
-  placeholder (`WheelOdometryImpl.hpp:20`).
-- **IMU position.** The IMU sits beside the MCU near the top, about 90 mm above the axle (D-029). Its accelerometer
-  reads the tangential acceleration r·θ̈ on top of gravity. The firmware must subtract it (r from the layout, θ̈ from the
-  gyro) or keep the complementary-filter crossover low.
-- **Body inertia:** J about the **centre of mass** (`pendulum-dynamics.md` labels it "about the axle"). The
-  reflected rotor inertia, J_R = 2·J_rotor·G² ≈ 8e-4 kg·m² at 1:20, belongs in the plant model (S0).
+`mechanical/mass_budget.csv` is the single source for `simulation/sizing.py`: each item's mass, position and source.
+Results (m, ℓ, J, τ, lean): `simulation/results/sizing_summary.json`. Consequences for the firmware:
+`docs/firmware-interface.md` (Model, IMU position and axes rows).
 
 ## Open items
 
 1. Weigh the motors, wheels, bracket and battery; update `mass_budget.csv`; rerun `sizing.py`.
 2. Confirm the bracket's 18 mm axis-to-base dimension and which base holes carry the screws.
-3. Design the battery cradle on the 4 × M3 holes (`docs/layout.md`). Falling backward lands on the battery,
-   so the cradle should have a lip that takes the impact.
-4. Bumpers (HW-MEC-004): MH1 top-left and MH2 on the right edge below the NFC coil. Use nylon hardware, because MH2
-   is near the NFC coil.
+3. Design the battery cradle on the 4 × M3 holes (MC1–MC4). Falling backward lands on the battery, so the cradle
+   should have a lip that takes the impact.
+4. Bumpers (HW-MEC-004): MH1 top-left and MH2 on the right edge below the NFC coil. Use nylon hardware, and keep metal
+   at least ST's 4.4 mm pour gap from the coil (`docs/nfc.md`). The power column stands under the coil (D-078, D-079),
+   so MH2 needs a new spot. MH1 and MH2 wait beside the board; the owner places them.
+5. Motor plugs (D-042, D-052): J601 / J602 keep JLCPCB's 2.5 mm from body to edge, so their plugs start about 2.5 mm
+   inside the edge and the cables enter over the board. Check the PH plug, its latch and the cable bend against the
+   bracket legs (x ±51, behind the board) and the wheels on the assembled robot.
+6. **Battery cradle reliefs:** J601 / J602's upper pins and J101's pins sit over the battery's edges. Their through-hole
+   tails stick out on the back (**ASSUMPTION**: about 1.5 mm; measure the S6B-PH-K and the XT30UPB-F). The cradle needs
+   a relief at each: the pads plus 0.5 mm, taken from the board (D-044, D-052, D-078, D-101). The battery lead leaves on
+   the right.
+7. **Power button (D-100):** SW101 is a C&K KMR231NGLFS SMD push button (KMR2, 1.9 mm high) at the right edge. The hole
+   or plunger a cover needs over it is the owner's.

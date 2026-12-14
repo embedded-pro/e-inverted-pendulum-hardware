@@ -1,0 +1,51 @@
+{
+  "footprint": "NFC_Coil_Round_26.6mm",
+  "outer_diameter_mm": 26.6,
+  "turns": [
+    4,
+    4
+  ],
+  "track_mm": 0.4,
+  "gap_mm": 0.4,
+  "centre_mm": [
+    27.195,
+    106.0
+  ],
+  "feed_ends_mm": {
+    "1": [
+      12.8,
+      91.1
+    ],
+    "2": [
+      12.8,
+      92.4
+    ]
+  },
+  "copper_distance_mm": 1.5512,
+  "L_uH": 2.3077,
+  "L_feed_nH": 7.54,
+  "f0_MHz": 14.891,
+  "f0_range_MHz": [
+    14.529,
+    15.282
+  ],
+  "f0_vs_ant14_pct": -0.22,
+  "trim_to_13p56_pF": {
+    "across_coil_C823": 10.19,
+    "each_of_C821_C822": 20.39
+  },
+  "outline_area_mm2": 555.7,
+  "ant14_outline_area_mm2": 930.0,
+  "turns_area_mm2": 3460.5,
+  "method_check": {
+    "L_rings_uH": 0.7019,
+    "L_current_sheet_uH": 0.7119,
+    "agreement_pct": -1.41
+  },
+  "sources": {
+    "ant14": "simulation/results/nfc_coil.json (scripts/nfc_coil.py)",
+    "capacitors": "scripts/nfc_coil.py: C_TUN, C6 / C8, 1 pF of pads (ASSUMPTION)",
+    "rings": "Maxwell's coaxial circles and the ring's self-inductance by geometric mean distance; F. W. Grover, Inductance Calculations, 1946",
+    "current_sheet": "S. S. Mohan et al., IEEE JSSC 34(10), 1999, circular: 1.00, 2.46, 0.00, 0.20"
+  }
+}
