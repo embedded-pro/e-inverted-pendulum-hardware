@@ -14,14 +14,14 @@ Firmware: `embedded-pro/e-inverted-pendulum`, the requirement source (read-only 
 
 - Phase 3 (layout). The owner signed off Phases 0–2 and the placement gate (2026-11-29).
 - The owner lays out the board from the three vendor copies and owns placement and routing (D-075).
-- Gate status: the Phase 3 gate is open; `scripts/gates.py` fails on the routing in progress (2a32214).
-- The `board-reviewer` verdict on fe5f0dd was NO-GO on the DRV8711 phase pins, which have no clamps. The owner keeps
+- Gate status: the Phase 3 gate is open. `scripts/gates.py` and `scripts/release_drc.py` pass.
+- The `board-reviewer` verdict on c1eb91e was NO-GO on the DRV8711 phase pins, which have no clamps. The owner keeps
   D-080: the bench test of the phase pins decides it (`simulation/REPORT.md` S2).
 
 ## Open items that block the Phase 3 gate
 
 - The surface finish is not decided (D-123).
-- The gate's checklists: `power-pcb-layout` §7, `rf-layout` §12, `interface-layout` §2 (`docs/plan.md`).
+- The ⚠️ items in `docs/checklists/phase3.md`.
 - Stock check for `bom/bom.csv` and `bom/bom_hand.csv` before the order.
 
 Later items (bench, firmware, mechanical ASSUMPTIONs): `docs/plan.md` Phase 4 and each document's *Open items*.
