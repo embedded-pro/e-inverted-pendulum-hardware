@@ -95,7 +95,7 @@
       ],
       "bars": 2060,
       "loops": 1649,
-      "seconds": 4.7,
+      "seconds": 6.2,
       "note": "round coil alone",
       "dL_pct": 0.0,
       "f0_with_stacked_C_MHz": 14.926
@@ -111,7 +111,7 @@
       ],
       "bars": 4483,
       "loops": 2575,
-      "seconds": 13.2,
+      "seconds": 16.1,
       "note": "with the board's filled pours as they are today",
       "dL_pct": -0.322,
       "f0_with_stacked_C_MHz": 14.95
@@ -127,7 +127,7 @@
       ],
       "bars": 7736,
       "loops": 4357,
-      "seconds": 47.1,
+      "seconds": 54.4,
       "note": "with pours on all four layers as far as NFC_POUR_GAP allows",
       "dL_pct": -0.465,
       "f0_with_stacked_C_MHz": 14.961
@@ -143,7 +143,7 @@
       ],
       "bars": 2136,
       "loops": 1681,
-      "seconds": 4.9,
+      "seconds": 6.4,
       "note": "with SW101",
       "dL_pct": -0.001,
       "f0_with_stacked_C_MHz": 14.926
@@ -159,7 +159,7 @@
       ],
       "bars": 2182,
       "loops": 1701,
-      "seconds": 5.1,
+      "seconds": 7.1,
       "note": "with the buck (U201, L201)",
       "dL_pct": -0.0,
       "f0_with_stacked_C_MHz": 14.926
@@ -175,7 +175,7 @@
       ],
       "bars": 2352,
       "loops": 1777,
-      "seconds": 5.4,
+      "seconds": 7.1,
       "note": "with the battery",
       "dL_pct": -0.003,
       "f0_with_stacked_C_MHz": 14.926
@@ -191,7 +191,7 @@
       ],
       "bars": 8226,
       "loops": 4569,
-      "seconds": 58.3,
+      "seconds": 66.0,
       "note": "with the pours, SW101, the buck and the battery",
       "dL_pct": -0.466,
       "f0_with_stacked_C_MHz": 14.961
@@ -207,7 +207,7 @@
       ],
       "bars": 1330,
       "loops": 1065,
-      "seconds": 6.8,
+      "seconds": 8.7,
       "note": "ANT14 alone on our stack-up",
       "dL_pct": 0.1,
       "f0_with_stacked_C_MHz": 14.661
@@ -223,7 +223,7 @@
       ],
       "bars": 1330,
       "loops": 1065,
-      "seconds": 6.8,
+      "seconds": 8.3,
       "note": "ANT14 alone on ST's 2-layer board",
       "dL_pct": 0.0,
       "f0_with_stacked_C_MHz": 14.669
@@ -239,7 +239,7 @@
       ],
       "bars": 1416,
       "loops": 1098,
-      "seconds": 7.6,
+      "seconds": 9.1,
       "note": "ANT14 with ST's ground pours on MB1163",
       "dL_pct": -0.004,
       "f0_with_stacked_C_MHz": 14.669
@@ -255,7 +255,7 @@
         "R_ohm": 1.282,
         "R_change_pct": 0.15,
         "bars": 4065,
-        "seconds": 31.4
+        "seconds": 29.0
       },
       "strips": {
         "from": 5,
@@ -265,7 +265,7 @@
         "R_ohm": 1.325,
         "R_change_pct": 3.52,
         "bars": 2884,
-        "seconds": 13.7
+        "seconds": 15.3
       },
       "gauss": {
         "from": 1,
@@ -275,19 +275,19 @@
         "R_ohm": 1.28,
         "R_change_pct": -0.01,
         "bars": 2060,
-        "seconds": 4.9
+        "seconds": 7.0
       }
     },
     "R1": {
       "cell": {
         "from": 1.5,
         "to": 1.0,
-        "L_uH": 2.26061,
+        "L_uH": 2.26062,
         "change_pct": -0.103,
         "R_ohm": 1.286,
         "R_change_pct": 0.11,
-        "bars": 9574,
-        "seconds": 70.9
+        "bars": 9569,
+        "seconds": 84.3
       },
       "window": {
         "from": 40.0,
@@ -297,7 +297,7 @@
         "R_ohm": 1.285,
         "R_change_pct": 0.01,
         "bars": 7066,
-        "seconds": 32.3
+        "seconds": 36.9
       }
     },
     "R2": {
@@ -309,7 +309,7 @@
         "R_ohm": 1.285,
         "R_change_pct": 0.26,
         "bars": 15620,
-        "seconds": 286.5
+        "seconds": 340.4
       },
       "window": {
         "from": 40.0,
@@ -319,7 +319,7 @@
         "R_ohm": 1.282,
         "R_change_pct": -0.01,
         "bars": 14080,
-        "seconds": 222.1
+        "seconds": 259.4
       }
     },
     "R3": {
@@ -331,7 +331,7 @@
         "R_ohm": 1.28,
         "R_change_pct": 0.0,
         "bars": 2232,
-        "seconds": 5.5
+        "seconds": 6.8
       }
     },
     "R4": {
@@ -343,7 +343,7 @@
         "R_ohm": 1.28,
         "R_change_pct": 0.0,
         "bars": 2307,
-        "seconds": 5.0
+        "seconds": 7.0
       }
     },
     "R5": {
@@ -355,7 +355,7 @@
         "R_ohm": 1.28,
         "R_change_pct": 0.0,
         "bars": 2787,
-        "seconds": 7.0
+        "seconds": 8.7
       },
       "window": {
         "from": 40.0,
@@ -365,7 +365,7 @@
         "R_ohm": 1.28,
         "R_change_pct": 0.0,
         "bars": 3292,
-        "seconds": 8.9
+        "seconds": 11.6
       }
     },
     "R6": {
@@ -377,7 +377,7 @@
         "R_ohm": 1.285,
         "R_change_pct": 0.21,
         "bars": 10231,
-        "seconds": 142.9
+        "seconds": 145.4
       },
       "strips": {
         "from": 5,
@@ -387,7 +387,7 @@
         "R_ohm": 1.327,
         "R_change_pct": 3.53,
         "bars": 9050,
-        "seconds": 90.8
+        "seconds": 99.6
       },
       "cell": {
         "from": 1.5,
@@ -397,7 +397,7 @@
         "R_ohm": 1.285,
         "R_change_pct": 0.26,
         "bars": 16545,
-        "seconds": 360.9
+        "seconds": 368.2
       },
       "part_cell": {
         "from": 0.5,
@@ -407,7 +407,7 @@
         "R_ohm": 1.282,
         "R_change_pct": 0.0,
         "bars": 8447,
-        "seconds": 77.8
+        "seconds": 68.2
       },
       "window": {
         "from": 40.0,
@@ -417,7 +417,7 @@
         "R_ohm": 1.282,
         "R_change_pct": -0.01,
         "bars": 15510,
-        "seconds": 316.2
+        "seconds": 322.5
       },
       "gauss": {
         "from": 1,
@@ -427,7 +427,7 @@
         "R_ohm": 1.282,
         "R_change_pct": 0.03,
         "bars": 8226,
-        "seconds": 62.3
+        "seconds": 65.2
       }
     },
     "A0 ours": {
@@ -439,7 +439,7 @@
         "R_ohm": 0.986,
         "R_change_pct": 0.08,
         "bars": 2575,
-        "seconds": 17.3
+        "seconds": 19.8
       },
       "strips": {
         "from": 5,
@@ -449,7 +449,7 @@
         "R_ohm": 1.102,
         "R_change_pct": 11.93,
         "bars": 1862,
-        "seconds": 14.2
+        "seconds": 18.1
       },
       "gauss": {
         "from": 1,
@@ -459,7 +459,7 @@
         "R_ohm": 0.985,
         "R_change_pct": 0.0,
         "bars": 1330,
-        "seconds": 6.8
+        "seconds": 9.5
       }
     },
     "A0": {
@@ -471,7 +471,7 @@
         "R_ohm": 0.985,
         "R_change_pct": 0.08,
         "bars": 2575,
-        "seconds": 15.2
+        "seconds": 21.1
       },
       "strips": {
         "from": 5,
@@ -481,7 +481,7 @@
         "R_ohm": 1.102,
         "R_change_pct": 11.92,
         "bars": 1862,
-        "seconds": 15.0
+        "seconds": 17.3
       },
       "gauss": {
         "from": 1,
@@ -491,7 +491,7 @@
         "R_ohm": 0.984,
         "R_change_pct": 0.0,
         "bars": 1330,
-        "seconds": 7.7
+        "seconds": 8.4
       }
     },
     "A1": {
@@ -503,7 +503,7 @@
         "R_ohm": 0.984,
         "R_change_pct": 0.01,
         "bars": 1692,
-        "seconds": 8.5
+        "seconds": 10.6
       },
       "window": {
         "from": 40.0,
@@ -513,7 +513,7 @@
         "R_ohm": 0.984,
         "R_change_pct": 0.0,
         "bars": 1416,
-        "seconds": 7.8
+        "seconds": 11.0
       },
       "step": {
         "from": 1.5,
@@ -523,7 +523,7 @@
         "R_ohm": 0.985,
         "R_change_pct": 0.08,
         "bars": 2661,
-        "seconds": 18.2
+        "seconds": 23.4
       },
       "strips": {
         "from": 5,
@@ -533,7 +533,7 @@
         "R_ohm": 1.102,
         "R_change_pct": 11.92,
         "bars": 1948,
-        "seconds": 14.8
+        "seconds": 20.6
       },
       "gauss": {
         "from": 1,
@@ -543,7 +543,7 @@
         "R_ohm": 0.984,
         "R_change_pct": 0.0,
         "bars": 1416,
-        "seconds": 7.1
+        "seconds": 10.0
       }
     }
   },
