@@ -193,4 +193,4 @@ python3 scripts/pcb/render.py                      # renders to docs/images/ (gi
 - pcbnew (SWIG) code: `scripts/pcb/*.py` and `scripts/nfc_field.py`. They read the board's geometry; only `silk.py`
   writes it.
 - Gates: `scripts/gates.py` runs the kit's net-class, rules and review checks with ratchet limits at the D-105
-  counts. The board still has parts outside the outline (D-104), so the review is report-only there.
+  counts. A review BLOCKER fails it (D-129).
