@@ -37,6 +37,5 @@ python3 .claude/skills/hardware-project/scripts/jlc_cost.py bom/bom.csv \
 
 1. Re-quote in JLCONE. Record the result in issue #17.
 2. The kit's `pcb-routing/scripts/route.py` fails on this board: a null `netclass_assignments`, an outline of lines
-   and arcs, back-side footprints, glob net-class patterns, and via sizes that the library does not list. It also routes on In1.Cu and In2.Cu,
-   against D-089. Report them
-   upstream (gabrielfrasantos/hardware-agent-kit).
+   and arcs, back-side footprints, glob net-class patterns, and via sizes that the library does not list. It also
+   routes on In1.Cu and In2.Cu, against D-089. Report them upstream (gabrielfrasantos/hardware-agent-kit).
