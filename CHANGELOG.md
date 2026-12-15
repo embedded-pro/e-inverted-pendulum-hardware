@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/embedded-pro/e-inverted-pendulum-hardware/compare/v1.0.0...v2.0.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **board:** the board fails DRC until the conflicting vias are moved.
+
+### Features
+
+* **board:** Cut the order cost with 0.45 / 0.30 mm vias ([#18](https://github.com/embedded-pro/e-inverted-pendulum-hardware/issues/18)) ([c284335](https://github.com/embedded-pro/e-inverted-pendulum-hardware/commit/c2843351c1d5a5aad79a26675aa2dc2c8129de66))
+
 ## [1.0.0](https://github.com/embedded-pro/e-inverted-pendulum-hardware/compare/v0.1.0...v1.0.0) (2026-12-14)
 
 
