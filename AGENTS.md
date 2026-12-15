@@ -196,3 +196,5 @@ python3 scripts/pcb/render.py                      # renders to docs/images/ (gi
   writes it.
 - Gates: `scripts/gates.py` runs the kit's net-class, rules and review checks with ratchet limits at the D-105
   counts. A review BLOCKER fails it (D-129).
+- Absolute maximum: U501's phase pins exceed SLVSC40H §6.1 without clamps. The owner accepts the risk (D-080, D-142).
+  The reviewer reports it as an accepted risk, not a BLOCKER. A bench scope of the phase pins closes it.
