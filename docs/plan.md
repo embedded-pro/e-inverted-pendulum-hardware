@@ -75,7 +75,7 @@ Layout gate commands, each with exit code 0:
 ```bash
 python3 scripts/gates.py
 python3 $HW/pcb-design-rules/scripts/pcb_rules.py check $B --report pcb-quality.md --no-drc \
-    --gate acute_corners=6 --gate track_junctions=11 --gate jogs=3                     # D-131; no --allow-unrouted
+    --gate acute_corners=6 --gate track_junctions=10 --gate jogs=3                     # D-131; no --allow-unrouted
 python3 scripts/release_drc.py                                                         # DRC and parity (D-128)
 python3 scripts/pcb/silk.py --check && python3 scripts/pcb/vias.py --check
 python3 scripts/title_block.py check && python3 $HW/hardware-project/scripts/revision.py check

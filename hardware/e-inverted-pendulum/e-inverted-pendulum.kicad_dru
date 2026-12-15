@@ -68,3 +68,8 @@
   (condition "A.Type == 'Via'")
   (constraint via_diameter (min 0.45mm))
   (constraint hole_size (min 0.3mm)))
+
+(rule "L3 islands: 0.5 mm between the power islands, a house margin over IPC-2221 B1 (docs/power-map.md); 0.2 mm to vias and pads (D-140)"
+  (layer "In2.Cu")
+  (condition "A.Type == 'Zone' && B.Type == 'Zone' && A.NetName != B.NetName")
+  (constraint clearance (min 0.5mm)))
