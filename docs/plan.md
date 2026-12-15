@@ -75,7 +75,7 @@ Layout gate commands, each with exit code 0:
 ```bash
 python3 scripts/gates.py
 python3 $HW/pcb-design-rules/scripts/pcb_rules.py check $B --report pcb-quality.md --no-drc \
-    --gate acute_corners=7 --gate track_junctions=11 --gate jogs=3                     # D-131; no --allow-unrouted
+    --gate acute_corners=6 --gate track_junctions=10 --gate jogs=3                     # D-131; no --allow-unrouted
 python3 scripts/release_drc.py                                                         # DRC and parity (D-128)
 python3 scripts/pcb/silk.py --check && python3 scripts/pcb/vias.py --check
 python3 scripts/title_block.py check && python3 $HW/hardware-project/scripts/revision.py check
@@ -85,7 +85,7 @@ python3 $HW/hardware-project/scripts/export_review.py --name e-inverted-pendulum
 Pass:
 - DRC clean with schematic parity, except `track_angle` (D-128);
 - the `power-pcb-layout` §7, `rf-layout` §12 and `interface-layout` §2 checklists done in `docs/checklists/phase3.md`;
-- JLCPCB's rules (D-036); the quote for vias below a 0.30 mm hole before ordering (D-097);
+- JLCPCB's rules (D-036); no via below 0.45 / 0.30 mm (D-134, `scripts/pcb/vias.py --check`);
 - the `board-reviewer` verdict; owner review.
 
 ## Phase 4: fab and bring-up
@@ -100,7 +100,7 @@ python3 $HW/hardware-project/scripts/export_jlcpcb.py --name e-inverted-pendulum
 ```
 
 Before the order: rotations checked in JLC's viewer; the fab's DFM report reviewed; order options as designed (D-008:
-stack-up, impedance control, inner copper); thin-stock parts reserved. Order 5 PCBs, 2–3 assembled.
+stack-up, inner copper; no impedance control, D-135; `docs/cost.md`); thin-stock parts reserved. Order 5 PCBs, 2–3 assembled.
 
 Bring-up in `docs/bringup.md`, in this order:
 1. Bench supply 12 V at 100 mA, then the rails.

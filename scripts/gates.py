@@ -23,10 +23,10 @@ OUT = ROOT / "gates"
 LIMITS = {
     "netclasses": {
         "nets_in_default": 0,
-        "class_values_stale": 10,         # every class's via at 0.25 / 0.15 mm on purpose (D-097, vias.py --defaults)
-        "tracks_below_class_width": 140,  # +5V and other power tracks routed at 0.15-0.25 mm
+        "class_values_stale": 10,         # every class's via at 0.45 / 0.30 mm on purpose (D-137, vias.py --defaults)
+        "tracks_below_class_width": 38,   # DRV8711 phase-sense runs and buck-input VBAT tracks (D-138)
     },
-    "rules": {"acute_corners": 7, "right_angle_corners": 0, "track_junctions": 11, "jogs": 3,
+    "rules": {"acute_corners": 6, "right_angle_corners": 0, "track_junctions": 10, "jogs": 3,
               "zone_unfilled": 2},       # teardrops_disabled 210 -> 0 at D-110: the kit's own limit
 }
 

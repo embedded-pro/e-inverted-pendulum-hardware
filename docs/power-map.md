@@ -17,9 +17,7 @@ The class values (`netclasses.py size`, D-062) use the external-chart fit on eac
 15.2 µm inner), per IPC-2152's finding that inner layers run no hotter. The class table below gives them.
 
 **Vias:** about 1 A each at 0.3 mm drill (`power-pcb-layout` §3.5), so a layer change needs ≥ I / 1 A vias. Every
-class's via is 0.25 / 0.15 mm (D-097, `scripts/pcb/vias.py --defaults`). A 0.15 mm barrel has half the circumference of
-a 0.3 mm one: count **about 0.5 A each and ≥ I / 0.5 A vias** (**ASSUMPTION**, open item 1). The PWR_4.2A, PWR_2A and
-SENSE nets keep vias of at least 0.6 / 0.3 mm (D-097).
+class's via is 0.45 / 0.30 mm (D-134, `scripts/pcb/vias.py --defaults`). No via is smaller.
 
 **Clearance:** everything is ≤ 30 V (3S, TVS-clamped), so IPC-2221 B2 needs 0.1 mm. The fab design value of 0.15 mm
 governs, and every class uses it (D-062). The switch nodes keep 0.15 mm, because SMPS_LX sits on the MCU's 0.4 mm-pitch
@@ -59,13 +57,13 @@ holes that a line across the island cuts.
 
 | Class | Track outer / inner (mm) | Clearance (mm) | Vias on its nets (mm, drill / pad) | Note |
 |---|---|---|---|---|
-| `PWR_4.2A` | 2.174 / 5.007 | 0.15 | ≥ 0.30 / 0.60 (D-097) | a pour (≥ the 3 A width on 1 oz); ≥ 5 vias per layer change |
-| `PWR_2A` | 0.781 / 1.799 | 0.15 | ≥ 0.30 / 0.60 (D-097) | ≥ 2 vias per layer change |
-| `PWR_1A` | 0.300 / 0.692 | 0.15 | 0.15 / 0.25 | |
-| `PWR_0.6A` | 0.15 / 0.342 | 0.15 | 0.15 / 0.25 | |
-| `PWR_0.2A` | 0.15 | 0.15 | 0.15 / 0.25 | |
-| `SENSE` | 0.15 | 0.15 | ≥ 0.30 / 0.60 (D-097) | Kelvin pair, 0.20 / 0.20 diff pair |
-| `ANALOG`, `CLK`, `GND`, `SIGNAL` | 0.15 | 0.15 | 0.15 / 0.25 | the fab's design values |
+| `PWR_4.2A` | 2.174 / 5.007 | 0.15 | ≥ 0.30 / 0.60 | a pour (≥ the 3 A width on 1 oz); ≥ 5 vias per layer change |
+| `PWR_2A` | 0.781 / 1.799 | 0.15 | ≥ 0.30 / 0.60 | ≥ 2 vias per layer change |
+| `PWR_1A` | 0.300 / 0.692 | 0.15 | 0.30 / 0.45 (D-134) | |
+| `PWR_0.6A` | 0.15 / 0.342 | 0.15 | 0.30 / 0.45 (D-134) | |
+| `PWR_0.2A` | 0.15 | 0.15 | 0.30 / 0.45 (D-134) | |
+| `SENSE` | 0.15 | 0.15 | ≥ 0.30 / 0.60 | Kelvin pair, 0.20 / 0.20 diff pair |
+| `ANALOG`, `CLK`, `GND`, `SIGNAL` | 0.15 | 0.15 | 0.30 / 0.45 (D-134) | the fab's design values |
 | `RF_50` | 0.3 (D-094) | 0.15 (the L1 fill keeps 0.2) | none on the line | impedance class |
 
 The RF1 matching trace (200 µm wide, 104 µm gap, 1.5 mm long, DS12804 Fig. 13) is below the class values. A custom
@@ -73,5 +71,4 @@ rule in `e-inverted-pendulum.kicad_dru` allows 0.104 mm clearance on RF1 only. T
 
 ## Open items
 
-1. **ASSUMPTION:** about 0.5 A per 0.25 / 0.15 mm via, scaled by circumference from the 1 A figure, with the same 25 µm
-   plating.
+None.

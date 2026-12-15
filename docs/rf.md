@@ -49,8 +49,9 @@ the RF path) and `scripts/schgen/design/mcu.py` (SMPS, HSE, decoupling).
   are alternates in `bom/parts.csv`.
 - **No LSE (D-082):** the RF wake-up clock is HSE / 1024 (AN5289 Rev 18 p. 47).
 - **No shield (D-047):** ST's 17.2 mm brass shield is a custom part. Its clips are not on the board.
-- **Vias (D-037, D-097):** ST's vias moved by ≤ 0.045 mm where needed, so each hole keeps JLCPCB's 0.20 mm
-  hole-to-copper (ST used down to 0.16 mm). ST's ground vias are 0.25 / 0.15 mm, at ST's centres (D-097).
+- **Vias (D-037, D-134):** ST's vias moved by ≤ 0.045 mm where needed, so each hole keeps JLCPCB's 0.20 mm
+  hole-to-copper (ST used down to 0.16 mm). ST's ground vias are 0.45 / 0.30 mm (D-134), at
+  ST's centres or up to 0.15 mm off them where DRC needs it.
 - **U301's parts on top (D-096):** see "MCU decoupling and SMPS".
 - **The RF line (D-094, D-095), the strip pours (D-088), the tab (D-076):** see the sections below.
 - **Teardrops (D-110):** the copy carries the board's teardrops, except on the RF_50 nets.
